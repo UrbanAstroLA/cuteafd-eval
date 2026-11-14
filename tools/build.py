@@ -506,6 +506,7 @@ REDIRECTS = {"research.html": ("precision.html", "Precision"), "ledger.html": ("
              "long-output.html": ("long-tasks.html", "Long tasks"), "observations.html": ("running.html", "Running it"),
              "throughput.html": ("speed.html", "Speed")}
 STUBS = set(REDIRECTS)
+MAX_CHANGES = 3                                  # dated entries a page's Changes section may carry
 
 
 def stub(target, label, aliases=None):
@@ -696,6 +697,11 @@ def main(argv):
     for sid, s in S.items():
         if s.get("page") and sid in home and home[sid] != s["page"] + ".html":
             raise SystemExit(f"synthesis {sid}: page {s['page']} but rendered on {home[sid]}")
+    for src in sorted((SITE / "pages").glob("*.md")):   # a page's Changes section stays short; history is in git and audit.md
+        m = re.search(r"^## Changes\b.*?$(.*?)(?=^## |\Z)", src.read_text(), re.M | re.S)
+        if m and len(re.findall(r"^- \*\*\d{4}-\d{2}-\d{2}\*\*", m.group(1), re.M)) > MAX_CHANGES:
+            raise SystemExit(f"{src.name}: more than {MAX_CHANGES} dated entries under Changes; move the oldest to audit.md "
+                             f"(Earlier page changes), keeping a link")
     rendered = {}
     for target, (to, label) in REDIRECTS.items():
         (OUT / target).write_text(stub(to, label, aliases.get(target)))
