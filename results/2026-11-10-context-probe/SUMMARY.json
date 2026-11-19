@@ -3,7 +3,7 @@
  "engine": "tpurtell/cuteafd v5.0.0 (tag d8e566e85; coordinator image sha256:6194637e531906b3b037d1fb6b55d2d566604c26fbb05fe26045fa4c744e3d83), unmodified launcher; arm settings per launch with run.sh --set",
  "arms": {
   "anchor": {
-   "what": "the BF16-core checkpoint with KDA, head and prefill FP8 off (BF16 KDA and head); its MLA and shared/dense FFN weights run as FP8 block-128 copies made at load (W8A16), as on every v5.0.0 GLM-5.3-Flash configuration: the reference, not a recommendation",
+   "what": "the BF16-core checkpoint with KDA, head and prefill FP8 off (BF16 KDA and head); its MLA and shared/dense FFN weights run as FP8 block-128 copies made at load (W8A16), as v5.0.0 does on every checkpoint that stores those weights in BF16 (checkpoints with a K6 core load them as K6 weights): the reference, not a recommendation",
    "checkpoint": "derived/GLM-5.3-Flash-EXL3-K4-Core-K6-BF16core @ 049c0180c693ebbad90190dca8d5f0a7ca4d3753 (local derived checkpoint, not a producer release)",
    "settings": "--set GLM5_FLASH_KDA_FP8=off --set GLM5_FLASH_FP8_HEAD=off --set GLM5_FLASH_FP8_PREFILL=off"
   },

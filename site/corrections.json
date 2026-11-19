@@ -460,7 +460,7 @@
   "id": "c45",
   "where": "Terms page (anchor, anchor-best), the v5 study record, the long-tasks, settings and thinking judgements, correction c44 and the 2026-11-10 run index, the precision table and the K4 all16 note",
   "said": "anchor: \"the original BF16 core and BF16 head, FP8 conversions off\"; anchor-best: \"every FP8 path off\"; elsewhere the anchor was called \"the BF16 core\" and an arm \"all-FP8-off\".",
-  "now": "On every v5.0.0 GLM-5.3-Flash configuration, anchor, anchor-amax, anchor-best and bf16kda-best included, the MLA and shared/dense FFN weights run as FP8 block-128 copies made at load (W8A16 when the FP8 prefill is off); these configurations keep KDA and the head in BF16. CuteAFD v3.0.1 and v4.0.0 load the same weights the same way, so their configurations with KDA, head and prefill FP8 off (all16 on K4) also ran MLA and FFN as FP8 copies. On the BF16-core checkpoint those copies have a relative RMS conversion error of 2.28% to 2.50% under the pow2 rule the original anchor used, and 0.155% to 0.176% under amax and best (anchor-amax, anchor-best). The measured difference between them, anchor-amax − anchor, is −0.0010 [−0.0028, +0.0010] on the fidelity set, not detected. The pages now name the configuration by its checkpoint and settings. This corrects a definition; no measured number changes.",
+  "now": "On every v5.0.0 configuration of a checkpoint that stores them in BF16 (here the BF16-core checkpoint: anchor, anchor-amax, anchor-best, bf16kda-best and the other arms on it), the MLA and shared/dense FFN weights run as FP8 block-128 copies made at load (W8A16 when the FP8 prefill is off); these configurations keep KDA and the head in BF16. CuteAFD v3.0.1 and v4.0.0 load the same weights the same way, so their configurations with KDA, head and prefill FP8 off (all16 on K4) also ran MLA and FFN as FP8 copies. On the BF16-core checkpoint those copies have a relative RMS conversion error of 2.28% to 2.50% under the pow2 rule the original anchor used, and 0.155% to 0.176% under amax and best (anchor-amax, anchor-best). The measured difference between them, anchor-amax − anchor, is −0.0010 [−0.0028, +0.0010] on the fidelity set, not detected. The pages now name the configuration by its checkpoint and settings. This corrects a definition; no measured number changes.",
   "findings": [
    "SR-mla-ffn-fp8-copies",
    "DC-grid-populations",
@@ -481,5 +481,15 @@
    "RC-len-step3-and-endpoints"
   ],
   "kind": "changelog wording"
+ },
+ {
+  "id": "c47",
+  "where": "Correction c45, the Terms page (anchor), the 2026-11-10 run README and SUMMARY (anchor row)",
+  "said": "the MLA and shared/dense FFN weights run as FP8 copies made at load \"as on every v5.0.0 GLM-5.3-Flash configuration\"",
+  "now": "Only checkpoints that store those weights in BF16 (here the BF16-core checkpoint and its arms) get FP8 copies at load; checkpoints whose core is K6 (hqa, compact, fp8c, the K3.25 graft) load them as K6 weights. c45's scope is narrowed accordingly; no measured number changes.",
+  "findings": [
+   "SR-mla-ffn-fp8-copies"
+  ],
+  "kind": "definition corrected"
  }
 ]

@@ -52,7 +52,7 @@ The final projection from hidden state to vocabulary logits.
 | K4 | brandonmusic GLM-5.3-Flash-tr3-4bpw: routed experts at 4 bits, core BF16 (CuteAFD converts the BF16 projections to FP8 at load by default) |
 | K4-Core-K6 | wrldsuksgo2mars (tpurtell) checkpoint: its own 4-bit routed experts, a different quantization and calibration from K4's, with a 6-bit (K6) core |
 | K4-Core-K6-HQA | the same experts and K6 core, plus BF16 copies of `q_b_proj` and `o_proj`; `ATTENTION_MODE` picks which copy loads |
-| anchor | v5 study: the K4-Core-K6 experts with the original BF16 core (the BF16-core checkpoint), run with KDA, head and prefill FP8 off: KDA and the head in BF16, while the MLA and shared/dense FFN weights run as FP8 block-128 copies made at load (W8A16), as on every v5.0.0 GLM-5.3-Flash configuration. A locally derived checkpoint, used as the reference, not as a recommendation |
+| anchor | v5 study: the K4-Core-K6 experts with the original BF16 core (the BF16-core checkpoint), run with KDA, head and prefill FP8 off: KDA and the head in BF16, while the MLA and shared/dense FFN weights run as FP8 block-128 copies made at load (W8A16), as v5.0.0 does on every checkpoint that stores those weights in BF16 (checkpoints with a K6 core load them as K6 weights). A locally derived checkpoint, used as the reference, not as a recommendation |
 | hqa | v5 study: K4-Core-K6-HQA in its default mode: BF16 `q_b_proj` and `o_proj`, the rest of the core and the head K6 |
 | compact | v5 study: the same checkpoint with `ATTENTION_MODE=compact`: K6 core and head |
 | exlr8-k4 | v5 study: kindlingai EXLR8 K4 checkpoint, a different quantization of the whole model; differences from it are whole-checkpoint differences |
