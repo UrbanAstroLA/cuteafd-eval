@@ -1,0 +1,570 @@
+{
+ "core-fp8:serve": {
+  "returncode": 0,
+  "cmd": [
+   "./run.sh",
+   "--config",
+   "local/glm53-flash-exl3-k4-core-k6-bf16core-2rtx.config",
+   "--dry-run",
+   "--total-capacity"
+  ],
+  "highlights": {
+   "gpus": {
+    "rtx0": {
+     "cap_mib": 97250,
+     "weights_mib": 80959,
+     "workspaces_mib": 3129,
+     "reserve_mib": 1037,
+     "pool_tokens": 2097152,
+     "kv_mib": 7603
+    },
+    "rtx1": {
+     "cap_mib": 97250,
+     "weights_mib": 81313,
+     "workspaces_mib": 3075,
+     "reserve_mib": 1022,
+     "pool_tokens": 2097152,
+     "kv_mib": 7603
+    }
+   }
+  }
+ },
+ "core-fp8:score": {
+  "returncode": 0,
+  "cmd": [
+   "./run.sh",
+   "--config",
+   "local/glm53-flash-exl3-k4-core-k6-bf16core-2rtx-score.config",
+   "--set",
+   "API_KEY_FILE=<runs>/2026-11-16-row128-code-speed/secrets/dryrun-key",
+   "--set",
+   "PROBE_DUMP_ROOT=<runs>/2026-11-16-row128-code-speed/bf16ref/dumps",
+   "--dry-run",
+   "--total-capacity"
+  ],
+  "highlights": {
+   "gpus": {
+    "rtx0": {
+     "cap_mib": 97250,
+     "weights_mib": 80959,
+     "workspaces_mib": 5511,
+     "reserve_mib": 979,
+     "pool_tokens": 2097152,
+     "kv_mib": 7462
+    },
+    "rtx1": {
+     "cap_mib": 97250,
+     "weights_mib": 81313,
+     "workspaces_mib": 3075,
+     "reserve_mib": 965,
+     "pool_tokens": 2097152,
+     "kv_mib": 7462
+    }
+   }
+  }
+ },
+ "row128-partials:serve": {
+  "returncode": 0,
+  "cmd": [
+   "./run.sh",
+   "--config",
+   "local/glm53-flash-exl3-k4-core-k6-bf16core-2rtx.config",
+   "--set",
+   "GLM5_FLASH_KDA_SPLIT=partials",
+   "--dry-run",
+   "--total-capacity"
+  ],
+  "highlights": {
+   "gpus": {
+    "rtx0": {
+     "cap_mib": 97250,
+     "weights_mib": 80959,
+     "workspaces_mib": 3129,
+     "reserve_mib": 1037,
+     "pool_tokens": 2097152,
+     "kv_mib": 7603
+    },
+    "rtx1": {
+     "cap_mib": 97250,
+     "weights_mib": 81313,
+     "workspaces_mib": 3075,
+     "reserve_mib": 1022,
+     "pool_tokens": 2097152,
+     "kv_mib": 7603
+    }
+   }
+  }
+ },
+ "row128-partials:score": {
+  "returncode": 0,
+  "cmd": [
+   "./run.sh",
+   "--config",
+   "local/glm53-flash-exl3-k4-core-k6-bf16core-2rtx-score.config",
+   "--set",
+   "GLM5_FLASH_KDA_SPLIT=partials",
+   "--set",
+   "API_KEY_FILE=<runs>/2026-11-16-row128-code-speed/secrets/dryrun-key",
+   "--set",
+   "PROBE_DUMP_ROOT=<runs>/2026-11-16-row128-code-speed/bf16ref/dumps",
+   "--dry-run",
+   "--total-capacity"
+  ],
+  "highlights": {
+   "gpus": {
+    "rtx0": {
+     "cap_mib": 97250,
+     "weights_mib": 80959,
+     "workspaces_mib": 5511,
+     "reserve_mib": 979,
+     "pool_tokens": 2097152,
+     "kv_mib": 7462
+    },
+    "rtx1": {
+     "cap_mib": 97250,
+     "weights_mib": 81313,
+     "workspaces_mib": 3075,
+     "reserve_mib": 965,
+     "pool_tokens": 2097152,
+     "kv_mib": 7462
+    }
+   }
+  }
+ },
+ "row128-best:serve": {
+  "returncode": 0,
+  "cmd": [
+   "./run.sh",
+   "--config",
+   "local/glm53-flash-exl3-k4-core-k6-bf16core-2rtx.config",
+   "--set",
+   "FP8_SCALES=best",
+   "--dry-run",
+   "--total-capacity"
+  ],
+  "highlights": {
+   "gpus": {
+    "rtx0": {
+     "cap_mib": 97250,
+     "weights_mib": 80959,
+     "workspaces_mib": 3129,
+     "reserve_mib": 1037,
+     "pool_tokens": 2097152,
+     "kv_mib": 7603
+    },
+    "rtx1": {
+     "cap_mib": 97250,
+     "weights_mib": 81313,
+     "workspaces_mib": 3075,
+     "reserve_mib": 1022,
+     "pool_tokens": 2097152,
+     "kv_mib": 7603
+    }
+   }
+  }
+ },
+ "row128-best:score": {
+  "returncode": 0,
+  "cmd": [
+   "./run.sh",
+   "--config",
+   "local/glm53-flash-exl3-k4-core-k6-bf16core-2rtx-score.config",
+   "--set",
+   "FP8_SCALES=best",
+   "--set",
+   "API_KEY_FILE=<runs>/2026-11-16-row128-code-speed/secrets/dryrun-key",
+   "--set",
+   "PROBE_DUMP_ROOT=<runs>/2026-11-16-row128-code-speed/bf16ref/dumps",
+   "--dry-run",
+   "--total-capacity"
+  ],
+  "highlights": {
+   "gpus": {
+    "rtx0": {
+     "cap_mib": 97250,
+     "weights_mib": 80959,
+     "workspaces_mib": 5511,
+     "reserve_mib": 979,
+     "pool_tokens": 2097152,
+     "kv_mib": 7462
+    },
+    "rtx1": {
+     "cap_mib": 97250,
+     "weights_mib": 81313,
+     "workspaces_mib": 3075,
+     "reserve_mib": 965,
+     "pool_tokens": 2097152,
+     "kv_mib": 7462
+    }
+   }
+  }
+ },
+ "fp8c:serve": {
+  "returncode": 0,
+  "cmd": [
+   "./run.sh",
+   "--config",
+   "local/glm53-flash-exl3-k4-core-k6-hqa-2rtx.config",
+   "--set",
+   "ATTENTION_MODE=fp8-compact",
+   "--dry-run",
+   "--total-capacity"
+  ],
+  "highlights": {
+   "gpus": {
+    "rtx0": {
+     "cap_mib": 97250,
+     "weights_mib": 79591,
+     "workspaces_mib": 3960,
+     "reserve_mib": 1047,
+     "pool_tokens": 2097152,
+     "kv_mib": 7603
+    },
+    "rtx1": {
+     "cap_mib": 97250,
+     "weights_mib": 80113,
+     "workspaces_mib": 3337,
+     "reserve_mib": 1030,
+     "pool_tokens": 2097152,
+     "kv_mib": 7603
+    }
+   }
+  }
+ },
+ "fp8c:score": {
+  "returncode": 0,
+  "cmd": [
+   "./run.sh",
+   "--config",
+   "local/glm53-flash-exl3-k4-core-k6-hqa-2rtx-score.config",
+   "--set",
+   "ATTENTION_MODE=fp8-compact",
+   "--set",
+   "API_KEY_FILE=<runs>/2026-11-16-row128-code-speed/secrets/dryrun-key",
+   "--set",
+   "PROBE_DUMP_ROOT=<runs>/2026-11-16-row128-code-speed/bf16ref/dumps",
+   "--dry-run",
+   "--total-capacity"
+  ],
+  "highlights": {
+   "gpus": {
+    "rtx0": {
+     "cap_mib": 97250,
+     "weights_mib": 79591,
+     "workspaces_mib": 3960,
+     "reserve_mib": 984,
+     "pool_tokens": 2097152,
+     "kv_mib": 7462
+    },
+    "rtx1": {
+     "cap_mib": 97250,
+     "weights_mib": 80113,
+     "workspaces_mib": 3337,
+     "reserve_mib": 967,
+     "pool_tokens": 2097152,
+     "kv_mib": 7462
+    }
+   }
+  }
+ },
+ "bf16kda-best:serve": {
+  "returncode": 0,
+  "cmd": [
+   "./run.sh",
+   "--config",
+   "local/glm53-flash-exl3-k4-core-k6-bf16core-2rtx.config",
+   "--set",
+   "GLM5_FLASH_KDA_FP8=off",
+   "--set",
+   "GLM5_FLASH_FP8_PREFILL=off",
+   "--set",
+   "FP8_SCALES=best",
+   "--dry-run",
+   "--total-capacity"
+  ],
+  "highlights": {
+   "gpus": {
+    "rtx0": {
+     "cap_mib": 97250,
+     "weights_mib": 82543,
+     "workspaces_mib": 3129,
+     "reserve_mib": 1037,
+     "pool_tokens": 2097152,
+     "kv_mib": 7603
+    },
+    "rtx1": {
+     "cap_mib": 97250,
+     "weights_mib": 82897,
+     "workspaces_mib": 3075,
+     "reserve_mib": 1022,
+     "pool_tokens": 2097152,
+     "kv_mib": 7603
+    }
+   }
+  }
+ },
+ "bf16kda-best:score": {
+  "returncode": 0,
+  "cmd": [
+   "./run.sh",
+   "--config",
+   "local/glm53-flash-exl3-k4-core-k6-bf16core-2rtx-score.config",
+   "--set",
+   "GLM5_FLASH_KDA_FP8=off",
+   "--set",
+   "GLM5_FLASH_FP8_PREFILL=off",
+   "--set",
+   "FP8_SCALES=best",
+   "--set",
+   "API_KEY_FILE=<runs>/2026-11-16-row128-code-speed/secrets/dryrun-key",
+   "--set",
+   "PROBE_DUMP_ROOT=<runs>/2026-11-16-row128-code-speed/bf16ref/dumps",
+   "--dry-run",
+   "--total-capacity"
+  ],
+  "highlights": {
+   "gpus": {
+    "rtx0": {
+     "cap_mib": 97250,
+     "weights_mib": 82543,
+     "workspaces_mib": 5511,
+     "reserve_mib": 979,
+     "pool_tokens": 2097152,
+     "kv_mib": 7462
+    },
+    "rtx1": {
+     "cap_mib": 97250,
+     "weights_mib": 82897,
+     "workspaces_mib": 3075,
+     "reserve_mib": 965,
+     "pool_tokens": 2097152,
+     "kv_mib": 7462
+    }
+   }
+  }
+ },
+ "anchor-best:serve": {
+  "returncode": 0,
+  "cmd": [
+   "./run.sh",
+   "--config",
+   "local/glm53-flash-exl3-k4-core-k6-bf16core-2rtx.config",
+   "--set",
+   "GLM5_FLASH_KDA_FP8=off",
+   "--set",
+   "GLM5_FLASH_FP8_HEAD=off",
+   "--set",
+   "GLM5_FLASH_FP8_PREFILL=off",
+   "--set",
+   "FP8_SCALES=best",
+   "--dry-run",
+   "--total-capacity"
+  ],
+  "highlights": {
+   "gpus": {
+    "rtx0": {
+     "cap_mib": 97250,
+     "weights_mib": 83129,
+     "workspaces_mib": 3129,
+     "reserve_mib": 1103,
+     "pool_tokens": 2097152,
+     "kv_mib": 7603
+    },
+    "rtx1": {
+     "cap_mib": 97250,
+     "weights_mib": 82897,
+     "workspaces_mib": 3075,
+     "reserve_mib": 1022,
+     "pool_tokens": 2097152,
+     "kv_mib": 7603
+    }
+   }
+  }
+ },
+ "anchor-best:score": {
+  "returncode": 0,
+  "cmd": [
+   "./run.sh",
+   "--config",
+   "local/glm53-flash-exl3-k4-core-k6-bf16core-2rtx-score.config",
+   "--set",
+   "GLM5_FLASH_KDA_FP8=off",
+   "--set",
+   "GLM5_FLASH_FP8_HEAD=off",
+   "--set",
+   "GLM5_FLASH_FP8_PREFILL=off",
+   "--set",
+   "FP8_SCALES=best",
+   "--set",
+   "API_KEY_FILE=<runs>/2026-11-16-row128-code-speed/secrets/dryrun-key",
+   "--set",
+   "PROBE_DUMP_ROOT=<runs>/2026-11-16-row128-code-speed/bf16ref/dumps",
+   "--dry-run",
+   "--total-capacity"
+  ],
+  "highlights": {
+   "gpus": {
+    "rtx0": {
+     "cap_mib": 97250,
+     "weights_mib": 83129,
+     "workspaces_mib": 5511,
+     "reserve_mib": 1045,
+     "pool_tokens": 2097152,
+     "kv_mib": 7462
+    },
+    "rtx1": {
+     "cap_mib": 97250,
+     "weights_mib": 82897,
+     "workspaces_mib": 3075,
+     "reserve_mib": 965,
+     "pool_tokens": 2097152,
+     "kv_mib": 7462
+    }
+   }
+  }
+ },
+ "kdaoff-best:serve": {
+  "returncode": 0,
+  "cmd": [
+   "./run.sh",
+   "--config",
+   "local/glm53-flash-exl3-k4-core-k6-bf16core-2rtx.config",
+   "--set",
+   "GLM5_FLASH_KDA_FP8=off",
+   "--set",
+   "FP8_SCALES=best",
+   "--dry-run",
+   "--total-capacity"
+  ],
+  "highlights": {
+   "gpus": {
+    "rtx0": {
+     "cap_mib": 97250,
+     "weights_mib": 82543,
+     "workspaces_mib": 3129,
+     "reserve_mib": 1037,
+     "pool_tokens": 2097152,
+     "kv_mib": 7603
+    },
+    "rtx1": {
+     "cap_mib": 97250,
+     "weights_mib": 82897,
+     "workspaces_mib": 3075,
+     "reserve_mib": 1022,
+     "pool_tokens": 2097152,
+     "kv_mib": 7603
+    }
+   }
+  }
+ },
+ "kdaoff-best:score": {
+  "returncode": 0,
+  "cmd": [
+   "./run.sh",
+   "--config",
+   "local/glm53-flash-exl3-k4-core-k6-bf16core-2rtx-score.config",
+   "--set",
+   "GLM5_FLASH_KDA_FP8=off",
+   "--set",
+   "FP8_SCALES=best",
+   "--set",
+   "API_KEY_FILE=<runs>/2026-11-16-row128-code-speed/secrets/dryrun-key",
+   "--set",
+   "PROBE_DUMP_ROOT=<runs>/2026-11-16-row128-code-speed/bf16ref/dumps",
+   "--dry-run",
+   "--total-capacity"
+  ],
+  "highlights": {
+   "gpus": {
+    "rtx0": {
+     "cap_mib": 97250,
+     "weights_mib": 82543,
+     "workspaces_mib": 5511,
+     "reserve_mib": 979,
+     "pool_tokens": 2097152,
+     "kv_mib": 7462
+    },
+    "rtx1": {
+     "cap_mib": 97250,
+     "weights_mib": 82897,
+     "workspaces_mib": 3075,
+     "reserve_mib": 965,
+     "pool_tokens": 2097152,
+     "kv_mib": 7462
+    }
+   }
+  }
+ },
+ "row128-best-partials:serve": {
+  "returncode": 0,
+  "cmd": [
+   "./run.sh",
+   "--config",
+   "local/glm53-flash-exl3-k4-core-k6-bf16core-2rtx.config",
+   "--set",
+   "GLM5_FLASH_KDA_SPLIT=partials",
+   "--set",
+   "FP8_SCALES=best",
+   "--dry-run",
+   "--total-capacity"
+  ],
+  "highlights": {
+   "gpus": {
+    "rtx0": {
+     "cap_mib": 97250,
+     "weights_mib": 80959,
+     "workspaces_mib": 3129,
+     "reserve_mib": 1037,
+     "pool_tokens": 2097152,
+     "kv_mib": 7603
+    },
+    "rtx1": {
+     "cap_mib": 97250,
+     "weights_mib": 81313,
+     "workspaces_mib": 3075,
+     "reserve_mib": 1022,
+     "pool_tokens": 2097152,
+     "kv_mib": 7603
+    }
+   }
+  }
+ },
+ "row128-best-partials:score": {
+  "returncode": 0,
+  "cmd": [
+   "./run.sh",
+   "--config",
+   "local/glm53-flash-exl3-k4-core-k6-bf16core-2rtx-score.config",
+   "--set",
+   "GLM5_FLASH_KDA_SPLIT=partials",
+   "--set",
+   "FP8_SCALES=best",
+   "--set",
+   "API_KEY_FILE=<runs>/2026-11-16-row128-code-speed/secrets/dryrun-key",
+   "--set",
+   "PROBE_DUMP_ROOT=<runs>/2026-11-16-row128-code-speed/bf16ref/dumps",
+   "--dry-run",
+   "--total-capacity"
+  ],
+  "highlights": {
+   "gpus": {
+    "rtx0": {
+     "cap_mib": 97250,
+     "weights_mib": 80959,
+     "workspaces_mib": 5511,
+     "reserve_mib": 979,
+     "pool_tokens": 2097152,
+     "kv_mib": 7462
+    },
+    "rtx1": {
+     "cap_mib": 97250,
+     "weights_mib": 81313,
+     "workspaces_mib": 3075,
+     "reserve_mib": 965,
+     "pool_tokens": 2097152,
+     "kv_mib": 7462
+    }
+   }
+  }
+ }
+}

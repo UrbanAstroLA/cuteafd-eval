@@ -1,0 +1,45 @@
+{
+ "study": "2026-11-16-row128-code-speed",
+ "selected_stage2_arm": "anchor-best",
+ "all_criteria_passed_for_bf16kda_best": false,
+ "criteria": {
+  "c1_pa_kl_diff_le_0.0010": {
+   "bf16kda_best_pa_kl": 0.031836195134067685,
+   "anchor_best_pa_kl": 0.03161966579926341,
+   "observed_diff": 0.0002165293348042746,
+   "limit": 0.001,
+   "paired": {
+    "dKL_b_minus_a": 0.00021652933480427336,
+    "ci95": [
+     0.00015103101174450005,
+     0.0002845099116496271
+    ],
+    "source": "<runs>/2026-11-16-row128-code-speed/bf16ref/scores/pa/pa-pair-bf16kda-best-vs-anchor-best.json"
+   },
+   "pass": true
+  },
+  "c2_pb_kl_diff_le_0.0010": {
+   "bf16kda_best_pb_kl": 0.03198509675171908,
+   "anchor_best_pb_kl": 0.03185379190373819,
+   "observed_diff": 0.0001313048479808926,
+   "limit": 0.001,
+   "paired": {
+    "dKL_b_minus_a": 0.0001313048479808921,
+    "ci95": [
+     4.155264318313607e-05,
+     0.00022341784419549815
+    ],
+    "source": "<runs>/2026-11-16-row128-code-speed/bf16ref/scores/pb/pb-pair-bf16kda-best-vs-anchor-best.json"
+   },
+   "pass": true
+  },
+  "c3_code_1k_c1_decode_ratio_ge_1.03": {
+   "cell": "1024:code:c1",
+   "bf16kda_best_decode_med": 161.43346938317745,
+   "anchor_best_decode_med": 164.78168594770995,
+   "observed_ratio": 0.9796808938731518,
+   "threshold": 1.03,
+   "pass": false
+  }
+ }
+}

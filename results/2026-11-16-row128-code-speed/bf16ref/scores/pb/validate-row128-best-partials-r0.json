@@ -1,0 +1,154 @@
+{
+ "cli": "<runs>/2026-11-16-row128-code-speed/bf16ref/pb/cli-row128-best-partials-r0.json",
+ "port": "<runs>/2026-11-16-row128-code-speed/bf16ref/scores/pb/pb-row128-best-partials-r0.records.json",
+ "mode": "same-dump",
+ "tol": 1e-10,
+ "cli_meta": {
+  "arm": "row128-best-partials-r0",
+  "checkpoint": "derived/GLM-5.3-Flash-EXL3-K4-Core-K6-BF16core",
+  "tier": "full",
+  "path_shape": "prefill-shaped",
+  "kl_kind": "qualified-top1024-plus-tail",
+  "set_sha256": "2016a76addaed594bc1ce23cbdfc71e80e6c93856ca123a2a7f7fb5ab09d37b9",
+  "engine": "glm5_flash",
+  "verify_rows": null,
+  "seconds": 264.697045669
+ },
+ "cli_missing": 0,
+ "cli_non_finite": 0,
+ "records": {
+  "cli": 32768,
+  "port": 32768,
+  "common": 32768,
+  "cli_only": [],
+  "port_only": []
+ },
+ "field_mismatches": {
+  "role": {
+   "count": 0,
+   "examples": []
+  },
+  "block": {
+   "count": 0,
+   "examples": []
+  },
+  "bucket": {
+   "count": 0,
+   "examples": []
+  },
+  "reference_argmax": {
+   "count": 0,
+   "examples": []
+  },
+  "ref_nll": {
+   "count": 0,
+   "examples": []
+  },
+  "confident": {
+   "count": 0,
+   "examples": []
+  },
+  "argmax": {
+   "count": 0,
+   "examples": []
+  },
+  "agree": {
+   "count": 0,
+   "examples": []
+  },
+  "top3_contained": {
+   "count": 0,
+   "examples": []
+  },
+  "agree_text": {
+   "count": 0,
+   "examples": []
+  }
+ },
+ "kl_diff": {
+  "max_abs": 0.0,
+  "mean_abs": 0.0,
+  "p99_abs": 0.0,
+  "mean_signed": 0.0
+ },
+ "nll_diff": {
+  "max_abs": 0.0,
+  "mean_abs": 0.0,
+  "p99_abs": 0.0,
+  "mean_signed": 0.0
+ },
+ "aggregates": {
+  "kl[all]": {
+   "cli": 0.8185846434631487,
+   "port": 0.8185846434631487,
+   "diff": 0.0
+  },
+  "kl[gen]": {
+   "cli": 0.034215350258540944,
+   "port": 0.034215350258540944,
+   "diff": 0.0
+  },
+  "nll[all]": {
+   "cli": 2.133184347145449,
+   "port": 2.133184347145449,
+   "diff": 0.0
+  },
+  "nll[gen]": {
+   "cli": 0.2273097518466854,
+   "port": 0.2273097518466854,
+   "diff": 0.0
+  },
+  "ref_nll[all]": {
+   "cli": 2.1775612638686432,
+   "port": 2.1775612638686432,
+   "diff": 0.0
+  },
+  "ref_nll[gen]": {
+   "cli": 0.19472361815754982,
+   "port": 0.19472361815754982,
+   "diff": 0.0
+  },
+  "top1[all]": {
+   "cli": 0.843536376953125,
+   "port": 0.843536376953125,
+   "diff": 0.0
+  },
+  "top1[gen]": {
+   "cli": 0.9461069915254238,
+   "port": 0.9461069915254238,
+   "diff": 0.0
+  },
+  "top3_contained[all]": {
+   "cli": 0.9169921875,
+   "port": 0.9169921875,
+   "diff": 0.0
+  },
+  "top3_contained[gen]": {
+   "cli": 0.996822033898305,
+   "port": 0.996822033898305,
+   "diff": 0.0
+  },
+  "agree_text[all]": {
+   "cli": 0.746978759765625,
+   "port": 0.746978759765625,
+   "diff": 0.0
+  },
+  "agree_text[gen]": {
+   "cli": 0.9459745762711864,
+   "port": 0.9459745762711864,
+   "diff": 0.0
+  },
+  "cli_score_fields": {
+   "positions": 32768,
+   "kl": 0.8185846434631409,
+   "top1": 0.843536376953125,
+   "nll": 2.1331843471454643,
+   "ref_nll": 2.177561263868647,
+   "confident_top1": 0.902681660899654,
+   "top3_contained": 0.9169921875,
+   "agree_text": 0.746978759765625
+  }
+ },
+ "pass": true,
+ "failures": []
+}

@@ -1,0 +1,1968 @@
+[
+ {
+  "id": "RC-anchor-best-eq-amax",
+  "run": "2026-11-16-row128-code-speed",
+  "goal": "RC-RQ1",
+  "question": "Does anchor-best (FP8_SCALES=best) match anchor-amax (FP8_SCALES=amax) across days in score mode when KDA and head remain BF16?",
+  "statement": "Exact match: anchor-best − anchor-amax is 0.0 [0.0, 0.0] in KL and 0.0 [0.0, 0.0] in excess NLL on both the fidelity set (0.0319) and the teacher panel (0.0316). The two launches, a day apart, produced the same scored rows: score mode repeated exactly, and on this checkpoint FP8_SCALES=best chose the same scales as amax wherever they reach the scored output.",
+  "class": "accounting",
+  "status": "protocol",
+  "quantity": "paired KL and excess-NLL difference, anchor-best - anchor-amax",
+  "sign": "anchor-best - anchor-amax",
+  "unit": "position",
+  "n": "51,175 P-A positions and 15,104 P-B generated positions",
+  "interval": "none (exact row-for-row identity)",
+  "scope": {
+   "engine": "CuteAFD v5.0.0, unmodified launcher (coordinator image sha256:6194637e...)",
+   "checkpoint": "anchor-best and anchor-amax (derived K4-Core-K6-BF16core @ 049c0180 with KDA, head and prefill FP8 off; best vs amax scales)",
+   "items": "fidelity set (P-B) and teacher panel (P-A)",
+   "context": "up to 14.4K (P-B) and 2,048 (P-A)",
+   "path": "prefill (score mode)",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+  },
+  "family": null,
+  "replication": "cross-day exact identity (2026-11-15 vs 2026-11-16)",
+  "evidence": [
+   {
+    "file": "results/2026-11-16-row128-code-speed/SUMMARY.json",
+    "pointer": "/bf16ref/local/pb/anchor-best-r0/kl",
+    "what": "anchor-best P-B KL",
+    "value": 0.03185379190373819
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/SUMMARY.json",
+    "pointer": "/bf16ref/local/pa/anchor-best/kl",
+    "what": "anchor-best P-A KL",
+    "value": 0.03161966579926341
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/SUMMARY.json",
+    "pointer": "/bf16ref/local/pb_pairs/anchor-amax-vs-anchor-best/dKL_B_minus_A",
+    "what": "P-B dKL",
+    "value": 0.0
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/SUMMARY.json",
+    "pointer": "/bf16ref/local/pb_pairs/anchor-amax-vs-anchor-best/ci95",
+    "what": "P-B CI",
+    "value": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/SUMMARY.json",
+    "pointer": "/bf16ref/local/pb_pairs/anchor-amax-vs-anchor-best/ddNLL_B_minus_A",
+    "what": "P-B ddNLL",
+    "value": 0.0
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/SUMMARY.json",
+    "pointer": "/bf16ref/local/pa_pairs/anchor-amax-vs-anchor-best/dKL_B_minus_A",
+    "what": "P-A dKL",
+    "value": 0.0
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/SUMMARY.json",
+    "pointer": "/bf16ref/local/pa_pairs/anchor-amax-vs-anchor-best/ci95",
+    "what": "P-A CI",
+    "value": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/SUMMARY.json",
+    "pointer": "/bf16ref/local/pa_pairs/anchor-amax-vs-anchor-best/ddNLL_B_minus_A",
+    "what": "P-A ddNLL",
+    "value": 0.0
+   }
+  ]
+ },
+ {
+  "id": "RC-kl-scale-step",
+  "run": "2026-11-16-row128-code-speed",
+  "goal": "RC-RQ1",
+  "question": "Under Row128 KDA with 2-GPU output sharding, how much static KL distance does switching FP8_SCALES from pow2 (core-fp8) to best (row128-best) remove?",
+  "statement": "row128-best − core-fp8 moves P-B KL by −0.0027 [−0.0045, −0.0009] (0.0324 against 0.0351; −0.0044 [−0.0071, −0.0019] of −0.0058 in the 8-16K long-code bucket) and raises teacher-panel top-1 agreement by +0.0028 [+0.0008, +0.0048] (0.9453 against 0.9425; P-A KL −0.0012 [−0.0028, +0.0001], includes 0), leaving row128-best − anchor-best at +0.0006 [−0.0014, +0.0023] on P-B (includes 0).",
+  "class": "difference",
+  "status": "protocol",
+  "quantity": "paired KL and top-1 differences, row128-best - core-fp8",
+  "sign": "row128-best - core-fp8: below 0 in KL = row128-best is closer to BF16",
+  "unit": "window",
+  "n": "53 (fidelity set; 15,104 generated positions), 25 (teacher panel; 51,175 positions)",
+  "interval": "95% percentile bootstrap over windows, 5,000 replicates, SplitMix64 seed 20260829, linear interpolation; teacher panel: 95% percentile bootstrap over windows, 20,000 replicates, numpy default_rng(20260929)",
+  "scope": {
+   "engine": "CuteAFD v5.0.0, unmodified launcher (coordinator image sha256:6194637e...)",
+   "checkpoint": "row128-best, core-fp8 and anchor-best (derived K4-Core-K6-BF16core @ 049c0180)",
+   "items": "fidelity set (P-B) and teacher panel (P-A)",
+   "context": "up to 14.4K (P-B) and 2,048 (P-A)",
+   "path": "prefill (score mode)",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+  },
+  "family": {
+   "size": 57,
+   "excluding_0": 29,
+   "note": "57 P-B paired contrasts in 2026-11-16 SUMMARY.json"
+  },
+  "replication": "consistent across P-B KL and P-A top-1 agreement",
+  "evidence": [
+   {
+    "file": "results/2026-11-16-row128-code-speed/SUMMARY.json",
+    "pointer": "/bf16ref/local/pb/row128-best-r0/kl",
+    "what": "row128-best P-B KL",
+    "value": 0.0324254249708187
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/bf16ref/local/pb/core-fp8-r0/kl",
+    "what": "core-fp8 P-B KL",
+    "value": 0.035082280551652266
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/SUMMARY.json",
+    "pointer": "/bf16ref/local/pb_pairs/core-fp8-vs-row128-best/dKL_B_minus_A",
+    "what": "row128-best - core-fp8 P-B dKL",
+    "value": -0.002656855580833567
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/SUMMARY.json",
+    "pointer": "/bf16ref/local/pb_pairs/core-fp8-vs-row128-best/ci95",
+    "what": "row128-best - core-fp8 P-B 95% CI",
+    "value": [
+     -0.0045068829206769525,
+     -0.0008734715032635937
+    ]
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/bf16ref/scores/pb/pb-pair-core-fp8-vs-row128-best.json",
+    "pointer": "/gen/by_bucket/8-16K/kl/B_minus_A",
+    "what": "row128-best - core-fp8 P-B 8-16K dKL",
+    "value": -0.004402802122908876
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/bf16ref/scores/pb/pb-pair-core-fp8-vs-row128-best.json",
+    "pointer": "/gen/by_bucket/8-16K/kl/ci95",
+    "what": "row128-best - core-fp8 P-B 8-16K CI",
+    "value": [
+     -0.007086187877915195,
+     -0.0019146899743132965
+    ]
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/bf16ref/scores/pb/pb-pair-core-fp8-vs-anchor-best.json",
+    "pointer": "/gen/by_bucket/8-16K/kl/B_minus_A",
+    "what": "anchor-best - core-fp8 P-B 8-16K dKL",
+    "value": -0.005758945904476135
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/bf16ref/scores/pa/pa-pair-core-fp8-vs-row128-best.json",
+    "pointer": "/overall/top1/B_minus_A",
+    "what": "row128-best - core-fp8 P-A dtop1",
+    "value": 0.0028138739618954567
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/bf16ref/scores/pa/pa-pair-core-fp8-vs-row128-best.json",
+    "pointer": "/overall/top1/ci95",
+    "what": "row128-best - core-fp8 P-A dtop1 CI",
+    "value": [
+     0.0007816316560820713,
+     0.004846116267708842
+    ]
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/bf16ref/scores/pa/pa-pair-core-fp8-vs-row128-best.json",
+    "pointer": "/overall/top1/B",
+    "what": "row128-best P-A top1",
+    "value": 0.945285784074255
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/bf16ref/scores/pa/pa-pair-core-fp8-vs-row128-best.json",
+    "pointer": "/overall/top1/A",
+    "what": "core-fp8 P-A top1",
+    "value": 0.9424719101123595
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/SUMMARY.json",
+    "pointer": "/bf16ref/local/pa_pairs/core-fp8-vs-row128-best/dKL_B_minus_A",
+    "what": "row128-best - core-fp8 P-A dKL",
+    "value": -0.0012077917754173494
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/SUMMARY.json",
+    "pointer": "/bf16ref/local/pa_pairs/core-fp8-vs-row128-best/ci95",
+    "what": "row128-best - core-fp8 P-A 95% CI",
+    "value": [
+     -0.0027832744784388568,
+     5.679750343423654e-05
+    ]
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/SUMMARY.json",
+    "pointer": "/bf16ref/local/pb_pairs/anchor-amax-vs-row128-best/dKL_B_minus_A",
+    "what": "row128-best - anchor-best P-B dKL",
+    "value": 0.0005716330670805119
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/SUMMARY.json",
+    "pointer": "/bf16ref/local/pb_pairs/anchor-amax-vs-row128-best/ci95",
+    "what": "row128-best - anchor-best P-B CI",
+    "value": [
+     -0.0013888616917811722,
+     0.002258934739339277
+    ]
+   }
+  ]
+ },
+ {
+  "id": "RC-kl-partials-pow2",
+  "run": "2026-11-16-row128-code-speed",
+  "goal": "RC-RQ1",
+  "question": "Under default pow2 FP8 scales, does disabling 2-GPU KDA token-row output sharding (row128-partials vs core-fp8) move static KL?",
+  "statement": "row128-partials − core-fp8 is +0.0001 [−0.0020, +0.0021] on P-B (0.0352 against 0.0351) and −0.0004 [−0.0042, +0.0041] on P-A (0.0327 against 0.0331); both intervals include 0.",
+  "class": "not detected",
+  "status": "protocol",
+  "quantity": "paired KL from BF16, row128-partials - core-fp8",
+  "sign": "row128-partials - core-fp8: above 0 = partials is farther from BF16",
+  "unit": "window",
+  "n": "53 (fidelity set; 15,104 generated positions), 25 (teacher panel; 51,175 positions)",
+  "interval": "95% percentile bootstrap over windows, 5,000 replicates, SplitMix64 seed 20260829, linear interpolation; teacher panel: 95% percentile bootstrap over windows, 20,000 replicates, numpy default_rng(20260929)",
+  "scope": {
+   "engine": "CuteAFD v5.0.0, unmodified launcher (coordinator image sha256:6194637e...)",
+   "checkpoint": "row128-partials and core-fp8 (derived K4-Core-K6-BF16core @ 049c0180, pow2 scales, partials vs output-shard)",
+   "items": "fidelity set (P-B) and teacher panel (P-A)",
+   "context": "up to 14.4K (P-B) and 2,048 (P-A)",
+   "path": "prefill (score mode)",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+  },
+  "family": {
+   "size": 57,
+   "excluding_0": 29,
+   "note": "57 P-B paired contrasts in 2026-11-16 SUMMARY.json"
+  },
+  "replication": "under best scales, half-K rounding resolves on P-B: RC-kl-partials-best",
+  "evidence": [
+   {
+    "file": "results/2026-11-16-row128-code-speed/SUMMARY.json",
+    "pointer": "/bf16ref/local/pb/row128-partials-r0/kl",
+    "what": "row128-partials P-B KL",
+    "value": 0.0351908813841013
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/bf16ref/local/pb/core-fp8-r0/kl",
+    "what": "core-fp8 P-B KL",
+    "value": 0.035082280551652266
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/SUMMARY.json",
+    "pointer": "/bf16ref/local/pa/row128-partials/kl",
+    "what": "row128-partials P-A KL",
+    "value": 0.032705198083939555
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/bf16ref/local/pa/core-fp8/kl",
+    "what": "core-fp8 P-A KL",
+    "value": 0.03308915589519815
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/SUMMARY.json",
+    "pointer": "/bf16ref/local/pb_pairs/core-fp8-vs-row128-partials/dKL_B_minus_A",
+    "what": "row128-partials - core-fp8 P-B dKL",
+    "value": 0.00010860083244903222
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/SUMMARY.json",
+    "pointer": "/bf16ref/local/pb_pairs/core-fp8-vs-row128-partials/ci95",
+    "what": "row128-partials - core-fp8 P-B CI",
+    "value": [
+     -0.0019806742322972535,
+     0.002091050049267284
+    ]
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/SUMMARY.json",
+    "pointer": "/bf16ref/local/pa_pairs/core-fp8-vs-row128-partials/dKL_B_minus_A",
+    "what": "row128-partials - core-fp8 P-A dKL",
+    "value": -0.0003839578112585957
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/SUMMARY.json",
+    "pointer": "/bf16ref/local/pa_pairs/core-fp8-vs-row128-partials/ci95",
+    "what": "row128-partials - core-fp8 P-A CI",
+    "value": [
+     -0.004202120156473176,
+     0.004110624652456362
+    ]
+   }
+  ],
+  "bound": "not detected; rules out effects outside [−0.0020, +0.0021] on P-B and [−0.0042, +0.0041] on P-A"
+ },
+ {
+  "id": "RC-kl-partials-best",
+  "run": "2026-11-16-row128-code-speed",
+  "goal": "RC-RQ1",
+  "question": "Once pow2 scale noise is removed by FP8_SCALES=best, does disabling 2-GPU KDA output sharding (row128-best-partials vs row128-best) add static KL?",
+  "statement": "On the fidelity set, yes: row128-best-partials − row128-best is +0.0018 [+0.0002, +0.0035] (0.0342 against 0.0324; excludes 0); the partials split rounds two half-K BF16 KDA output partials before they are added across the GPUs. On the teacher panel the difference is −0.0005 [−0.0018, +0.0006] (0.0314 against 0.0319; includes 0).",
+  "class": "difference",
+  "status": "amendment",
+  "quantity": "paired KL from BF16, row128-best-partials - row128-best",
+  "sign": "row128-best-partials - row128-best: above 0 = partials is farther from BF16",
+  "unit": "window",
+  "n": "53 (fidelity set; 15,104 generated positions), 25 (teacher panel; 51,175 positions)",
+  "interval": "95% percentile bootstrap over windows, 5,000 replicates, SplitMix64 seed 20260829, linear interpolation; teacher panel: 95% percentile bootstrap over windows, 20,000 replicates, numpy default_rng(20260929)",
+  "scope": {
+   "engine": "CuteAFD v5.0.0, unmodified launcher (coordinator image sha256:6194637e...)",
+   "checkpoint": "row128-best-partials and row128-best (derived K4-Core-K6-BF16core @ 049c0180, best scales, partials vs output-shard)",
+   "items": "fidelity set (P-B) and teacher panel (P-A)",
+   "context": "up to 14.4K (P-B) and 2,048 (P-A)",
+   "path": "prefill (score mode)",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+  },
+  "family": {
+   "size": 57,
+   "excluding_0": 29,
+   "note": "57 P-B paired contrasts in 2026-11-16 SUMMARY.json"
+  },
+  "replication": "confirms the upstream 512-position component check (+0.00084 nat, docs/models/glm5_flash.md:345) on 15,104 positions",
+  "evidence": [
+   {
+    "file": "results/2026-11-16-row128-code-speed/SUMMARY.json",
+    "pointer": "/bf16ref/local/pb/row128-best-partials-r0/kl",
+    "what": "row128-best-partials P-B KL",
+    "value": 0.034215350258540944
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/SUMMARY.json",
+    "pointer": "/bf16ref/local/pb/row128-best-r0/kl",
+    "what": "row128-best P-B KL",
+    "value": 0.0324254249708187
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/SUMMARY.json",
+    "pointer": "/bf16ref/local/pa/row128-best-partials/kl",
+    "what": "row128-best-partials P-A KL",
+    "value": 0.03140766557161747
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/SUMMARY.json",
+    "pointer": "/bf16ref/local/pa/row128-best/kl",
+    "what": "row128-best P-A KL",
+    "value": 0.0318813641197808
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/SUMMARY.json",
+    "pointer": "/bf16ref/local/pb_pairs/row128-best-vs-row128-best-partials/dKL_B_minus_A",
+    "what": "row128-best-partials - row128-best P-B dKL",
+    "value": 0.0017899252877222414
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/SUMMARY.json",
+    "pointer": "/bf16ref/local/pb_pairs/row128-best-vs-row128-best-partials/ci95",
+    "what": "row128-best-partials - row128-best P-B CI",
+    "value": [
+     0.000229559675506939,
+     0.0035373787426337634
+    ]
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/SUMMARY.json",
+    "pointer": "/bf16ref/local/pa_pairs/row128-best-vs-row128-best-partials/dKL_B_minus_A",
+    "what": "row128-best-partials - row128-best P-A dKL",
+    "value": -0.00047369854816332966
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/SUMMARY.json",
+    "pointer": "/bf16ref/local/pa_pairs/row128-best-vs-row128-best-partials/ci95",
+    "what": "row128-best-partials - row128-best P-A CI",
+    "value": [
+     -0.0017609756487679566,
+     0.0006464072136637164
+    ]
+   }
+  ]
+ },
+ {
+  "id": "RC-kl-kda-format-pure",
+  "run": "2026-11-16-row128-code-speed",
+  "goal": "RC-RQ1",
+  "question": "At matched partials split, best scales, FP8 head and [Mla, Ffn] W8A8 prefill, does the pure Row128 vs BF16 KDA weight format step (row128-best-partials vs kdaoff-best) change static prefill KL?",
+  "statement": "Not detected on either set: row128-best-partials − kdaoff-best is +0.0014 [−0.0005, +0.0032] on P-B (0.0342 against 0.0328; equivalently kdaoff-best − row128-best-partials −0.0014 [−0.0032, +0.0005]) and +0.0001 [−0.0014, +0.0019] on P-A (0.0314 against 0.0313).",
+  "class": "not detected",
+  "status": "amendment",
+  "quantity": "paired KL from BF16, row128-best-partials - kdaoff-best",
+  "sign": "row128-best-partials - kdaoff-best: above 0 = Row128 KDA is farther from BF16",
+  "unit": "window",
+  "n": "53 (fidelity set; 15,104 generated positions), 25 (teacher panel; 51,175 positions)",
+  "interval": "95% percentile bootstrap over windows, 5,000 replicates, SplitMix64 seed 20260829, linear interpolation; teacher panel: 95% percentile bootstrap over windows, 20,000 replicates, numpy default_rng(20260929)",
+  "scope": {
+   "engine": "CuteAFD v5.0.0, unmodified launcher (coordinator image sha256:6194637e...)",
+   "checkpoint": "row128-best-partials and kdaoff-best (derived K4-Core-K6-BF16core @ 049c0180, partials split, best scales, FP8 head, [Mla, Ffn] prefill)",
+   "items": "fidelity set (P-B) and teacher panel (P-A)",
+   "context": "up to 14.4K (P-B) and 2,048 (P-A)",
+   "path": "prefill (score mode; kdaoff-best static score added in Amendment 1)",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+  },
+  "family": {
+   "size": 57,
+   "excluding_0": 29,
+   "note": "57 P-B paired contrasts in 2026-11-16 SUMMARY.json"
+  },
+  "replication": "combined step kdaoff-best - row128-best (+0.0004 [-0.0010, +0.0017] on P-B) also includes 0",
+  "evidence": [
+   {
+    "file": "results/2026-11-16-row128-code-speed/SUMMARY.json",
+    "pointer": "/bf16ref/local/pb/row128-best-partials-r0/kl",
+    "what": "row128-best-partials P-B KL",
+    "value": 0.034215350258540944
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/SUMMARY.json",
+    "pointer": "/bf16ref/local/pb/kdaoff-best-r0/kl",
+    "what": "kdaoff-best P-B KL",
+    "value": 0.03281850217445222
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/SUMMARY.json",
+    "pointer": "/bf16ref/local/pa/row128-best-partials/kl",
+    "what": "row128-best-partials P-A KL",
+    "value": 0.03140766557161747
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/SUMMARY.json",
+    "pointer": "/bf16ref/local/pa/kdaoff-best/kl",
+    "what": "kdaoff-best P-A KL",
+    "value": 0.031266488064081166
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/SUMMARY.json",
+    "pointer": "/bf16ref/local/pb_pairs/kdaoff-best-vs-row128-best-partials/dKL_B_minus_A",
+    "what": "row128-best-partials - kdaoff-best P-B dKL",
+    "value": 0.001396848084088715
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/SUMMARY.json",
+    "pointer": "/bf16ref/local/pb_pairs/kdaoff-best-vs-row128-best-partials/ci95",
+    "what": "row128-best-partials - kdaoff-best P-B CI",
+    "value": [
+     -0.00046210160626026494,
+     0.003222628875140113
+    ]
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/SUMMARY.json",
+    "pointer": "/bf16ref/local/pa_pairs/kdaoff-best-vs-row128-best-partials/dKL_B_minus_A",
+    "what": "row128-best-partials - kdaoff-best P-A dKL",
+    "value": 0.00014117750753629991
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/SUMMARY.json",
+    "pointer": "/bf16ref/local/pa_pairs/kdaoff-best-vs-row128-best-partials/ci95",
+    "what": "row128-best-partials - kdaoff-best P-A CI",
+    "value": [
+     -0.001385437958616388,
+     0.0018700905227920987
+    ]
+   }
+  ],
+  "bound": "not detected; rules out KL effects outside [−0.0005, +0.0032] on P-B and [−0.0014, +0.0019] on P-A for row128-best-partials − kdaoff-best"
+ },
+ {
+  "id": "RC-dnll-single-instrument",
+  "run": "2026-11-16-row128-code-speed",
+  "goal": "RC-RQ1",
+  "question": "Does the excess-NLL shift between Row128 and BF16 KDA on P-B replicate on the full-vocabulary teacher panel P-A?",
+  "statement": "No: row128-best-partials − kdaoff-best shifts excess NLL by +0.0150 [+0.0105, +0.0195] nats on P-B (+0.0326 against +0.0175), whereas on P-A the same contrast moves −0.0029 [−0.0068, +0.0007] nats (+0.0041 against +0.0069; opposite sign, includes 0).",
+  "class": "difference",
+  "status": "exploratory",
+  "quantity": "paired excess-NLL difference (ddNLL), row128-best-partials - kdaoff-best, on P-B vs P-A",
+  "sign": "row128-best-partials - kdaoff-best: above 0 = higher excess NLL under Row128",
+  "unit": "window",
+  "n": "53 (fidelity set), 25 (teacher panel)",
+  "interval": "95% percentile bootstrap over windows, 5,000 replicates, SplitMix64 seed 20260829, linear interpolation; teacher panel: 95% percentile bootstrap over windows, 20,000 replicates, numpy default_rng(20260929)",
+  "scope": {
+   "engine": "CuteAFD v5.0.0, unmodified launcher (coordinator image sha256:6194637e...)",
+   "checkpoint": "row128-best-partials and kdaoff-best (derived K4-Core-K6-BF16core @ 049c0180)",
+   "items": "fidelity set (P-B) and teacher panel (P-A)",
+   "context": "up to 14.4K (P-B) and 2,048 (P-A)",
+   "path": "prefill (score mode; noticed after Stage 1A inspection)",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+  },
+  "family": {
+   "size": 57,
+   "excluding_0": 34,
+   "note": "exploratory ddNLL comparison across P-B and P-A"
+  },
+  "replication": "not repeated on the second instrument (fidelity set positive; teacher panel negative, interval includes 0)",
+  "evidence": [
+   {
+    "file": "results/2026-11-16-row128-code-speed/SUMMARY.json",
+    "pointer": "/bf16ref/local/pb/row128-best-partials-r0/dnll",
+    "what": "row128-best-partials P-B dnll",
+    "value": 0.03258613368913559
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/SUMMARY.json",
+    "pointer": "/bf16ref/local/pb/kdaoff-best-r0/dnll",
+    "what": "kdaoff-best P-B dnll",
+    "value": 0.017544457277147825
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/SUMMARY.json",
+    "pointer": "/bf16ref/local/pb_pairs/kdaoff-best-vs-row128-best-partials/ddNLL_B_minus_A",
+    "what": "P-B ddNLL",
+    "value": 0.015041676411987772
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/SUMMARY.json",
+    "pointer": "/bf16ref/local/pb_pairs/kdaoff-best-vs-row128-best-partials/dnll_ci95",
+    "what": "P-B ddNLL CI",
+    "value": [
+     0.010463527950564667,
+     0.019458991212952147
+    ]
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/SUMMARY.json",
+    "pointer": "/bf16ref/local/pa/row128-best-partials/dnll",
+    "what": "row128-best-partials P-A dnll",
+    "value": 0.004059384829041439
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/SUMMARY.json",
+    "pointer": "/bf16ref/local/pa/kdaoff-best/dnll",
+    "what": "kdaoff-best P-A dnll",
+    "value": 0.006919812018787276
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/SUMMARY.json",
+    "pointer": "/bf16ref/local/pa_pairs/kdaoff-best-vs-row128-best-partials/ddNLL_B_minus_A",
+    "what": "P-A ddNLL",
+    "value": -0.0028604271897458354
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/SUMMARY.json",
+    "pointer": "/bf16ref/local/pa_pairs/kdaoff-best-vs-row128-best-partials/dnll_ci95",
+    "what": "P-A ddNLL CI",
+    "value": [
+     -0.006816163196888805,
+     0.0006701009574974602
+    ]
+   }
+  ]
+ },
+ {
+  "id": "RC-kl-head-and-prefill-best",
+  "run": "2026-11-16-row128-code-speed",
+  "goal": "RC-RQ1",
+  "question": "With BF16 KDA and FP8_SCALES=best, how much static KL do the FP8 head (bf16kda-best vs anchor-best) and W8A8 MLA/FFN prefill (kdaoff-best vs bf16kda-best) add?",
+  "statement": "The FP8 head adds a small difference whose intervals exclude 0: anchor-best − bf16kda-best is −0.00013 [−0.00022, −0.00004] on P-B and −0.00022 [−0.00028, −0.00015] on P-A. Switching W8A8 [Mla, Ffn] prefill on (kdaoff-best − bf16kda-best) is +0.00083 [−0.00070, +0.00217] overall on P-B (includes 0; +0.00169 [+0.00020, +0.00335] in the 8-16K long-code bucket) and −0.00057 [−0.00394, +0.00184] on P-A (includes 0).",
+  "class": "difference",
+  "status": "protocol",
+  "quantity": "paired KL differences for FP8 head and W8A8 MLA/FFN prefill under best scales",
+  "sign": "b - a: below 0 = b is closer to BF16",
+  "unit": "window",
+  "n": "53 (fidelity set; 18 in 8-16K), 25 (teacher panel)",
+  "interval": "95% percentile bootstrap over windows, 5,000 replicates, SplitMix64 seed 20260829, linear interpolation; teacher panel: 95% percentile bootstrap over windows, 20,000 replicates, numpy default_rng(20260929)",
+  "scope": {
+   "engine": "CuteAFD v5.0.0, unmodified launcher (coordinator image sha256:6194637e...)",
+   "checkpoint": "anchor-best, bf16kda-best and kdaoff-best (derived K4-Core-K6-BF16core @ 049c0180, best scales)",
+   "items": "fidelity set (P-B) and teacher panel (P-A)",
+   "context": "up to 14.4K (P-B) and 2,048 (P-A)",
+   "path": "prefill (score mode; kdaoff-best exploratory)",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+  },
+  "family": {
+   "size": 57,
+   "excluding_0": 29,
+   "note": "57 P-B paired contrasts in 2026-11-16 SUMMARY.json"
+  },
+  "replication": "head magnitude matches V3-f1-head (-0.0003)",
+  "evidence": [
+   {
+    "file": "results/2026-11-16-row128-code-speed/SUMMARY.json",
+    "pointer": "/bf16ref/local/pb_pairs/bf16kda-best-vs-anchor-best/dKL_B_minus_A",
+    "what": "anchor-best - bf16kda-best P-B dKL",
+    "value": -0.0001313048479808921
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/SUMMARY.json",
+    "pointer": "/bf16ref/local/pb_pairs/bf16kda-best-vs-anchor-best/ci95",
+    "what": "anchor-best - bf16kda-best P-B CI",
+    "value": [
+     -0.00022341784419549815,
+     -4.155264318313607e-05
+    ]
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/SUMMARY.json",
+    "pointer": "/bf16ref/local/pa_pairs/bf16kda-best-vs-anchor-best/dKL_B_minus_A",
+    "what": "anchor-best - bf16kda-best P-A dKL",
+    "value": -0.00021652933480427336
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/SUMMARY.json",
+    "pointer": "/bf16ref/local/pa_pairs/bf16kda-best-vs-anchor-best/ci95",
+    "what": "anchor-best - bf16kda-best P-A CI",
+    "value": [
+     -0.0002845099116496271,
+     -0.00015103101174450005
+    ]
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/SUMMARY.json",
+    "pointer": "/bf16ref/local/pb_pairs/bf16kda-best-vs-kdaoff-best/dKL_B_minus_A",
+    "what": "kdaoff-best - bf16kda-best P-B dKL",
+    "value": 0.0008334054227331463
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/SUMMARY.json",
+    "pointer": "/bf16ref/local/pb_pairs/bf16kda-best-vs-kdaoff-best/ci95",
+    "what": "kdaoff-best - bf16kda-best P-B CI",
+    "value": [
+     -0.0006969473719416747,
+     0.0021681669527009225
+    ]
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/bf16ref/scores/pb/pb-pair-bf16kda-best-vs-kdaoff-best.json",
+    "pointer": "/gen/by_bucket/8-16K/kl/B_minus_A",
+    "what": "kdaoff-best - bf16kda-best P-B 8-16K dKL",
+    "value": 0.0016921101265864934
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/bf16ref/scores/pb/pb-pair-bf16kda-best-vs-kdaoff-best.json",
+    "pointer": "/gen/by_bucket/8-16K/kl/ci95",
+    "what": "kdaoff-best - bf16kda-best P-B 8-16K CI",
+    "value": [
+     0.0001983767676714282,
+     0.0033532671908647225
+    ]
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/SUMMARY.json",
+    "pointer": "/bf16ref/local/pa_pairs/bf16kda-best-vs-kdaoff-best/dKL_B_minus_A",
+    "what": "kdaoff-best - bf16kda-best P-A dKL",
+    "value": -0.0005697070699865111
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/SUMMARY.json",
+    "pointer": "/bf16ref/local/pa_pairs/bf16kda-best-vs-kdaoff-best/ci95",
+    "what": "kdaoff-best - bf16kda-best P-A CI",
+    "value": [
+     -0.003936388433803473,
+     0.0018446520472819453
+    ]
+   }
+  ]
+ },
+ {
+  "id": "RC-speed-partials-vs-corefp8",
+  "run": "2026-11-16-row128-code-speed",
+  "goal": "RC-RQ2",
+  "question": "On CuteAFD v5.0.0 across the 22-cell Block T speed grid, how does column-split Row128 KDA (row128-partials) compare with 2-GPU output-sharded Row128 KDA (core-fp8)?",
+  "statement": "row128-partials / core-fp8 has a single-stream decode geometric mean of 1.068 (2 faster, 20 level, 0 slower against an 11.1% drift band; 1K code c1 208.0 against 181.8 tok/s, 1K-8K c1 mean 178.0 against 167.2, 128K c1 mean 148.7 against 137.8) and a 4-stream aggregate geometric mean of 1.015 (1 faster, 21 level, 0 slower; 1K-8K c4 275.0 against 270.6), with 128K first-token time 20.8 s against 20.1 s.",
+  "class": "descriptive",
+  "status": "protocol",
+  "quantity": "Block T per-cell ratios and geometric means, row128-partials / core-fp8",
+  "sign": "above 1 = row128-partials faster (lower s = faster TTFT)",
+  "unit": "cell",
+  "n": "22 cells (264 measured + 4 cached + 32 drift requests per arm)",
+  "interval": "none (per-cell drift noise band 11.1%)",
+  "scope": {
+   "engine": "CuteAFD v5.0.0, unmodified launcher (coordinator image sha256:6194637e...)",
+   "checkpoint": "row128-partials and core-fp8 (derived K4-Core-K6-BF16core @ 049c0180)",
+   "items": "Block T speed grid (code, json, prose, reasoning at 1K, 8K, 32K for c=1, 4 and 128K for c=1)",
+   "context": "1K to 128K",
+   "path": "serving generation (thinking on, max_tokens 1,024)",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W (~3.0 GiB desktop graphics clients on GPU 1 across all same-day launches)"
+  },
+  "family": null,
+  "replication": "same direction as upstream single-launch O (169.29) vs T (165.83) in docs/models/glm5_flash.md:355 and Stage 2 60K decode (121.39 vs 119.92 tok/s)",
+  "evidence": [
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/SPEED_COMPARE.json",
+    "pointer": "/primary_same_day_v5/row128-partials ~1 core-fp8/band_used",
+    "what": "drift band",
+    "value": 0.11082978951790745
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/SPEED_COMPARE.json",
+    "pointer": "/primary_same_day_v5/row128-partials ~1 core-fp8/c1_decode_geomean_ratio",
+    "what": "c1 decode geomean ratio",
+    "value": 1.0683825977520744
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/SPEED_COMPARE.json",
+    "pointer": "/primary_same_day_v5/row128-partials ~1 core-fp8/c4_aggregate_geomean_ratio",
+    "what": "c4 aggregate geomean ratio",
+    "value": 1.0151876467587535
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/SPEED_COMPARE.json",
+    "pointer": "/primary_same_day_v5/row128-partials ~1 core-fp8/reading_counts/decode_med",
+    "what": "decode cell counts",
+    "value": {
+     "faster": 2,
+     "level": 20,
+     "slower": 0
+    }
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/SPEED_COMPARE.json",
+    "pointer": "/primary_same_day_v5/row128-partials ~1 core-fp8/reading_counts/aggregate",
+    "what": "aggregate cell counts",
+    "value": {
+     "faster": 1,
+     "level": 21,
+     "slower": 0
+    }
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/SPEED_COMPARE.json",
+    "pointer": "/arm_summaries/row128-partials/code_1k_c1_decode_med",
+    "what": "row128-partials 1K code c1",
+    "value": 207.99518832801283
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/SPEED_COMPARE.json",
+    "pointer": "/arm_summaries/core-fp8/code_1k_c1_decode_med",
+    "what": "core-fp8 1K code c1",
+    "value": 181.80039616157353
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/SPEED_COMPARE.json",
+    "pointer": "/arm_summaries/row128-partials/c1_1k_8k_decode_mean",
+    "what": "row128-partials 1K-8K c1",
+    "value": 178.04611983092937
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/SPEED_COMPARE.json",
+    "pointer": "/arm_summaries/core-fp8/c1_1k_8k_decode_mean",
+    "what": "core-fp8 1K-8K c1",
+    "value": 167.16229963753148
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/SPEED_COMPARE.json",
+    "pointer": "/arm_summaries/row128-partials/c1_128k_decode_mean",
+    "what": "row128-partials 128K c1",
+    "value": 148.68872883199333
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/SPEED_COMPARE.json",
+    "pointer": "/arm_summaries/core-fp8/c1_128k_decode_mean",
+    "what": "core-fp8 128K c1",
+    "value": 137.81362248130404
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/SPEED_COMPARE.json",
+    "pointer": "/arm_summaries/row128-partials/c4_1k_8k_aggregate_mean",
+    "what": "row128-partials 1K-8K c4",
+    "value": 274.98916560770925
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/SPEED_COMPARE.json",
+    "pointer": "/arm_summaries/core-fp8/c4_1k_8k_aggregate_mean",
+    "what": "core-fp8 1K-8K c4",
+    "value": 270.5830889321864
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/SPEED_COMPARE.json",
+    "pointer": "/arm_summaries/row128-partials/c1_128k_ttft_mean_s",
+    "what": "row128-partials 128K TTFT s",
+    "value": 20.789838643744588
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/SPEED_COMPARE.json",
+    "pointer": "/arm_summaries/core-fp8/c1_128k_ttft_mean_s",
+    "what": "core-fp8 128K TTFT s",
+    "value": 20.11427445372101
+   }
+  ]
+ },
+ {
+  "id": "RC-speed-nonrow128-matrix",
+  "run": "2026-11-16-row128-code-speed",
+  "goal": "RC-RQ2",
+  "question": "How do CuteAFD v5.0.0's three non-Row128 configurations (fp8c, bf16kda-best and anchor-best) compare in same-day Block T decode, aggregate throughput and 128K first-token time against core-fp8 and each other?",
+  "statement": "Against core-fp8: bf16kda-best is 0.944 in c1 decode and 0.976 in c4 aggregate (0 faster, 21 level, 1 slower on each against a 12.7% band; 128K TTFT 20.9 s against 20.1 s); fp8c is 0.943 in c1 decode (0 faster, 19 level, 3 slower) and 0.949 in c4 aggregate (0 faster, 15 level, 7 slower; 8.0% band; 128K TTFT 23.7 s); anchor-best is 0.914 in c1 decode (11 level, 11 slower) and 0.947 in c4 aggregate (13 level, 9 slower; 8.0% band; 128K TTFT 21.4 s). Head to head, bf16kda-best / fp8c is 1.001 in c1 decode and 1.028 in c4 aggregate (22 of 22 level on both) with faster 128K first token (20.9 s against 23.7 s), and bf16kda-best / anchor-best is 1.033 in c1 decode and 1.031 in c4 aggregate.",
+  "class": "descriptive",
+  "status": "protocol",
+  "quantity": "same-day Block T geometric-mean throughput ratios and 128K TTFT across non-Row128 v5 arms",
+  "sign": "above 1 = numerator faster; lower s = faster TTFT",
+  "unit": "cell",
+  "n": "22 cells per arm",
+  "interval": "none (per-pair max drift bands: 8.0% to 12.7%)",
+  "scope": {
+   "engine": "CuteAFD v5.0.0, unmodified launcher (coordinator image sha256:6194637e...)",
+   "checkpoint": "fp8c (K4-Core-K6-HQA @ e0ecc3d5, fp8-compact); bf16kda-best, anchor-best and core-fp8 (derived K4-Core-K6-BF16core @ 049c0180)",
+   "items": "Block T speed grid (1K-128K, c=1 and c=4)",
+   "context": "1K to 128K",
+   "path": "serving generation (thinking on, max_tokens 1,024)",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W (~3.0 GiB desktop graphics clients on GPU 1)"
+  },
+  "family": null,
+  "replication": "ordering matches Stage 2 60K c=2 decode (core-fp8 118.99 > kdaoff-best 115.02 > fp8c 111.75 > anchor-best 108.66 tok/s)",
+  "evidence": [
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/SPEED_COMPARE.json",
+    "pointer": "/primary_same_day_v5/bf16kda-best ~1 core-fp8/band_used",
+    "what": "bf16kda-best band",
+    "value": 0.12744364040929756
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/SPEED_COMPARE.json",
+    "pointer": "/primary_same_day_v5/bf16kda-best ~1 core-fp8/c1_decode_geomean_ratio",
+    "what": "bf16kda-best / core-fp8 c1",
+    "value": 0.9439656916399498
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/SPEED_COMPARE.json",
+    "pointer": "/primary_same_day_v5/bf16kda-best ~1 core-fp8/c4_aggregate_geomean_ratio",
+    "what": "bf16kda-best / core-fp8 c4",
+    "value": 0.9757565534986579
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/SPEED_COMPARE.json",
+    "pointer": "/primary_same_day_v5/bf16kda-best ~1 core-fp8/reading_counts/decode_med",
+    "what": "bf16kda-best / core-fp8 decode counts",
+    "value": {
+     "faster": 0,
+     "level": 21,
+     "slower": 1
+    }
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/SPEED_COMPARE.json",
+    "pointer": "/primary_same_day_v5/bf16kda-best ~1 core-fp8/reading_counts/aggregate",
+    "what": "bf16kda-best / core-fp8 agg counts",
+    "value": {
+     "faster": 0,
+     "level": 21,
+     "slower": 1
+    }
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/SPEED_COMPARE.json",
+    "pointer": "/primary_same_day_v5/fp8c ~1 core-fp8/band_used",
+    "what": "fp8c band",
+    "value": 0.08
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/SPEED_COMPARE.json",
+    "pointer": "/primary_same_day_v5/fp8c ~1 core-fp8/c1_decode_geomean_ratio",
+    "what": "fp8c / core-fp8 c1",
+    "value": 0.9431345871702954
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/SPEED_COMPARE.json",
+    "pointer": "/primary_same_day_v5/fp8c ~1 core-fp8/c4_aggregate_geomean_ratio",
+    "what": "fp8c / core-fp8 c4",
+    "value": 0.9494711733916935
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/SPEED_COMPARE.json",
+    "pointer": "/primary_same_day_v5/fp8c ~1 core-fp8/reading_counts/decode_med",
+    "what": "fp8c / core-fp8 decode counts",
+    "value": {
+     "faster": 0,
+     "level": 19,
+     "slower": 3
+    }
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/SPEED_COMPARE.json",
+    "pointer": "/primary_same_day_v5/fp8c ~1 core-fp8/reading_counts/aggregate",
+    "what": "fp8c / core-fp8 agg counts",
+    "value": {
+     "faster": 0,
+     "level": 15,
+     "slower": 7
+    }
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/SPEED_COMPARE.json",
+    "pointer": "/primary_same_day_v5/anchor-best ~1 core-fp8/c1_decode_geomean_ratio",
+    "what": "anchor-best / core-fp8 c1",
+    "value": 0.9142005408977734
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/SPEED_COMPARE.json",
+    "pointer": "/primary_same_day_v5/anchor-best ~1 core-fp8/c4_aggregate_geomean_ratio",
+    "what": "anchor-best / core-fp8 c4",
+    "value": 0.9467408399082016
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/SPEED_COMPARE.json",
+    "pointer": "/primary_same_day_v5/anchor-best ~1 core-fp8/reading_counts/decode_med",
+    "what": "anchor-best / core-fp8 decode counts",
+    "value": {
+     "faster": 0,
+     "level": 11,
+     "slower": 11
+    }
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/SPEED_COMPARE.json",
+    "pointer": "/primary_same_day_v5/anchor-best ~1 core-fp8/reading_counts/aggregate",
+    "what": "anchor-best / core-fp8 agg counts",
+    "value": {
+     "faster": 0,
+     "level": 13,
+     "slower": 9
+    }
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/SPEED_COMPARE.json",
+    "pointer": "/primary_same_day_v5/bf16kda-best ~1 fp8c/c1_decode_geomean_ratio",
+    "what": "bf16kda-best / fp8c c1",
+    "value": 1.0008812151319229
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/SPEED_COMPARE.json",
+    "pointer": "/primary_same_day_v5/bf16kda-best ~1 fp8c/c4_aggregate_geomean_ratio",
+    "what": "bf16kda-best / fp8c c4",
+    "value": 1.0276842318583173
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/SPEED_COMPARE.json",
+    "pointer": "/primary_same_day_v5/bf16kda-best ~1 anchor-best/c1_decode_geomean_ratio",
+    "what": "bf16kda-best / anchor-best c1",
+    "value": 1.032558666737329
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/SPEED_COMPARE.json",
+    "pointer": "/primary_same_day_v5/bf16kda-best ~1 anchor-best/c4_aggregate_geomean_ratio",
+    "what": "bf16kda-best / anchor-best c4",
+    "value": 1.0306480003474547
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/SPEED_COMPARE.json",
+    "pointer": "/arm_summaries/bf16kda-best/c1_128k_ttft_mean_s",
+    "what": "bf16kda-best 128K TTFT s",
+    "value": 20.912042846961413
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/SPEED_COMPARE.json",
+    "pointer": "/arm_summaries/fp8c/c1_128k_ttft_mean_s",
+    "what": "fp8c 128K TTFT s",
+    "value": 23.686910013260785
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/SPEED_COMPARE.json",
+    "pointer": "/arm_summaries/anchor-best/c1_128k_ttft_mean_s",
+    "what": "anchor-best 128K TTFT s",
+    "value": 21.35007707978366
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/SPEED_COMPARE.json",
+    "pointer": "/arm_summaries/core-fp8/c1_128k_ttft_mean_s",
+    "what": "core-fp8 128K TTFT s",
+    "value": 20.11427445372101
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/SPEED_COMPARE.json",
+    "pointer": "/primary_same_day_v5/fp8c ~1 core-fp8/cells/131072:prose:c1/ttft_ratio",
+    "what": "fp8c / core-fp8 128K prose TTFT ratio",
+    "value": 1.1780200417481674
+   }
+  ]
+ },
+ {
+  "id": "RC-code-controls-and-v4-identity",
+  "run": "2026-11-16-row128-code-speed",
+  "goal": "RC-CTRL",
+  "question": "Does CuteAFD v5.0.0 reproduce code generations byte for byte across concurrency levels, launches and v4.0.0 on matched settings?",
+  "statement": "Yes on matched settings: core-fp8-ctrl (c=1, 18,334 completion tokens, 60,617 reasoning chars) matched Stage 2 core-fp8 (c=2) and v4.0.0 F-ctrl byte for byte; Stage 2 core-fp8 matched v4.0.0 C-K6x byte for byte on 64 of 64 replies and 64 of 64 SSE verify-chunk counts; and Amendment 2 row128-best-ctrl (c=1, 18,496 completion tokens, 62,576 reasoning chars) matched Stage 2 row128-best (c=2) byte for byte. Non-Row128 cross-version pairs (anchor-best vs F-pre, kdaoff-best vs F-kda, fp8c vs C-K6) matched 0 of 64 replies (diverging at median character 42 to 48) because v5 arms changed FP8_SCALES (best vs pow2, which alone diverges at median character 39) or ATTENTION_MODE (fp8-compact vs hqa).",
+  "class": "accounting",
+  "status": "check",
+  "quantity": "exact byte-identity counts across concurrency, launches and engine releases",
+  "sign": "n/a",
+  "unit": "reply",
+  "n": "64 paired replies per cross-version pair; 1 control reply per pre-flight gate",
+  "interval": "none (exact byte comparison)",
+  "scope": {
+   "engine": "CuteAFD v5.0.0, unmodified launcher (coordinator image sha256:6194637e...) vs CuteAFD v4.0.0 (sha256:e257bc61...)",
+   "checkpoint": "core-fp8, row128-best, kdaoff-best and anchor-best (BF16core); fp8c (K4-Core-K6-HQA)",
+   "items": "16 Python package code prompts p0-p15, 4 seeds each",
+   "context": "prompts 1,155-1,758 tokens; replies up to 130,048 tokens",
+   "path": "generation (sampled replies, thinking on, c=1 controls vs c=2 runs)",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+  },
+  "family": null,
+  "replication": "extends S-run-determinism and FA-control to 64 full long-reasoning code generations across v4.0.0 and v5.0.0",
+  "evidence": [
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/control/ctrl_completion_tokens",
+    "what": "core-fp8-ctrl completion tokens",
+    "value": 18334
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/control/ctrl_reasoning_chars",
+    "what": "core-fp8-ctrl reasoning chars",
+    "value": 60617
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/control/vs_v5_core_fp8_c2/reasoning_identical",
+    "what": "core-fp8-ctrl == core-fp8 reasoning",
+    "value": true
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/control/vs_v5_core_fp8_c2/content_identical",
+    "what": "core-fp8-ctrl == core-fp8 content",
+    "value": true
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/control/amend2_row128_best_ctrl/ctrl_completion_tokens",
+    "what": "row128-best-ctrl completion tokens",
+    "value": 18496
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/control/amend2_row128_best_ctrl/ctrl_reasoning_chars",
+    "what": "row128-best-ctrl reasoning chars",
+    "value": 62576
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/control/amend2_row128_best_ctrl/pass",
+    "what": "row128-best-ctrl byte-identity pass",
+    "value": true
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/cross_version_reproducibility/pairs/core-fp8 vs C-K6x/byte_identical_replies",
+    "what": "core-fp8 == C-K6x replies",
+    "value": 64
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/cross_version_reproducibility/pairs/core-fp8 vs C-K6x/sse_chunk_count_identical",
+    "what": "core-fp8 == C-K6x SSE chunks",
+    "value": 64
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/cross_version_reproducibility/pairs/anchor-best vs F-pre/divergence_char_min_med_max",
+    "what": "anchor-best vs F-pre divergence chars",
+    "value": [
+     0,
+     42,
+     587
+    ]
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/cross_version_reproducibility/pairs/fp8c vs C-K6/divergence_char_min_med_max",
+    "what": "fp8c vs C-K6 divergence chars",
+    "value": [
+     0,
+     48,
+     407
+    ]
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/cross_version_reproducibility/pairs/row128-best vs core-fp8/divergence_char_min_med_max",
+    "what": "row128-best vs core-fp8 divergence chars",
+    "value": [
+     0,
+     39,
+     449
+    ]
+   }
+  ]
+ },
+ {
+  "id": "RC-len-step1-scales",
+  "run": "2026-11-16-row128-code-speed",
+  "goal": "RC-RQ3",
+  "question": "Under Row128 KDA with output sharding, does switching FP8_SCALES from pow2 to best (row128-best / core-fp8) lengthen code reasoning?",
+  "statement": "No, it shortens reasoning slightly: row128-best / core-fp8 is 0.928 [0.884, 0.976] on the 12 primary prompts p4-p15 (2 of 12 prompts above 1; median reasoning tokens 48,635.5 against 54,816.5) and 0.927 [0.881, 0.974] across all 16 prompts.",
+  "class": "difference",
+  "status": "amendment",
+  "quantity": "reasoning tokens, row128-best / core-fp8, exp(mean seed-paired log ratio)",
+  "sign": "above 1 = row128-best thought longer",
+  "unit": "prompt",
+  "n": "12 primary prompts (48 seed pairs); 16 total prompts (64 seed pairs)",
+  "interval": "95% bootstrap over prompts, 4,000 replicates, seed 20261116",
+  "scope": {
+   "engine": "CuteAFD v5.0.0, unmodified launcher (coordinator image sha256:6194637e...)",
+   "checkpoint": "row128-best and core-fp8 (derived K4-Core-K6-BF16core @ 049c0180, Row128 KDA + output-shard, best vs pow2 scales)",
+   "items": "12 primary code prompts p4-p15 and all 16 prompts p0-p15, 4 seeds each",
+   "context": "prompts 1,155-1,758 tokens; replies up to 130,048 tokens",
+   "path": "generation (sampled replies, thinking on, concurrency 2)",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+  },
+  "family": {
+   "size": 8,
+   "excluding_0": 6,
+   "note": "8 primary RQ3 contrasts in CODE_RESULT.json (null is 1.0)"
+  },
+  "replication": "same direction (~0.93-0.95x) seen in cross-run best-vs-pow2 pairs kdaoff-best / F-kda (0.935) and anchor-best / F-pre (0.955)",
+  "evidence": [
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/rq3_reasoning_length/contrasts/primary_p4_p15/row128-best ~1 core-fp8/ratio",
+    "what": "p4-p15 ratio",
+    "value": 0.9278781400371967
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/rq3_reasoning_length/contrasts/primary_p4_p15/row128-best ~1 core-fp8/ratio_ci95_prompts",
+    "what": "p4-p15 95% CI",
+    "value": [
+     0.8840622853454028,
+     0.976199526133727
+    ]
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/rq3_reasoning_length/contrasts/primary_p4_p15/row128-best ~1 core-fp8/prompts_above_1",
+    "what": "p4-p15 prompts > 1",
+    "value": 2
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/per_arm/row128-best/median_reasoning_tokens_p4_p15",
+    "what": "row128-best median p4-p15",
+    "value": 48635.5
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/per_arm/core-fp8/median_reasoning_tokens_p4_p15",
+    "what": "core-fp8 median p4-p15",
+    "value": 54816.5
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/rq3_reasoning_length/contrasts/all_p0_p15/row128-best ~1 core-fp8/ratio",
+    "what": "all16 ratio",
+    "value": 0.9272089279102912
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/rq3_reasoning_length/contrasts/all_p0_p15/row128-best ~1 core-fp8/ratio_ci95_prompts",
+    "what": "all16 95% CI",
+    "value": [
+     0.8814659855821798,
+     0.9739551729045319
+    ]
+   }
+  ]
+ },
+ {
+  "id": "RC-len-step2a-sharding",
+  "run": "2026-11-16-row128-code-speed",
+  "goal": "RC-RQ3",
+  "question": "Under Row128 KDA at matched FP8_SCALES=best and [Mla, Ffn] prefill, does disabling 2-GPU token-row output sharding (row128-best-partials / row128-best) change code reasoning length?",
+  "statement": "Not detected: row128-best-partials / row128-best is 0.978 [0.922, 1.033] on p4-p15 (5 of 12 prompts above 1) and 0.991 [0.944, 1.039] across all 16 prompts (7 of 16 above 1); both intervals include 1.0.",
+  "class": "not detected",
+  "status": "amendment",
+  "quantity": "reasoning tokens, row128-best-partials / row128-best, exp(mean seed-paired log ratio)",
+  "sign": "above 1 = partials thought longer",
+  "unit": "prompt",
+  "n": "12 primary prompts (48 seed pairs); 16 total prompts (64 seed pairs)",
+  "interval": "95% bootstrap over prompts, 4,000 replicates, seed 20261116",
+  "scope": {
+   "engine": "CuteAFD v5.0.0, unmodified launcher (coordinator image sha256:6194637e...)",
+   "checkpoint": "row128-best-partials and row128-best (derived K4-Core-K6-BF16core @ 049c0180, Row128 KDA, best scales, partials vs output-shard)",
+   "items": "12 primary code prompts p4-p15 and all 16 prompts p0-p15, 4 seeds each",
+   "context": "prompts 1,155-1,758 tokens; replies up to 130,048 tokens",
+   "path": "generation (sampled replies, thinking on, concurrency 2)",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+  },
+  "family": {
+   "size": 8,
+   "excluding_0": 6,
+   "note": "8 primary RQ3 contrasts in CODE_RESULT.json (null is 1.0)"
+  },
+  "replication": "separates the output-sharding half of VC-fp8-path-shard",
+  "evidence": [
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/rq3_reasoning_length/contrasts/primary_p4_p15/row128-best-partials ~1 row128-best/ratio",
+    "what": "p4-p15 ratio",
+    "value": 0.9784357603210515
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/rq3_reasoning_length/contrasts/primary_p4_p15/row128-best-partials ~1 row128-best/ratio_ci95_prompts",
+    "what": "p4-p15 95% CI",
+    "value": [
+     0.9220899399530059,
+     1.0330396829646284
+    ]
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/rq3_reasoning_length/contrasts/primary_p4_p15/row128-best-partials ~1 row128-best/prompts_above_1",
+    "what": "p4-p15 prompts > 1",
+    "value": 5
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/rq3_reasoning_length/contrasts/all_p0_p15/row128-best-partials ~1 row128-best/ratio",
+    "what": "all16 ratio",
+    "value": 0.9913271311525905
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/rq3_reasoning_length/contrasts/all_p0_p15/row128-best-partials ~1 row128-best/ratio_ci95_prompts",
+    "what": "all16 95% CI",
+    "value": [
+     0.9441781075684892,
+     1.0388767814594357
+    ]
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/rq3_reasoning_length/contrasts/all_p0_p15/row128-best-partials ~1 row128-best/prompts_above_1",
+    "what": "all16 prompts > 1",
+    "value": 7
+   }
+  ],
+  "bound": "not detected; rules out ratios outside [0.922, 1.033] on p4-p15 and outside [0.944, 1.039] across all 16 prompts"
+ },
+ {
+  "id": "RC-len-step2b-format",
+  "run": "2026-11-16-row128-code-speed",
+  "goal": "RC-RQ3",
+  "question": "At matched partials split, best FP8 scales, FP8 head and [Mla, Ffn] W8A8 prefill, how much does the pure Row128 -> BF16 KDA weight format step (kdaoff-best / row128-best-partials) lengthen code reasoning?",
+  "statement": "kdaoff-best / row128-best-partials is 1.348 [1.282, 1.413] on the 12 primary prompts p4-p15 (12 of 12 prompts above 1; median reasoning tokens 65,127.5 against 49,175.0) and 1.420 [1.336, 1.518] across all 16 prompts (16 of 16 prompts above 1; median 60,339.5 against 42,063.5). Combined with output sharding (kdaoff-best / row128-best), the ratio is 1.319 [1.255, 1.377] on p4-p15, accounting for 0.842 [0.701, 0.995] of the log-length gap from core-fp8 to anchor-best.",
+  "class": "difference",
+  "status": "amendment",
+  "quantity": "reasoning tokens, kdaoff-best / row128-best-partials and kdaoff-best / row128-best",
+  "sign": "above 1 = BF16 KDA thought longer than Row128 KDA",
+  "unit": "prompt",
+  "n": "12 primary prompts (48 seed pairs); 16 total prompts (64 seed pairs)",
+  "interval": "95% bootstrap over prompts, 4,000 replicates, seed 20261116",
+  "scope": {
+   "engine": "CuteAFD v5.0.0, unmodified launcher (coordinator image sha256:6194637e...)",
+   "checkpoint": "kdaoff-best, row128-best-partials and row128-best (derived K4-Core-K6-BF16core @ 049c0180, matched best scales, FP8 head and [Mla, Ffn] prefill)",
+   "items": "12 primary code prompts p4-p15 and all 16 prompts p0-p15, 4 seeds each",
+   "context": "prompts 1,155-1,758 tokens; replies up to 130,048 tokens",
+   "path": "generation (sampled replies, thinking on, concurrency 2)",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+  },
+  "family": {
+   "size": 8,
+   "excluding_0": 6,
+   "note": "8 primary RQ3 contrasts in CODE_RESULT.json (null is 1.0)"
+  },
+  "replication": "replicates FA-kda-step (1.31 on v4.0.0) and isolates KDA weight format from 2-GPU output sharding",
+  "evidence": [
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/rq3_reasoning_length/contrasts/primary_p4_p15/kdaoff-best ~1 row128-best-partials/ratio",
+    "what": "pure format p4-p15 ratio",
+    "value": 1.3479291268771627
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/rq3_reasoning_length/contrasts/primary_p4_p15/kdaoff-best ~1 row128-best-partials/ratio_ci95_prompts",
+    "what": "pure format p4-p15 CI",
+    "value": [
+     1.2821434658159139,
+     1.4125618695235598
+    ]
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/rq3_reasoning_length/contrasts/primary_p4_p15/kdaoff-best ~1 row128-best-partials/prompts_above_1",
+    "what": "pure format p4-p15 prompts > 1",
+    "value": 12
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/per_arm/kdaoff-best/median_reasoning_tokens_p4_p15",
+    "what": "kdaoff-best median p4-p15",
+    "value": 65127.5
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/per_arm/row128-best-partials/median_reasoning_tokens_p4_p15",
+    "what": "row128-best-partials median p4-p15",
+    "value": 49175.0
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/rq3_reasoning_length/contrasts/all_p0_p15/kdaoff-best ~1 row128-best-partials/ratio",
+    "what": "pure format all16 ratio",
+    "value": 1.4200909023532426
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/rq3_reasoning_length/contrasts/all_p0_p15/kdaoff-best ~1 row128-best-partials/ratio_ci95_prompts",
+    "what": "pure format all16 CI",
+    "value": [
+     1.3355279937370186,
+     1.5183068621579563
+    ]
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/rq3_reasoning_length/contrasts/all_p0_p15/kdaoff-best ~1 row128-best-partials/prompts_above_1",
+    "what": "pure format all16 prompts > 1",
+    "value": 16
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/per_arm/kdaoff-best/median_reasoning_tokens_all16",
+    "what": "kdaoff-best median all16",
+    "value": 60339.5
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/per_arm/row128-best-partials/median_reasoning_tokens_all16",
+    "what": "row128-best-partials median all16",
+    "value": 42063.5
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/rq3_reasoning_length/contrasts/primary_p4_p15/kdaoff-best ~1 row128-best/ratio",
+    "what": "combined KDA p4-p15 ratio",
+    "value": 1.3188620601149479
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/rq3_reasoning_length/contrasts/primary_p4_p15/kdaoff-best ~1 row128-best/ratio_ci95_prompts",
+    "what": "combined KDA p4-p15 CI",
+    "value": [
+     1.2546756330674276,
+     1.3770294796646956
+    ]
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/rq3_reasoning_length/gap_share_vs_winner/primary_p4_p15/kdaoff-best/share",
+    "what": "kdaoff-best gap share vs anchor-best",
+    "value": 0.8421734044833035
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/rq3_reasoning_length/gap_share_vs_winner/primary_p4_p15/kdaoff-best/ci95_prompts",
+    "what": "kdaoff-best gap share CI",
+    "value": [
+     0.7006431499726952,
+     0.9949141375810076
+    ]
+   }
+  ]
+ },
+ {
+  "id": "RC-len-step3-and-endpoints",
+  "run": "2026-11-16-row128-code-speed",
+  "goal": "RC-RQ3",
+  "question": "With BF16 KDA already active, does switching W8A8 prefill and the FP8 head off (anchor-best / kdaoff-best) change code reasoning length, and where does Route 1 fp8c sit?",
+  "statement": "anchor-best / kdaoff-best is not detected: 1.037 [0.998, 1.083] on p4-p15 (47 finished pairs) and 1.018 [0.976, 1.061] across all 16 prompts (63 pairs). Against core-fp8 on p4-p15, anchor-best / core-fp8 is 1.271 [1.217, 1.334] and fp8c / core-fp8 is 1.192 [1.142, 1.247] (both 12 of 12 prompts above 1); anchor-best / fp8c is 1.063 [1.020, 1.109], while kdaoff-best / fp8c on p4-p15 is 1.027 [0.996, 1.056] (includes 1).",
+  "class": "not detected",
+  "status": "amendment",
+  "quantity": "reasoning-token ratios for Step 3 (anchor-best / kdaoff-best) and endpoint arms",
+  "sign": "above 1 = numerator thought longer",
+  "unit": "prompt",
+  "n": "12 primary prompts (47-48 finished pairs); 16 total prompts (63-64 finished pairs)",
+  "interval": "95% bootstrap over prompts, 4,000 replicates, seed 20261116",
+  "scope": {
+   "engine": "CuteAFD v5.0.0, unmodified launcher (coordinator image sha256:6194637e...)",
+   "checkpoint": "anchor-best, kdaoff-best and core-fp8 (BF16core); fp8c (K4-Core-K6-HQA)",
+   "items": "12 primary code prompts p4-p15 and all 16 prompts p0-p15, 4 seeds each",
+   "context": "prompts 1,155-1,758 tokens; replies up to 130,048 tokens",
+   "path": "generation (sampled replies, thinking on, concurrency 2)",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+  },
+  "family": {
+   "size": 8,
+   "excluding_0": 6,
+   "note": "8 primary RQ3 contrasts in CODE_RESULT.json (null is 1.0)"
+  },
+  "replication": "replicates FA-head-step and FA-prefill-step (both not detected on v4.0.0)",
+  "evidence": [
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/rq3_reasoning_length/contrasts/primary_p4_p15/anchor-best ~1 kdaoff-best/ratio",
+    "what": "Step 3 p4-p15 ratio",
+    "value": 1.037033746532445
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/rq3_reasoning_length/contrasts/primary_p4_p15/anchor-best ~1 kdaoff-best/ratio_ci95_prompts",
+    "what": "Step 3 p4-p15 CI",
+    "value": [
+     0.9983524967898251,
+     1.0834130153665964
+    ]
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/rq3_reasoning_length/contrasts/all_p0_p15/anchor-best ~1 kdaoff-best/ratio",
+    "what": "Step 3 all16 ratio",
+    "value": 1.018174266684535
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/rq3_reasoning_length/contrasts/all_p0_p15/anchor-best ~1 kdaoff-best/ratio_ci95_prompts",
+    "what": "Step 3 all16 CI",
+    "value": [
+     0.9758354013716918,
+     1.0610694840591408
+    ]
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/rq3_reasoning_length/contrasts/primary_p4_p15/anchor-best ~1 core-fp8/ratio",
+    "what": "anchor-best / core-fp8 p4-p15",
+    "value": 1.270936427197826
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/rq3_reasoning_length/contrasts/primary_p4_p15/anchor-best ~1 core-fp8/ratio_ci95_prompts",
+    "what": "anchor-best / core-fp8 CI",
+    "value": [
+     1.2167031007884044,
+     1.334451524982833
+    ]
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/rq3_reasoning_length/contrasts/primary_p4_p15/fp8c ~1 core-fp8/ratio",
+    "what": "fp8c / core-fp8 p4-p15",
+    "value": 1.1919940773748727
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/rq3_reasoning_length/contrasts/primary_p4_p15/fp8c ~1 core-fp8/ratio_ci95_prompts",
+    "what": "fp8c / core-fp8 CI",
+    "value": [
+     1.1423335081592716,
+     1.247468567544209
+    ]
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/rq3_reasoning_length/contrasts/primary_p4_p15/anchor-best ~1 fp8c/ratio",
+    "what": "anchor-best / fp8c p4-p15",
+    "value": 1.0631912247971564
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/rq3_reasoning_length/contrasts/primary_p4_p15/anchor-best ~1 fp8c/ratio_ci95_prompts",
+    "what": "anchor-best / fp8c CI",
+    "value": [
+     1.0203072296551392,
+     1.109315309779814
+    ]
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/rq3_reasoning_length/contrasts/primary_p4_p15/kdaoff-best ~1 fp8c/ratio",
+    "what": "kdaoff-best / fp8c p4-p15",
+    "value": 1.0266353655046103
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/rq3_reasoning_length/contrasts/primary_p4_p15/kdaoff-best ~1 fp8c/ratio_ci95_prompts",
+    "what": "kdaoff-best / fp8c CI",
+    "value": [
+     0.9956884212634196,
+     1.0556662004744932
+    ]
+   }
+  ],
+  "bound": "Step 3 (anchor-best / kdaoff-best) not detected; rules out ratios outside [0.998, 1.083] on p4-p15 and [0.976, 1.061] across all 16 prompts"
+ },
+ {
+  "id": "RC-pass-primary-allpass",
+  "run": "2026-11-16-row128-code-speed",
+  "goal": "RC-RQ4",
+  "question": "Do non-Row128 arms (anchor-best, kdaoff-best, fp8c) pass all hidden tests more often than Row128 arms (core-fp8, row128-best, row128-best-partials) over 64 paired code replies, under the primary family (m = 4 pre-registered by amendment 1 before any code-stage data; m = 6 after amendment 2, written once that stage was read, added two contrasts on new arms)?",
+  "statement": "Every non-Row128 arm passed all hidden tests on 53 of 64 replies (0.828; anchor-best 53 of 63 finished, 0.841), against 49 of 64 (0.766) on core-fp8 and row128-best and 47 of 64 (0.734) on row128-best-partials, and none of the six primary binary intervals excludes 0: anchor-best − core-fp8 +0.062 (unadjusted 95% [−0.016, +0.141]; pre-registered m=4 [−0.047, +0.156]; m=6 [−0.047, +0.172]), kdaoff-best − row128-best-partials +0.094 ([−0.016, +0.203]; m=6 [−0.047, +0.234]), kdaoff-best − row128-best +0.062 ([−0.031, +0.156]; m=6 [−0.078, +0.203]), fp8c − core-fp8 +0.062 ([−0.078, +0.219]; m=6 [−0.125, +0.266]), anchor-best − fp8c 0.000 ([−0.141, +0.141]; m=6 [−0.188, +0.203]), and row128-best-partials − row128-best −0.031 ([−0.125, +0.062]; m=6 [−0.156, +0.094]).",
+  "class": "not detected",
+  "status": "amendment",
+  "quantity": "binary all_tests_pass difference (intent-to-treat across all 64 pairs)",
+  "sign": "first arm - second arm: above 0 = first arm passed all tests more often",
+  "unit": "prompt",
+  "n": "16 prompts, 64 seed pairs per contrast",
+  "interval": "prompt-cluster bootstrap: 95% unadjusted (4,000 draws) and m=6 two-sided Bonferroni 99.167% (20,000 draws), seed 20261116",
+  "scope": {
+   "engine": "CuteAFD v5.0.0, unmodified launcher (coordinator image sha256:6194637e...)",
+   "checkpoint": "core-fp8, row128-best, row128-best-partials, kdaoff-best and anchor-best (BF16core); fp8c (K4-Core-K6-HQA)",
+   "items": "16 Python package specs p0-p15 with hidden pytest suites, 4 seeds each",
+   "context": "prompts 1,155-1,758 tokens; replies up to 130,048 tokens",
+   "path": "generation (sampled replies, thinking on, concurrency 2)",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+  },
+  "family": {
+   "size": 6,
+   "excluding_0": 0,
+   "note": "pre-registered m=6 active primary correctness family (all_tests_pass, ITT-64)"
+  },
+  "replication": "does not replicate the magnitude of FA-pass-fpre (+0.175 post hoc on v4.0.0); finished-only intervals also include 0 on all 6 contrasts",
+  "evidence": [
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/per_arm/anchor-best/pass_rate_itt",
+    "what": "anchor-best ITT pass rate",
+    "value": 0.828125
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/per_arm/anchor-best/pass_rate_of_finished",
+    "what": "anchor-best finished pass rate",
+    "value": 0.8412698412698413
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/per_arm/core-fp8/pass_rate_itt",
+    "what": "core-fp8 ITT pass rate",
+    "value": 0.765625
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/per_arm/row128-best-partials/pass_rate_itt",
+    "what": "row128-best-partials ITT pass rate",
+    "value": 0.734375
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/rq4_code_correctness/intent_to_treat_all64/primary/anchor-best vs core-fp8/all_pass_difference/mean",
+    "what": "anchor-best - core-fp8 mean",
+    "value": 0.0625
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/rq4_code_correctness/intent_to_treat_all64/primary/anchor-best vs core-fp8/all_pass_difference/ci95_prompts",
+    "what": "anchor-best - core-fp8 95% CI",
+    "value": [
+     -0.015625,
+     0.140625
+    ]
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/rq4_code_correctness/intent_to_treat_all64/primary/anchor-best vs core-fp8/all_pass_difference/bonferroni_primary/interval",
+    "what": "anchor-best - core-fp8 m=6 CI",
+    "value": [
+     -0.046875,
+     0.171875
+    ]
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/rq4_code_correctness/intent_to_treat_all64/primary/kdaoff-best vs row128-best-partials/all_pass_difference/mean",
+    "what": "kdaoff-best - row128-best-partials mean",
+    "value": 0.09375
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/rq4_code_correctness/intent_to_treat_all64/primary/kdaoff-best vs row128-best-partials/all_pass_difference/ci95_prompts",
+    "what": "kdaoff-best - row128-best-partials 95% CI",
+    "value": [
+     -0.015625,
+     0.203125
+    ]
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/rq4_code_correctness/intent_to_treat_all64/primary/kdaoff-best vs row128-best-partials/all_pass_difference/bonferroni_primary/interval",
+    "what": "kdaoff-best - row128-best-partials m=6 CI",
+    "value": [
+     -0.046875,
+     0.234375
+    ]
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/rq4_code_correctness/intent_to_treat_all64/primary/kdaoff-best vs row128-best/all_pass_difference/ci95_prompts",
+    "what": "kdaoff-best - row128-best 95% CI",
+    "value": [
+     -0.03125,
+     0.15625
+    ]
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/rq4_code_correctness/intent_to_treat_all64/primary/kdaoff-best vs row128-best/all_pass_difference/bonferroni_primary/interval",
+    "what": "kdaoff-best - row128-best m=6 CI",
+    "value": [
+     -0.078125,
+     0.203125
+    ]
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/rq4_code_correctness/intent_to_treat_all64/primary/fp8c vs core-fp8/all_pass_difference/ci95_prompts",
+    "what": "fp8c - core-fp8 95% CI",
+    "value": [
+     -0.078125,
+     0.21875
+    ]
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/rq4_code_correctness/intent_to_treat_all64/primary/fp8c vs core-fp8/all_pass_difference/bonferroni_primary/interval",
+    "what": "fp8c - core-fp8 m=6 CI",
+    "value": [
+     -0.125,
+     0.265625
+    ]
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/rq4_code_correctness/intent_to_treat_all64/primary/anchor-best vs fp8c/all_pass_difference/mean",
+    "what": "anchor-best - fp8c mean",
+    "value": 0.0
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/rq4_code_correctness/intent_to_treat_all64/primary/anchor-best vs fp8c/all_pass_difference/ci95_prompts",
+    "what": "anchor-best - fp8c 95% CI",
+    "value": [
+     -0.140625,
+     0.140625
+    ]
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/rq4_code_correctness/intent_to_treat_all64/primary/anchor-best vs fp8c/all_pass_difference/bonferroni_primary/interval",
+    "what": "anchor-best - fp8c m=6 CI",
+    "value": [
+     -0.1875,
+     0.203125
+    ]
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/rq4_code_correctness/intent_to_treat_all64/primary/row128-best-partials vs row128-best/all_pass_difference/mean",
+    "what": "row128-best-partials - row128-best mean",
+    "value": -0.03125
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/rq4_code_correctness/intent_to_treat_all64/primary/row128-best-partials vs row128-best/all_pass_difference/ci95_prompts",
+    "what": "row128-best-partials - row128-best 95% CI",
+    "value": [
+     -0.125,
+     0.0625
+    ]
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/rq4_code_correctness/intent_to_treat_all64/primary/row128-best-partials vs row128-best/all_pass_difference/bonferroni_primary/interval",
+    "what": "row128-best-partials - row128-best m=6 CI",
+    "value": [
+     -0.15625,
+     0.09375
+    ]
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/rq4_code_correctness/intent_to_treat_all64/primary/anchor-best vs core-fp8/all_pass_difference/bonferroni_m4_primary/interval",
+    "what": "anchor-best - core-fp8 all-tests-pass, Bonferroni m = 4 (amendment 1)",
+    "value": [
+     -0.046875,
+     0.15625
+    ]
+   }
+  ],
+  "bound": "not detected; for anchor-best − core-fp8 rules out effects outside [−0.016, +0.141] unadjusted and [−0.047, +0.156] under the pre-registered m = 4"
+ },
+ {
+  "id": "RC-pass-format-share",
+  "run": "2026-11-16-row128-code-speed",
+  "goal": "RC-RQ4",
+  "question": "On the continuous share of hidden pytest assertions passed per reply (share_passed, ITT-64), does the pure Row128 -> BF16 KDA format step resolve a difference after m=6 Bonferroni correction?",
+  "statement": "Yes: kdaoff-best − row128-best-partials raises mean share_passed by +0.052 (0.971 against 0.918; unadjusted 95% [+0.015, +0.097]; m=6 Bonferroni [+0.005, +0.116]; m=17 all-examined [+0.001, +0.123]). The format step's gain sits on row128-best-partials' lower share: kdaoff-best − row128-best is +0.004 (95% [−0.037, +0.036]). All other primary contrasts include 0 under m=6 Bonferroni, including fp8c − core-fp8 (+0.048; 95% [+0.006, +0.099], m=6 [−0.005, +0.118]) and anchor-best − core-fp8 (−0.003; 95% [−0.053, +0.047], m=6 [−0.072, +0.065]).",
+  "class": "difference",
+  "status": "amendment",
+  "quantity": "mean share of pytest tests passed per reply (share_passed, ITT-64)",
+  "sign": "first arm - second arm: above 0 = higher fraction of tests passed",
+  "unit": "prompt",
+  "n": "16 prompts, 64 seed pairs per contrast",
+  "interval": "prompt-cluster bootstrap: 95% unadjusted (4,000 draws) and m=6 / m=17 two-sided Bonferroni (20,000 draws), seed 20261116",
+  "scope": {
+   "engine": "CuteAFD v5.0.0, unmodified launcher (coordinator image sha256:6194637e...)",
+   "checkpoint": "kdaoff-best, row128-best-partials, anchor-best and core-fp8 (BF16core); fp8c (K4-Core-K6-HQA)",
+   "items": "16 Python package specs p0-p15 with hidden pytest suites, 4 seeds each",
+   "context": "prompts 1,155-1,758 tokens; replies up to 130,048 tokens",
+   "path": "generation (sampled replies, thinking on, concurrency 2)",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+  },
+  "family": {
+   "size": 6,
+   "excluding_0": 1,
+   "note": "1 of 6 primary contrasts excludes 0 on share_passed under m=6 Bonferroni"
+  },
+  "replication": "not yet repeated on a second code benchmark",
+  "evidence": [
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/per_arm/kdaoff-best/mean_share_tests_passed_itt",
+    "what": "kdaoff-best mean share_passed",
+    "value": 0.9706466407675134
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/per_arm/row128-best-partials/mean_share_tests_passed_itt",
+    "what": "row128-best-partials mean share_passed",
+    "value": 0.9182238525472606
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/rq4_code_correctness/intent_to_treat_all64/primary/kdaoff-best vs row128-best-partials/share_passed_difference/mean",
+    "what": "kdaoff-best - row128-best-partials mean",
+    "value": 0.052422788220252835
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/rq4_code_correctness/intent_to_treat_all64/primary/kdaoff-best vs row128-best-partials/share_passed_difference/ci95_prompts",
+    "what": "95% CI",
+    "value": [
+     0.014539930555555554,
+     0.09688815235690235
+    ]
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/rq4_code_correctness/intent_to_treat_all64/primary/kdaoff-best vs row128-best-partials/share_passed_difference/bonferroni_primary/interval",
+    "what": "m=6 CI",
+    "value": [
+     0.005442817522711389,
+     0.11552516616638078
+    ]
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/rq4_code_correctness/intent_to_treat_all64/primary/kdaoff-best vs row128-best-partials/share_passed_difference/bonferroni_all_examined/interval",
+    "what": "m=17 CI",
+    "value": [
+     0.0012761508560447214,
+     0.12313236531986531
+    ]
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/rq4_code_correctness/intent_to_treat_all64/primary/fp8c vs core-fp8/share_passed_difference/mean",
+    "what": "fp8c - core-fp8 mean",
+    "value": 0.048008021387184574
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/rq4_code_correctness/intent_to_treat_all64/primary/fp8c vs core-fp8/share_passed_difference/ci95_prompts",
+    "what": "fp8c - core-fp8 95% CI",
+    "value": [
+     0.005670571897981539,
+     0.09886029687032045
+    ]
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/rq4_code_correctness/intent_to_treat_all64/primary/fp8c vs core-fp8/share_passed_difference/bonferroni_primary/interval",
+    "what": "fp8c - core-fp8 m=6 CI",
+    "value": [
+     -0.004575101508438321,
+     0.11811491271409749
+    ]
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/rq4_code_correctness/intent_to_treat_all64/primary/anchor-best vs core-fp8/share_passed_difference/mean",
+    "what": "anchor-best - core-fp8 mean",
+    "value": -0.00281075244551998
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/rq4_code_correctness/intent_to_treat_all64/primary/anchor-best vs core-fp8/share_passed_difference/ci95_prompts",
+    "what": "anchor-best - core-fp8 95% CI",
+    "value": [
+     -0.052738517290737655,
+     0.04692199890620727
+    ]
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/rq4_code_correctness/intent_to_treat_all64/primary/anchor-best vs core-fp8/share_passed_difference/bonferroni_primary/interval",
+    "what": "anchor-best - core-fp8 m=6 CI",
+    "value": [
+     -0.07158282214047729,
+     0.06542766563146998
+    ]
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/per_arm/row128-best/mean_share_tests_passed_itt",
+    "what": "row128-best mean share_passed",
+    "value": 0.9665727114590357
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/rq4_code_correctness/intent_to_treat_all64/primary/row128-best-partials vs row128-best/share_passed_difference/mean",
+    "what": "row128-best-partials - row128-best mean",
+    "value": -0.04834885891177511
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/rq4_code_correctness/intent_to_treat_all64/primary/kdaoff-best vs row128-best/share_passed_difference/mean",
+    "what": "kdaoff-best - row128-best mean",
+    "value": 0.0040739293084777264
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/rq4_code_correctness/intent_to_treat_all64/primary/kdaoff-best vs row128-best/share_passed_difference/mean",
+    "what": "kdaoff-best - row128-best share_passed",
+    "value": 0.0040739293084777264
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/rq4_code_correctness/intent_to_treat_all64/primary/kdaoff-best vs row128-best/share_passed_difference/ci95_prompts",
+    "what": "95% interval",
+    "value": [
+     -0.036923197309226725,
+     0.036263866341991344
+    ]
+   }
+  ]
+ },
+ {
+  "id": "RC-code-decode-speed-and-pools",
+  "run": "2026-11-16-row128-code-speed",
+  "goal": "RC-RQ2",
+  "question": "What KV pool sizes and long-output (c=2) decode speeds did CuteAFD v5.0.0 achieve across the six Stage 2 code arms?",
+  "statement": "Median decode speed across the 64 code generations (c=2) was 121.39 tok/s on row128-best-partials, 119.92 on row128-best, 118.99 on core-fp8, 115.02 on kdaoff-best, 111.75 on fp8c and 108.66 on anchor-best. Live serving launches admitted 2,097,152 KV tokens on core-fp8, row128-partials, row128-best, row128-best-partials and fp8c, and 1,937,920 (kdaoff-best), 1,961,984 (bf16kda-best) and 1,946,112 to 1,969,664 (anchor-best) beside about 3 GiB of desktop memory on GPU 1.",
+  "class": "descriptive",
+  "status": "amendment",
+  "quantity": "median c=2 decode tok/s on long code generations and live admitted KV pool_tokens",
+  "sign": "higher is faster / larger capacity",
+  "unit": "arm",
+  "n": "64 code generations per arm; 12 serving launches",
+  "interval": "none (descriptive medians and planner admissions)",
+  "scope": {
+   "engine": "CuteAFD v5.0.0, unmodified launcher (coordinator image sha256:6194637e...)",
+   "checkpoint": "row128-best-partials, row128-best, core-fp8, kdaoff-best, bf16kda-best and anchor-best (BF16core); fp8c (K4-Core-K6-HQA)",
+   "items": "16 Python package code prompts p0-p15 (42K-70K median completion tokens) and live launch logs",
+   "context": "up to 130,048 completion tokens; pool ceiling 2,097,152 tokens",
+   "path": "serving generation (thinking on, concurrency 2) and startup admission",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W (~3 GiB desktop graphics clients on GPU 1)"
+  },
+  "family": null,
+  "replication": "the order of decode speeds agrees with Stage 1B Block T",
+  "evidence": [
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/per_arm/row128-best-partials/median_decode_tok_s",
+    "what": "row128-best-partials decode tok/s",
+    "value": 121.39
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/per_arm/row128-best/median_decode_tok_s",
+    "what": "row128-best decode tok/s",
+    "value": 119.92
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/per_arm/core-fp8/median_decode_tok_s",
+    "what": "core-fp8 decode tok/s",
+    "value": 118.99
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/per_arm/kdaoff-best/median_decode_tok_s",
+    "what": "kdaoff-best decode tok/s",
+    "value": 115.02
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/per_arm/fp8c/median_decode_tok_s",
+    "what": "fp8c decode tok/s",
+    "value": 111.75
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/analysis/CODE_RESULT.json",
+    "pointer": "/per_arm/anchor-best/median_decode_tok_s",
+    "what": "anchor-best decode tok/s",
+    "value": 108.66
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/SUMMARY.json",
+    "pointer": "/verified_launches/core-fp8-serve-202818/server_log/pool_tokens",
+    "what": "core-fp8 pool_tokens",
+    "value": 2097152
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/SUMMARY.json",
+    "pointer": "/verified_launches/fp8c-serve-173835/server_log/pool_tokens",
+    "what": "fp8c pool_tokens",
+    "value": 2097152
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/SUMMARY.json",
+    "pointer": "/verified_launches/kdaoff-best-serve-043709/server_log/pool_tokens",
+    "what": "kdaoff-best pool_tokens",
+    "value": 1937920
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/SUMMARY.json",
+    "pointer": "/verified_launches/bf16kda-best-serve-184611/server_log/pool_tokens",
+    "what": "bf16kda-best pool_tokens",
+    "value": 1961984
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/SUMMARY.json",
+    "pointer": "/verified_launches/anchor-best-serve-151655/server_log/pool_tokens",
+    "what": "anchor-best Block T pool_tokens",
+    "value": 1946112
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/SUMMARY.json",
+    "pointer": "/verified_launches/anchor-best-serve-193627/server_log/pool_tokens",
+    "what": "anchor-best Stage 2 pool_tokens",
+    "value": 1969664
+   }
+  ]
+ },
+ {
+  "id": "RC-source-kda-gates",
+  "run": "2026-11-16-row128-code-speed",
+  "goal": "RC-SRC",
+  "question": "How does CuteAFD v5.0.0's native K6 loader treat KDA's [f_a; g_a; b] gate matrices compared with the BF16-core Row128 FP8 loader?",
+  "statement": "In weights.rs, native K6 (hqa, compact and fp8c) keeps all 34 KDA layers' [f_a_proj; g_a_proj; b_proj] gate matrices in exact BF16 (w_aux, 153 MiB resident across two GPUs) while loading q, k, v and o from K6 EXL3; by contrast, Row128 on BF16core concatenates [q; k; v; f_a; g_a; b] into w_in_fp8 (kda_bf16_mib 0.0 against 4,428.5 MiB with KDA FP8 off), so the gate matrices, which carry full BF16 precision, are converted to E4M3 together with q/k/v/o, whose values already sit on an E4M3 grid.",
+  "class": "source reading",
+  "status": "check",
+  "quantity": "loader placement and precision of KDA gate matrices [f_a; g_a; b] vs q/k/v/o",
+  "sign": "n/a",
+  "unit": "layer",
+  "n": "34 KDA layers",
+  "interval": "none (source reading and startup log accounting)",
+  "scope": {
+   "engine": "CuteAFD v5.0.0, unmodified launcher (coordinator image sha256:6194637e...)",
+   "checkpoint": "K4-Core-K6-HQA @ e0ecc3d5 (native K6 core) vs derived K4-Core-K6-BF16core @ 049c0180 (Row128 vs Off)",
+   "items": "daemon loader source (glm5_flash/weights.rs, fp8.rs) and verified server_log startup metrics",
+   "context": "all contexts",
+   "path": "weight loading and KDA projection execution",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+  },
+  "family": null,
+  "replication": "matches K4-Core-K6 checkpoint card (1,294 retained BF16/F32 tensors) and upstream fp8-scale-report.py",
+  "evidence": [
+   {
+    "file": "results/2026-11-16-row128-code-speed/SUMMARY.json",
+    "pointer": "/verified_launches/core-fp8-serve-202818/server_log/kda_bf16_mib",
+    "what": "core-fp8 kda_bf16_mib",
+    "value": 0.0
+   },
+   {
+    "file": "results/2026-11-16-row128-code-speed/SUMMARY.json",
+    "pointer": "/verified_launches/kdaoff-best-serve-043709/server_log/kda_bf16_mib",
+    "what": "kdaoff-best kda_bf16_mib",
+    "value": 4428.5
+   }
+  ]
+ }
+]
