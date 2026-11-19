@@ -1,0 +1,132 @@
+{
+ "id": "2026-11-19-fp8c-scale-rule-validation",
+ "date": "2026-11-19",
+ "title": "fp8-compact under each FP8 scale rule (amax, pow2, best) in a local build of CuteAFD v5.0.0",
+ "kind": "measurement",
+ "question": "With a one-line local change so that ATTENTION_MODE=fp8-compact uses the configured FP8_SCALES, does the pow2 or best rule move fp8-compact's distance from BF16 against the fixed amax rule?",
+ "engines": [
+  "tpurtell/cuteafd v5.0.0 (tag d8e566e85) plus a one-line local validation change (code/local-change.diff), not an upstream release; built with the release's wip.sh and dev image tc-ba6d37fa779d93e8"
+ ],
+ "engine_scope": {
+  "cuteafd": "v5.0.0 + local one-line change (fp8-compact uses FP8_SCALES)",
+  "vllm_fork": null,
+  "applies_to_later_versions": false,
+  "note": "Measured on a local build of CuteAFD v5.0.0 with one line changed (not an upstream release). Not measured on CuteAFD v6.0.0 or later."
+ },
+ "checkpoints": [
+  "w-amax, w-pow2, w-best: wrldsuksgo2mars/GLM-5.3-Flash-EXL3-K4-Core-K6-HQA @ e0ecc3d55d117e656a03d5790521cad0c4fcb624 (no longer on the hub; local copy), ATTENTION_MODE=fp8-compact",
+  "baselines read unchanged: fp8c (results/2026-11-15-fp8-core-contrasts), hqa (results/2026-11-10-context-probe)"
+ ],
+ "hardware": "2x NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition (300 W); GPU only, experts local; about 3 GiB of desktop graphics on GPU 1",
+ "protocol": {
+  "file": "protocol/PROTOCOL.md",
+  "frozen": "2026-11-19T10:16:21-0800",
+  "amendments": []
+ },
+ "goals": [
+  {
+   "id": "VL-gates",
+   "question": "Does the local change alter nothing else, and does the configured rule take effect?",
+   "added": "check",
+   "design": {
+    "instrument": "fidelity-set rows against the published fp8c rows; rank-1 agreement",
+    "arms": [
+     "w-amax",
+     "w-pow2"
+    ],
+    "items": "fidelity set: 53 windows with generated positions, 15,104 positions",
+    "unit": "position",
+    "n": "15,104",
+    "repeats": "one launch each",
+    "interval": "none (exact comparison)"
+   },
+   "files": [
+    "code/*",
+    "logs/*"
+   ],
+   "result_docs": [
+    "REPORT.md",
+    "SUMMARY.json"
+   ],
+   "status": "done",
+   "headline": "Gate 0 exact; gate 1 passed.",
+   "findings": [
+    "VL-gate0",
+    "VL-gate1"
+   ]
+  },
+  {
+   "id": "VL-primary",
+   "question": "Do pow2 or best move fidelity-set KL against the fixed amax rule?",
+   "added": "protocol",
+   "design": {
+    "instrument": "fidelity-set KL from BF16",
+    "arms": [
+     "w-pow2",
+     "w-best",
+     "fp8c (amax)"
+    ],
+    "items": "fidelity set: 53 windows with generated positions, 15,104 positions",
+    "unit": "window",
+    "n": "53 windows",
+    "repeats": "one launch per arm",
+    "interval": "95% bootstrap over windows, 5,000 SplitMix64 draws, seed 20260829; m = 2 Bonferroni"
+   },
+   "files": [
+    "bf16ref/*"
+   ],
+   "result_docs": [
+    "REPORT.md",
+    "SUMMARY.json"
+   ],
+   "status": "done",
+   "headline": "Not detected for either.",
+   "findings": [
+    "VL-pow2-vs-amax",
+    "VL-best-vs-amax"
+   ]
+  },
+  {
+   "id": "VL-secondary",
+   "question": "How far does each rule leave fp8-compact from hqa, and on the teacher panel?",
+   "added": "protocol",
+   "design": {
+    "instrument": "fidelity-set and teacher-panel KL from BF16",
+    "arms": [
+     "w-amax",
+     "w-pow2",
+     "w-best",
+     "hqa",
+     "fp8c"
+    ],
+    "items": "fidelity set: 53 windows with generated positions, 15,104 positions; teacher panel 25 windows",
+    "unit": "window",
+    "n": "53 / 25 windows",
+    "repeats": "one launch per arm",
+    "interval": "95% bootstrap (unadjusted)"
+   },
+   "files": [
+    "analysis/*"
+   ],
+   "result_docs": [
+    "REPORT.md",
+    "SUMMARY.json"
+   ],
+   "status": "done",
+   "headline": "fp8-compact stays above hqa under every rule; teacher panel not detected.",
+   "findings": [
+    "VL-vs-hqa",
+    "VL-teacher-panel",
+    "VL-rank1"
+   ]
+  }
+ ],
+ "run_files": [
+  "README.md",
+  "RUN.json",
+  "MANIFEST.json",
+  "REPORT.md",
+  "SUMMARY.json",
+  "protocol/*"
+ ]
+}

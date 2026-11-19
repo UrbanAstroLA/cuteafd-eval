@@ -1,0 +1,418 @@
+[
+ {
+  "id": "VL-gate0",
+  "run": "2026-11-19-fp8c-scale-rule-validation",
+  "goal": "VL-gates",
+  "question": "Does the local change alter anything at the amax rule?",
+  "statement": "No: w-amax reproduced the release's published fp8c fidelity-set rows exactly: KL difference 0.0 [0.0, 0.0], top-1 difference 0.0, rank-1 agreement 1.0 on generated positions.",
+  "class": "descriptive",
+  "status": "check",
+  "quantity": "fidelity-set KL, w-amax − published fp8c",
+  "sign": "w-amax − fp8c",
+  "unit": "position",
+  "n": "15,104 generated positions",
+  "interval": "none (exact comparison)",
+  "scope": {
+   "engine": "CuteAFD v5.0.0 + local one-line change (code/local-change.diff; not an upstream release)",
+   "checkpoint": "fp8c under w-amax, w-pow2, w-best (wrldsuksgo2mars K4-Core-K6-HQA @ e0ecc3d5, ATTENTION_MODE=fp8-compact, local one-line change)",
+   "items": "fidelity set (P-B): 53 windows with generated positions, 15,104 positions; contexts to 14.4K",
+   "context": "to 14.4K",
+   "path": "prefill (score mode)",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+  },
+  "family": null,
+  "replication": "none",
+  "evidence": [
+   {
+    "file": "results/2026-11-19-fp8c-scale-rule-validation/SUMMARY.json",
+    "pointer": "/gate0/B_minus_A",
+    "what": "KL difference",
+    "value": 0.0
+   },
+   {
+    "file": "results/2026-11-19-fp8c-scale-rule-validation/SUMMARY.json",
+    "pointer": "/gate0/interval",
+    "what": "interval",
+    "value": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "file": "results/2026-11-19-fp8c-scale-rule-validation/SUMMARY.json",
+    "pointer": "/gate0/top1_B_minus_A",
+    "what": "top-1 difference",
+    "value": 0.0
+   },
+   {
+    "file": "results/2026-11-19-fp8c-scale-rule-validation/SUMMARY.json",
+    "pointer": "/gate0/argmax_agreement_gen",
+    "what": "rank-1 agreement",
+    "value": 1.0
+   },
+   {
+    "file": "results/2026-11-19-fp8c-scale-rule-validation/SUMMARY.json",
+    "pointer": "/gate0/exact",
+    "what": "exact",
+    "value": true
+   }
+  ]
+ },
+ {
+  "id": "VL-gate1",
+  "run": "2026-11-19-fp8c-scale-rule-validation",
+  "goal": "VL-gates",
+  "question": "Did the configured rule take effect?",
+  "statement": "Yes: w-pow2 differs from w-amax; rank-1 agreement on generated positions 0.9544.",
+  "class": "descriptive",
+  "status": "check",
+  "quantity": "rank-1 agreement, w-pow2 against w-amax",
+  "sign": "none",
+  "unit": "position",
+  "n": "15,104 generated positions",
+  "interval": "none",
+  "scope": {
+   "engine": "CuteAFD v5.0.0 + local one-line change (code/local-change.diff; not an upstream release)",
+   "checkpoint": "fp8c under w-amax, w-pow2, w-best (wrldsuksgo2mars K4-Core-K6-HQA @ e0ecc3d5, ATTENTION_MODE=fp8-compact, local one-line change)",
+   "items": "fidelity set (P-B): 53 windows with generated positions, 15,104 positions; contexts to 14.4K",
+   "context": "to 14.4K",
+   "path": "prefill (score mode)",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+  },
+  "family": null,
+  "replication": "none",
+  "evidence": [
+   {
+    "file": "results/2026-11-19-fp8c-scale-rule-validation/SUMMARY.json",
+    "pointer": "/gate1/argmax_agreement_gen",
+    "what": "rank-1 agreement",
+    "value": 0.9544491525423728
+   },
+   {
+    "file": "results/2026-11-19-fp8c-scale-rule-validation/SUMMARY.json",
+    "pointer": "/gate1/rule_took_effect",
+    "what": "rule took effect",
+    "value": true
+   }
+  ]
+ },
+ {
+  "id": "VL-pow2-vs-amax",
+  "run": "2026-11-19-fp8c-scale-rule-validation",
+  "goal": "VL-primary",
+  "question": "Does fp8-compact with the pow2 rule sit closer to BF16 than with the fixed amax rule?",
+  "statement": "Not detected: w-pow2 − fp8c (amax) −0.00021 in fidelity-set KL, m = 2 [−0.00189, +0.00153] (KL 0.03247 against 0.03269).",
+  "class": "not detected",
+  "status": "protocol",
+  "quantity": "fidelity-set KL from BF16, w-pow2 − fp8c",
+  "sign": "w-pow2 − fp8c: below 0 = closer to BF16 with pow2",
+  "unit": "window",
+  "n": "53 windows, 15,104 generated positions",
+  "interval": "95% percentile bootstrap over windows, 5,000 SplitMix64 draws, seed 20260829; read on the Bonferroni bounds (m = 2: 1.25% / 98.75%)",
+  "scope": {
+   "engine": "CuteAFD v5.0.0 + local one-line change (code/local-change.diff; not an upstream release)",
+   "checkpoint": "fp8c under w-amax, w-pow2, w-best (wrldsuksgo2mars K4-Core-K6-HQA @ e0ecc3d5, ATTENTION_MODE=fp8-compact, local one-line change)",
+   "items": "fidelity set (P-B): 53 windows with generated positions, 15,104 positions; contexts to 14.4K",
+   "context": "to 14.4K",
+   "path": "prefill (score mode)",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+  },
+  "family": {
+   "size": 2,
+   "excluding_0": 0,
+   "note": "m = 2: w-pow2 and w-best, each against fp8c"
+  },
+  "replication": "none",
+  "evidence": [
+   {
+    "file": "results/2026-11-19-fp8c-scale-rule-validation/SUMMARY.json",
+    "pointer": "/primary/w-pow2 - baseline/B_minus_A",
+    "what": "difference",
+    "value": -0.00021410642492709366
+   },
+   {
+    "file": "results/2026-11-19-fp8c-scale-rule-validation/SUMMARY.json",
+    "pointer": "/primary/w-pow2 - baseline/interval",
+    "what": "m = 2 interval",
+    "value": [
+     -0.001889164852922504,
+     0.0015311453944680151
+    ]
+   },
+   {
+    "file": "results/2026-11-19-fp8c-scale-rule-validation/SUMMARY.json",
+    "pointer": "/primary/w-pow2 - baseline/A",
+    "what": "fp8c KL",
+    "value": 0.03268508011655625
+   },
+   {
+    "file": "results/2026-11-19-fp8c-scale-rule-validation/SUMMARY.json",
+    "pointer": "/primary/w-pow2 - baseline/B",
+    "what": "w-pow2 KL",
+    "value": 0.03247097369162916
+   }
+  ],
+  "bound": "a difference from −0.00189 to +0.00153 (m = 2) is not excluded"
+ },
+ {
+  "id": "VL-best-vs-amax",
+  "run": "2026-11-19-fp8c-scale-rule-validation",
+  "goal": "VL-primary",
+  "question": "Does fp8-compact with the best rule sit closer to BF16 than with the fixed amax rule?",
+  "statement": "Not detected: w-best − fp8c (amax) −0.00002 in fidelity-set KL, m = 2 [−0.00132, +0.00133] (KL 0.03266 against 0.03269).",
+  "class": "not detected",
+  "status": "protocol",
+  "quantity": "fidelity-set KL from BF16, w-best − fp8c",
+  "sign": "w-best − fp8c: below 0 = closer to BF16 with best",
+  "unit": "window",
+  "n": "53 windows, 15,104 generated positions",
+  "interval": "95% percentile bootstrap over windows, 5,000 SplitMix64 draws, seed 20260829; read on the Bonferroni bounds (m = 2: 1.25% / 98.75%)",
+  "scope": {
+   "engine": "CuteAFD v5.0.0 + local one-line change (code/local-change.diff; not an upstream release)",
+   "checkpoint": "fp8c under w-amax, w-pow2, w-best (wrldsuksgo2mars K4-Core-K6-HQA @ e0ecc3d5, ATTENTION_MODE=fp8-compact, local one-line change)",
+   "items": "fidelity set (P-B): 53 windows with generated positions, 15,104 positions; contexts to 14.4K",
+   "context": "to 14.4K",
+   "path": "prefill (score mode)",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+  },
+  "family": {
+   "size": 2,
+   "excluding_0": 0,
+   "note": "m = 2: w-pow2 and w-best, each against fp8c"
+  },
+  "replication": "none",
+  "evidence": [
+   {
+    "file": "results/2026-11-19-fp8c-scale-rule-validation/SUMMARY.json",
+    "pointer": "/primary/w-best - baseline/B_minus_A",
+    "what": "difference",
+    "value": -2.0798578843626734e-05
+   },
+   {
+    "file": "results/2026-11-19-fp8c-scale-rule-validation/SUMMARY.json",
+    "pointer": "/primary/w-best - baseline/interval",
+    "what": "m = 2 interval",
+    "value": [
+     -0.001315833121322795,
+     0.0013322356081334416
+    ]
+   },
+   {
+    "file": "results/2026-11-19-fp8c-scale-rule-validation/SUMMARY.json",
+    "pointer": "/primary/w-best - baseline/A",
+    "what": "fp8c KL",
+    "value": 0.03268508011655625
+   },
+   {
+    "file": "results/2026-11-19-fp8c-scale-rule-validation/SUMMARY.json",
+    "pointer": "/primary/w-best - baseline/B",
+    "what": "w-best KL",
+    "value": 0.03266428153771262
+   }
+  ],
+  "bound": "a difference from −0.00132 to +0.00133 (m = 2) is not excluded"
+ },
+ {
+  "id": "VL-vs-hqa",
+  "run": "2026-11-19-fp8c-scale-rule-validation",
+  "goal": "VL-secondary",
+  "question": "Does fp8-compact stay farther from BF16 than hqa under every rule?",
+  "statement": "Yes: on the fidelity set fp8c sits above hqa under amax (+0.00246 [+0.00110, +0.00385]), pow2 (+0.00224 [+0.00097, +0.00353]) and best (+0.00244 [+0.00125, +0.00373]); w-best − w-pow2 is +0.00019 [−0.00107, +0.00150], not detected.",
+  "class": "difference",
+  "status": "protocol",
+  "quantity": "fidelity-set KL from BF16, arm − hqa",
+  "sign": "arm − hqa: above 0 = farther from BF16 than hqa",
+  "unit": "window",
+  "n": "53 windows, 15,104 generated positions",
+  "interval": "95% percentile bootstrap over windows, 5,000 SplitMix64 draws, seed 20260829 (unadjusted)",
+  "scope": {
+   "engine": "CuteAFD v5.0.0 + local one-line change (code/local-change.diff; not an upstream release)",
+   "checkpoint": "fp8c under w-amax, w-pow2, w-best (wrldsuksgo2mars K4-Core-K6-HQA @ e0ecc3d5, ATTENTION_MODE=fp8-compact, local one-line change)",
+   "items": "fidelity set (P-B): 53 windows with generated positions, 15,104 positions; contexts to 14.4K",
+   "context": "to 14.4K",
+   "path": "prefill (score mode)",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+  },
+  "family": null,
+  "replication": "none",
+  "evidence": [
+   {
+    "file": "results/2026-11-19-fp8c-scale-rule-validation/SUMMARY.json",
+    "pointer": "/secondary/w-amax - hqa (P-B)/B_minus_A",
+    "what": "w-amax − hqa B_minus_A",
+    "value": 0.002458898758163998
+   },
+   {
+    "file": "results/2026-11-19-fp8c-scale-rule-validation/SUMMARY.json",
+    "pointer": "/secondary/w-amax - hqa (P-B)/interval",
+    "what": "w-amax − hqa interval",
+    "value": [
+     0.0011012193475822692,
+     0.0038454961345431547
+    ]
+   },
+   {
+    "file": "results/2026-11-19-fp8c-scale-rule-validation/SUMMARY.json",
+    "pointer": "/secondary/w-pow2 - hqa (P-B)/B_minus_A",
+    "what": "w-pow2 − hqa B_minus_A",
+    "value": 0.0022447923332369044
+   },
+   {
+    "file": "results/2026-11-19-fp8c-scale-rule-validation/SUMMARY.json",
+    "pointer": "/secondary/w-pow2 - hqa (P-B)/interval",
+    "what": "w-pow2 − hqa interval",
+    "value": [
+     0.0009653730724349522,
+     0.003528051992450725
+    ]
+   },
+   {
+    "file": "results/2026-11-19-fp8c-scale-rule-validation/SUMMARY.json",
+    "pointer": "/secondary/w-best - hqa (P-B)/B_minus_A",
+    "what": "w-best − hqa B_minus_A",
+    "value": 0.002438100179320372
+   },
+   {
+    "file": "results/2026-11-19-fp8c-scale-rule-validation/SUMMARY.json",
+    "pointer": "/secondary/w-best - hqa (P-B)/interval",
+    "what": "w-best − hqa interval",
+    "value": [
+     0.0012545052746510475,
+     0.0037347644193589133
+    ]
+   },
+   {
+    "file": "results/2026-11-19-fp8c-scale-rule-validation/SUMMARY.json",
+    "pointer": "/secondary/w-best - w-pow2 (P-B)/B_minus_A",
+    "what": "w-best − w-pow2",
+    "value": 0.00019330784608346673
+   },
+   {
+    "file": "results/2026-11-19-fp8c-scale-rule-validation/SUMMARY.json",
+    "pointer": "/secondary/w-best - w-pow2 (P-B)/interval",
+    "what": "interval",
+    "value": [
+     -0.0010738763393229771,
+     0.0015027680103329698
+    ]
+   },
+   {
+    "file": "results/2026-11-19-fp8c-scale-rule-validation/bf16ref/scores/pb/pb-pair-hqa-vs-w-pow2.json",
+    "pointer": "/gen/overall/kl",
+    "what": "pair file: w-pow2 − hqa",
+    "value": {
+     "A": 0.03022618135839225,
+     "B": 0.03247097369162916,
+     "B_minus_A": 0.0022447923332369044,
+     "ci95": [
+      0.0009653730724349522,
+      0.003528051992450725
+     ],
+     "boot_se": 0.0006542329299869435,
+     "clustered_se": 0.000664351015645238
+    }
+   }
+  ]
+ },
+ {
+  "id": "VL-teacher-panel",
+  "run": "2026-11-19-fp8c-scale-rule-validation",
+  "goal": "VL-secondary",
+  "question": "Does the rule change the teacher-panel distance from BF16?",
+  "statement": "Not detected: w-pow2 − fp8c −0.00043 [−0.00224, +0.00150]; w-best − fp8c −0.00159 [−0.00337, +0.00009].",
+  "class": "not detected",
+  "status": "protocol",
+  "quantity": "teacher-panel KL from BF16, arm − fp8c",
+  "sign": "arm − fp8c: below 0 = closer to BF16",
+  "unit": "window",
+  "n": "25 windows (teacher panel, 2,048 tokens)",
+  "interval": "95% bootstrap over windows as computed by the teacher-panel scorer (unadjusted)",
+  "scope": {
+   "engine": "CuteAFD v5.0.0 + local one-line change (code/local-change.diff; not an upstream release)",
+   "checkpoint": "fp8c under w-amax, w-pow2, w-best (wrldsuksgo2mars K4-Core-K6-HQA @ e0ecc3d5, ATTENTION_MODE=fp8-compact, local one-line change)",
+   "items": "teacher panel (P-A): 25 windows",
+   "context": "2,048",
+   "path": "prefill (score mode)",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+  },
+  "family": null,
+  "replication": "none",
+  "evidence": [
+   {
+    "file": "results/2026-11-19-fp8c-scale-rule-validation/SUMMARY.json",
+    "pointer": "/secondary/w-pow2 - fp8c (P-A, scorer output)/B_minus_A",
+    "what": "w-pow2 − fp8c B_minus_A",
+    "value": -0.00042768922881756904
+   },
+   {
+    "file": "results/2026-11-19-fp8c-scale-rule-validation/SUMMARY.json",
+    "pointer": "/secondary/w-pow2 - fp8c (P-A, scorer output)/ci95",
+    "what": "w-pow2 − fp8c ci95",
+    "value": [
+     -0.0022446191975109236,
+     0.0015013219369700297
+    ]
+   },
+   {
+    "file": "results/2026-11-19-fp8c-scale-rule-validation/SUMMARY.json",
+    "pointer": "/secondary/w-best - fp8c (P-A, scorer output)/B_minus_A",
+    "what": "w-best − fp8c B_minus_A",
+    "value": -0.001589808996205224
+   },
+   {
+    "file": "results/2026-11-19-fp8c-scale-rule-validation/SUMMARY.json",
+    "pointer": "/secondary/w-best - fp8c (P-A, scorer output)/ci95",
+    "what": "w-best − fp8c ci95",
+    "value": [
+     -0.003373859596567261,
+     8.73993179242544e-05
+    ]
+   }
+  ],
+  "bound": "a teacher-panel difference down to −0.00337 (w-best) is not excluded"
+ },
+ {
+  "id": "VL-rank1",
+  "run": "2026-11-19-fp8c-scale-rule-validation",
+  "goal": "VL-secondary",
+  "question": "Do the rules change which token ranks first?",
+  "statement": "On about 5% of generated positions: rank-1 agreement with amax was 0.9544 (pow2) and 0.9547 (best), and 0.9545 between pow2 and best, while fidelity-set KL stayed level within the intervals above.",
+  "class": "descriptive",
+  "status": "protocol",
+  "quantity": "rank-1 agreement on generated positions between rules",
+  "sign": "none",
+  "unit": "position",
+  "n": "15,104 generated positions",
+  "interval": "none (descriptive)",
+  "scope": {
+   "engine": "CuteAFD v5.0.0 + local one-line change (code/local-change.diff; not an upstream release)",
+   "checkpoint": "fp8c under w-amax, w-pow2, w-best (wrldsuksgo2mars K4-Core-K6-HQA @ e0ecc3d5, ATTENTION_MODE=fp8-compact, local one-line change)",
+   "items": "fidelity set (P-B): 53 windows with generated positions, 15,104 positions; contexts to 14.4K",
+   "context": "to 14.4K",
+   "path": "prefill (score mode)",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+  },
+  "family": null,
+  "replication": "none",
+  "evidence": [
+   {
+    "file": "results/2026-11-19-fp8c-scale-rule-validation/SUMMARY.json",
+    "pointer": "/primary/w-pow2 - baseline/argmax_agreement_gen",
+    "what": "pow2 vs amax",
+    "value": 0.9544491525423728
+   },
+   {
+    "file": "results/2026-11-19-fp8c-scale-rule-validation/SUMMARY.json",
+    "pointer": "/primary/w-best - baseline/argmax_agreement_gen",
+    "what": "best vs amax",
+    "value": 0.9547139830508474
+   },
+   {
+    "file": "results/2026-11-19-fp8c-scale-rule-validation/SUMMARY.json",
+    "pointer": "/secondary/w-best - w-pow2 (P-B)/argmax_agreement_gen",
+    "what": "best vs pow2",
+    "value": 0.9545153601694916
+   }
+  ]
+ }
+]

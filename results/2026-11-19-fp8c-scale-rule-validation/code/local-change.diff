@@ -1,0 +1,18 @@
+commit d314131fe63eb12d9f871d5822baecc54e6f29f5
+Date:   Thu Nov 19 09:48:30 2026 -0800
+
+    Local validation change, not an upstream release: fp8-compact honours FP8_SCALES
+
+diff --git a/rust/crates/cuteafd-daemon/src/shared/native_attention.rs b/rust/crates/cuteafd-daemon/src/shared/native_attention.rs
+index f3902522f..8850276c7 100644
+--- a/rust/crates/cuteafd-daemon/src/shared/native_attention.rs
++++ b/rust/crates/cuteafd-daemon/src/shared/native_attention.rs
+@@ -71,7 +71,7 @@ pub(crate) fn attention_records(snapshot: &std::path::Path,
+             AttentionRecord::Operand(Operand { device, buffer: grid, lands: vec![(source(&scale.meta.name,
+                 rows.start/128..rows.end/128, cols.start/128..cols.end/128, 4)?, 0)], bytes: n/128*(k/128)*4 })]);
+     }
+-    let rule = if mode == AttentionMode::Fp8Compact { crate::shared::fp8_linear::Fp8Scales::Amax } else { rule };
++    // Local validation change: fp8-compact uses the configured FP8_SCALES rule (the release fixes Amax).
+     let whole = source(&weight, rows, cols, 2)?;
+     windows(&[whole], 128)?.into_iter().map(|(rects, rows)| {
+         let target = Target {

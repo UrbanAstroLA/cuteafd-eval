@@ -1,0 +1,771 @@
+{
+ "requests": 0,
+ "generated_tokens": 0,
+ "active": 0,
+ "prefilling": 0,
+ "draft_ring_misses": 0,
+ "prefix_cache": {
+  "lookups": 0,
+  "media_key_collisions": 0,
+  "hits": 0,
+  "exact_hits": 0,
+  "partial_hits": 0,
+  "hit_tokens": 0,
+  "promotions": 0,
+  "device_hits": 0,
+  "host_hits": 0,
+  "mark_promotions": 0,
+  "capture_stalls": 0,
+  "capture_stall_ns": 0,
+  "restore_failures": 0,
+  "fork_no_room": 0,
+  "captures_prompt": 0,
+  "captures_turn": 0,
+  "parked": 0,
+  "capture_skips": 0,
+  "evictions": 0,
+  "cow_copies": 0,
+  "host_store_skips": 0,
+  "host_evict_waits": 0,
+  "host_evict_uncached": 0,
+  "captures_queued": 0,
+  "captures_aborted": 0,
+  "quarantined": 0,
+  "eviction_skips": 0,
+  "entries_prompt": 0,
+  "entries_turn": 0,
+  "pages": 8192,
+  "pages_free": 8192,
+  "pages_used_by_gpu": [
+   0,
+   0
+  ],
+  "pages_shared": 0,
+  "pages_retained": 0,
+  "mark_slots": 0,
+  "marks_in_use": 0,
+  "mark_pages": 0,
+  "host": null
+ },
+ "kv_reserve": {
+  "top_ups": 0,
+  "top_up_pages": 0,
+  "stalls": 0,
+  "early_terminations": 0,
+  "deadlock_breaks": 0,
+  "refused_grants": 0,
+  "admission_waits": 0,
+  "stalled": 0,
+  "config": {
+   "chunk": 16384,
+   "drain_buffer": null,
+   "termination": null
+  }
+ },
+ "verify": {
+  "rows": {},
+  "by_real_rows": {},
+  "by_bucket": {},
+  "verification_rounds": 0,
+  "output_tokens": 0,
+  "drafted_tokens": 0,
+  "accepted_drafts": 0,
+  "timing_scope": "serving verify plus token selection host wall; existing synchronization boundary; excludes draft and commit; cumulative attempts including errors"
+ },
+ "draft_policy": null,
+ "media": {
+  "encodes": 0,
+  "submit_waits": 0,
+  "submit_timeouts": 0,
+  "encode_timeouts": 0,
+  "encode_ms_p50": 0.0,
+  "encode_ms_p99": 0.0,
+  "cache_hits": 0,
+  "cache_bytes": 0,
+  "memo_hits": 0,
+  "prefix_skipped_images": 0,
+  "media_key_collisions": 0,
+  "pending": 0
+ },
+ "memory_ledger": {
+  "devices": [
+   {
+    "device": 0,
+    "device_bytes": 96819662980,
+    "managed_bytes": 0,
+    "device_by_scope": {
+     "context-exchange": 13647968,
+     "drafter": 294674432,
+     "drafter/workspace": 95766720,
+     "experts/TP2 expert layer halves [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44]": 76894175232,
+     "experts/exl3-lut": 28672,
+     "experts/exl3-scratch": 21112,
+     "experts/exl3-shared-scratch": 904081668,
+     "experts/exl3-wire": 84025344,
+     "experts/rtx-exl3-output": 67108864,
+     "glmf/commit-tables": 768,
+     "glmf/context": 36982920,
+     "glmf/context-staging": 294125568,
+     "glmf/core-retained": 136314880,
+     "glmf/core-stages": 778230784,
+     "glmf/draft": 787286528,
+     "glmf/index-replay": 360448,
+     "glmf/index-tails": 273152,
+     "glmf/kda-conv": 40108032,
+     "glmf/kda-replay": 160710656,
+     "glmf/kda-state": 1140850688,
+     "glmf/kv-records": 6090129408,
+     "glmf/lane": 8482816,
+     "glmf/pool-keys": 380633088,
+     "glmf/pool-map": 16384,
+     "glmf/prefill-slots": 459034624,
+     "glmf/target": 5494598144,
+     "glmf/temporaries": 1488613632,
+     "peer-split": 268960768,
+     "shared/dflash-reduce": 1048576,
+     "shared/route-probe": 92160,
+     "shared/token-out": 768,
+     "workspace/draft-attention": 100106240,
+     "workspace/fp8-linear": 30532608,
+     "workspace/native-projection": 768639328
+    },
+    "managed_by_scope": {}
+   },
+   {
+    "device": 1,
+    "device_bytes": 94180584244,
+    "managed_bytes": 0,
+    "device_by_scope": {
+     "context-exchange": 13647968,
+     "drafter": 294674432,
+     "drafter/workspace": 11273472,
+     "experts/TP2 expert layer halves [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44]": 76894175232,
+     "experts/exl3-lut": 28672,
+     "experts/exl3-scratch": 21112,
+     "experts/exl3-shared-scratch": 904081668,
+     "experts/exl3-wire": 84025344,
+     "experts/rtx-exl3-output": 67108864,
+     "glmf/commit-tables": 768,
+     "glmf/context": 36982920,
+     "glmf/context-staging": 294125568,
+     "glmf/core-retained": 136314880,
+     "glmf/core-stages": 778230784,
+     "glmf/draft": 627608064,
+     "glmf/index-replay": 360448,
+     "glmf/index-tails": 273152,
+     "glmf/kda-conv": 40108032,
+     "glmf/kda-replay": 160710656,
+     "glmf/kda-state": 1140850688,
+     "glmf/kv-records": 6090129408,
+     "glmf/lane": 9007104,
+     "glmf/pool-keys": 380633088,
+     "glmf/pool-map": 16384,
+     "glmf/prefill-slots": 492589056,
+     "glmf/target": 3749703680,
+     "glmf/temporaries": 1400927488,
+     "peer-split": 268960768,
+     "shared/dflash-reduce": 1048576,
+     "workspace/draft-attention": 100106240,
+     "workspace/fp8-linear": 30532608,
+     "workspace/native-projection": 172327120
+    },
+    "managed_by_scope": {}
+   }
+  ],
+  "cuda_runtime": {
+   "device": 0,
+   "physical_free_bytes": 4248895488,
+   "physical_total_bytes": 101973491712,
+   "cuda_current_pool": {
+    "reserved_current_bytes": 0,
+    "reserved_high_bytes": 0,
+    "used_current_bytes": 0,
+    "used_high_bytes": 0
+   },
+   "scope": "raw cudaMemGetInfo under-reports reclaimable page cache on GB10; use host MemAvailable for allocatable headroom; current process/device CUDA runtime queries; no synchronization or pool trimming; CUDA pool bytes are physical telemetry, not additional tracked allocations"
+  },
+  "first_prefill_boundaries": [],
+  "pinned_bytes": 3127504,
+  "scope": "idle live allocations tracked through NativeLibrary; runtime contexts, modules, cuBLAS and graph executables excluded"
+ },
+ "graph_cache": [
+  {
+   "device": 0,
+   "reserve": 255852544,
+   "physical_floor": 52428800,
+   "reserve_policy": {
+    "charged_bytes": 255852544,
+    "charged_source": "family default with extra",
+    "base_bytes": 127926272,
+    "base_source": "family default",
+    "extra_bytes": 500000000,
+    "extra_source": "family default",
+    "cap_bytes": 127926272,
+    "cap_source": "family default",
+    "effective_extra_bytes": 127926272
+   },
+   "charged": 119537664,
+   "level": 119537664,
+   "pinned": 10485760,
+   "pending_capture": 0,
+   "cycles": {
+    "other": {
+     "hits": 0,
+     "misses": 644,
+     "captures": 644,
+     "eager_runs": 0,
+     "evictions": 0,
+     "physical_floor_skips": 0
+    }
+   },
+   "pools": {
+    "live_nodes": 113719130,
+    "node_high_water": 113719130,
+    "live_execs": 644,
+    "exec_high_water": 644
+   },
+   "basis": {
+    "kind": "bytes"
+   },
+   "sampled_at_ms": 2418,
+   "telemetry_bytes": 427616,
+   "top_hits": [],
+   "top_churn": []
+  },
+  {
+   "device": 1,
+   "reserve": 239075328,
+   "physical_floor": 52428800,
+   "reserve_policy": {
+    "charged_bytes": 239075328,
+    "charged_source": "family default with extra",
+    "base_bytes": 119537664,
+    "base_source": "family default",
+    "extra_bytes": 500000000,
+    "extra_source": "family default",
+    "cap_bytes": 119537664,
+    "cap_source": "family default",
+    "effective_extra_bytes": 119537664
+   },
+   "charged": 117440512,
+   "level": 117440512,
+   "pinned": 6291456,
+   "pending_capture": 0,
+   "cycles": {
+    "other": {
+     "hits": 0,
+     "misses": 630,
+     "captures": 630,
+     "eager_runs": 0,
+     "evictions": 0,
+     "physical_floor_skips": 0
+    }
+   },
+   "pools": {
+    "live_nodes": 109200330,
+    "node_high_water": 109200330,
+    "live_execs": 630,
+    "exec_high_water": 630
+   },
+   "basis": {
+    "kind": "bytes"
+   },
+   "sampled_at_ms": 2418,
+   "telemetry_bytes": 418320,
+   "top_hits": [],
+   "top_churn": []
+  }
+ ],
+ "memory_reconciliation": {
+  "schema_version": 1,
+  "ready": {
+   "stage": "ready",
+   "devices": [
+    {
+     "device": "rtx0",
+     "measured_bytes": 97724596224,
+     "charged_bytes": 97695836148,
+     "padding_bytes": 104857600,
+     "delta_vs_admitted": 28760076,
+     "delta_vs_measured": 165074956,
+     "graph_reserve_slack": 136314880,
+     "graph_reserve_bytes": 255852544,
+     "graph_arena_bytes": 119537664,
+     "graph_arena_high_water_bytes": 119537664,
+     "beyond_half_padding": true,
+     "drift_flag_eligible": true,
+     "drift_flag_unavailable_reason": null,
+     "graph_measurement_unavailable_reason": null,
+     "measurement_method": "active-context CUDA physical total minus free, excluding independently measured observer context",
+     "charge_basis": "admitted named owners excluding release padding",
+     "owners": {
+      "device": "rtx0",
+      "cap_bytes": 101973491712,
+      "weights_bytes": 84726201404,
+      "workspace_bytes": 4152557896,
+      "reserve": [
+       {
+        "name": "allocation granularity",
+        "bytes": 17777664
+       },
+       {
+        "name": "driver page tables",
+        "bytes": 79984
+       },
+       {
+        "name": "glmf/driver-stream-slabs/gpu0",
+        "bytes": 4194304
+       },
+       {
+        "name": "graph reserve",
+        "bytes": 255852544
+       },
+       {
+        "name": "sampled baseline",
+        "bytes": 714539008
+       },
+       {
+        "name": "family reserve",
+        "bytes": 0
+       },
+       {
+        "name": "release padding",
+        "bytes": 104857600
+       }
+      ],
+      "reserve_overridden": false,
+      "kv_bytes": 7824633344,
+      "other_bytes": 0
+     },
+     "unavailable_reason": null,
+     "provenance": {
+      "schema_version": 1,
+      "family": "glm5_flash",
+      "source_commit": "d314131fe63eb12d9f871d5822baecc54e6f29f5",
+      "source_dirty": "0",
+      "toolchain": "rustc 1.98.1 (48a229cea 2026-09-01); binary: rustc; commit-hash: 48a229ceaefd4985c50990b14116b6d856af0985; commit-date: 2026-09-01; host: x86_64-unknown-linux-gnu; release: 1.98.1; LLVM version: 22.1.8",
+      "native_sha256": "6a1251c3a1695944fb9989c0f2007441af1786bf279095d313f5d1a3d6b1c120",
+      "programs_sha256": "60a42f767fcad1695df928c6d7ce1c8621490354127c001c2f096c9040b9194b",
+      "layout": "snapshot/<hf-hub>/models--wrldsuksgo2mars--GLM-5.3-Flash-EXL3-K4-Core-K6-HQA/snapshots/e0ecc3d55d117e656a03d5790521cad0c4fcb624; draft/Some(\"<hf-hub>/models--incoai--GLM-5.3-Flash-DFlash2/snapshots/bf582e4eacc1810f76656d1811693ff6c6737d2a\"); context/262144; attention/Context; sparks/0; prefill/PrefillShape { rows: 4096, waves: 1 }",
+      "devices": [
+       {
+        "device": 0,
+        "total_bytes": 101973491712,
+        "free_bytes": 101258952704,
+        "context_bytes": 714539008,
+        "module_bytes": 85983232,
+        "sms": 188,
+        "arch": "sm_120",
+        "driver": "13.2"
+       },
+       {
+        "device": 1,
+        "total_bytes": 101971001344,
+        "free_bytes": 98246983680,
+        "context_bytes": 3724017664,
+        "module_bytes": 104857600,
+        "sms": 188,
+        "arch": "sm_120",
+        "driver": "13.2"
+       }
+      ],
+      "spark_world": 0,
+      "onboard_layers": [
+       [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44
+       ],
+       [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44
+       ]
+      ],
+      "prefill": {
+       "rows": 4096,
+       "waves": 1
+      },
+      "graph_basis": "trace-derived prewarm document keyed by resolved layout; uncalibrated byte fallback elsewhere",
+      "device_sample": {
+       "device": 0,
+       "total_bytes": 101973491712,
+       "free_bytes": 101258952704,
+       "context_bytes": 714539008,
+       "module_bytes": 85983232,
+       "sms": 188,
+       "arch": "sm_120",
+       "driver": "13.2"
+      }
+     },
+     "raw_used_bytes": 97724596224,
+     "observer_bytes": 0,
+     "observer_provenance": {
+      "source": "CUTEAFD_OBSERVER_CONTEXT_FILE; measured sampler context per logical CUDA device",
+      "method": "same observer_context::exclude helper as cuda_allocatable_memory_info; excluded exactly once",
+      "present": false
+     }
+    },
+    {
+     "device": "rtx1",
+     "measured_bytes": 98077769728,
+     "charged_bytes": 98043358372,
+     "padding_bytes": 104857600,
+     "delta_vs_admitted": 34411356,
+     "delta_vs_measured": 156046172,
+     "graph_reserve_slack": 121634816,
+     "graph_reserve_bytes": 239075328,
+     "graph_arena_bytes": 117440512,
+     "graph_arena_high_water_bytes": 117440512,
+     "beyond_half_padding": true,
+     "drift_flag_eligible": true,
+     "drift_flag_unavailable_reason": null,
+     "graph_measurement_unavailable_reason": null,
+     "measurement_method": "active-context CUDA physical total minus free, excluding independently measured observer context",
+     "charge_basis": "admitted named owners excluding release padding",
+     "owners": {
+      "device": "rtx1",
+      "cap_bytes": 101971001344,
+      "weights_bytes": 82735396988,
+      "workspace_bytes": 3499428280,
+      "reserve": [
+       {
+        "name": "allocation granularity",
+        "bytes": 16532480
+       },
+       {
+        "name": "driver page tables",
+        "bytes": 79984
+       },
+       {
+        "name": "glmf/driver-stream-slabs/gpu1",
+        "bytes": 4194304
+       },
+       {
+        "name": "graph reserve",
+        "bytes": 239075328
+       },
+       {
+        "name": "sampled baseline",
+        "bytes": 3724017664
+       },
+       {
+        "name": "family reserve",
+        "bytes": 0
+       },
+       {
+        "name": "release padding",
+        "bytes": 104857600
+       }
+      ],
+      "reserve_overridden": false,
+      "kv_bytes": 7824633344,
+      "other_bytes": 0
+     },
+     "unavailable_reason": null,
+     "provenance": {
+      "schema_version": 1,
+      "family": "glm5_flash",
+      "source_commit": "d314131fe63eb12d9f871d5822baecc54e6f29f5",
+      "source_dirty": "0",
+      "toolchain": "rustc 1.98.1 (48a229cea 2026-09-01); binary: rustc; commit-hash: 48a229ceaefd4985c50990b14116b6d856af0985; commit-date: 2026-09-01; host: x86_64-unknown-linux-gnu; release: 1.98.1; LLVM version: 22.1.8",
+      "native_sha256": "6a1251c3a1695944fb9989c0f2007441af1786bf279095d313f5d1a3d6b1c120",
+      "programs_sha256": "60a42f767fcad1695df928c6d7ce1c8621490354127c001c2f096c9040b9194b",
+      "layout": "snapshot/<hf-hub>/models--wrldsuksgo2mars--GLM-5.3-Flash-EXL3-K4-Core-K6-HQA/snapshots/e0ecc3d55d117e656a03d5790521cad0c4fcb624; draft/Some(\"<hf-hub>/models--incoai--GLM-5.3-Flash-DFlash2/snapshots/bf582e4eacc1810f76656d1811693ff6c6737d2a\"); context/262144; attention/Context; sparks/0; prefill/PrefillShape { rows: 4096, waves: 1 }",
+      "devices": [
+       {
+        "device": 0,
+        "total_bytes": 101973491712,
+        "free_bytes": 101258952704,
+        "context_bytes": 714539008,
+        "module_bytes": 85983232,
+        "sms": 188,
+        "arch": "sm_120",
+        "driver": "13.2"
+       },
+       {
+        "device": 1,
+        "total_bytes": 101971001344,
+        "free_bytes": 98246983680,
+        "context_bytes": 3724017664,
+        "module_bytes": 104857600,
+        "sms": 188,
+        "arch": "sm_120",
+        "driver": "13.2"
+       }
+      ],
+      "spark_world": 0,
+      "onboard_layers": [
+       [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44
+       ],
+       [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44
+       ]
+      ],
+      "prefill": {
+       "rows": 4096,
+       "waves": 1
+      },
+      "graph_basis": "trace-derived prewarm document keyed by resolved layout; uncalibrated byte fallback elsewhere",
+      "device_sample": {
+       "device": 1,
+       "total_bytes": 101971001344,
+       "free_bytes": 98246983680,
+       "context_bytes": 3724017664,
+       "module_bytes": 104857600,
+       "sms": 188,
+       "arch": "sm_120",
+       "driver": "13.2"
+      }
+     },
+     "raw_used_bytes": 98077769728,
+     "observer_bytes": 0,
+     "observer_provenance": {
+      "source": "CUTEAFD_OBSERVER_CONTEXT_FILE; measured sampler context per logical CUDA device",
+      "method": "same observer_context::exclude helper as cuda_allocatable_memory_info; excluded exactly once",
+      "present": false
+     }
+    }
+   ]
+  },
+  "first_request": null
+ },
+ "graph_captures": 1274,
+ "graph_capture_sites": [
+  [
+   "crates/cuteafd-daemon/src/families/glm5_flash/engine.rs:4580",
+   1274
+  ]
+ ],
+ "graph_capture_site_deltas": [
+  [
+   "crates/cuteafd-daemon/src/families/glm5_flash/engine.rs:4580",
+   1274
+  ]
+ ],
+ "graph_missing_variants": [],
+ "host_heap": {
+  "allocator": "glibc",
+  "scope": "all_arenas",
+  "rss_bytes": 4025098240,
+  "live_bytes": 2863905104,
+  "active_bytes": 665251840,
+  "mapped_bytes": 3043512320,
+  "resident_bytes": 0,
+  "retained_bytes": 0,
+  "metadata_bytes": 0,
+  "fragmentation_bytes": 179607216,
+  "hblkhd_bytes": 2378260480,
+  "arenas": 0
+ },
+ "http_queue_waits": 0,
+ "http_queue_wait_ms_sum": 0,
+ "http_queue_rejects": 0,
+ "http_queue_rejects_full": 0,
+ "http_queue_rejects_timeout": 0,
+ "http_queue_waiters_peak": 0,
+ "expert_usage": {
+  "enabled": false
+ },
+ "http_queue_len": 0,
+ "thermal": {
+  "queried_s": 84.47369582,
+  "gpus": [
+   {
+    "index": 0,
+    "name": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+    "sampled_s": 84.000069107,
+    "source": "nvml",
+    "temperature_c": 54,
+    "tlimit_margin_c": null,
+    "mem_clock_mhz": null,
+    "fan_pct": null,
+    "power_w": 87.629,
+    "power_limit_w": 300.0,
+    "sm_clock_mhz": 2317,
+    "utilization_pct": 0,
+    "throttling": [],
+    "slowdown_tlimit_c": -2,
+    "shutdown_tlimit_c": -5
+   },
+   {
+    "index": 1,
+    "name": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+    "sampled_s": 84.000069107,
+    "source": "nvml",
+    "temperature_c": 51,
+    "tlimit_margin_c": null,
+    "mem_clock_mhz": null,
+    "fan_pct": null,
+    "power_w": 104.015,
+    "power_limit_w": 300.0,
+    "sm_clock_mhz": 2325,
+    "utilization_pct": 1,
+    "throttling": [],
+    "slowdown_tlimit_c": -2,
+    "shutdown_tlimit_c": -5
+   }
+  ]
+ }
+}
