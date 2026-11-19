@@ -116,7 +116,7 @@ def precision_teacher(repo):
         ["K4-Core-K6", "4-bit (K4-Core-K6)", "K6", "CuteAFD v4.0.0", one(ck["K4-Core-K6 - K4"]["kl"]["b"]), run(R4, "v4 run")],
         ["compact", "4-bit (K4-Core-K6)", "K6 core and head", "CuteAFD v5.0.0", f(b5["compact"]["teacher_panel"]["kl"]), run(R5, "v5 study")],
         ["hqa", "4-bit (K4-Core-K6)", "K6, BF16 q_b_proj and o_proj", "CuteAFD v5.0.0", f(b5["hqa"]["teacher_panel"]["kl"]), run(R5, "v5 study")],
-        ["anchor", "4-bit (K4-Core-K6)", "BF16 core and head, FP8 conversions off", "CuteAFD v5.0.0", f(b5["anchor"]["teacher_panel"]["kl"]), run(R5, "v5 study")],
+        ["anchor", "4-bit (K4-Core-K6)", "BF16-core checkpoint: KDA and head BF16; MLA and FFN as FP8 copies made at load (W8A16)", "CuteAFD v5.0.0", f(b5["anchor"]["teacher_panel"]["kl"]), run(R5, "v5 study")],
         ["exlr8-k4", "4-bit (EXLR8)", "its own (4-bit trellis and FP8 parts)", "CuteAFD v5.0.0", f(b5["exlr8-k4"]["teacher_panel"]["kl"]), run(R5, "v5 study")],
     ]
     return htable(["Checkpoint or configuration", "Routed experts", "Core as run", "Engine", "KL from BF16 [95% interval]", "Run"], rows, num=(4,))

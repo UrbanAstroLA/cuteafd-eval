@@ -16,8 +16,9 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 REPO = Path(__file__).resolve().parents[1]
 RUNS = REPO / "site" / "runs"
-RUN_KEYS = ("id", "date", "title", "kind", "question", "engines", "checkpoints", "hardware", "protocol", "goals",
-            "run_files")
+RUN_KEYS = ("id", "date", "title", "kind", "question", "engines", "engine_scope", "checkpoints", "hardware", "protocol",
+            "goals", "run_files")
+SCOPE_KEYS = ("cuteafd", "vllm_fork", "applies_to_later_versions", "note")   # engine versions a run was measured on
 GOAL_KEYS = ("id", "question", "added", "design", "files", "result_docs", "status", "headline", "findings")
 DESIGN_KEYS = ("instrument", "arms", "items", "unit", "n", "repeats", "interval")
 ADDED = {"protocol", "amendment", "follow-up", "post hoc", "exploratory", "check", "source reading", "accounting"}
@@ -44,6 +45,15 @@ def check(run):
     errs += [f"{run}: missing {k}" for k in RUN_KEYS if k not in r]
     if r.get("id") != run:
         errs.append(f"{run}: id is {r.get('id')!r}")
+    sc = r.get("engine_scope")
+    if isinstance(sc, dict):
+        errs += [f"{run}: engine_scope missing {k}" for k in SCOPE_KEYS if k not in sc]
+        if sc.get("applies_to_later_versions") is not False:
+            errs.append(f"{run}: engine_scope.applies_to_later_versions must be false")
+        if not (sc.get("cuteafd") or sc.get("vllm_fork")):
+            errs.append(f"{run}: engine_scope names no engine version")
+    elif "engine_scope" in r:
+        errs.append(f"{run}: engine_scope is not an object")
     ids = set()
     claim = {}                                     # pattern -> owner
     for p in r.get("run_files", []):

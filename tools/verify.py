@@ -311,6 +311,24 @@ def check_findings():
     return len(doc["findings"])
 
 
+def check_scope():
+    """Every run, finding and judgement names the engine versions it was measured on (engine_scope), the two JSON files
+    carry the site-wide version_scope, and llms.txt opens with it."""
+    def bad_scope(sc):
+        return not isinstance(sc, dict) or sc.get("applies_to_later_versions") is not False or not sc.get("note")
+    fp, rp, lp = (ROOT / "docs" / n for n in ("findings.json", "runs.json", "llms.txt"))
+    if not (fp.exists() and rp.exists() and lp.exists()): fails.append("docs/findings.json, runs.json or llms.txt missing"); return
+    doc, runs = json.loads(fp.read_text()), json.loads(rp.read_text())
+    for name, d in (("findings.json", doc), ("runs.json", runs)):
+        if not isinstance(d, dict) or not d.get("version_scope"): fails.append(f"docs/{name}: no top-level version_scope")
+    for f in doc.get("findings", []) + doc.get("syntheses", []):
+        if bad_scope(f.get("engine_scope")): fails.append(f"docs/findings.json: {f.get('id')} has no valid engine_scope")
+    for r in (runs.get("runs", []) if isinstance(runs, dict) else runs):
+        if bad_scope(r.get("engine_scope")): fails.append(f"docs/runs.json: {r.get('id')} has no valid engine_scope")
+    heads = [l for l in lp.read_text().splitlines() if l.startswith("## ")]
+    if not heads or heads[0] != "## Version scope": fails.append("docs/llms.txt: the first section is not 'Version scope'")
+
+
 def check_build(kinds):
     """The site's sources (site/) pass tools/build.py --check, and docs/ and README.md are exactly what a fresh build
     produces; the README's run list states each run's kind."""
@@ -373,7 +391,7 @@ def main(argv):
         if mp.exists(): n += check_manifest(mp)
         else: fails.append(f"{rel(mp)} missing")
     pages = check_site(); check_hashes()
-    kinds = check_runs(); check_tails(); nf = check_findings(); check_build(kinds)
+    kinds = check_runs(); check_tails(); nf = check_findings(); check_scope(); check_build(kinds)
     files = len(files_under(ROOT)); hits = scan()
     if not quiet:
         print(f"self-test: {len(SELF_TEST)} cases; site pages: {pages}; manifests: {1 + len(list((ROOT / 'results').glob('*/MANIFEST.json')))} ({n} entries); files scanned: {files}; "

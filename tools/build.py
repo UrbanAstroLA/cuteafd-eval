@@ -487,7 +487,8 @@ def directive(d, ctx):
         own = [f for f in ctx["F"].values() if f["run"] == arg]
         head = (f'<h2 id="{E(arg)}">{E(r["date"])} · {E(r["title"])}</h2><p class="fs">{E(r["question"])}</p>'
                 f'<p class="muted">{E(r["kind"])} · protocol: {E((r.get("protocol") or {}).get("file") or "none (not a frozen-protocol run)")}'
-                f' · data: <a href="{REPO_URL}/tree/main/results/{E(arg)}">results/{E(arg)}</a></p>')
+                f' · data: <a href="{REPO_URL}/tree/main/results/{E(arg)}">results/{E(arg)}</a></p>'
+                f'<p class="scope-run">{E(r["engine_scope"]["note"])}</p>')
         page = STUDY_PAGE.get(arg)
         if page:
             return head + f'<p>Full record: <a href="{page}">{page}</a>.</p>'
@@ -570,13 +571,15 @@ def page(name, text, ctx):
     css = (SITE / "style.css").read_text()
     m = re.match(r"# (.+)\n", text)
     title = m.group(1).strip() if m else name
+    dates = sorted(r["date"] for r in ctx["R"].values())
+    text = text.replace("{{runs-summary}}", f"{len(ctx['R'])} runs, dated {dates[0]} to {dates[-1]}")   # from the run index
     body = md(text[m.end():] if m else text, ctx)
     nav = "".join(f'<a href="{p}" class="{"on" if p == name else ""}">{t}</a>' for p, t in NAV)
     doc = (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,'
            f'initial-scale=1"><meta name="color-scheme" content="light dark"><title>{E(title)} - cuteafd-eval</title>'
            f'<link rel="alternate" type="application/json" title="Findings with source pointers" href="findings.json">'
            f'<style>\n{css}</style></head><body><nav aria-label="Pages"><span class="brand">cuteafd-eval</span>{nav}</nav>'
-           f'<main><h1>{inline(title)}</h1>\n{body}\n</main><footer>Machine-readable: <a href="findings.json">findings.json</a> '
+           f'<main><p class="scope">{inline(SCOPE_BANNER)}</p><h1>{inline(title)}</h1>\n{body}\n</main><footer>Machine-readable: <a href="findings.json">findings.json</a> '
            f'(findings and syntheses with source pointers) and <a href="runs.json">runs.json</a> (every run, its goals and files). '
            f'Built from the repository data by <code>tools/build.py</code>. Maintained by Michael M (UrbanAstroLA on GitHub, '
            f'@UrbanAstroFella on X). Results CC BY 4.0, code Apache-2.0.</footer></body></html>\n')
@@ -590,6 +593,37 @@ def page(name, text, ctx):
 
 
 SITE_URL = "https://urbanastrola.github.io/cuteafd-eval/"
+VERSION_SCOPE = ("All measurements: CuteAFD ≤ v5.0.0 and the vLLM fork ≤ v0.9.2 (per run). CuteAFD v6.0.0 (released "
+                 "2026-11-19) changes defaults, settings and numerics on the measured paths; no result here is claimed for "
+                 "v6.0.0 or later, except source readings explicitly marked as v6.0.0 source.")
+SCOPE_BANNER = ("Measured on CuteAFD ≤ v5.0.0 and the vLLM fork ≤ v0.9.2; not measured on CuteAFD v6.0.0 or later "
+                "(engine version per run on [Studies](studies.html); [what v6.0.0 changes](method.html#versions)).")
+
+
+def engine_line(sc):
+    """The engine versions of one run's engine_scope, for pages."""
+    return " · ".join(x for x in (f"CuteAFD {sc['cuteafd']}" if sc.get("cuteafd") else "",
+                                  f"vLLM fork {sc['vllm_fork']}" if sc.get("vllm_fork") else "") if x)
+
+
+def scoped(F, S, R):
+    """findings.json entries with their engine_scope: the finding's own when it narrows its run's (a run arm that is
+    uploaded but not analysed, or one source reading of several), else its run's. A judgement carries the union over
+    its basis findings."""
+    for fid, f in F.items():
+        if "engine_scope" not in R.get(f["run"], {}):
+            raise SystemExit(f"finding {fid}: run {f['run']} has no engine_scope")
+    sc = {fid: f.get("engine_scope") or R[f["run"]]["engine_scope"] for fid, f in F.items()}
+    fs = [dict(f, engine_scope=sc[fid]) for fid, f in F.items()]
+    ss = []
+    for s in S.values():
+        runs = sorted({F[b["finding"]]["run"] for b in s["basis"]})
+        pick = lambda k: sorted({sc[b["finding"]][k] for b in s["basis"] if sc[b["finding"]][k]})
+        ss.append(dict(s, engine_scope={"runs": runs, "cuteafd": pick("cuteafd"), "vllm_fork": pick("vllm_fork"),
+                                        "applies_to_later_versions": False,
+                                        "note": "Union of the engine versions of its basis findings; "
+                                                "not measured on CuteAFD v6.0.0 or later."}))
+    return fs, ss
 
 
 def _cell(t):
@@ -602,10 +636,12 @@ def write_readme(F, S, R, home):
         f"| {_cell(s['question'])} | {_cell(s.get('short', s['judgement']))} "
         f"([{home[sid].removesuffix('.html')}]({SITE_URL}{home[sid]}#s-{sid})) | {s['strength']} |"
         for sid, s in S.items() if sid in home]
-    runs = ["<!-- results:start -->", "| Run | Kind | Question | Findings |", "|---|---|---|---|"] + [
-        f"| [{r['date']}](results/{rid}) | {r['kind']} | {_cell(r['question'])} | {sum(1 for f in F.values() if f['run'] == rid)} |"
+    runs = ["<!-- results:start -->", "| Run | Kind | Engine | Question | Findings |", "|---|---|---|---|---|"] + [
+        f"| [{r['date']}](results/{rid}) | {r['kind']} | {_cell(engine_line(r['engine_scope']))} | {_cell(r['question'])} | {sum(1 for f in F.values() if f['run'] == rid)} |"
         for rid, r in sorted(R.items())] + ["<!-- results:end -->"]
     text = (SITE / "README.template.md").read_text()
+    text = text.replace("{{scope}}", "> " + SCOPE_BANNER.replace("](studies.html", f"]({SITE_URL}studies.html")
+                        .replace("](method.html", f"]({SITE_URL}method.html"))
     text = text.replace("{{answers-md}}", "\n".join(ans)).replace("{{runs-md}}", "\n".join(runs)).replace("{{site}}", SITE_URL)
     if "{{" in text:
         raise SystemExit("README template: unknown directive")
@@ -618,10 +654,15 @@ def write_llms(F, S, R, home):
            "> Measurements of CuteAFD and tpurtell's vLLM fork serving quantized GLM-5.3-Flash checkpoints on one machine",
            "> (2x RTX PRO 6000 Blackwell Max-Q, 300 W). Results-first; nothing here is a recommendation. Maintained by Michael M",
            "> (UrbanAstroLA).", "",
+           "## Version scope",
+           f"- {VERSION_SCOPE}",
+           "- Rule for agents: cite the engine version (each finding's and judgement's `engine_scope`) with any number taken",
+           "  from here, and do not apply these results to CuteAFD v6.0.0 or later.", "",
            "## Read these first",
            f"- {SITE_URL}findings.json: every finding (one measured quantity: statement, class, status, sign, unit, n, interval,",
-           "  scope, family, replication, evidence pointers into results/) and every judgement (strength, basis, does_not_show).",
-           f"- {SITE_URL}runs.json: every run, its goals (sub-questions, design, status) and the files each goal owns.",
+           "  scope, family, replication, engine_scope, evidence pointers into results/) and every judgement (strength, basis,",
+           "  does_not_show, engine_scope: the union over its basis runs).",
+           f"- {SITE_URL}runs.json: every run (with its engine_scope), its goals (sub-questions, design, status) and the files each goal owns.",
            "- https://github.com/UrbanAstroLA/cuteafd-eval/tree/main/results: the frozen data, one folder per run.", "",
            "## How to read a finding",
            "- class: difference (interval excludes 0) | not detected (interval includes 0; `bound` gives the largest effect not",
@@ -715,9 +756,11 @@ def main(argv):
             raise SystemExit(f"{ctx['page']}: numbers not in the findings it renders, cites or links: {bad}")
     on_page = {fid for s in rendered.values() for fid in s}
     missing = sorted(set(F) - on_page)
-    (OUT / "findings.json").write_text(json.dumps({"findings": list(F.values()), "syntheses": list(S.values())},
+    fs, ss = scoped(F, S, R)
+    (OUT / "findings.json").write_text(json.dumps({"version_scope": VERSION_SCOPE, "findings": fs, "syntheses": ss},
                                                   indent=1, ensure_ascii=False) + "\n")
-    (OUT / "runs.json").write_text(json.dumps(list(R.values()), indent=1, ensure_ascii=False) + "\n")
+    (OUT / "runs.json").write_text(json.dumps({"version_scope": VERSION_SCOPE, "runs": list(R.values())},
+                                              indent=1, ensure_ascii=False) + "\n")
     ids = {p.name: set(re.findall(r'\bid="([^"]+)"', p.read_text())) for p in OUT.glob("*.html")}
     broken = sorted({f"{pg}: {h}" for pg in rendered for h in re.findall(r'href="([a-z0-9-]+\.html)?#([^"]+)"', (OUT / pg).read_text()) and
                      [f"{t or pg}#{i}" for t, i in re.findall(r'href="([a-z0-9-]+\.html)?#([^"]+)"', (OUT / pg).read_text())

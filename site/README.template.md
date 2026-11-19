@@ -1,5 +1,7 @@
 # cuteafd-eval
 
+{{scope}}
+
 Maintained by Michael M: [UrbanAstroLA](https://github.com/UrbanAstroLA) on GitHub, [@UrbanAstroFella](https://x.com/UrbanAstroFella) on X.
 
 Measurements of two inference engines by the same author, **CuteAFD** ([tpurtell/cuteafd](https://github.com/tpurtell/cuteafd))
