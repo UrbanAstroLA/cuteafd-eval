@@ -1,0 +1,904 @@
+[
+ {
+  "id": "DC-grid-populations",
+  "run": "2026-11-18-decision-closure",
+  "goal": "DC-M",
+  "question": "Which of GLM-5.3-Flash's non-expert matrices already sit on an FP8 grid, and under which scale rule do they convert back exactly?",
+  "statement": "In the BF16-core checkpoint the 136 KDA q/k/v/o matrices (34 layers) sit on a power-of-two-scaled E4M3 grid: 81.9% to 85.7% of their entries convert exactly under pow2, with relative RMS error 0.039% to 0.062% under pow2 against 2.33% to 2.77% under amax. The 179 MLA and shared/dense FFN matrices (4,992 MiB in BF16) sit on a 128x128-block amax grid: 0.155% to 0.176% under amax, 2.28% to 2.50% under pow2. The 102 KDA gate matrices (f_a, g_a, b; 85 MiB) and the output head carry full BF16 precision, 2.49% to 2.50% under the best rule. The best rule therefore picks pow2 on the first group and amax on the second.",
+  "class": "descriptive",
+  "status": "protocol",
+  "quantity": "E4M3 round-trip error and exact fraction per matrix group, three scale rules",
+  "sign": "none",
+  "unit": "matrix",
+  "n": "418 BF16 core matrices (BF16-core checkpoint) and 58 (HQA checkpoint)",
+  "interval": "none (deterministic weight audit)",
+  "scope": {
+   "engine": "none (offline weight audit; the scale rules as CuteAFD v5.0.0 defines them)",
+   "checkpoint": "derived K4-Core-K6-BF16core @ 049c0180 and wrldsuksgo2mars K4-Core-K6-HQA @ e0ecc3d5",
+   "items": "every 2-D BF16 core matrix",
+   "context": "none (weights only)",
+   "path": "offline weight audit (no engine), with the engine's own scale-report script",
+   "hardware": "CPU"
+  },
+  "family": null,
+  "replication": "none",
+  "evidence": [
+   {
+    "file": "results/2026-11-18-decision-closure/weights/scale_audit.json",
+    "pointer": "/key_findings/S1_A1_three_distinct_weight_populations/population_1_pow2_fp8_grid_kda_qkvo/exact_pow2_share_range",
+    "what": "KDA q/k/v/o: exact share under pow2",
+    "value": [
+     0.8191,
+     0.8565
+    ]
+   },
+   {
+    "file": "results/2026-11-18-decision-closure/weights/scale_audit.json",
+    "pointer": "/key_findings/S1_A1_three_distinct_weight_populations/population_1_pow2_fp8_grid_kda_qkvo/rel_rms_pow2_range",
+    "what": "KDA q/k/v/o: relative RMS under pow2",
+    "value": [
+     0.000386,
+     0.000624
+    ]
+   },
+   {
+    "file": "results/2026-11-18-decision-closure/weights/scale_audit.json",
+    "pointer": "/key_findings/S1_A1_three_distinct_weight_populations/population_1_pow2_fp8_grid_kda_qkvo/rel_rms_amax_range",
+    "what": "KDA q/k/v/o: relative RMS under amax",
+    "value": [
+     0.0233,
+     0.0277
+    ]
+   },
+   {
+    "file": "results/2026-11-18-decision-closure/weights/scale_audit.json",
+    "pointer": "/key_findings/S1_A1_three_distinct_weight_populations/population_2_block128_amax_fp8_grid_mla_and_ffn/rel_rms_amax_range",
+    "what": "MLA and FFN: relative RMS under amax",
+    "value": [
+     0.00155,
+     0.00176
+    ]
+   },
+   {
+    "file": "results/2026-11-18-decision-closure/weights/scale_audit.json",
+    "pointer": "/key_findings/S1_A1_three_distinct_weight_populations/population_2_block128_amax_fp8_grid_mla_and_ffn/rel_rms_pow2_range",
+    "what": "MLA and FFN: relative RMS under pow2",
+    "value": [
+     0.0228,
+     0.025
+    ]
+   },
+   {
+    "file": "results/2026-11-18-decision-closure/weights/scale_audit.json",
+    "pointer": "/key_findings/S1_A1_three_distinct_weight_populations/population_2_block128_amax_fp8_grid_mla_and_ffn/bf16_bytes_mib",
+    "what": "MLA and FFN: BF16 MiB",
+    "value": 4992.0
+   },
+   {
+    "file": "results/2026-11-18-decision-closure/weights/scale_audit.json",
+    "pointer": "/key_findings/S1_A1_three_distinct_weight_populations/population_3_full_bf16_kda_gates_and_lm_head/kda_gate_rel_rms_best_range",
+    "what": "KDA gates: relative RMS under best",
+    "value": [
+     0.02491,
+     0.02496
+    ]
+   },
+   {
+    "file": "results/2026-11-18-decision-closure/weights/scale_audit.json",
+    "pointer": "/key_findings/S1_A1_three_distinct_weight_populations/population_3_full_bf16_kda_gates_and_lm_head/lm_head_rel_rms_best",
+    "what": "output head: relative RMS under best",
+    "value": 0.024964
+   },
+   {
+    "file": "results/2026-11-18-decision-closure/weights/scale_audit.json",
+    "pointer": "/key_findings/S1_A1_three_distinct_weight_populations/population_3_full_bf16_kda_gates_and_lm_head/kda_gate_bf16_checkpoint_mib",
+    "what": "KDA gates: BF16 MiB",
+    "value": 85.0
+   },
+   {
+    "file": "results/2026-11-18-decision-closure/weights/bf16core-block128-scales.txt",
+    "lines": [
+     6,
+     6
+    ],
+    "what": "per-tensor report, block-128 layout (first shared-expert row)",
+    "text": "model.language_model.layers.N.mlp.shared_experts.down_proj.weight   42    352321536     0.2378     0.2424     0.2378   1.5639e-03   2.4054e-02   1.5639e-03"
+   }
+  ],
+  "engine_scope": {
+   "cuteafd": "v5.0.0",
+   "vllm_fork": null,
+   "applies_to_later_versions": false,
+   "note": "Measured on CuteAFD v5.0.0 (the run's cross-engine arm is uploaded, not analysed). Not measured on CuteAFD v6.0.0 or later."
+  }
+ },
+ {
+  "id": "DC-turn-floor",
+  "run": "2026-11-18-decision-closure",
+  "goal": "DC-T",
+  "question": "Does a cold prefill of the same multi-turn prompt repeat exactly within one launch?",
+  "statement": "Yes, on all four arms (anchor-best, kdaoff-best, row128-best-partials, fp8c): two cold prefills of the same two conversation frontiers gave hash-equal turn-opening rows (KL 0.0) and 16 of 16 identical greedy tokens.",
+  "class": "descriptive",
+  "status": "protocol",
+  "quantity": "turn-opening log-probability row, cold prefill against a second cold prefill",
+  "sign": "none",
+  "unit": "frontier",
+  "n": "2 frontiers x 4 arms",
+  "interval": "none (exact comparison)",
+  "scope": {
+   "engine": "CuteAFD v5.0.0, unmodified launcher (coordinator image sha256:6194637e...)",
+   "checkpoint": "derived K4-Core-K6-BF16core @ 049c0180 (anchor-best, kdaoff-best, row128-best-partials); wrldsuksgo2mars K4-Core-K6-HQA @ e0ecc3d5 (fp8c)",
+   "items": "2 of the 6 conversation frontiers",
+   "context": "up to about 93K tokens",
+   "path": "prefill (turn form)",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+  },
+  "family": null,
+  "replication": "none",
+  "evidence": [
+   {
+    "file": "results/2026-11-18-decision-closure/analysis/TURNCHECK_V2_SUMMARY.json",
+    "pointer": "/within_arm_geometry/anchor-best/cold__vs__cold_b/row0_hash_equal_all",
+    "what": "anchor-best: hash-equal rows of 2",
+    "value": 2
+   },
+   {
+    "file": "results/2026-11-18-decision-closure/analysis/TURNCHECK_V2_SUMMARY.json",
+    "pointer": "/within_arm_geometry/kdaoff-best/cold__vs__cold_b/row0_hash_equal_all",
+    "what": "kdaoff-best: hash-equal rows of 2",
+    "value": 2
+   },
+   {
+    "file": "results/2026-11-18-decision-closure/analysis/TURNCHECK_V2_SUMMARY.json",
+    "pointer": "/within_arm_geometry/row128-best-partials/cold__vs__cold_b/row0_hash_equal_all",
+    "what": "row128-best-partials: hash-equal rows of 2",
+    "value": 2
+   },
+   {
+    "file": "results/2026-11-18-decision-closure/analysis/TURNCHECK_V2_SUMMARY.json",
+    "pointer": "/within_arm_geometry/fp8c/cold__vs__cold_b/row0_hash_equal_all",
+    "what": "fp8c: hash-equal rows of 2",
+    "value": 2
+   },
+   {
+    "file": "results/2026-11-18-decision-closure/analysis/TURNCHECK_V2_SUMMARY.json",
+    "pointer": "/within_arm_geometry/anchor-best/cold__vs__cold_b/row0_kl_exact_robust/pooled/max",
+    "what": "anchor-best: largest KL",
+    "value": 0.0
+   },
+   {
+    "file": "results/2026-11-18-decision-closure/analysis/TURNCHECK_V2_SUMMARY.json",
+    "pointer": "/within_arm_geometry/kdaoff-best/cold__vs__cold_b/row0_kl_exact_robust/pooled/max",
+    "what": "kdaoff-best: largest KL",
+    "value": 0.0
+   },
+   {
+    "file": "results/2026-11-18-decision-closure/analysis/TURNCHECK_V2_SUMMARY.json",
+    "pointer": "/within_arm_geometry/row128-best-partials/cold__vs__cold_b/row0_kl_exact_robust/pooled/max",
+    "what": "row128-best-partials: largest KL",
+    "value": 0.0
+   },
+   {
+    "file": "results/2026-11-18-decision-closure/analysis/TURNCHECK_V2_SUMMARY.json",
+    "pointer": "/within_arm_geometry/fp8c/cold__vs__cold_b/row0_kl_exact_robust/pooled/max",
+    "what": "fp8c: largest KL",
+    "value": 0.0
+   },
+   {
+    "file": "results/2026-11-18-decision-closure/analysis/TURNCHECK_V2_SUMMARY.json",
+    "pointer": "/within_arm_geometry/anchor-best/cold__vs__cold_b/tokens_identical_median",
+    "what": "anchor-best: identical greedy tokens",
+    "value": 16.0
+   },
+   {
+    "file": "results/2026-11-18-decision-closure/analysis/TURNCHECK_V2_SUMMARY.json",
+    "pointer": "/within_arm_geometry/kdaoff-best/cold__vs__cold_b/tokens_identical_median",
+    "what": "kdaoff-best: identical greedy tokens",
+    "value": 16.0
+   },
+   {
+    "file": "results/2026-11-18-decision-closure/analysis/TURNCHECK_V2_SUMMARY.json",
+    "pointer": "/within_arm_geometry/row128-best-partials/cold__vs__cold_b/tokens_identical_median",
+    "what": "row128-best-partials: identical greedy tokens",
+    "value": 16.0
+   },
+   {
+    "file": "results/2026-11-18-decision-closure/analysis/TURNCHECK_V2_SUMMARY.json",
+    "pointer": "/within_arm_geometry/fp8c/cold__vs__cold_b/tokens_identical_median",
+    "what": "fp8c: identical greedy tokens",
+    "value": 16.0
+   }
+  ],
+  "engine_scope": {
+   "cuteafd": "v5.0.0",
+   "vllm_fork": null,
+   "applies_to_later_versions": false,
+   "note": "Measured on CuteAFD v5.0.0 (the run's cross-engine arm is uploaded, not analysed). Not measured on CuteAFD v6.0.0 or later."
+  }
+ },
+ {
+  "id": "DC-turn-history",
+  "run": "2026-11-18-decision-closure",
+  "goal": "DC-T",
+  "question": "Does conversation history written by the model's own decode steps change the next turn's opening distribution, against a cold prefill of the same tokens?",
+  "statement": "Little: across 12 frontiers of 6 conversations, the turn-opening row after decode-written history differed from a cold prefill of the same tokens by a mean KL of 0.00092 (anchor-best), 0.00110 (kdaoff-best), 0.00123 (row128-best-partials) and 0.00166 nats (fp8c), with the top token the same on 12 of 12 frontiers in every arm. Splitting the cold prefill into chunks alone moved it by a mean of 0.00093 to 0.00198 nats.",
+  "class": "descriptive",
+  "status": "protocol",
+  "quantity": "turn-opening KL, cold prefill against decode-written history (decode64)",
+  "sign": "none",
+  "unit": "frontier",
+  "n": "12 frontiers in 6 conversations, per arm",
+  "interval": "none (means over frontiers)",
+  "scope": {
+   "engine": "CuteAFD v5.0.0, unmodified launcher (coordinator image sha256:6194637e...)",
+   "checkpoint": "derived K4-Core-K6-BF16core @ 049c0180 (anchor-best, kdaoff-best, row128-best-partials); wrldsuksgo2mars K4-Core-K6-HQA @ e0ecc3d5 (fp8c)",
+   "items": "6 multi-turn conversations, 2 to 4 turns, mostly code",
+   "context": "up to about 93K tokens",
+   "path": "prefill and decode (turn form)",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+  },
+  "family": null,
+  "replication": "none",
+  "evidence": [
+   {
+    "file": "results/2026-11-18-decision-closure/analysis/TURNCHECK_V2_SUMMARY.json",
+    "pointer": "/within_arm_geometry/anchor-best/cold__vs__decode64/row0_kl_exact_robust/pooled/mean",
+    "what": "anchor-best: mean KL, cold vs decode-written",
+    "value": 0.00091525
+   },
+   {
+    "file": "results/2026-11-18-decision-closure/analysis/TURNCHECK_V2_SUMMARY.json",
+    "pointer": "/within_arm_geometry/kdaoff-best/cold__vs__decode64/row0_kl_exact_robust/pooled/mean",
+    "what": "kdaoff-best: mean KL, cold vs decode-written",
+    "value": 0.00110255
+   },
+   {
+    "file": "results/2026-11-18-decision-closure/analysis/TURNCHECK_V2_SUMMARY.json",
+    "pointer": "/within_arm_geometry/row128-best-partials/cold__vs__decode64/row0_kl_exact_robust/pooled/mean",
+    "what": "row128-best-partials: mean KL, cold vs decode-written",
+    "value": 0.0012296
+   },
+   {
+    "file": "results/2026-11-18-decision-closure/analysis/TURNCHECK_V2_SUMMARY.json",
+    "pointer": "/within_arm_geometry/fp8c/cold__vs__decode64/row0_kl_exact_robust/pooled/mean",
+    "what": "fp8c: mean KL, cold vs decode-written",
+    "value": 0.00165733
+   },
+   {
+    "file": "results/2026-11-18-decision-closure/analysis/TURNCHECK_V2_SUMMARY.json",
+    "pointer": "/within_arm_geometry/anchor-best/cold__vs__decode64/row0_top1_equal_all",
+    "what": "anchor-best: top-1 equal of 12",
+    "value": 12
+   },
+   {
+    "file": "results/2026-11-18-decision-closure/analysis/TURNCHECK_V2_SUMMARY.json",
+    "pointer": "/within_arm_geometry/kdaoff-best/cold__vs__decode64/row0_top1_equal_all",
+    "what": "kdaoff-best: top-1 equal of 12",
+    "value": 12
+   },
+   {
+    "file": "results/2026-11-18-decision-closure/analysis/TURNCHECK_V2_SUMMARY.json",
+    "pointer": "/within_arm_geometry/row128-best-partials/cold__vs__decode64/row0_top1_equal_all",
+    "what": "row128-best-partials: top-1 equal of 12",
+    "value": 12
+   },
+   {
+    "file": "results/2026-11-18-decision-closure/analysis/TURNCHECK_V2_SUMMARY.json",
+    "pointer": "/within_arm_geometry/fp8c/cold__vs__decode64/row0_top1_equal_all",
+    "what": "fp8c: top-1 equal of 12",
+    "value": 12
+   },
+   {
+    "file": "results/2026-11-18-decision-closure/analysis/TURNCHECK_V2_SUMMARY.json",
+    "pointer": "/within_arm_geometry/anchor-best/cold__vs__cuts/row0_kl_exact_robust/pooled/mean",
+    "what": "anchor-best: mean KL, cold vs chunked",
+    "value": 0.00093425
+   },
+   {
+    "file": "results/2026-11-18-decision-closure/analysis/TURNCHECK_V2_SUMMARY.json",
+    "pointer": "/within_arm_geometry/kdaoff-best/cold__vs__cuts/row0_kl_exact_robust/pooled/mean",
+    "what": "kdaoff-best: mean KL, cold vs chunked",
+    "value": 0.00096316
+   },
+   {
+    "file": "results/2026-11-18-decision-closure/analysis/TURNCHECK_V2_SUMMARY.json",
+    "pointer": "/within_arm_geometry/row128-best-partials/cold__vs__cuts/row0_kl_exact_robust/pooled/mean",
+    "what": "row128-best-partials: mean KL, cold vs chunked",
+    "value": 0.00197872
+   },
+   {
+    "file": "results/2026-11-18-decision-closure/analysis/TURNCHECK_V2_SUMMARY.json",
+    "pointer": "/within_arm_geometry/fp8c/cold__vs__cuts/row0_kl_exact_robust/pooled/mean",
+    "what": "fp8c: mean KL, cold vs chunked",
+    "value": 0.00114128
+   }
+  ],
+  "engine_scope": {
+   "cuteafd": "v5.0.0",
+   "vllm_fork": null,
+   "applies_to_later_versions": false,
+   "note": "Measured on CuteAFD v5.0.0 (the run's cross-engine arm is uploaded, not analysed). Not measured on CuteAFD v6.0.0 or later."
+  }
+ },
+ {
+  "id": "DC-turn-drift-row128",
+  "run": "2026-11-18-decision-closure",
+  "goal": "DC-T",
+  "question": "Does Row128 FP8 KDA move away from BF16 KDA as the model's own history grows?",
+  "statement": "Growth with depth not detected; a decrease was resolved over 4 conversations. Over 384 decode-scored positions with 0 to about 90K tokens of history, KL between row128-best-partials and kdaoff-best had mean 0.0071 and median 0.000011 nats, top-1 agreement 0.987, and no position above 1 nat. Positions beyond 50K against positions under 25K: 5%-trimmed-mean ratio 0.72 and change −0.0032 [−0.0055, −0.0003] over 4 conversations; 0.67 and −0.0029 [−0.0063, +0.0009] over the 3 code conversations.",
+  "class": "difference",
+  "status": "protocol",
+  "quantity": "KL between arms on the same decode-written tokens, by depth of history",
+  "sign": "deep (over 50K) minus shallow (under 25K) 5%-trimmed mean: above 0 = grows with depth",
+  "unit": "conversation",
+  "n": "384 positions in 6 conversations; depth contrast on 4 (all) or 3 (code)",
+  "interval": "95% percentile bootstrap over conversations, 10,000 draws",
+  "scope": {
+   "engine": "CuteAFD v5.0.0, unmodified launcher (coordinator image sha256:6194637e...)",
+   "checkpoint": "derived K4-Core-K6-BF16core @ 049c0180",
+   "items": "6 multi-turn conversations, 2 to 4 turns, mostly code",
+   "context": "0 to about 90K tokens of history",
+   "path": "decode (turn form, 64-token decode steps)",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+  },
+  "family": null,
+  "replication": "none",
+  "evidence": [
+   {
+    "file": "results/2026-11-18-decision-closure/analysis/TURNCHECK_V2_SUMMARY.json",
+    "pointer": "/between_arm_recurrent_drift/row128-best-partials__vs__kdaoff-best/part_b_continuous_decode_trajectory/kl_all_robust/pooled/mean",
+    "what": "mean KL",
+    "value": 0.0070539
+   },
+   {
+    "file": "results/2026-11-18-decision-closure/analysis/TURNCHECK_V2_SUMMARY.json",
+    "pointer": "/between_arm_recurrent_drift/row128-best-partials__vs__kdaoff-best/part_b_continuous_decode_trajectory/kl_all_robust/pooled/median",
+    "what": "median KL",
+    "value": 1.077e-05
+   },
+   {
+    "file": "results/2026-11-18-decision-closure/analysis/TURNCHECK_V2_SUMMARY.json",
+    "pointer": "/between_arm_recurrent_drift/row128-best-partials__vs__kdaoff-best/part_b_continuous_decode_trajectory/top1_agreement",
+    "what": "top-1 agreement",
+    "value": 0.986979
+   },
+   {
+    "file": "results/2026-11-18-decision-closure/analysis/TURNCHECK_V2_SUMMARY.json",
+    "pointer": "/between_arm_recurrent_drift/row128-best-partials__vs__kdaoff-best/part_b_continuous_decode_trajectory/kl_all_robust/pooled/gt_1p0_count",
+    "what": "positions above 1 nat",
+    "value": 0
+   },
+   {
+    "file": "results/2026-11-18-decision-closure/analysis/TURNCHECK_V2_SUMMARY.json",
+    "pointer": "/between_arm_recurrent_drift/row128-best-partials__vs__kdaoff-best/part_b_continuous_decode_trajectory/drift_slope_gt50k_minus_lt25k_all_n4/trimmed5_ratio_gt50k_over_lt25k",
+    "what": "trimmed ratio, 4 conversations",
+    "value": 0.7204
+   },
+   {
+    "file": "results/2026-11-18-decision-closure/analysis/TURNCHECK_V2_SUMMARY.json",
+    "pointer": "/between_arm_recurrent_drift/row128-best-partials__vs__kdaoff-best/part_b_continuous_decode_trajectory/drift_slope_gt50k_minus_lt25k_all_n4/trimmed5_slope",
+    "what": "trimmed change and interval, 4 conversations",
+    "value": {
+     "mean": -0.00316478,
+     "ci95": [
+      -0.00554598,
+      -0.00031958
+     ],
+     "n_conversations": 4
+    }
+   },
+   {
+    "file": "results/2026-11-18-decision-closure/analysis/TURNCHECK_V2_SUMMARY.json",
+    "pointer": "/between_arm_recurrent_drift/row128-best-partials__vs__kdaoff-best/part_b_continuous_decode_trajectory/drift_slope_gt50k_minus_lt25k_code_only_n3/trimmed5_ratio_gt50k_over_lt25k",
+    "what": "trimmed ratio, 3 code conversations",
+    "value": 0.6703
+   },
+   {
+    "file": "results/2026-11-18-decision-closure/analysis/TURNCHECK_V2_SUMMARY.json",
+    "pointer": "/between_arm_recurrent_drift/row128-best-partials__vs__kdaoff-best/part_b_continuous_decode_trajectory/drift_slope_gt50k_minus_lt25k_code_only_n3/trimmed5_slope",
+    "what": "trimmed change and interval, 3 code conversations",
+    "value": {
+     "mean": -0.00286564,
+     "ci95": [
+      -0.00632953,
+      0.00092797
+     ],
+     "n_conversations": 3
+    }
+   }
+  ],
+  "bound": "growth above +0.0009 nats in the 5%-trimmed mean (3 code conversations; −0.0003 over all 4) is excluded",
+  "engine_scope": {
+   "cuteafd": "v5.0.0",
+   "vllm_fork": null,
+   "applies_to_later_versions": false,
+   "note": "Measured on CuteAFD v5.0.0 (the run's cross-engine arm is uploaded, not analysed). Not measured on CuteAFD v6.0.0 or later."
+  }
+ },
+ {
+  "id": "DC-turn-drift-vs-anchor",
+  "run": "2026-11-18-decision-closure",
+  "goal": "DC-T",
+  "question": "Do kdaoff-best, row128-best-partials and fp8c move away from anchor-best as the model's own history grows?",
+  "statement": "Not detected for any of the three. Against anchor-best, mean KL over the 384 positions was 0.0063 (kdaoff-best), 0.0066 (row128-best-partials) and 0.0075 nats (fp8c), with no position above 1 nat. The 5%-trimmed change from under 25K to over 50K of history was −0.0009 [−0.0075, +0.0062], −0.0013 [−0.0047, +0.0029] and −0.0022 [−0.0059, +0.0028] over 4 conversations, and +0.0001 [−0.0105, +0.0096], −0.0006 [−0.0059, +0.0051] and −0.0021 [−0.0064, +0.0055] over the 3 code conversations.",
+  "class": "not detected",
+  "status": "protocol",
+  "quantity": "KL against anchor-best on the same decode-written tokens, by depth of history",
+  "sign": "deep (over 50K) minus shallow (under 25K) 5%-trimmed mean: above 0 = grows with depth",
+  "unit": "conversation",
+  "n": "384 positions in 6 conversations per pair; depth contrast on 4",
+  "interval": "95% percentile bootstrap over conversations, 10,000 draws",
+  "scope": {
+   "engine": "CuteAFD v5.0.0, unmodified launcher (coordinator image sha256:6194637e...)",
+   "checkpoint": "derived K4-Core-K6-BF16core @ 049c0180; wrldsuksgo2mars K4-Core-K6-HQA @ e0ecc3d5 (fp8c)",
+   "items": "6 multi-turn conversations, 2 to 4 turns, mostly code",
+   "context": "0 to about 90K tokens of history",
+   "path": "decode (turn form, 64-token decode steps)",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+  },
+  "family": null,
+  "replication": "none",
+  "evidence": [
+   {
+    "file": "results/2026-11-18-decision-closure/analysis/TURNCHECK_V2_SUMMARY.json",
+    "pointer": "/between_arm_recurrent_drift/kdaoff-best__vs__anchor-best/part_b_continuous_decode_trajectory/kl_all_robust/pooled/mean",
+    "what": "kdaoff-best: mean KL",
+    "value": 0.00625573
+   },
+   {
+    "file": "results/2026-11-18-decision-closure/analysis/TURNCHECK_V2_SUMMARY.json",
+    "pointer": "/between_arm_recurrent_drift/kdaoff-best__vs__anchor-best/part_b_continuous_decode_trajectory/kl_all_robust/pooled/gt_1p0_count",
+    "what": "kdaoff-best: positions above 1 nat",
+    "value": 0
+   },
+   {
+    "file": "results/2026-11-18-decision-closure/analysis/TURNCHECK_V2_SUMMARY.json",
+    "pointer": "/between_arm_recurrent_drift/kdaoff-best__vs__anchor-best/part_b_continuous_decode_trajectory/drift_slope_gt50k_minus_lt25k_all_n4/trimmed5_slope",
+    "what": "kdaoff-best: trimmed change and interval",
+    "value": {
+     "mean": -0.00090673,
+     "ci95": [
+      -0.00753484,
+      0.00621352
+     ],
+     "n_conversations": 4
+    }
+   },
+   {
+    "file": "results/2026-11-18-decision-closure/analysis/TURNCHECK_V2_SUMMARY.json",
+    "pointer": "/between_arm_recurrent_drift/kdaoff-best__vs__anchor-best/part_b_continuous_decode_trajectory/drift_slope_gt50k_minus_lt25k_code_only_n3/trimmed5_slope",
+    "what": "kdaoff-best: trimmed change, 3 code conversations",
+    "value": {
+     "mean": 0.00014394,
+     "ci95": [
+      -0.01046678,
+      0.00963761
+     ],
+     "n_conversations": 3
+    }
+   },
+   {
+    "file": "results/2026-11-18-decision-closure/analysis/TURNCHECK_V2_SUMMARY.json",
+    "pointer": "/between_arm_recurrent_drift/row128-best-partials__vs__anchor-best/part_b_continuous_decode_trajectory/kl_all_robust/pooled/mean",
+    "what": "row128-best-partials: mean KL",
+    "value": 0.00662647
+   },
+   {
+    "file": "results/2026-11-18-decision-closure/analysis/TURNCHECK_V2_SUMMARY.json",
+    "pointer": "/between_arm_recurrent_drift/row128-best-partials__vs__anchor-best/part_b_continuous_decode_trajectory/kl_all_robust/pooled/gt_1p0_count",
+    "what": "row128-best-partials: positions above 1 nat",
+    "value": 0
+   },
+   {
+    "file": "results/2026-11-18-decision-closure/analysis/TURNCHECK_V2_SUMMARY.json",
+    "pointer": "/between_arm_recurrent_drift/row128-best-partials__vs__anchor-best/part_b_continuous_decode_trajectory/drift_slope_gt50k_minus_lt25k_all_n4/trimmed5_slope",
+    "what": "row128-best-partials: trimmed change and interval",
+    "value": {
+     "mean": -0.00134941,
+     "ci95": [
+      -0.0047162,
+      0.00291338
+     ],
+     "n_conversations": 4
+    }
+   },
+   {
+    "file": "results/2026-11-18-decision-closure/analysis/TURNCHECK_V2_SUMMARY.json",
+    "pointer": "/between_arm_recurrent_drift/row128-best-partials__vs__anchor-best/part_b_continuous_decode_trajectory/drift_slope_gt50k_minus_lt25k_code_only_n3/trimmed5_slope",
+    "what": "row128-best-partials: trimmed change, 3 code conversations",
+    "value": {
+     "mean": -0.00062737,
+     "ci95": [
+      -0.00591688,
+      0.00505635
+     ],
+     "n_conversations": 3
+    }
+   },
+   {
+    "file": "results/2026-11-18-decision-closure/analysis/TURNCHECK_V2_SUMMARY.json",
+    "pointer": "/between_arm_recurrent_drift/fp8c__vs__anchor-best/part_b_continuous_decode_trajectory/kl_all_robust/pooled/mean",
+    "what": "fp8c: mean KL",
+    "value": 0.00745524
+   },
+   {
+    "file": "results/2026-11-18-decision-closure/analysis/TURNCHECK_V2_SUMMARY.json",
+    "pointer": "/between_arm_recurrent_drift/fp8c__vs__anchor-best/part_b_continuous_decode_trajectory/kl_all_robust/pooled/gt_1p0_count",
+    "what": "fp8c: positions above 1 nat",
+    "value": 0
+   },
+   {
+    "file": "results/2026-11-18-decision-closure/analysis/TURNCHECK_V2_SUMMARY.json",
+    "pointer": "/between_arm_recurrent_drift/fp8c__vs__anchor-best/part_b_continuous_decode_trajectory/drift_slope_gt50k_minus_lt25k_all_n4/trimmed5_slope",
+    "what": "fp8c: trimmed change and interval",
+    "value": {
+     "mean": -0.00224898,
+     "ci95": [
+      -0.0058558,
+      0.00279751
+     ],
+     "n_conversations": 4
+    }
+   },
+   {
+    "file": "results/2026-11-18-decision-closure/analysis/TURNCHECK_V2_SUMMARY.json",
+    "pointer": "/between_arm_recurrent_drift/fp8c__vs__anchor-best/part_b_continuous_decode_trajectory/drift_slope_gt50k_minus_lt25k_code_only_n3/trimmed5_slope",
+    "what": "fp8c: trimmed change, 3 code conversations",
+    "value": {
+     "mean": -0.00207094,
+     "ci95": [
+      -0.00640528,
+      0.00549879
+     ],
+     "n_conversations": 3
+    }
+   }
+  ],
+  "bound": "for every pair, growth above +0.0062 nats in the 5%-trimmed mean (4 conversations) and above +0.0096 (3 code conversations) is excluded",
+  "engine_scope": {
+   "cuteafd": "v5.0.0",
+   "vllm_fork": null,
+   "applies_to_later_versions": false,
+   "note": "Measured on CuteAFD v5.0.0 (the run's cross-engine arm is uploaded, not analysed). Not measured on CuteAFD v6.0.0 or later."
+  }
+ },
+ {
+  "id": "DC-turn-xnll",
+  "run": "2026-11-18-decision-closure",
+  "goal": "DC-T",
+  "question": "Do the arms assign the same probability to the tokens written in these conversations?",
+  "statement": "Against anchor-best, the excess NLL of the scored tokens was +0.0078 [+0.0023, +0.0145] nats per token for row128-best-partials, +0.0018 [−0.0035, +0.0063] for kdaoff-best and −0.0027 [−0.0099, +0.0071] for fp8c; row128-best-partials against kdaoff-best was +0.0061 [−0.0011, +0.0137].",
+  "class": "difference",
+  "status": "protocol",
+  "quantity": "excess NLL of the scored decode-written tokens, candidate − reference",
+  "sign": "candidate − reference: above 0 = candidate finds the tokens less likely",
+  "unit": "conversation",
+  "n": "384 positions in 6 conversations per pair",
+  "interval": "95% percentile bootstrap over conversations, 10,000 draws",
+  "scope": {
+   "engine": "CuteAFD v5.0.0, unmodified launcher (coordinator image sha256:6194637e...)",
+   "checkpoint": "derived K4-Core-K6-BF16core @ 049c0180; wrldsuksgo2mars K4-Core-K6-HQA @ e0ecc3d5 (fp8c)",
+   "items": "6 multi-turn conversations, 2 to 4 turns, mostly code",
+   "context": "0 to about 90K tokens of history",
+   "path": "decode (turn form, 64-token decode steps)",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+  },
+  "family": null,
+  "replication": "none",
+  "evidence": [
+   {
+    "file": "results/2026-11-18-decision-closure/analysis/TURNCHECK_V2_SUMMARY.json",
+    "pointer": "/between_arm_recurrent_drift/kdaoff-best__vs__anchor-best/part_b_continuous_decode_trajectory/excess_nll_cluster",
+    "what": "kdaoff-best: excess NLL against anchor-best",
+    "value": {
+     "mean": 0.00175574,
+     "ci95": [
+      -0.00353661,
+      0.00633825
+     ],
+     "n_conversations": 6
+    }
+   },
+   {
+    "file": "results/2026-11-18-decision-closure/analysis/TURNCHECK_V2_SUMMARY.json",
+    "pointer": "/between_arm_recurrent_drift/row128-best-partials__vs__anchor-best/part_b_continuous_decode_trajectory/excess_nll_cluster",
+    "what": "row128-best-partials: excess NLL against anchor-best",
+    "value": {
+     "mean": 0.0078116,
+     "ci95": [
+      0.00234094,
+      0.01451929
+     ],
+     "n_conversations": 6
+    }
+   },
+   {
+    "file": "results/2026-11-18-decision-closure/analysis/TURNCHECK_V2_SUMMARY.json",
+    "pointer": "/between_arm_recurrent_drift/fp8c__vs__anchor-best/part_b_continuous_decode_trajectory/excess_nll_cluster",
+    "what": "fp8c: excess NLL against anchor-best",
+    "value": {
+     "mean": -0.00268063,
+     "ci95": [
+      -0.00991545,
+      0.00712014
+     ],
+     "n_conversations": 6
+    }
+   },
+   {
+    "file": "results/2026-11-18-decision-closure/analysis/TURNCHECK_V2_SUMMARY.json",
+    "pointer": "/between_arm_recurrent_drift/row128-best-partials__vs__kdaoff-best/part_b_continuous_decode_trajectory/excess_nll_cluster",
+    "what": "row128-best-partials against kdaoff-best",
+    "value": {
+     "mean": 0.00605586,
+     "ci95": [
+      -0.00112247,
+      0.01370629
+     ],
+     "n_conversations": 6
+    }
+   }
+  ],
+  "engine_scope": {
+   "cuteafd": "v5.0.0",
+   "vllm_fork": null,
+   "applies_to_later_versions": false,
+   "note": "Measured on CuteAFD v5.0.0 (the run's cross-engine arm is uploaded, not analysed). Not measured on CuteAFD v6.0.0 or later."
+  }
+ },
+ {
+  "id": "DC-tasks-kdaoff-vs-anchor",
+  "run": "2026-11-18-decision-closure",
+  "goal": "DC-L",
+  "question": "Over two passes, does kdaoff-best (BF16 KDA, FP8 head, FP8 MLA/FFN prefill, best scales) keep anchor's graded accuracy?",
+  "statement": "Not detected under the pre-registered m = 4 family: kdaoff-best scored 0.9833 at 4K and 0.8812 at 127K (two passes) against anchor's 0.9854 and 0.9177 (four passes); pooled −0.0193, unadjusted [−0.0396, −0.0005], m = 4 [−0.0451, +0.0042]; 127K −0.0365 [−0.0766, +0.0000], m = 4 [−0.0870, +0.0083]. The unadjusted pooled interval excludes 0. Two further passes are in 2026-11-19-phase3-replication (R-kdaoff-vs-anchor-4rep).",
+  "class": "not detected",
+  "status": "amendment",
+  "quantity": "field score, kdaoff-best − anchor",
+  "sign": "kdaoff-best − anchor: above 0 = kdaoff-best scored higher",
+  "unit": "item",
+  "n": "60 items; 240 requests (kdaoff-best, passes 0-1) against 480 (anchor, passes 0-3)",
+  "interval": "95% percentile bootstrap over items, 10,000 draws, random.Random(5); m = 4 Bonferroni alongside",
+  "scope": {
+   "engine": "CuteAFD v5.0.0, unmodified launcher (coordinator image sha256:6194637e...)",
+   "checkpoint": "derived K4-Core-K6-BF16core @ 049c0180",
+   "items": "60 synthetic graded items (20 each of join, ledger, trace) at 4K and 127K",
+   "context": "4K and 127K",
+   "path": "generation (sampled replies, thinking on, concurrency 8)",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+  },
+  "family": {
+   "size": 4,
+   "excluding_0": 0,
+   "note": "amendment 1's m = 4 family; one of its four contrasts is the cross-engine arm, uploaded and not analysed"
+  },
+  "replication": "two further passes in 2026-11-19-phase3-replication",
+  "evidence": [
+   {
+    "file": "results/2026-11-18-decision-closure/analysis/STAGE2B_TASKS_SUMMARY.json",
+    "pointer": "/descriptives/kdaoff-best/by_length/4k/field_score/estimate",
+    "what": "kdaoff-best 4K",
+    "value": 0.983333
+   },
+   {
+    "file": "results/2026-11-18-decision-closure/analysis/STAGE2B_TASKS_SUMMARY.json",
+    "pointer": "/descriptives/kdaoff-best/by_length/128k/field_score/estimate",
+    "what": "kdaoff-best 127K",
+    "value": 0.88125
+   },
+   {
+    "file": "results/2026-11-18-decision-closure/analysis/STAGE2B_TASKS_SUMMARY.json",
+    "pointer": "/descriptives/anchor/by_length/4k/field_score/estimate",
+    "what": "anchor 4K",
+    "value": 0.985417
+   },
+   {
+    "file": "results/2026-11-18-decision-closure/analysis/STAGE2B_TASKS_SUMMARY.json",
+    "pointer": "/descriptives/anchor/by_length/128k/field_score/estimate",
+    "what": "anchor 127K",
+    "value": 0.917708
+   },
+   {
+    "file": "results/2026-11-18-decision-closure/analysis/STAGE2B_TASKS_SUMMARY.json",
+    "pointer": "/primary_contrasts/kdaoff-best__minus__anchor/primary_all_reps_item_paired/pooled_4k_128k",
+    "what": "pooled",
+    "value": {
+     "estimate": -0.019271,
+     "ci95_unadjusted": [
+      -0.039583,
+      -0.000521
+     ],
+     "n_items": 60,
+     "ci95_bonferroni_m4": [
+      -0.045052,
+      0.004167
+     ],
+     "decision": "not detected; rules out [-0.040, -0.001] unadjusted / [-0.045, +0.004] Bonferroni (m=4)"
+    }
+   },
+   {
+    "file": "results/2026-11-18-decision-closure/analysis/STAGE2B_TASKS_SUMMARY.json",
+    "pointer": "/primary_contrasts/kdaoff-best__minus__anchor/primary_all_reps_item_paired/at_128k",
+    "what": "127K",
+    "value": {
+     "estimate": -0.036458,
+     "ci95_unadjusted": [
+      -0.076563,
+      0.0
+     ],
+     "n_items": 60,
+     "ci95_bonferroni_m4": [
+      -0.086979,
+      0.008333
+     ],
+     "decision": "not detected; rules out [-0.077, +0.000] unadjusted / [-0.087, +0.008] Bonferroni (m=4)"
+    }
+   }
+  ],
+  "bound": "a pooled deficit down to −0.0451 (m = 4) is not excluded",
+  "engine_scope": {
+   "cuteafd": "v5.0.0",
+   "vllm_fork": null,
+   "applies_to_later_versions": false,
+   "note": "Measured on CuteAFD v5.0.0 (the run's cross-engine arm is uploaded, not analysed). Not measured on CuteAFD v6.0.0 or later."
+  }
+ },
+ {
+  "id": "DC-tasks-row128-vs-kdaoff",
+  "run": "2026-11-18-decision-closure",
+  "goal": "DC-L",
+  "question": "Over two passes, does the KDA format step alone (row128-best-partials − kdaoff-best, split and scales fixed) change graded accuracy?",
+  "statement": "Not detected: row128-best-partials scored 0.9740 at 4K and 0.9156 at 127K; against kdaoff-best pooled +0.0125, m = 4 [−0.0151, +0.0411]; 127K +0.0344, m = 4 [−0.0135, +0.0865].",
+  "class": "not detected",
+  "status": "amendment",
+  "quantity": "field score, row128-best-partials − kdaoff-best",
+  "sign": "row128-best-partials − kdaoff-best: above 0 = row128-best-partials scored higher",
+  "unit": "item",
+  "n": "60 items; 240 requests per arm (passes 0-1)",
+  "interval": "95% percentile bootstrap over items, 10,000 draws, random.Random(5); m = 4 Bonferroni alongside",
+  "scope": {
+   "engine": "CuteAFD v5.0.0, unmodified launcher (coordinator image sha256:6194637e...)",
+   "checkpoint": "derived K4-Core-K6-BF16core @ 049c0180",
+   "items": "60 synthetic graded items (20 each of join, ledger, trace) at 4K and 127K",
+   "context": "4K and 127K",
+   "path": "generation (sampled replies, thinking on, concurrency 8)",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+  },
+  "family": {
+   "size": 4,
+   "excluding_0": 0,
+   "note": "amendment 1's m = 4 family"
+  },
+  "replication": "two further passes in 2026-11-19-phase3-replication",
+  "evidence": [
+   {
+    "file": "results/2026-11-18-decision-closure/analysis/STAGE2B_TASKS_SUMMARY.json",
+    "pointer": "/descriptives/row128-best-partials/by_length/4k/field_score/estimate",
+    "what": "row128-best-partials 4K",
+    "value": 0.973958
+   },
+   {
+    "file": "results/2026-11-18-decision-closure/analysis/STAGE2B_TASKS_SUMMARY.json",
+    "pointer": "/descriptives/row128-best-partials/by_length/128k/field_score/estimate",
+    "what": "row128-best-partials 127K",
+    "value": 0.915625
+   },
+   {
+    "file": "results/2026-11-18-decision-closure/analysis/STAGE2B_TASKS_SUMMARY.json",
+    "pointer": "/primary_contrasts/row128-best-partials__minus__kdaoff-best/primary_all_reps_item_paired/pooled_4k_128k",
+    "what": "pooled",
+    "value": {
+     "estimate": 0.0125,
+     "ci95_unadjusted": [
+      -0.009375,
+      0.034896
+     ],
+     "n_items": 60,
+     "ci95_bonferroni_m4": [
+      -0.015104,
+      0.041146
+     ],
+     "decision": "not detected; rules out [-0.009, +0.035] unadjusted / [-0.015, +0.041] Bonferroni (m=4)"
+    }
+   },
+   {
+    "file": "results/2026-11-18-decision-closure/analysis/STAGE2B_TASKS_SUMMARY.json",
+    "pointer": "/primary_contrasts/row128-best-partials__minus__kdaoff-best/primary_all_reps_item_paired/at_128k",
+    "what": "127K",
+    "value": {
+     "estimate": 0.034375,
+     "ci95_unadjusted": [
+      -0.003125,
+      0.073958
+     ],
+     "n_items": 60,
+     "ci95_bonferroni_m4": [
+      -0.013542,
+      0.086458
+     ],
+     "decision": "not detected; rules out [-0.003, +0.074] unadjusted / [-0.014, +0.086] Bonferroni (m=4)"
+    }
+   }
+  ],
+  "bound": "a 127K difference from −0.0135 to +0.0865 (m = 4) is not excluded",
+  "engine_scope": {
+   "cuteafd": "v5.0.0",
+   "vllm_fork": null,
+   "applies_to_later_versions": false,
+   "note": "Measured on CuteAFD v5.0.0 (the run's cross-engine arm is uploaded, not analysed). Not measured on CuteAFD v6.0.0 or later."
+  }
+ },
+ {
+  "id": "DC-tasks-row128-vs-corefp8",
+  "run": "2026-11-18-decision-closure",
+  "goal": "DC-L",
+  "question": "Over two passes, does row128-best-partials (best scales, partials split) differ from CuteAFD's default core-fp8 on graded accuracy?",
+  "statement": "Not detected: pooled −0.0026, m = 4 [−0.0271, +0.0198]; 127K +0.0000, m = 4 [−0.0417, +0.0385].",
+  "class": "not detected",
+  "status": "amendment",
+  "quantity": "field score, row128-best-partials − core-fp8",
+  "sign": "row128-best-partials − core-fp8: above 0 = row128-best-partials scored higher",
+  "unit": "item",
+  "n": "60 items; 240 requests (passes 0-1) against 480 (core-fp8, passes 0-3)",
+  "interval": "95% percentile bootstrap over items, 10,000 draws, random.Random(5); m = 4 Bonferroni alongside",
+  "scope": {
+   "engine": "CuteAFD v5.0.0, unmodified launcher (coordinator image sha256:6194637e...)",
+   "checkpoint": "derived K4-Core-K6-BF16core @ 049c0180",
+   "items": "60 synthetic graded items (20 each of join, ledger, trace) at 4K and 127K",
+   "context": "4K and 127K",
+   "path": "generation (sampled replies, thinking on, concurrency 8)",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+  },
+  "family": {
+   "size": 4,
+   "excluding_0": 0,
+   "note": "amendment 1's m = 4 family"
+  },
+  "replication": "two further passes in 2026-11-19-phase3-replication",
+  "evidence": [
+   {
+    "file": "results/2026-11-18-decision-closure/analysis/STAGE2B_TASKS_SUMMARY.json",
+    "pointer": "/primary_contrasts/row128-best-partials__minus__core-fp8/primary_all_reps_item_paired/pooled_4k_128k",
+    "what": "pooled",
+    "value": {
+     "estimate": -0.002604,
+     "ci95_unadjusted": [
+      -0.021615,
+      0.015365
+     ],
+     "n_items": 60,
+     "ci95_bonferroni_m4": [
+      -0.027083,
+      0.019792
+     ],
+     "decision": "not detected; rules out [-0.022, +0.015] unadjusted / [-0.027, +0.020] Bonferroni (m=4)"
+    }
+   },
+   {
+    "file": "results/2026-11-18-decision-closure/analysis/STAGE2B_TASKS_SUMMARY.json",
+    "pointer": "/primary_contrasts/row128-best-partials__minus__core-fp8/primary_all_reps_item_paired/at_128k",
+    "what": "127K",
+    "value": {
+     "estimate": 0.0,
+     "ci95_unadjusted": [
+      -0.031771,
+      0.030208
+     ],
+     "n_items": 60,
+     "ci95_bonferroni_m4": [
+      -0.041667,
+      0.038542
+     ],
+     "decision": "not detected; rules out [-0.032, +0.030] unadjusted / [-0.042, +0.039] Bonferroni (m=4)"
+    }
+   }
+  ],
+  "bound": "a 127K difference from −0.0417 to +0.0385 (m = 4) is not excluded",
+  "engine_scope": {
+   "cuteafd": "v5.0.0",
+   "vllm_fork": null,
+   "applies_to_later_versions": false,
+   "note": "Measured on CuteAFD v5.0.0 (the run's cross-engine arm is uploaded, not analysed). Not measured on CuteAFD v6.0.0 or later."
+  }
+ }
+]

@@ -1,0 +1,47 @@
+{
+ "id": "2026-11-18-decision-closure",
+ "kind": "measurement",
+ "title": "CuteAFD v5.0.0: where the core's FP8 grids lie, whether multi-turn history drifts, and two BF16-core configurations at 4K and 127K",
+ "protocol": "frozen before Step 2 (protocol/FROZEN-V0.json); amendment 1 re-frozen 2026-11-18 15:29 (protocol/FROZEN.json), before any Stage 2B request",
+ "hardware": "2x NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition (300 W); GPU only, experts local",
+ "engine": "tpurtell/cuteafd v5.0.0 (coordinator image sha256:6194637e...), unmodified launcher",
+ "checkpoints": {
+  "anchor-best, kdaoff-best, row128-best-partials": "derived/GLM-5.3-Flash-EXL3-K4-Core-K6-BF16core @ 049c0180 (local derived checkpoint, not a producer release)",
+  "fp8c": "wrldsuksgo2mars/GLM-5.3-Flash-EXL3-K4-Core-K6-HQA @ e0ecc3d55d117e656a03d5790521cad0c4fcb624, ATTENTION_MODE=fp8-compact"
+ },
+ "not_analysed": "vllm-k4: per-request rows in uploaded-not-analysed/; not analysed or interpreted here",
+ "slots": {
+  "dc": {
+   "title": "weight-grid audit, multi-turn history check, two arms x two passes at 4K and 127K",
+   "status": "done",
+   "files": [
+    "protocol/PROTOCOL.md",
+    "protocol/AMENDMENT-1.md",
+    "protocol/FROZEN-V0.json",
+    "protocol/FROZEN.json",
+    "REPORT.md",
+    "analysis/STAGE2B_TASKS_SUMMARY.json",
+    "analysis/TURNCHECK_V2_SUMMARY.json",
+    "analysis/samples.csv",
+    "uploaded-not-analysed/vllm-k4-samples.csv",
+    "weights/scale_audit.json",
+    "weights/bf16core-row128-scales.txt",
+    "weights/bf16core-block128-scales.txt",
+    "weights/bf16core-oproj-per-layer.txt",
+    "weights/hqa-block128-scales.txt",
+    "weights/draft_confidence_source_audit.json",
+    "weights/build_host_audits.py",
+    "code/drivers/analyze_tasks_dc.py",
+    "code/drivers/analyze_turncheck_v2.py",
+    "code/drivers/build_turncheck_v2.py",
+    "code/drivers/check_launch_dc.py",
+    "code/drivers/freeze_protocol.py",
+    "code/drivers/probelib_dc.py",
+    "code/drivers/run_tasks_dc.py",
+    "code/drivers/run_turncheck_v2.py",
+    "code/drivers/tasklib_dc.py",
+    "code/run_step2.sh"
+   ]
+  }
+ }
+}

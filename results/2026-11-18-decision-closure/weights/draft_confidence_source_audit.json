@@ -1,0 +1,11 @@
+{
+ "status": "NOT_RUNNABLE_ON_STOCK_V5_0_0",
+ "wall_time_saved_hours": 0.5,
+ "calibrator_script": "<stacks>/cuteafd-v5/scripts/bench/calibrate-draft-confidence.py",
+ "calibrator_sha256": "632c147902d79a0d8582817c1f86ee74ee6e03c12147ed165b94f5f067429948",
+ "calibrator_expectation_line_48": "if row.get(\"type\") != \"draft_confidence\": continue  # requires history, features[4], proposed==7, accepted",
+ "loader_consumer": "<stacks>/cuteafd-v5/rust/crates/cuteafd-loader/src/formats/dflash.rs:1071 SelectorFit::load(&self.confidence_directory, &self.confidence_key(\"glm5_flash\", fp8_head))",
+ "daemon_trace_emitter": "<stacks>/cuteafd-v5/rust/crates/cuteafd-daemon/src/families/glm5_flash/serve.rs:1670-1683 writes {\"round\", \"spec\", \"request_ids\", \"lengths\", \"accepted\", \"neural_tokens\"} without type=\"draft_confidence\" or d.features",
+ "grep_verification": "Zero occurrences of \"draft_confidence\" exist anywhere under <stacks>/cuteafd-v5/rust/",
+ "decision": "Omit the 0.5 h calibrate-draft-confidence.py step on stock v5.0.0; keep generic GLM-5.3 selector fit across all CuteAFD arms."
+}

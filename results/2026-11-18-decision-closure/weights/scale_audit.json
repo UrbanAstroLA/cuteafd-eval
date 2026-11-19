@@ -1,0 +1,879 @@
+{
+ "script": "<stacks>/cuteafd-v5/scripts/qualify/fp8-scale-report.py",
+ "script_sha256": "e2211dccc116c0b653441ad93fb10e68ffcd4d61bb9d7c304f48c7bb3fe32814",
+ "checkpoints": {
+  "bf16core": "<hf-hub>/models--derived--GLM-5.3-Flash-EXL3-K4-Core-K6-BF16core/snapshots/049c0180c693ebbad90190dca8d5f0a7ca4d3753",
+  "hqa": "<hf-hub>/models--wrldsuksgo2mars--GLM-5.3-Flash-EXL3-K4-Core-K6-HQA/snapshots/e0ecc3d55d117e656a03d5790521cad0c4fcb624"
+ },
+ "raw_reports_sha256": {
+  "bf16core-row128-scales.txt": "2c1c5c4af16f2196e1980df30dc727778912f93d09194ad245e03f663896a514",
+  "bf16core-block128-scales.txt": "461a18c93444a1adde9cf356d2cf9d3a6d680001b687b10ecc2c752166c0488f",
+  "bf16core-oproj-per-layer.txt": "e13ed0154d9296c87bd6b0e45b6dc19c1797cd713f27305626f6168f024de956",
+  "hqa-block128-scales.txt": "8e509e1985aa15052585fdf1dac2a8540586e0faab449a81d5080d9e7abf74a3"
+ },
+ "bf16core_row128_summary": [
+  {
+   "tensor_kind": "lm_head.weight",
+   "n_tensors": 1,
+   "n_weights": 634388480,
+   "exact_amax": 0.0203,
+   "exact_pow2": 0.063,
+   "exact_best": 0.0375,
+   "rel_rms_amax": 0.025688,
+   "rel_rms_pow2": 0.026583,
+   "rel_rms_best": 0.024964
+  },
+  {
+   "tensor_kind": "model.language_model.layers.N.self_attn.b_proj.weight",
+   "n_tensors": 34,
+   "n_weights": 8912896,
+   "exact_amax": 0.021,
+   "exact_pow2": 0.0631,
+   "exact_best": 0.038,
+   "rel_rms_amax": 0.025657,
+   "rel_rms_pow2": 0.026589,
+   "rel_rms_best": 0.024914
+  },
+  {
+   "tensor_kind": "model.language_model.layers.N.self_attn.f_a_proj.weight",
+   "n_tensors": 34,
+   "n_weights": 17825792,
+   "exact_amax": 0.0214,
+   "exact_pow2": 0.0631,
+   "exact_best": 0.0381,
+   "rel_rms_amax": 0.025702,
+   "rel_rms_pow2": 0.026615,
+   "rel_rms_best": 0.024958
+  },
+  {
+   "tensor_kind": "model.language_model.layers.N.self_attn.g_a_proj.weight",
+   "n_tensors": 34,
+   "n_weights": 17825792,
+   "exact_amax": 0.022,
+   "exact_pow2": 0.0634,
+   "exact_best": 0.0389,
+   "rel_rms_amax": 0.025693,
+   "rel_rms_pow2": 0.026598,
+   "rel_rms_best": 0.024926
+  },
+  {
+   "tensor_kind": "model.language_model.layers.N.self_attn.k_proj.weight",
+   "n_tensors": 34,
+   "n_weights": 1140850688,
+   "exact_amax": 0.2641,
+   "exact_pow2": 0.8526,
+   "exact_best": 0.8526,
+   "rel_rms_amax": 0.02346,
+   "rel_rms_pow2": 0.00046178,
+   "rel_rms_best": 0.00046178
+  },
+  {
+   "tensor_kind": "model.language_model.layers.N.self_attn.o_proj.weight",
+   "n_tensors": 45,
+   "n_weights": 1879048192,
+   "exact_amax": 0.1982,
+   "exact_pow2": 0.5838,
+   "exact_best": 0.5916,
+   "rel_rms_amax": 0.024898,
+   "rel_rms_pow2": 0.015515,
+   "rel_rms_best": 0.014254
+  },
+  {
+   "tensor_kind": "model.language_model.layers.N.self_attn.q_proj.weight",
+   "n_tensors": 34,
+   "n_weights": 1140850688,
+   "exact_amax": 0.26,
+   "exact_pow2": 0.8532,
+   "exact_best": 0.8532,
+   "rel_rms_amax": 0.023658,
+   "rel_rms_pow2": 0.00045281,
+   "rel_rms_best": 0.00045281
+  },
+  {
+   "tensor_kind": "model.language_model.layers.N.self_attn.v_proj.weight",
+   "n_tensors": 34,
+   "n_weights": 1140850688,
+   "exact_amax": 0.2386,
+   "exact_pow2": 0.8565,
+   "exact_best": 0.8565,
+   "rel_rms_amax": 0.024821,
+   "rel_rms_pow2": 0.00042661,
+   "rel_rms_best": 0.00042661
+  }
+ ],
+ "bf16core_block128_summary": [
+  {
+   "tensor_kind": "model.language_model.layers.N.mlp.down_proj.weight",
+   "n_tensors": 3,
+   "n_weights": 150994944,
+   "exact_amax": 0.1337,
+   "exact_pow2": 0.1354,
+   "exact_best": 0.1337,
+   "rel_rms_amax": 0.0017619,
+   "rel_rms_pow2": 0.024885,
+   "rel_rms_best": 0.0017619
+  },
+  {
+   "tensor_kind": "model.language_model.layers.N.mlp.gate_proj.weight",
+   "n_tensors": 3,
+   "n_weights": 150994944,
+   "exact_amax": 0.2553,
+   "exact_pow2": 0.2586,
+   "exact_best": 0.2553,
+   "rel_rms_amax": 0.0015935,
+   "rel_rms_pow2": 0.02281,
+   "rel_rms_best": 0.0015935
+  },
+  {
+   "tensor_kind": "model.language_model.layers.N.mlp.shared_experts.down_proj.weight",
+   "n_tensors": 42,
+   "n_weights": 352321536,
+   "exact_amax": 0.2378,
+   "exact_pow2": 0.2424,
+   "exact_best": 0.2378,
+   "rel_rms_amax": 0.0015639,
+   "rel_rms_pow2": 0.024054,
+   "rel_rms_best": 0.0015639
+  },
+  {
+   "tensor_kind": "model.language_model.layers.N.mlp.shared_experts.gate_proj.weight",
+   "n_tensors": 42,
+   "n_weights": 352321536,
+   "exact_amax": 0.2128,
+   "exact_pow2": 0.2168,
+   "exact_best": 0.2128,
+   "rel_rms_amax": 0.001581,
+   "rel_rms_pow2": 0.024205,
+   "rel_rms_best": 0.001581
+  },
+  {
+   "tensor_kind": "model.language_model.layers.N.mlp.shared_experts.up_proj.weight",
+   "n_tensors": 42,
+   "n_weights": 352321536,
+   "exact_amax": 0.2312,
+   "exact_pow2": 0.2357,
+   "exact_best": 0.2312,
+   "rel_rms_amax": 0.0015692,
+   "rel_rms_pow2": 0.024237,
+   "rel_rms_best": 0.0015692
+  },
+  {
+   "tensor_kind": "model.language_model.layers.N.mlp.up_proj.weight",
+   "n_tensors": 3,
+   "n_weights": 150994944,
+   "exact_amax": 0.1933,
+   "exact_pow2": 0.1962,
+   "exact_best": 0.1933,
+   "rel_rms_amax": 0.0016448,
+   "rel_rms_pow2": 0.02399,
+   "rel_rms_best": 0.0016448
+  },
+  {
+   "tensor_kind": "model.language_model.layers.N.self_attn.kv_a_proj_with_mqa.weight",
+   "n_tensors": 11,
+   "n_weights": 23068672,
+   "exact_amax": 0.1652,
+   "exact_pow2": 0.1677,
+   "exact_best": 0.1652,
+   "rel_rms_amax": 0.0016787,
+   "rel_rms_pow2": 0.024542,
+   "rel_rms_best": 0.0016787
+  },
+  {
+   "tensor_kind": "model.language_model.layers.N.self_attn.o_proj.weight",
+   "n_tensors": 45,
+   "n_weights": 1879048192,
+   "exact_amax": 0.1727,
+   "exact_pow2": 0.5837,
+   "exact_best": 0.5828,
+   "rel_rms_amax": 0.020041,
+   "rel_rms_pow2": 0.015515,
+   "rel_rms_best": 0.0011182
+  },
+  {
+   "tensor_kind": "model.language_model.layers.N.self_attn.q_a_proj.weight",
+   "n_tensors": 11,
+   "n_weights": 69206016,
+   "exact_amax": 0.1443,
+   "exact_pow2": 0.1464,
+   "exact_best": 0.1443,
+   "rel_rms_amax": 0.0017283,
+   "rel_rms_pow2": 0.025008,
+   "rel_rms_best": 0.0017283
+  },
+  {
+   "tensor_kind": "model.language_model.layers.N.self_attn.q_b_proj.weight",
+   "n_tensors": 11,
+   "n_weights": 276824064,
+   "exact_amax": 0.2253,
+   "exact_pow2": 0.2271,
+   "exact_best": 0.2253,
+   "rel_rms_amax": 0.0015459,
+   "rel_rms_pow2": 0.025041,
+   "rel_rms_best": 0.0015459
+  }
+ ],
+ "bf16core_o_proj_kda_vs_mla_split": {
+  "kda_o_proj_34_layers": {
+   "n_layers": 34,
+   "layers": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6,
+    8,
+    9,
+    10,
+    12,
+    13,
+    14,
+    16,
+    17,
+    18,
+    20,
+    21,
+    22,
+    24,
+    25,
+    26,
+    28,
+    29,
+    30,
+    32,
+    33,
+    34,
+    36,
+    37,
+    38,
+    40,
+    41,
+    42,
+    44
+   ],
+   "shape": "4096x8192",
+   "weights_per_layer": 33554432,
+   "total_weights": 1140850688,
+   "mean_exact_amax": 0.160744,
+   "mean_exact_pow2": 0.836179,
+   "mean_exact_best": 0.836179,
+   "rms_amax": 0.026341,
+   "rms_pow2": 0.000505,
+   "rms_best": 0.000505,
+   "all_best_equals_pow2": true,
+   "all_best_equals_amax": false
+  },
+  "mla_o_proj_11_layers": {
+   "n_layers": 11,
+   "layers": [
+    3,
+    7,
+    11,
+    15,
+    19,
+    23,
+    27,
+    31,
+    35,
+    39,
+    43
+   ],
+   "shape": "4096x16384",
+   "weights_per_layer": 67108864,
+   "total_weights": 738197504,
+   "mean_exact_amax": 0.191182,
+   "mean_exact_pow2": 0.193609,
+   "mean_exact_best": 0.191182,
+   "rms_amax": 0.001628,
+   "rms_pow2": 0.024035,
+   "rms_best": 0.001628,
+   "all_best_equals_pow2": false,
+   "all_best_equals_amax": true
+  },
+  "per_layer": [
+   {
+    "layer": 0,
+    "tensor": "model.language_model.layers.0.self_attn.o_proj.weight",
+    "shape": "4096x8192",
+    "exact_amax": 0.2018,
+    "exact_pow2": 0.8259,
+    "exact_best": 0.8259,
+    "rel_rms_amax": 0.024895,
+    "rel_rms_pow2": 0.00050552,
+    "rel_rms_best": 0.00050552
+   },
+   {
+    "layer": 1,
+    "tensor": "model.language_model.layers.1.self_attn.o_proj.weight",
+    "shape": "4096x8192",
+    "exact_amax": 0.161,
+    "exact_pow2": 0.845,
+    "exact_best": 0.845,
+    "rel_rms_amax": 0.02615,
+    "rel_rms_pow2": 0.00046193,
+    "rel_rms_best": 0.00046193
+   },
+   {
+    "layer": 2,
+    "tensor": "model.language_model.layers.2.self_attn.o_proj.weight",
+    "shape": "4096x8192",
+    "exact_amax": 0.1267,
+    "exact_pow2": 0.8361,
+    "exact_best": 0.8361,
+    "rel_rms_amax": 0.027596,
+    "rel_rms_pow2": 0.00050324,
+    "rel_rms_best": 0.00050324
+   },
+   {
+    "layer": 4,
+    "tensor": "model.language_model.layers.4.self_attn.o_proj.weight",
+    "shape": "4096x8192",
+    "exact_amax": 0.1953,
+    "exact_pow2": 0.8309,
+    "exact_best": 0.8309,
+    "rel_rms_amax": 0.024667,
+    "rel_rms_pow2": 0.00048394,
+    "rel_rms_best": 0.00048394
+   },
+   {
+    "layer": 5,
+    "tensor": "model.language_model.layers.5.self_attn.o_proj.weight",
+    "shape": "4096x8192",
+    "exact_amax": 0.1729,
+    "exact_pow2": 0.8312,
+    "exact_best": 0.8312,
+    "rel_rms_amax": 0.025851,
+    "rel_rms_pow2": 0.00050108,
+    "rel_rms_best": 0.00050108
+   },
+   {
+    "layer": 6,
+    "tensor": "model.language_model.layers.6.self_attn.o_proj.weight",
+    "shape": "4096x8192",
+    "exact_amax": 0.1424,
+    "exact_pow2": 0.8235,
+    "exact_best": 0.8235,
+    "rel_rms_amax": 0.026585,
+    "rel_rms_pow2": 0.00055798,
+    "rel_rms_best": 0.00055798
+   },
+   {
+    "layer": 8,
+    "tensor": "model.language_model.layers.8.self_attn.o_proj.weight",
+    "shape": "4096x8192",
+    "exact_amax": 0.1435,
+    "exact_pow2": 0.8409,
+    "exact_best": 0.8409,
+    "rel_rms_amax": 0.027181,
+    "rel_rms_pow2": 0.00046644,
+    "rel_rms_best": 0.00046644
+   },
+   {
+    "layer": 9,
+    "tensor": "model.language_model.layers.9.self_attn.o_proj.weight",
+    "shape": "4096x8192",
+    "exact_amax": 0.1459,
+    "exact_pow2": 0.839,
+    "exact_best": 0.839,
+    "rel_rms_amax": 0.026889,
+    "rel_rms_pow2": 0.00047051,
+    "rel_rms_best": 0.00047051
+   },
+   {
+    "layer": 10,
+    "tensor": "model.language_model.layers.10.self_attn.o_proj.weight",
+    "shape": "4096x8192",
+    "exact_amax": 0.1428,
+    "exact_pow2": 0.8394,
+    "exact_best": 0.8394,
+    "rel_rms_amax": 0.026996,
+    "rel_rms_pow2": 0.00046675,
+    "rel_rms_best": 0.00046675
+   },
+   {
+    "layer": 12,
+    "tensor": "model.language_model.layers.12.self_attn.o_proj.weight",
+    "shape": "4096x8192",
+    "exact_amax": 0.1298,
+    "exact_pow2": 0.8443,
+    "exact_best": 0.8443,
+    "rel_rms_amax": 0.027523,
+    "rel_rms_pow2": 0.00043987,
+    "rel_rms_best": 0.00043987
+   },
+   {
+    "layer": 13,
+    "tensor": "model.language_model.layers.13.self_attn.o_proj.weight",
+    "shape": "4096x8192",
+    "exact_amax": 0.1288,
+    "exact_pow2": 0.8413,
+    "exact_best": 0.8413,
+    "rel_rms_amax": 0.027725,
+    "rel_rms_pow2": 0.00046309,
+    "rel_rms_best": 0.00046309
+   },
+   {
+    "layer": 14,
+    "tensor": "model.language_model.layers.14.self_attn.o_proj.weight",
+    "shape": "4096x8192",
+    "exact_amax": 0.1443,
+    "exact_pow2": 0.8297,
+    "exact_best": 0.8297,
+    "rel_rms_amax": 0.027066,
+    "rel_rms_pow2": 0.00052691,
+    "rel_rms_best": 0.00052691
+   },
+   {
+    "layer": 16,
+    "tensor": "model.language_model.layers.16.self_attn.o_proj.weight",
+    "shape": "4096x8192",
+    "exact_amax": 0.1348,
+    "exact_pow2": 0.8269,
+    "exact_best": 0.8269,
+    "rel_rms_amax": 0.027555,
+    "rel_rms_pow2": 0.00054884,
+    "rel_rms_best": 0.00054884
+   },
+   {
+    "layer": 17,
+    "tensor": "model.language_model.layers.17.self_attn.o_proj.weight",
+    "shape": "4096x8192",
+    "exact_amax": 0.126,
+    "exact_pow2": 0.8261,
+    "exact_best": 0.8261,
+    "rel_rms_amax": 0.027715,
+    "rel_rms_pow2": 0.00055715,
+    "rel_rms_best": 0.00055715
+   },
+   {
+    "layer": 18,
+    "tensor": "model.language_model.layers.18.self_attn.o_proj.weight",
+    "shape": "4096x8192",
+    "exact_amax": 0.1431,
+    "exact_pow2": 0.8192,
+    "exact_best": 0.8192,
+    "rel_rms_amax": 0.02718,
+    "rel_rms_pow2": 0.0005956,
+    "rel_rms_best": 0.0005956
+   },
+   {
+    "layer": 20,
+    "tensor": "model.language_model.layers.20.self_attn.o_proj.weight",
+    "shape": "4096x8192",
+    "exact_amax": 0.1312,
+    "exact_pow2": 0.8244,
+    "exact_best": 0.8244,
+    "rel_rms_amax": 0.027289,
+    "rel_rms_pow2": 0.00057365,
+    "rel_rms_best": 0.00057365
+   },
+   {
+    "layer": 21,
+    "tensor": "model.language_model.layers.21.self_attn.o_proj.weight",
+    "shape": "4096x8192",
+    "exact_amax": 0.1279,
+    "exact_pow2": 0.8211,
+    "exact_best": 0.8211,
+    "rel_rms_amax": 0.02715,
+    "rel_rms_pow2": 0.00059197,
+    "rel_rms_best": 0.00059197
+   },
+   {
+    "layer": 22,
+    "tensor": "model.language_model.layers.22.self_attn.o_proj.weight",
+    "shape": "4096x8192",
+    "exact_amax": 0.1369,
+    "exact_pow2": 0.8267,
+    "exact_best": 0.8267,
+    "rel_rms_amax": 0.026838,
+    "rel_rms_pow2": 0.00055948,
+    "rel_rms_best": 0.00055948
+   },
+   {
+    "layer": 24,
+    "tensor": "model.language_model.layers.24.self_attn.o_proj.weight",
+    "shape": "4096x8192",
+    "exact_amax": 0.1402,
+    "exact_pow2": 0.8283,
+    "exact_best": 0.8283,
+    "rel_rms_amax": 0.026542,
+    "rel_rms_pow2": 0.00055794,
+    "rel_rms_best": 0.00055794
+   },
+   {
+    "layer": 25,
+    "tensor": "model.language_model.layers.25.self_attn.o_proj.weight",
+    "shape": "4096x8192",
+    "exact_amax": 0.1442,
+    "exact_pow2": 0.843,
+    "exact_best": 0.843,
+    "rel_rms_amax": 0.026856,
+    "rel_rms_pow2": 0.00046706,
+    "rel_rms_best": 0.00046706
+   },
+   {
+    "layer": 26,
+    "tensor": "model.language_model.layers.26.self_attn.o_proj.weight",
+    "shape": "4096x8192",
+    "exact_amax": 0.1711,
+    "exact_pow2": 0.838,
+    "exact_best": 0.838,
+    "rel_rms_amax": 0.025462,
+    "rel_rms_pow2": 0.00050485,
+    "rel_rms_best": 0.00050485
+   },
+   {
+    "layer": 28,
+    "tensor": "model.language_model.layers.28.self_attn.o_proj.weight",
+    "shape": "4096x8192",
+    "exact_amax": 0.1449,
+    "exact_pow2": 0.8191,
+    "exact_best": 0.8191,
+    "rel_rms_amax": 0.026645,
+    "rel_rms_pow2": 0.00062402,
+    "rel_rms_best": 0.00062402
+   },
+   {
+    "layer": 29,
+    "tensor": "model.language_model.layers.29.self_attn.o_proj.weight",
+    "shape": "4096x8192",
+    "exact_amax": 0.1399,
+    "exact_pow2": 0.8341,
+    "exact_best": 0.8341,
+    "rel_rms_amax": 0.027282,
+    "rel_rms_pow2": 0.00051985,
+    "rel_rms_best": 0.00051985
+   },
+   {
+    "layer": 30,
+    "tensor": "model.language_model.layers.30.self_attn.o_proj.weight",
+    "shape": "4096x8192",
+    "exact_amax": 0.2543,
+    "exact_pow2": 0.8455,
+    "exact_best": 0.8455,
+    "rel_rms_amax": 0.023325,
+    "rel_rms_pow2": 0.00045915,
+    "rel_rms_best": 0.00045915
+   },
+   {
+    "layer": 32,
+    "tensor": "model.language_model.layers.32.self_attn.o_proj.weight",
+    "shape": "4096x8192",
+    "exact_amax": 0.1676,
+    "exact_pow2": 0.8358,
+    "exact_best": 0.8358,
+    "rel_rms_amax": 0.025509,
+    "rel_rms_pow2": 0.00051891,
+    "rel_rms_best": 0.00051891
+   },
+   {
+    "layer": 33,
+    "tensor": "model.language_model.layers.33.self_attn.o_proj.weight",
+    "shape": "4096x8192",
+    "exact_amax": 0.138,
+    "exact_pow2": 0.8437,
+    "exact_best": 0.8437,
+    "rel_rms_amax": 0.027301,
+    "rel_rms_pow2": 0.00046644,
+    "rel_rms_best": 0.00046644
+   },
+   {
+    "layer": 34,
+    "tensor": "model.language_model.layers.34.self_attn.o_proj.weight",
+    "shape": "4096x8192",
+    "exact_amax": 0.2289,
+    "exact_pow2": 0.8539,
+    "exact_best": 0.8539,
+    "rel_rms_amax": 0.024785,
+    "rel_rms_pow2": 0.00042017,
+    "rel_rms_best": 0.00042017
+   },
+   {
+    "layer": 36,
+    "tensor": "model.language_model.layers.36.self_attn.o_proj.weight",
+    "shape": "4096x8192",
+    "exact_amax": 0.2002,
+    "exact_pow2": 0.8506,
+    "exact_best": 0.8506,
+    "rel_rms_amax": 0.025322,
+    "rel_rms_pow2": 0.00044921,
+    "rel_rms_best": 0.00044921
+   },
+   {
+    "layer": 37,
+    "tensor": "model.language_model.layers.37.self_attn.o_proj.weight",
+    "shape": "4096x8192",
+    "exact_amax": 0.1548,
+    "exact_pow2": 0.8426,
+    "exact_best": 0.8426,
+    "rel_rms_amax": 0.02638,
+    "rel_rms_pow2": 0.00048934,
+    "rel_rms_best": 0.00048934
+   },
+   {
+    "layer": 38,
+    "tensor": "model.language_model.layers.38.self_attn.o_proj.weight",
+    "shape": "4096x8192",
+    "exact_amax": 0.177,
+    "exact_pow2": 0.8455,
+    "exact_best": 0.8455,
+    "rel_rms_amax": 0.025366,
+    "rel_rms_pow2": 0.00047211,
+    "rel_rms_best": 0.00047211
+   },
+   {
+    "layer": 40,
+    "tensor": "model.language_model.layers.40.self_attn.o_proj.weight",
+    "shape": "4096x8192",
+    "exact_amax": 0.1673,
+    "exact_pow2": 0.8444,
+    "exact_best": 0.8444,
+    "rel_rms_amax": 0.02571,
+    "rel_rms_pow2": 0.0004884,
+    "rel_rms_best": 0.0004884
+   },
+   {
+    "layer": 41,
+    "tensor": "model.language_model.layers.41.self_attn.o_proj.weight",
+    "shape": "4096x8192",
+    "exact_amax": 0.1816,
+    "exact_pow2": 0.8464,
+    "exact_best": 0.8464,
+    "rel_rms_amax": 0.025483,
+    "rel_rms_pow2": 0.00048007,
+    "rel_rms_best": 0.00048007
+   },
+   {
+    "layer": 42,
+    "tensor": "model.language_model.layers.42.self_attn.o_proj.weight",
+    "shape": "4096x8192",
+    "exact_amax": 0.2159,
+    "exact_pow2": 0.8397,
+    "exact_best": 0.8397,
+    "rel_rms_amax": 0.024494,
+    "rel_rms_pow2": 0.00050373,
+    "rel_rms_best": 0.00050373
+   },
+   {
+    "layer": 44,
+    "tensor": "model.language_model.layers.44.self_attn.o_proj.weight",
+    "shape": "4096x8192",
+    "exact_amax": 0.2043,
+    "exact_pow2": 0.8479,
+    "exact_best": 0.8479,
+    "rel_rms_amax": 0.025519,
+    "rel_rms_pow2": 0.00038587,
+    "rel_rms_best": 0.00038587
+   },
+   {
+    "layer": 3,
+    "tensor": "model.language_model.layers.3.self_attn.o_proj.weight",
+    "shape": "4096x16384",
+    "exact_amax": 0.1742,
+    "exact_pow2": 0.1762,
+    "exact_best": 0.1742,
+    "rel_rms_amax": 0.0016226,
+    "rel_rms_pow2": 0.024521,
+    "rel_rms_best": 0.0016226
+   },
+   {
+    "layer": 7,
+    "tensor": "model.language_model.layers.7.self_attn.o_proj.weight",
+    "shape": "4096x16384",
+    "exact_amax": 0.1754,
+    "exact_pow2": 0.1776,
+    "exact_best": 0.1754,
+    "rel_rms_amax": 0.0016541,
+    "rel_rms_pow2": 0.024614,
+    "rel_rms_best": 0.0016541
+   },
+   {
+    "layer": 11,
+    "tensor": "model.language_model.layers.11.self_attn.o_proj.weight",
+    "shape": "4096x16384",
+    "exact_amax": 0.2055,
+    "exact_pow2": 0.208,
+    "exact_best": 0.2055,
+    "rel_rms_amax": 0.0015974,
+    "rel_rms_pow2": 0.023617,
+    "rel_rms_best": 0.0015974
+   },
+   {
+    "layer": 15,
+    "tensor": "model.language_model.layers.15.self_attn.o_proj.weight",
+    "shape": "4096x16384",
+    "exact_amax": 0.171,
+    "exact_pow2": 0.1734,
+    "exact_best": 0.171,
+    "rel_rms_amax": 0.0016542,
+    "rel_rms_pow2": 0.024336,
+    "rel_rms_best": 0.0016542
+   },
+   {
+    "layer": 19,
+    "tensor": "model.language_model.layers.19.self_attn.o_proj.weight",
+    "shape": "4096x16384",
+    "exact_amax": 0.1996,
+    "exact_pow2": 0.2024,
+    "exact_best": 0.1996,
+    "rel_rms_amax": 0.0016098,
+    "rel_rms_pow2": 0.023919,
+    "rel_rms_best": 0.0016098
+   },
+   {
+    "layer": 23,
+    "tensor": "model.language_model.layers.23.self_attn.o_proj.weight",
+    "shape": "4096x16384",
+    "exact_amax": 0.2026,
+    "exact_pow2": 0.2055,
+    "exact_best": 0.2026,
+    "rel_rms_amax": 0.0016076,
+    "rel_rms_pow2": 0.023855,
+    "rel_rms_best": 0.0016076
+   },
+   {
+    "layer": 27,
+    "tensor": "model.language_model.layers.27.self_attn.o_proj.weight",
+    "shape": "4096x16384",
+    "exact_amax": 0.178,
+    "exact_pow2": 0.1804,
+    "exact_best": 0.178,
+    "rel_rms_amax": 0.0016525,
+    "rel_rms_pow2": 0.024181,
+    "rel_rms_best": 0.0016525
+   },
+   {
+    "layer": 31,
+    "tensor": "model.language_model.layers.31.self_attn.o_proj.weight",
+    "shape": "4096x16384",
+    "exact_amax": 0.2074,
+    "exact_pow2": 0.2101,
+    "exact_best": 0.2074,
+    "rel_rms_amax": 0.0016078,
+    "rel_rms_pow2": 0.023765,
+    "rel_rms_best": 0.0016078
+   },
+   {
+    "layer": 35,
+    "tensor": "model.language_model.layers.35.self_attn.o_proj.weight",
+    "shape": "4096x16384",
+    "exact_amax": 0.1783,
+    "exact_pow2": 0.1806,
+    "exact_best": 0.1783,
+    "rel_rms_amax": 0.0016539,
+    "rel_rms_pow2": 0.024106,
+    "rel_rms_best": 0.0016539
+   },
+   {
+    "layer": 39,
+    "tensor": "model.language_model.layers.39.self_attn.o_proj.weight",
+    "shape": "4096x16384",
+    "exact_amax": 0.1868,
+    "exact_pow2": 0.1888,
+    "exact_best": 0.1868,
+    "rel_rms_amax": 0.0016595,
+    "rel_rms_pow2": 0.023961,
+    "rel_rms_best": 0.0016595
+   },
+   {
+    "layer": 43,
+    "tensor": "model.language_model.layers.43.self_attn.o_proj.weight",
+    "shape": "4096x16384",
+    "exact_amax": 0.2242,
+    "exact_pow2": 0.2267,
+    "exact_best": 0.2242,
+    "rel_rms_amax": 0.0015887,
+    "rel_rms_pow2": 0.023483,
+    "rel_rms_best": 0.0015887
+   }
+  ]
+ },
+ "hqa_block128_summary": [
+  {
+   "tensor_kind": "model.language_model.layers.N.self_attn.o_proj.weight",
+   "n_tensors": 46,
+   "n_weights": 1946157056,
+   "exact_amax": 0.1673,
+   "exact_pow2": 0.5661,
+   "exact_best": 0.5651,
+   "rel_rms_amax": 0.020338,
+   "rel_rms_pow2": 0.015799,
+   "rel_rms_best": 0.0044918
+  },
+  {
+   "tensor_kind": "model.language_model.layers.N.self_attn.q_b_proj.weight",
+   "n_tensors": 12,
+   "n_weights": 301989888,
+   "exact_amax": 0.2077,
+   "exact_pow2": 0.2141,
+   "exact_best": 0.2125,
+   "rel_rms_amax": 0.0092345,
+   "rel_rms_pow2": 0.024673,
+   "rel_rms_best": 0.0075405
+  }
+ ],
+ "key_findings": {
+  "S1_A1_three_distinct_weight_populations": {
+   "population_1_pow2_fp8_grid_kda_qkvo": {
+    "tensors": "34 KDA layers x {q_proj, k_proj, v_proj, o_proj} = 136 matrices",
+    "total_weights": 4563402752,
+    "bf16_bytes_mib": 8704.0,
+    "exact_pow2_share_range": [
+     0.8191,
+     0.8565
+    ],
+    "rel_rms_pow2_range": [
+     0.000386,
+     0.000624
+    ],
+    "rel_rms_amax_range": [
+     0.0233,
+     0.0277
+    ],
+    "pow2_over_amax_error_reduction_x": 52.0,
+    "best_selects_pow2_universally": true,
+    "grid_note": "Weights sit on a pow2-scaled E4M3 FP8 grid (82%-86% bit-exact under pow2)."
+   },
+   "population_2_block128_amax_fp8_grid_mla_and_ffn": {
+    "tensors": "11 MLA layers x {q_a_proj, q_b_proj, kv_a_proj_with_mqa, o_proj} + 3 dense MLP x 3 + 42 shared_experts x 3 = 179 matrices",
+    "total_weights": 2617245696,
+    "bf16_bytes_mib": 4992.0,
+    "rel_rms_amax_range": [
+     0.00155,
+     0.00176
+    ],
+    "rel_rms_pow2_range": [
+     0.0228,
+     0.025
+    ],
+    "amax_over_pow2_error_reduction_x": 15.0,
+    "best_selects_amax_universally": true,
+    "grid_note": "Weights sit on a 128x128-block amax/448 FP8 grid dequantized to BF16 (0.16% relRMS is 15x below E4M3's ~2.5% floor for full 7-mantissa-bit BF16 weights and matches BF16's dequantization floor).",
+    "explains_anchor_best_equals_anchor_amax_bit_identical": true
+   },
+   "population_3_full_bf16_kda_gates_and_lm_head": {
+    "kda_gate_tensors": "34 KDA layers x {f_a_proj, g_a_proj, b_proj} = 102 matrices",
+    "kda_gate_total_weights": 44564480,
+    "kda_gate_bf16_checkpoint_mib": 85.0,
+    "kda_gate_bf16_2gpu_resident_mib": 153.0,
+    "kda_gate_fp8_checkpoint_savings_mib": 41.17,
+    "kda_gate_fp8_2gpu_resident_savings_mib": 74.1,
+    "kda_gate_share_of_kda_weights": 0.009671,
+    "kda_gate_rel_rms_best_range": [
+     0.02491,
+     0.02496
+    ],
+    "lm_head_rel_rms_best": 0.024964,
+    "error_vs_kda_qkvo_ratio_x": 55.0,
+    "w_aux_hypothesis": "Hypothesis (untested directly without an engine split): f_a_proj, g_a_proj, and b_proj carry full 7-mantissa-bit BF16 precision (2.50% relRMS in E4M3, 55x higher than q/k/v/o), saving only 41.2 MiB single-copy / 74.1 MiB (37.1 MiB/GPU) 2-GPU resident VRAM when quantized. Note counter-evidence scope: lm_head carries the exact same ~2.50% E4M3 relRMS error, yet switching lm_head between FP8 and BF16 showed no detected thinking-length effect (1.037x [0.998, 1.083] combined with W8A16 prefill), so 2.5% E4M3 error alone is insufficient unless recurrent gate propagation drives it."
+   }
+  },
+  "S1_B_fp8_compact_fixed_amax_rule": {
+   "source_file": "<stacks>/cuteafd-v5/rust/crates/cuteafd-daemon/src/shared/native_attention.rs",
+   "line": 74,
+   "code": "let rule = if mode == AttentionMode::Fp8Compact { crate::shared::fp8_linear::Fp8Scales::Amax } else { rule };",
+   "observation": "AttentionMode::Fp8Compact replaces --fp8-scales with Fp8Scales::Amax. On HQA (which bundles BF16 copies of all 34 pow2-grid KDA o_proj matrices plus 12 BF16 MLA/MTP o_proj matrices), forcing Amax inflates quantization error on all 34 KDA o_proj matrices ~50x (relRMS 5.0e-4 -> 2.65e-2; overall 46-layer o_proj relRMS 4.49e-3 under Best vs 2.03e-2 under Amax; layers 0..44 relRMS 1.12e-3 under Best vs 2.00e-2 under Amax). Not tested as a cause of any measured difference."
+  }
+ }
+}

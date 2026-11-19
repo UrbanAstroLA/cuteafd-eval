@@ -1,0 +1,158 @@
+{
+ "id": "2026-11-18-decision-closure",
+ "date": "2026-11-18",
+ "title": "CuteAFD v5.0.0: where the core's FP8 grids lie, whether multi-turn history drifts, and two BF16-core configurations at 4K and 127K",
+ "kind": "measurement",
+ "question": "On CuteAFD v5.0.0 with two RTX PRO 6000: which non-expert matrices already sit on an FP8 grid; does history written by the model's own decode steps, or Row128 FP8 KDA, move the next turn's opening as a conversation grows; and do kdaoff-best and row128-best-partials keep anchor's graded accuracy at 4K and 127K?",
+ "engines": [
+  "tpurtell/cuteafd v5.0.0 (tag d8e566e85; coordinator image sha256:6194637e...), unmodified launcher; settings per launch with --set; serve form for tasks, turn form for the multi-turn check"
+ ],
+ "engine_scope": {
+  "cuteafd": "v5.0.0",
+  "vllm_fork": "v0.9.2 (cross-engine arm: uploaded, not analysed)",
+  "applies_to_later_versions": false,
+  "note": "Measured on CuteAFD v5.0.0 and the vLLM fork v0.9.2 (cross-engine arm: uploaded, not analysed). Not measured on CuteAFD v6.0.0 or later; its results are not claimed for later versions."
+ },
+ "checkpoints": [
+  "anchor-best, kdaoff-best, row128-best-partials: derived/GLM-5.3-Flash-EXL3-K4-Core-K6-BF16core @ 049c0180c693ebbad90190dca8d5f0a7ca4d3753 (local derived checkpoint, not a producer release)",
+  "fp8c: wrldsuksgo2mars/GLM-5.3-Flash-EXL3-K4-Core-K6-HQA @ e0ecc3d55d117e656a03d5790521cad0c4fcb624 (no longer on the hub; local copy), ATTENTION_MODE=fp8-compact",
+  "baseline arms read unchanged from results/2026-11-10-context-probe and results/2026-11-15-fp8-core-contrasts",
+  "cross-engine arm vllm-k4 (vLLM fork v0.9.2, brandonmusic/GLM-5.3-Flash-tr3-4bpw): uploaded, not analysed",
+  "drafter in every arm: incoai/GLM-5.3-Flash-DFlash2 @ bf582e4e"
+ ],
+ "hardware": "2x NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition (300 W); GPU only, experts local; about 3 GiB of desktop graphics on GPU 1",
+ "protocol": {
+  "file": "protocol/PROTOCOL.md",
+  "frozen": "before Step 2 (protocol/FROZEN-V0.json)",
+  "amendments": [
+   "A1: protocol/AMENDMENT-1.md, re-frozen 2026-11-18T15:29:18-0800 (protocol/FROZEN.json) before any Stage 2B request: two passes per new arm, all-pass item-paired estimator, m = 4 family"
+  ]
+ },
+ "goals": [
+  {
+   "id": "DC-M",
+   "question": "Which of GLM-5.3-Flash's non-expert matrices already sit on an FP8 grid, and under which scale rule?",
+   "added": "protocol",
+   "design": {
+    "instrument": "E4M3 round-trip error per matrix under amax, pow2 and best (the engine's scale-report script)",
+    "arms": [
+     "BF16-core checkpoint",
+     "HQA checkpoint"
+    ],
+    "items": "every 2-D BF16 core matrix",
+    "unit": "matrix",
+    "n": "418 + 58 matrices",
+    "repeats": "one deterministic pass",
+    "interval": "none (deterministic)"
+   },
+   "files": [
+    "weights/*"
+   ],
+   "result_docs": [
+    "REPORT.md"
+   ],
+   "status": "done",
+   "headline": "KDA q/k/v/o sit on a power-of-two grid, MLA and FFN on an amax grid, KDA gates and the head carry full BF16 precision.",
+   "findings": [
+    "DC-grid-populations"
+   ]
+  },
+  {
+   "id": "DC-T",
+   "question": "Does decode-written history, or Row128 FP8 KDA, move the next turn's opening distribution as a conversation grows?",
+   "added": "protocol",
+   "design": {
+    "instrument": "full-vocabulary log-probability rows at turn openings and along decode-written history",
+    "arms": [
+     "anchor-best",
+     "kdaoff-best",
+     "row128-best-partials",
+     "fp8c"
+    ],
+    "items": "6 multi-turn conversations, 2 to 4 turns, to about 90K tokens of history",
+    "unit": "conversation",
+    "n": "12 frontiers and 384 decode positions per arm",
+    "repeats": "one launch per arm",
+    "interval": "95% percentile bootstrap over conversations, 10,000 draws"
+   },
+   "files": [
+    "analysis/TURNCHECK_V2_SUMMARY.json"
+   ],
+   "result_docs": [
+    "REPORT.md"
+   ],
+   "status": "done",
+   "headline": "Cold prefill repeats exactly; decode-written history moves the turn opening little; no arm drifts with depth.",
+   "findings": [
+    "DC-turn-floor",
+    "DC-turn-history",
+    "DC-turn-drift-row128",
+    "DC-turn-drift-vs-anchor",
+    "DC-turn-xnll"
+   ]
+  },
+  {
+   "id": "DC-L",
+   "question": "Over two passes, do kdaoff-best and row128-best-partials keep anchor's graded accuracy at 4K and 127K?",
+   "added": "amendment",
+   "design": {
+    "instrument": "graded tasks, field score",
+    "arms": [
+     "kdaoff-best",
+     "row128-best-partials"
+    ],
+    "items": "60 synthetic graded items (join, ledger, trace) at 4K and 127K, the context probe's set and seeds",
+    "unit": "item",
+    "n": "60 items; 240 requests per arm",
+    "repeats": "two passes (four for the read-unchanged arms)",
+    "interval": "95% percentile bootstrap over items, 10,000 draws, random.Random(5); m = 4 Bonferroni alongside"
+   },
+   "files": [
+    "analysis/STAGE2B_TASKS_SUMMARY.json",
+    "analysis/samples.csv"
+   ],
+   "result_docs": [
+    "REPORT.md"
+   ],
+   "status": "done",
+   "headline": "Not detected under m = 4; kdaoff-best's pooled unadjusted interval excludes 0. Two more passes: 2026-11-19-phase3-replication.",
+   "findings": [
+    "DC-tasks-kdaoff-vs-anchor",
+    "DC-tasks-row128-vs-kdaoff",
+    "DC-tasks-row128-vs-corefp8"
+   ]
+  },
+  {
+   "id": "DC-X",
+   "question": "Cross-engine arm: the vLLM fork serving a different 4-bit checkpoint on the same items.",
+   "added": "protocol",
+   "design": {
+    "instrument": "graded tasks, field score",
+    "arms": [
+     "vllm-k4"
+    ],
+    "items": "60 synthetic graded items (join, ledger, trace) at 4K and 127K, the context probe's set and seeds",
+    "unit": "item",
+    "n": "60 items; 240 requests",
+    "repeats": "two launches",
+    "interval": "not analysed"
+   },
+   "files": [
+    "uploaded-not-analysed/*"
+   ],
+   "result_docs": [],
+   "status": "withdrawn",
+   "headline": "Per-request rows uploaded under uploaded-not-analysed/; not analysed or interpreted on this site.",
+   "findings": [],
+   "no_findings_reason": "not analysed on this site; the per-request rows are uploaded"
+  }
+ ],
+ "run_files": [
+  "README.md",
+  "RUN.json",
+  "MANIFEST.json",
+  "REPORT.md",
+  "protocol/*",
+  "code/*"
+ ]
+}
