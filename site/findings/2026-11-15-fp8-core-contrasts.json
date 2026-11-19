@@ -1,0 +1,1134 @@
+[
+ {
+  "id": "FC-pb-repeat",
+  "run": "2026-11-15-fp8-core-contrasts",
+  "goal": "FC-REPEAT",
+  "question": "Do second scoring launches of core-fp8 and fp8c repeat their fidelity-set scores bit for bit?",
+  "statement": "Second scoring launches of core-fp8 and fp8c gave a KL difference of 0.0 and argmax agreement of 1.0 on all generated positions.",
+  "class": "accounting",
+  "status": "protocol",
+  "quantity": "paired KL difference and argmax agreement between repeat launches r1 and r0 on P-B",
+  "sign": "r1 - r0",
+  "unit": "position",
+  "n": "15,104 generated positions (53 windows) per configuration",
+  "interval": "none (exact repeat check)",
+  "scope": {
+   "engine": "CuteAFD v5.0.0, unmodified launcher (coordinator image sha256:6194637e...)",
+   "checkpoint": "core-fp8 (derived K4-Core-K6-BF16core @ 049c0180, default FP8 conversions) and fp8c (wrldsuksgo2mars K4-Core-K6-HQA @ e0ecc3d5, ATTENTION_MODE=fp8-compact)",
+   "items": "fidelity set (P-B), 64 windows to 14.4K tokens",
+   "context": "up to 14.4K",
+   "path": "prefill (score mode)",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+  },
+  "family": null,
+  "replication": "agrees with CP-bf16-repeat and RC-anchor-best-eq-amax",
+  "evidence": [
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/bf16ref/local/pb_repeat/core-fp8/dKL_B_minus_A",
+    "what": "core-fp8 r1 - r0 dKL",
+    "value": 0.0
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/bf16ref/local/pb_repeat/core-fp8/engine_argmax_agreement_gen",
+    "what": "core-fp8 r1 vs r0 argmax agreement",
+    "value": 1.0
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/bf16ref/local/pb_repeat/fp8c/dKL_B_minus_A",
+    "what": "fp8c r1 - r0 dKL",
+    "value": 0.0
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/bf16ref/local/pb_repeat/fp8c/engine_argmax_agreement_gen",
+    "what": "fp8c r1 vs r0 argmax agreement",
+    "value": 1.0
+   }
+  ]
+ },
+ {
+  "id": "FC-anchor-amax-kl",
+  "run": "2026-11-15-fp8-core-contrasts",
+  "goal": "FC-RQ1",
+  "question": "On the BF16-core checkpoint with KDA, head and prefill FP8 off, does switching FP8_SCALES from pow2 (anchor) to amax (anchor-amax) change distance from BF16?",
+  "statement": "anchor-amax − anchor: −0.0010 [−0.0028, +0.0010] on the fidelity set (0.0319 against 0.0328) and −0.0004 [−0.0034, +0.0035] on the teacher panel (0.0316 against 0.0320); both intervals include 0. Against hqa on the fidelity set, anchor-amax − hqa is +0.0016 [−0.0001, +0.0035] (includes 0).",
+  "class": "not detected",
+  "status": "protocol",
+  "quantity": "paired KL from BF16, anchor-amax - anchor and anchor-amax - hqa",
+  "sign": "b - a: below 0 = b is closer to BF16",
+  "unit": "window",
+  "n": "53 (fidelity set; 15,104 generated positions), 25 (teacher panel; 51,175 positions)",
+  "interval": "95% percentile bootstrap over windows, 5,000 replicates, SplitMix64 seed 20260829, linear interpolation; teacher panel: 95% percentile bootstrap over windows, 20,000 replicates, numpy default_rng(20260929)",
+  "scope": {
+   "engine": "CuteAFD v5.0.0, unmodified launcher (coordinator image sha256:6194637e...)",
+   "checkpoint": "anchor and anchor-amax (derived K4-Core-K6-BF16core @ 049c0180 with KDA, head and prefill FP8 off; pow2 vs amax 128x128 MLA/FFN scales); hqa (K4-Core-K6-HQA @ e0ecc3d5)",
+   "items": "fidelity set (P-B) and teacher panel (P-A)",
+   "context": "up to 14.4K (P-B) and 2,048 (P-A)",
+   "path": "prefill (score mode)",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+  },
+  "family": {
+   "size": 35,
+   "excluding_0": 24,
+   "note": "all 35 P-B paired contrasts in 2026-11-15 SUMMARY.json"
+  },
+  "replication": "reproduced row-for-row by anchor-best in RC-anchor-best-eq-amax",
+  "evidence": [
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/bf16ref/local/pb/anchor-amax-r0/kl",
+    "what": "anchor-amax P-B KL",
+    "value": 0.03185379190373819
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/bf16ref/baseline/pb/anchor/kl",
+    "what": "anchor P-B KL",
+    "value": 0.03281675948854047
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/bf16ref/local/pa/anchor-amax/kl",
+    "what": "anchor-amax P-A KL",
+    "value": 0.03161966579926341
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/bf16ref/baseline/pa/anchor/kl",
+    "what": "anchor P-A KL",
+    "value": 0.03204793363915392
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/bf16ref/local/pb_pairs/anchor-vs-anchor-amax/dKL_B_minus_A",
+    "what": "anchor-amax - anchor P-B dKL",
+    "value": -0.0009629675848022903
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/bf16ref/local/pb_pairs/anchor-vs-anchor-amax/ci95",
+    "what": "anchor-amax - anchor P-B 95% CI",
+    "value": [
+     -0.0028120073049446937,
+     0.000990226165629602
+    ]
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/bf16ref/local/pa_pairs/anchor-vs-anchor-amax/dKL_B_minus_A",
+    "what": "anchor-amax - anchor P-A dKL",
+    "value": -0.00042826783989051
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/bf16ref/local/pa_pairs/anchor-vs-anchor-amax/ci95",
+    "what": "anchor-amax - anchor P-A 95% CI",
+    "value": [
+     -0.0034337541567876838,
+     0.0034539835086834204
+    ]
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/bf16ref/local/pb_pairs/hqa-vs-anchor-amax/dKL_B_minus_A",
+    "what": "anchor-amax - hqa P-B dKL",
+    "value": 0.0016276105453459397
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/bf16ref/local/pb_pairs/hqa-vs-anchor-amax/ci95",
+    "what": "anchor-amax - hqa P-B 95% CI",
+    "value": [
+     -5.3287007778898876e-05,
+     0.0034636865656700057
+    ]
+   }
+  ],
+  "bound": "not detected; rules out P-B effects outside [−0.0028, +0.0010] for anchor-amax − anchor and outside [−0.0001, +0.0035] for anchor-amax − hqa"
+ },
+ {
+  "id": "FC-fp8c-kl",
+  "run": "2026-11-15-fp8-core-contrasts",
+  "goal": "FC-RQ2",
+  "question": "How far is fp8c (K4-Core-K6-HQA with ATTENTION_MODE=fp8-compact) from BF16 relative to hqa, compact and anchor?",
+  "statement": "fp8c coarse KL on the fidelity set is 0.0327 [0.0274, 0.0373] and teacher-panel KL is 0.0326 [0.0249, 0.0419]. Paired on the fidelity set, fp8c − hqa is +0.0025 [+0.0011, +0.0038] (excludes 0), while fp8c − compact (+0.0013 [−0.0003, +0.0028]) and fp8c − anchor (−0.0001 [−0.0019, +0.0014]) include 0; on the teacher panel fp8c − hqa is +0.0010 [−0.0005, +0.0026] (includes 0).",
+  "class": "difference",
+  "status": "protocol",
+  "quantity": "KL from BF16 for fp8c and paired differences against hqa, compact and anchor",
+  "sign": "b - a: above 0 = fp8c is farther from BF16",
+  "unit": "window",
+  "n": "53 (fidelity set; 15,104 generated positions), 25 (teacher panel; 51,175 positions)",
+  "interval": "95% percentile bootstrap over windows, 5,000 replicates, SplitMix64 seed 20260829, linear interpolation; teacher panel: 95% percentile bootstrap over windows, 20,000 replicates, numpy default_rng(20260929)",
+  "scope": {
+   "engine": "CuteAFD v5.0.0, unmodified launcher (coordinator image sha256:6194637e...)",
+   "checkpoint": "fp8c, hqa and compact (wrldsuksgo2mars K4-Core-K6-HQA @ e0ecc3d5); anchor (derived K4-Core-K6-BF16core @ 049c0180)",
+   "items": "fidelity set (P-B) and teacher panel (P-A)",
+   "context": "up to 14.4K (P-B) and 2,048 (P-A)",
+   "path": "prefill (score mode)",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+  },
+  "family": {
+   "size": 35,
+   "excluding_0": 24,
+   "note": "all 35 P-B paired contrasts in 2026-11-15 SUMMARY.json"
+  },
+  "replication": "same direction on K3.25 graft: k325-fp8c - k325-hqa +0.0033 on P-B and +0.0014 on P-A",
+  "evidence": [
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/bf16ref/local/pb/fp8c-r0/kl",
+    "what": "fp8c P-B KL",
+    "value": 0.03268508011655625
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/bf16ref/local/pb/fp8c-r0/kl_ci95",
+    "what": "fp8c P-B 95% CI",
+    "value": [
+     0.027425910432720753,
+     0.0373053770780813
+    ]
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/bf16ref/local/pa/fp8c/kl",
+    "what": "fp8c P-A KL",
+    "value": 0.03259131701898429
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/bf16ref/local/pa/fp8c/kl_ci95",
+    "what": "fp8c P-A 95% CI",
+    "value": [
+     0.0249363380278297,
+     0.04185810722475267
+    ]
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/bf16ref/local/pb_pairs/hqa-vs-fp8c/dKL_B_minus_A",
+    "what": "fp8c - hqa P-B dKL",
+    "value": 0.002458898758163998
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/bf16ref/local/pb_pairs/hqa-vs-fp8c/ci95",
+    "what": "fp8c - hqa P-B 95% CI",
+    "value": [
+     0.0011012193475822692,
+     0.0038454961345431547
+    ]
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/bf16ref/local/pb_pairs/compact-vs-fp8c/dKL_B_minus_A",
+    "what": "fp8c - compact P-B dKL",
+    "value": 0.0012856352348691476
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/bf16ref/local/pb_pairs/compact-vs-fp8c/ci95",
+    "what": "fp8c - compact P-B 95% CI",
+    "value": [
+     -0.000282112614799184,
+     0.002820596883768785
+    ]
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/bf16ref/local/pb_pairs/anchor-vs-fp8c/dKL_B_minus_A",
+    "what": "fp8c - anchor P-B dKL",
+    "value": -0.00013167937198423174
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/bf16ref/local/pb_pairs/anchor-vs-fp8c/ci95",
+    "what": "fp8c - anchor P-B 95% CI",
+    "value": [
+     -0.001885098155815528,
+     0.00140621307234972
+    ]
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/bf16ref/local/pa_pairs/hqa-vs-fp8c/dKL_B_minus_A",
+    "what": "fp8c - hqa P-A dKL",
+    "value": 0.0009711616050121046
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/bf16ref/local/pa_pairs/hqa-vs-fp8c/ci95",
+    "what": "fp8c - hqa P-A 95% CI",
+    "value": [
+     -0.0005012162429153963,
+     0.002581662918437459
+    ]
+   }
+  ]
+ },
+ {
+  "id": "FC-core-fp8-kl",
+  "run": "2026-11-15-fp8-core-contrasts",
+  "goal": "FC-RQ2",
+  "question": "How much static KL distance does CuteAFD v5.0.0's default runtime FP8 core configuration (core-fp8: Row128 KDA + output-shard + FP8 head + W8A8 MLA/FFN prefill under pow2 scales) add over anchor and anchor-amax?",
+  "statement": "core-fp8 measures 0.0351 [0.0294, 0.0402] on the fidelity set and 0.0331 [0.0251, 0.0428] on the teacher panel. Paired differences: core-fp8 − anchor is +0.0023 [+0.0007, +0.0038] on P-B and +0.0010 [+0.0002, +0.0019] on P-A (both exclude 0); core-fp8 − anchor-amax is +0.0032 [+0.0007, +0.0057] on P-B (excludes 0) and +0.0015 [−0.0020, +0.0044] on P-A (includes 0).",
+  "class": "difference",
+  "status": "protocol",
+  "quantity": "KL from BF16 for core-fp8 and paired differences against anchor and anchor-amax",
+  "sign": "b - a: above 0 = core-fp8 is farther from BF16",
+  "unit": "window",
+  "n": "53 (fidelity set; 15,104 generated positions), 25 (teacher panel; 51,175 positions)",
+  "interval": "95% percentile bootstrap over windows, 5,000 replicates, SplitMix64 seed 20260829, linear interpolation; teacher panel: 95% percentile bootstrap over windows, 20,000 replicates, numpy default_rng(20260929)",
+  "scope": {
+   "engine": "CuteAFD v5.0.0, unmodified launcher (coordinator image sha256:6194637e...)",
+   "checkpoint": "core-fp8, anchor and anchor-amax (derived K4-Core-K6-BF16core @ 049c0180)",
+   "items": "fidelity set (P-B) and teacher panel (P-A)",
+   "context": "up to 14.4K (P-B) and 2,048 (P-A)",
+   "path": "prefill (score mode)",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+  },
+  "family": {
+   "size": 35,
+   "excluding_0": 24,
+   "note": "all 35 P-B paired contrasts in 2026-11-15 SUMMARY.json"
+  },
+  "replication": "decomposed by scale rule, sharding and KDA format in RC-kl-scale-step, RC-kl-partials-best and RC-kl-kda-format-pure",
+  "evidence": [
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/bf16ref/local/pb/core-fp8-r0/kl",
+    "what": "core-fp8 P-B KL",
+    "value": 0.035082280551652266
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/bf16ref/local/pb/core-fp8-r0/kl_ci95",
+    "what": "core-fp8 P-B 95% CI",
+    "value": [
+     0.029350308905828806,
+     0.04018323880428132
+    ]
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/bf16ref/local/pa/core-fp8/kl",
+    "what": "core-fp8 P-A KL",
+    "value": 0.03308915589519815
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/bf16ref/local/pa/core-fp8/kl_ci95",
+    "what": "core-fp8 P-A 95% CI",
+    "value": [
+     0.025110687785156238,
+     0.04278339447299937
+    ]
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/bf16ref/local/pb_pairs/anchor-vs-core-fp8/dKL_B_minus_A",
+    "what": "core-fp8 - anchor P-B dKL",
+    "value": 0.0022655210631117883
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/bf16ref/local/pb_pairs/anchor-vs-core-fp8/ci95",
+    "what": "core-fp8 - anchor P-B 95% CI",
+    "value": [
+     0.0007199855126676881,
+     0.0037959964292648253
+    ]
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/bf16ref/local/pa_pairs/anchor-vs-core-fp8/dKL_B_minus_A",
+    "what": "core-fp8 - anchor P-A dKL",
+    "value": 0.0010412222560442315
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/bf16ref/local/pa_pairs/anchor-vs-core-fp8/ci95",
+    "what": "core-fp8 - anchor P-A 95% CI",
+    "value": [
+     0.00020849274828952185,
+     0.001935833840933356
+    ]
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/bf16ref/local/pb_pairs/anchor-amax-vs-core-fp8/dKL_B_minus_A",
+    "what": "core-fp8 - anchor-amax P-B dKL",
+    "value": 0.0032284886479140786
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/bf16ref/local/pb_pairs/anchor-amax-vs-core-fp8/ci95",
+    "what": "core-fp8 - anchor-amax P-B 95% CI",
+    "value": [
+     0.0007238215846408703,
+     0.005732053204354216
+    ]
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/bf16ref/local/pa_pairs/anchor-amax-vs-core-fp8/dKL_B_minus_A",
+    "what": "core-fp8 - anchor-amax P-A dKL",
+    "value": 0.0014694900959347412
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/bf16ref/local/pa_pairs/anchor-amax-vs-core-fp8/ci95",
+    "what": "core-fp8 - anchor-amax P-A 95% CI",
+    "value": [
+     -0.001988223984725508,
+     0.0044155123137825485
+    ]
+   }
+  ]
+ },
+ {
+  "id": "FC-k325-graft-kl",
+  "run": "2026-11-15-fp8-core-contrasts",
+  "goal": "FC-RQ3",
+  "question": "Does grafting the K6-HQA core onto K3.25 routed experts (k325-hqa and k325-fp8c) close k325-fp8's static KL distance from K4?",
+  "statement": "No: k325-hqa measures 0.0462 on P-B and 0.0472 on P-A, and k325-fp8c measures 0.0495 on P-B and 0.0486 on P-A. Replacing Core-FP8 with K6-HQA on K3.25 experts moves P-B KL by −0.0023 [−0.0040, −0.0004] (k325-hqa − k325-fp8), whereas the pure expert step at matched core remains +0.0160 [+0.0133, +0.0188] on P-B and +0.0156 [+0.0114, +0.0199] on P-A (k325-hqa − hqa), and +0.0168 [+0.0134, +0.0202] on P-B and +0.0160 [+0.0110, +0.0213] on P-A (k325-fp8c − fp8c).",
+  "class": "difference",
+  "status": "protocol",
+  "quantity": "KL from BF16 on P-B and P-A for k325-hqa and k325-fp8c vs k325-fp8, hqa and fp8c",
+  "sign": "b - a: above 0 = b is farther from BF16",
+  "unit": "window",
+  "n": "53 (fidelity set; 15,104 generated positions), 25 (teacher panel; 51,175 positions)",
+  "interval": "95% percentile bootstrap over windows, 5,000 replicates, SplitMix64 seed 20260829, linear interpolation; teacher panel: 95% percentile bootstrap over windows, 20,000 replicates, numpy default_rng(20260929)",
+  "scope": {
+   "engine": "CuteAFD v5.0.0, unmodified launcher (coordinator image sha256:6194637e...)",
+   "checkpoint": "k325-hqa and k325-fp8c (derived K3.25-Core-K6-HQA @ 38336c89); k325-fp8 (wrldsuksgo2mars K3.25-Core-FP8 @ d31ebc92); hqa and fp8c (K4-Core-K6-HQA @ e0ecc3d5)",
+   "items": "fidelity set (P-B) and teacher panel (P-A)",
+   "context": "up to 14.4K (P-B) and 2,048 (P-A)",
+   "path": "prefill (score mode)",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+  },
+  "family": {
+   "size": 35,
+   "excluding_0": 24,
+   "note": "all 35 P-B paired contrasts in 2026-11-15 SUMMARY.json"
+  },
+  "replication": "agrees with V4-fv-k4-vs-k325 and CP-k325-bf16-diffs",
+  "evidence": [
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/bf16ref/local/pb/k325-hqa-r0/kl",
+    "what": "k325-hqa P-B KL",
+    "value": 0.04621985143847806
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/bf16ref/local/pa/k325-hqa/kl",
+    "what": "k325-hqa P-A KL",
+    "value": 0.04722169147723313
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/bf16ref/local/pb/k325-fp8c-r0/kl",
+    "what": "k325-fp8c P-B KL",
+    "value": 0.04947815366001301
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/bf16ref/local/pa/k325-fp8c/kl",
+    "what": "k325-fp8c P-A KL",
+    "value": 0.04860336479155144
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/bf16ref/local/pb_pairs/k325-fp8-vs-k325-hqa/dKL_B_minus_A",
+    "what": "k325-hqa - k325-fp8 P-B dKL",
+    "value": -0.0022592244743629155
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/bf16ref/local/pb_pairs/k325-fp8-vs-k325-hqa/ci95",
+    "what": "k325-hqa - k325-fp8 P-B 95% CI",
+    "value": [
+     -0.004041381603971579,
+     -0.00041701373159177597
+    ]
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/bf16ref/local/pb_pairs/hqa-vs-k325-hqa/dKL_B_minus_A",
+    "what": "k325-hqa - hqa P-B dKL",
+    "value": 0.01599367008008581
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/bf16ref/local/pb_pairs/hqa-vs-k325-hqa/ci95",
+    "what": "k325-hqa - hqa P-B 95% CI",
+    "value": [
+     0.013251904041647018,
+     0.018755570531756822
+    ]
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/bf16ref/local/pa_pairs/hqa-vs-k325-hqa/dKL_B_minus_A",
+    "what": "k325-hqa - hqa P-A dKL",
+    "value": 0.015601536063260936
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/bf16ref/local/pa_pairs/hqa-vs-k325-hqa/ci95",
+    "what": "k325-hqa - hqa P-A 95% CI",
+    "value": [
+     0.011421481720713363,
+     0.019920538706901532
+    ]
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/bf16ref/local/pb_pairs/fp8c-vs-k325-fp8c/dKL_B_minus_A",
+    "what": "k325-fp8c - fp8c P-B dKL",
+    "value": 0.016793073543456757
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/bf16ref/local/pb_pairs/fp8c-vs-k325-fp8c/ci95",
+    "what": "k325-fp8c - fp8c P-B 95% CI",
+    "value": [
+     0.013432163990837836,
+     0.020191850246580365
+    ]
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/bf16ref/local/pa_pairs/fp8c-vs-k325-fp8c/dKL_B_minus_A",
+    "what": "k325-fp8c - fp8c P-A dKL",
+    "value": 0.01601204777256715
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/bf16ref/local/pa_pairs/fp8c-vs-k325-fp8c/ci95",
+    "what": "k325-fp8c - fp8c P-A 95% CI",
+    "value": [
+     0.011015772425411454,
+     0.021348990019888638
+    ]
+   }
+  ]
+ },
+ {
+  "id": "FC-fp8c-vs-hqa-tasks",
+  "run": "2026-11-15-fp8-core-contrasts",
+  "goal": "FC-RQ2",
+  "question": "Does fp8c (ATTENTION_MODE=fp8-compact) score differently from hqa or anchor over four passes on the 4K-127K graded tasks?",
+  "statement": "fp8c scored 0.9589 [0.9478, 0.9691] pooled across all lengths and 0.9276 at 127K (4 unfinished of 240). Paired differences: fp8c − hqa is +0.0003 [−0.0092, +0.0099] pooled and +0.0031 [−0.0203, +0.0271] at 127K; fp8c − anchor is +0.0034 [−0.0061, +0.0129] pooled and +0.0099 [−0.0146, +0.0359] at 127K; every interval includes 0, and the protocol's three Stage 1 gate criteria were met.",
+  "class": "not detected",
+  "status": "protocol",
+  "quantity": "mean field score difference, fp8c - hqa and fp8c - anchor, single message, four passes",
+  "sign": "b - a: above 0 = fp8c scored higher",
+  "unit": "item",
+  "n": "60 items; 960 requests per arm (4 passes x 240 requests)",
+  "interval": "95% percentile bootstrap over items, 10,000 draws, random.Random(5)",
+  "scope": {
+   "engine": "CuteAFD v5.0.0, unmodified launcher (coordinator image sha256:6194637e...)",
+   "checkpoint": "fp8c and hqa (wrldsuksgo2mars K4-Core-K6-HQA @ e0ecc3d5); anchor (derived K4-Core-K6-BF16core @ 049c0180)",
+   "items": "60 synthetic graded items (20 each of join, ledger, trace) at 4K, 16K, 64K and 127K tokens",
+   "context": "4K to 127K",
+   "path": "generation (sampled replies, thinking on, concurrency 8)",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+  },
+  "family": {
+   "size": 13,
+   "excluding_0": 2,
+   "note": "13 pooled p1234 arm-pair contrasts in 2026-11-15 behavioral.paired"
+  },
+  "replication": "consistent across p12 and p34 halves",
+  "evidence": [
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/behavioral/by_length/fp8c/p1234/all/score",
+    "what": "fp8c pooled score [est, lo, hi, n]",
+    "value": [
+     0.9589,
+     0.9478,
+     0.9691,
+     60
+    ]
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/behavioral/by_length/fp8c/p1234/128k/score",
+    "what": "fp8c 127K score [est, lo, hi, n]",
+    "value": [
+     0.9276,
+     0.9042,
+     0.9495,
+     60
+    ]
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/gate/criteria/c3_128k_unfinished_le_hqa_plus_4/fp8c_128k_unfinished",
+    "what": "fp8c 127K unfinished count",
+    "value": 4
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/behavioral/paired/fp8c - hqa/p1234/score/all",
+    "what": "fp8c - hqa pooled",
+    "value": [
+     0.0003,
+     -0.0092,
+     0.0099,
+     60
+    ]
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/behavioral/paired/fp8c - hqa/p1234/score/128k",
+    "what": "fp8c - hqa at 127K",
+    "value": [
+     0.0031,
+     -0.0203,
+     0.0271,
+     60
+    ]
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/behavioral/paired/fp8c - anchor/p1234/score/all",
+    "what": "fp8c - anchor pooled",
+    "value": [
+     0.0034,
+     -0.0061,
+     0.0129,
+     60
+    ]
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/behavioral/paired/fp8c - anchor/p1234/score/128k",
+    "what": "fp8c - anchor at 127K",
+    "value": [
+     0.0099,
+     -0.0146,
+     0.0359,
+     60
+    ]
+   }
+  ],
+  "bound": "not detected; rules out effects outside [−0.0092, +0.0099] pooled and [−0.0203, +0.0271] at 127K for fp8c − hqa"
+ },
+ {
+  "id": "FC-fp8c-vs-compact-tasks",
+  "run": "2026-11-15-fp8-core-contrasts",
+  "goal": "FC-RQ2",
+  "question": "Does fp8c (E4M3 quantized HQA q_b_proj and o_proj) recover compact's 127K accuracy loss?",
+  "statement": "Yes: fp8c − compact is +0.0133 [+0.0026, +0.0240] pooled across all four lengths and +0.0406 [+0.0073, +0.0771] at 127K (0.9276 against 0.8870; 4 against 14 unfinished replies of 240 at 127K).",
+  "class": "difference",
+  "status": "protocol",
+  "quantity": "mean field score difference, fp8c - compact, single message, four passes",
+  "sign": "fp8c - compact: above 0 = fp8c scored higher",
+  "unit": "item",
+  "n": "60 items; 960 requests per arm",
+  "interval": "95% percentile bootstrap over items, 10,000 draws, random.Random(5)",
+  "scope": {
+   "engine": "CuteAFD v5.0.0, unmodified launcher (coordinator image sha256:6194637e...)",
+   "checkpoint": "fp8c and compact (wrldsuksgo2mars K4-Core-K6-HQA @ e0ecc3d5, ATTENTION_MODE=fp8-compact vs compact)",
+   "items": "60 synthetic graded items (20 each of join, ledger, trace) at 4K, 16K, 64K and 127K tokens",
+   "context": "4K to 127K",
+   "path": "generation (sampled replies, thinking on, concurrency 8)",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+  },
+  "family": {
+   "size": 13,
+   "excluding_0": 2,
+   "note": "13 pooled p1234 arm-pair contrasts in 2026-11-15 behavioral.paired"
+  },
+  "replication": "replicates hqa - compact (+0.037 at 127K, CP-fourpass-compact-127k) with E4M3 instead of BF16 attention",
+  "evidence": [
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/behavioral/paired/fp8c - compact/p1234/score/all",
+    "what": "fp8c - compact pooled",
+    "value": [
+     0.0133,
+     0.0026,
+     0.024,
+     60
+    ]
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/behavioral/paired/fp8c - compact/p1234/score/128k",
+    "what": "fp8c - compact at 127K",
+    "value": [
+     0.0406,
+     0.0073,
+     0.0771,
+     60
+    ]
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/behavioral/by_length/fp8c/p1234/128k/score",
+    "what": "fp8c 127K score",
+    "value": [
+     0.9276,
+     0.9042,
+     0.9495,
+     60
+    ]
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/behavioral/by_length/compact/p1234/128k/score",
+    "what": "compact 127K score",
+    "value": [
+     0.887,
+     0.8505,
+     0.9193,
+     60
+    ]
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/behavioral/by_length/fp8c/p1234/128k/unfinished",
+    "what": "fp8c 127K unfinished",
+    "value": 4
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/behavioral/by_length/compact/p1234/128k/unfinished",
+    "what": "compact 127K unfinished",
+    "value": 14
+   }
+  ]
+ },
+ {
+  "id": "FC-core-fp8-tasks",
+  "run": "2026-11-15-fp8-core-contrasts",
+  "goal": "FC-RQ2",
+  "question": "Does CuteAFD v5.0.0's runtime FP8 core path (core-fp8) lose accuracy against anchor, hqa or fp8c on the 4K-127K graded tasks?",
+  "statement": "core-fp8 scored 0.9576 [0.9461, 0.9682] pooled and 0.9156 at 127K (6 unfinished of 240). Paired differences include 0 against anchor (+0.0021 [−0.0072, +0.0113] pooled; −0.0021 [−0.0266, +0.0240] at 127K), hqa (−0.0010 [−0.0092, +0.0078] pooled; −0.0089 [−0.0365, +0.0182] at 127K) and fp8c (−0.0013 [−0.0089, +0.0064] pooled; −0.0120 [−0.0333, +0.0089] at 127K).",
+  "class": "not detected",
+  "status": "protocol",
+  "quantity": "mean field score difference, core-fp8 minus anchor, hqa and fp8c, four passes",
+  "sign": "core-fp8 - baseline: above 0 = core-fp8 scored higher",
+  "unit": "item",
+  "n": "60 items; 960 requests per arm",
+  "interval": "95% percentile bootstrap over items, 10,000 draws, random.Random(5)",
+  "scope": {
+   "engine": "CuteAFD v5.0.0, unmodified launcher (coordinator image sha256:6194637e...)",
+   "checkpoint": "core-fp8 and anchor (derived K4-Core-K6-BF16core @ 049c0180); hqa and fp8c (K4-Core-K6-HQA @ e0ecc3d5)",
+   "items": "60 synthetic graded items (20 each of join, ledger, trace) at 4K, 16K, 64K and 127K tokens",
+   "context": "4K to 127K",
+   "path": "generation (sampled replies, thinking on, concurrency 8)",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+  },
+  "family": {
+   "size": 13,
+   "excluding_0": 2,
+   "note": "13 pooled p1234 arm-pair contrasts in 2026-11-15 behavioral.paired"
+  },
+  "replication": "not attempted on other long-context task sets",
+  "evidence": [
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/behavioral/by_length/core-fp8/p1234/all/score",
+    "what": "core-fp8 pooled score",
+    "value": [
+     0.9576,
+     0.9461,
+     0.9682,
+     60
+    ]
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/behavioral/by_length/core-fp8/p1234/128k/score",
+    "what": "core-fp8 127K score",
+    "value": [
+     0.9156,
+     0.888,
+     0.9411,
+     60
+    ]
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/behavioral/by_length/core-fp8/p1234/128k/unfinished",
+    "what": "core-fp8 127K unfinished",
+    "value": 6
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/behavioral/paired/core-fp8 - anchor/p1234/score/all",
+    "what": "core-fp8 - anchor pooled",
+    "value": [
+     0.0021,
+     -0.0072,
+     0.0113,
+     60
+    ]
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/behavioral/paired/core-fp8 - anchor/p1234/score/128k",
+    "what": "core-fp8 - anchor 127K",
+    "value": [
+     -0.0021,
+     -0.0266,
+     0.024,
+     60
+    ]
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/behavioral/paired/core-fp8 - hqa/p1234/score/all",
+    "what": "core-fp8 - hqa pooled",
+    "value": [
+     -0.001,
+     -0.0092,
+     0.0078,
+     60
+    ]
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/behavioral/paired/core-fp8 - hqa/p1234/score/128k",
+    "what": "core-fp8 - hqa 127K",
+    "value": [
+     -0.0089,
+     -0.0365,
+     0.0182,
+     60
+    ]
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/behavioral/paired/core-fp8 - fp8c/p1234/score/all",
+    "what": "core-fp8 - fp8c pooled",
+    "value": [
+     -0.0013,
+     -0.0089,
+     0.0064,
+     60
+    ]
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/behavioral/paired/core-fp8 - fp8c/p1234/score/128k",
+    "what": "core-fp8 - fp8c 127K",
+    "value": [
+     -0.012,
+     -0.0333,
+     0.0089,
+     60
+    ]
+   }
+  ],
+  "bound": "not detected; rules out pooled effects outside [−0.0072, +0.0113] vs anchor, [−0.0092, +0.0078] vs hqa, and [−0.0089, +0.0064] vs fp8c"
+ },
+ {
+  "id": "FC-k325-fp8c-vs-k325-fp8-tasks",
+  "run": "2026-11-15-fp8-core-contrasts",
+  "goal": "FC-RQ3",
+  "question": "Holding K3.25 routed experts fixed, does replacing Core-FP8 with the K6-HQA (fp8-compact) core improve 4K-127K task accuracy?",
+  "statement": "k325-fp8c − k325-fp8 is +0.0059 [−0.0059, +0.0177] pooled across all lengths and +0.0036 [−0.0365, +0.0448] at 127K (0.8703 against 0.8667; 16 unfinished replies of 240 at 127K in both arms); both intervals include 0.",
+  "class": "not detected",
+  "status": "amendment",
+  "quantity": "mean field score difference, k325-fp8c - k325-fp8, four passes",
+  "sign": "k325-fp8c - k325-fp8: above 0 = k325-fp8c scored higher",
+  "unit": "item",
+  "n": "60 items; 960 requests per arm",
+  "interval": "95% percentile bootstrap over items, 10,000 draws, random.Random(5)",
+  "scope": {
+   "engine": "CuteAFD v5.0.0, unmodified launcher (coordinator image sha256:6194637e...)",
+   "checkpoint": "k325-fp8c (derived K3.25-Core-K6-HQA @ 38336c89, ATTENTION_MODE=fp8-compact) and k325-fp8 (wrldsuksgo2mars K3.25-Core-FP8 @ d31ebc92)",
+   "items": "60 synthetic graded items (20 each of join, ledger, trace) at 4K, 16K, 64K and 127K tokens",
+   "context": "4K to 127K",
+   "path": "generation (sampled replies, thinking on, concurrency 8)",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+  },
+  "family": {
+   "size": 13,
+   "excluding_0": 2,
+   "note": "13 pooled p1234 arm-pair contrasts in 2026-11-15 behavioral.paired"
+  },
+  "replication": "agrees with FC-core-fp8-tasks on K4 experts",
+  "evidence": [
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/behavioral/paired/k325-fp8c - k325-fp8/p1234/score/all",
+    "what": "k325-fp8c - k325-fp8 pooled",
+    "value": [
+     0.0059,
+     -0.0059,
+     0.0177,
+     60
+    ]
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/behavioral/paired/k325-fp8c - k325-fp8/p1234/score/128k",
+    "what": "k325-fp8c - k325-fp8 at 127K",
+    "value": [
+     0.0036,
+     -0.0365,
+     0.0448,
+     60
+    ]
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/behavioral/by_length/k325-fp8c/p1234/128k/score",
+    "what": "k325-fp8c 127K score",
+    "value": [
+     0.8703,
+     0.8271,
+     0.9083,
+     60
+    ]
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/behavioral/by_length/k325-fp8/p1234/128k/score",
+    "what": "k325-fp8 127K score",
+    "value": [
+     0.8667,
+     0.8292,
+     0.9016,
+     60
+    ]
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/behavioral/by_length/k325-fp8c/p1234/128k/unfinished",
+    "what": "k325-fp8c 127K unfinished",
+    "value": 16
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/behavioral/by_length/k325-fp8/p1234/128k/unfinished",
+    "what": "k325-fp8 127K unfinished",
+    "value": 16
+   }
+  ],
+  "bound": "not detected; rules out effects outside [−0.0059, +0.0177] pooled and [−0.0365, +0.0448] at 127K"
+ },
+ {
+  "id": "FC-k325-fp8c-vs-fp8c-tasks",
+  "run": "2026-11-15-fp8-core-contrasts",
+  "goal": "FC-RQ3",
+  "question": "Holding the non-expert core identical (K6 core + fp8-compact attention), do 3.25-bit routed experts (k325-fp8c) lose accuracy against 4-bit routed experts (fp8c) at 127K?",
+  "statement": "Yes: k325-fp8c − fp8c is −0.0104 [−0.0210, −0.0001] pooled across all lengths and −0.0573 [−0.0979, −0.0198] at 127K (16 against 4 unfinished replies of 240 at 127K). At 127K k325-fp8c also resolves below hqa (−0.0542 [−0.0964, −0.0156]), exlr8-k4 (−0.0500 [−0.0891, −0.0141]), anchor (−0.0474 [−0.0891, −0.0089]) and core-fp8 (−0.0453 [−0.0823, −0.0099]).",
+  "class": "difference",
+  "status": "amendment",
+  "quantity": "mean field score difference, k325-fp8c minus K4-expert arms, four passes",
+  "sign": "k325-fp8c - K4 arm: below 0 = k325-fp8c scored lower",
+  "unit": "item",
+  "n": "60 items; 960 requests per arm",
+  "interval": "95% percentile bootstrap over items, 10,000 draws, random.Random(5)",
+  "scope": {
+   "engine": "CuteAFD v5.0.0, unmodified launcher (coordinator image sha256:6194637e...)",
+   "checkpoint": "k325-fp8c (derived K3.25-Core-K6-HQA @ 38336c89); fp8c and hqa (K4-Core-K6-HQA @ e0ecc3d5); exlr8-k4 (kindlingai EXLR8 K4 @ 867580ab); anchor and core-fp8 (derived K4-Core-K6-BF16core @ 049c0180)",
+   "items": "60 synthetic graded items (20 each of join, ledger, trace) at 4K, 16K, 64K and 127K tokens",
+   "context": "4K to 127K",
+   "path": "generation (sampled replies, thinking on, concurrency 8)",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+  },
+  "family": {
+   "size": 13,
+   "excluding_0": 2,
+   "note": "13 pooled p1234 arm-pair contrasts in 2026-11-15 behavioral.paired; 5 of 6 k325-fp8c contrasts at 127K exclude 0"
+  },
+  "replication": "isolates the expert component of CP-k325-tasks",
+  "evidence": [
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/behavioral/paired/k325-fp8c - fp8c/p1234/score/all",
+    "what": "k325-fp8c - fp8c pooled",
+    "value": [
+     -0.0104,
+     -0.021,
+     -0.0001,
+     60
+    ]
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/behavioral/paired/k325-fp8c - fp8c/p1234/score/128k",
+    "what": "k325-fp8c - fp8c at 127K",
+    "value": [
+     -0.0573,
+     -0.0979,
+     -0.0198,
+     60
+    ]
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/behavioral/paired/k325-fp8c - hqa/p1234/score/128k",
+    "what": "k325-fp8c - hqa at 127K",
+    "value": [
+     -0.0542,
+     -0.0964,
+     -0.0156,
+     60
+    ]
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/behavioral/paired/k325-fp8c - exlr8-k4/p1234/score/128k",
+    "what": "k325-fp8c - exlr8-k4 at 127K",
+    "value": [
+     -0.05,
+     -0.0891,
+     -0.0141,
+     60
+    ]
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/behavioral/paired/k325-fp8c - anchor/p1234/score/128k",
+    "what": "k325-fp8c - anchor at 127K",
+    "value": [
+     -0.0474,
+     -0.0891,
+     -0.0089,
+     60
+    ]
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/behavioral/paired/k325-fp8c - core-fp8/p1234/score/128k",
+    "what": "k325-fp8c - core-fp8 at 127K",
+    "value": [
+     -0.0453,
+     -0.0823,
+     -0.0099,
+     60
+    ]
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/behavioral/by_length/k325-fp8c/p1234/128k/unfinished",
+    "what": "k325-fp8c 127K unfinished",
+    "value": 16
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/behavioral/by_length/fp8c/p1234/128k/unfinished",
+    "what": "fp8c 127K unfinished",
+    "value": 4
+   }
+  ]
+ },
+ {
+  "id": "FC-capacity-vram",
+  "run": "2026-11-15-fp8-core-contrasts",
+  "goal": "FC-CAP",
+  "question": "How much coordinator weight-arena and expert-arena memory do fp8c, core-fp8, anchor-amax and k325-fp8c reserve on CuteAFD v5.0.0?",
+  "statement": "Under --dry-run --total-capacity every arm admits the 2,097,152-token KV pool ceiling: weight_arena_mib is [4032.0, 4786.0] on fp8c, [5400.0, 5986.0] on core-fp8 and [7570.0, 7570.0] on anchor-amax; expert_arena_mib per GPU is 74,338.4 on K4 arms and 60,730.4 on K3.25 arms (k325-hqa weight_arena_mib [5058.0, 5814.0], k325-fp8c [4032.0, 4786.0], k325-compact [3774.0, 4530.0]).",
+  "class": "accounting",
+  "status": "protocol",
+  "quantity": "planned expert_arena_mib, weight_arena_mib and pool_tokens on 2 GPUs",
+  "sign": "lower MiB = smaller resident footprint",
+  "unit": "configuration",
+  "n": "6 configurations",
+  "interval": "none (planner accounting)",
+  "scope": {
+   "engine": "CuteAFD v5.0.0, unmodified launcher (coordinator image sha256:6194637e...)",
+   "checkpoint": "fp8c, core-fp8, anchor-amax, k325-hqa, k325-fp8c and k325-compact",
+   "items": "planner dry-run --total-capacity",
+   "context": "pool ceiling 2,097,152 tokens",
+   "path": "startup memory planning",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+  },
+  "family": null,
+  "replication": "consistent with live VRAM in runtime_vram_and_stats and 2026-11-16 dryrun_capacity",
+  "evidence": [
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/dryrun_capacity/fp8c-serve/pool_tokens",
+    "what": "fp8c pool_tokens",
+    "value": 2097152
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/dryrun_capacity/fp8c-serve/weight_arena_mib",
+    "what": "fp8c weight_arena_mib",
+    "value": [
+     4032.0,
+     4786.0
+    ]
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/dryrun_capacity/fp8c-serve/expert_arena_mib",
+    "what": "K4 expert_arena_mib",
+    "value": [
+     74338.4,
+     74338.4
+    ]
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/dryrun_capacity/core-fp8-serve/weight_arena_mib",
+    "what": "core-fp8 weight_arena_mib",
+    "value": [
+     5400.0,
+     5986.0
+    ]
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/dryrun_capacity/anchor-amax-serve/weight_arena_mib",
+    "what": "anchor-amax weight_arena_mib",
+    "value": [
+     7570.0,
+     7570.0
+    ]
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/dryrun_capacity/k325-fp8c-serve/expert_arena_mib",
+    "what": "K3.25 expert_arena_mib",
+    "value": [
+     60730.4,
+     60730.4
+    ]
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/dryrun_capacity/k325-hqa-serve/weight_arena_mib",
+    "what": "k325-hqa weight_arena_mib",
+    "value": [
+     5058.0,
+     5814.0
+    ]
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/dryrun_capacity/k325-fp8c-serve/weight_arena_mib",
+    "what": "k325-fp8c weight_arena_mib",
+    "value": [
+     4032.0,
+     4786.0
+    ]
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/dryrun_capacity/k325-compact-serve/weight_arena_mib",
+    "what": "k325-compact weight_arena_mib",
+    "value": [
+     3774.0,
+     4530.0
+    ]
+   }
+  ]
+ }
+]
