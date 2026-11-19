@@ -81,6 +81,8 @@ The judgements above pair CuteAFD against the mean of three vLLM runs; this tabl
 
 ## Changes {#changes}
 
+- **2026-11-19** Added CuteAFD v5.0.0's BF16-core path to the FP8 settings judgement: the scale rule carries most of its
+  distance from BF16 ([results/2026-11-16-row128-code-speed](studies.html#2026-11-16-row128-code-speed)).
 - **2026-11-13** Rebuilt on the cross-study findings. Changes from the earlier page:
   - Every judgement now states its strength and what it does not show.
   - The table covers every configuration measured (v3.0.1 to v5.0.0) on one measure.

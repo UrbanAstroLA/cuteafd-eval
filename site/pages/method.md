@@ -107,6 +107,8 @@ fork runs with the local core loader are a local loader modification, not a rele
 
 ## Changes {#changes}
 
+- **2026-11-19** A sixth lead that shrank on new data: the post hoc all-tests-pass lead on code, re-tested under
+  pre-registration ([corrections](audit.html#c44)).
 - **2026-11-13** Rebuilt on findings. The instrument table, the protocol table, the setup table and the run list
   are generated from the run index, so they cover every run. The day-by-day timeline of the first two runs is
   replaced by the protocol table and each run's own record; the earlier page is in the repository history

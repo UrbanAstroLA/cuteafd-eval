@@ -53,6 +53,18 @@ The final projection from hidden state to vocabulary logits.
 | compact | v5 study: the same checkpoint with `ATTENTION_MODE=compact`: K6 core and head |
 | exlr8-k4 | v5 study: kindlingai EXLR8 K4 checkpoint, a different quantization of the whole model; differences from it are whole-checkpoint differences |
 | k325-fp8 | v5 study: K3.25-Core-FP8 under CuteAFD v5.0.0 defaults |
+| core-fp8 | v5.0.0 follow-ups: the anchor checkpoint under CuteAFD's defaults: KDA projections in Row128 FP8 with output sharding over the two GPUs, FP8 head, FP8 (W8A8) MLA/FFN prefill, pow2 scale rule |
+| row128-partials, row128-best, row128-best-partials | core-fp8 with `GLM5_FLASH_KDA_SPLIT=partials`, with `FP8_SCALES=best`, and with both |
+| kdaoff-best | the anchor checkpoint with `GLM5_FLASH_KDA_FP8=off` (BF16 KDA; on two GPUs this also replaces output sharding with partials) and `FP8_SCALES=best`; FP8 head and prefill on |
+| bf16kda-best | kdaoff-best with FP8 prefill also off |
+| anchor-best | bf16kda-best with the FP8 head also off: every FP8 path off, best scale rule. anchor-amax is the same with the amax rule; the two score identically |
+| fp8c | K4-Core-K6-HQA with `ATTENTION_MODE=fp8-compact`: the BF16 `q_b_proj` and `o_proj` converted to E4M3 at load |
+| k325-hqa, k325-fp8c | a local graft: the K3.25 routed experts under the K4-Core-K6-HQA core, in hqa and fp8-compact mode; not a producer release |
+
+**Row128** is CuteAFD's FP8 storage of the KDA projections on the BF16-core checkpoint. The **scale rule**
+(`FP8_SCALES`) sets each FP8 block's scale: amax (largest value / 448), pow2 (the next power of two up) or best (per
+block, whichever leaves the smaller error); GLM-5.3-Flash's default is pow2. **c1, c4**: one or four concurrent
+requests in the speed grid.
 
 ## Measures {#measures}
 

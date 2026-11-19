@@ -1,11 +1,13 @@
 # Thinking length: what changes how long the model thinks
 
 :::answer
-**On code, CuteAFD's FP8 KDA setting accounts for most of a length gap between its two arms** (*supported*): switched
-off, the BF16-core arm thinks about as long as the native 6-bit core. On the vLLM fork the core's stored precision
+**On code, the Row128 E4M3 format of CuteAFD's KDA projections shortens reasoning** (*supported*): switched to
+BF16 at matched settings, code reasoning ran 1.35 times as long, while output sharding and the FP8 head and prefill
+were not detected to change it. On the vLLM fork the core's stored precision
 changed nothing detectable. **On science questions, the core's precision was not detected to change the stop
 decision on either engine** (*established*), but **how long the model thinks in free generation there is not known**
-(*open*: one question, one engine). **Whether shorter thinking costs correctness is open**.
+(*open*: one question, one engine). **Whether shorter thinking costs correctness is open**; an earlier post hoc lead was not confirmed
+when pre-registered.
 :::
 
 The science-question runs use a public multiple-choice benchmark; its name appears only in those runs' files.
@@ -35,11 +37,14 @@ tested on 30 new ones, where it was not detected; see [leads that did not repeat
 ## Not measured {#limits}
 
 - Free-generation length on science questions beyond one question, and on CuteAFD at all.
-- Whether the KDA projection format or KDA output sharding drives the code result.
+- Which matrices inside CuteAFD's Row128 KDA path (the gates, or q/k/v/o) carry the code result.
 - Other prompt families than code and science questions.
 
 ## Changes {#changes}
 
+- **2026-11-19** Code: the KDA result is now split into steps on v5.0.0 ([results/2026-11-16-row128-code-speed](studies.html#2026-11-16-row128-code-speed)):
+  the Row128 weight format carries it; output sharding, scale rule and FP8 head and prefill do not. Corrected: the
+  post hoc all-tests-pass lead (+17.5 points) was not confirmed under pre-registration ([corrections](audit.html#c44)).
 - **2026-11-13** Rebuilt on findings. Corrected: the earlier page said neither thinking length nor the stop decision
   changes with the core, "on 41 questions and both engines". The stop decision was measured on both engines; free
   generation on science questions was one question on one engine, inconclusive ([corrections](audit.html#c01)).

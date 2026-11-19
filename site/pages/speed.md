@@ -47,5 +47,7 @@ reasoning text. Noise bands come from each run's drift repeats, and the engines'
 
 ## Changes {#changes}
 
+- **2026-11-19** Same-day v5.0.0 speed grid with drift bands for fp8-compact, BF16 KDA and the partials split
+  ([results/2026-11-16-row128-code-speed](studies.html#2026-11-16-row128-code-speed)).
 - **2026-11-13** Rebuilt on findings. Corrected: the v4 summary's ±8% band was 8.85% on K3.25
   ([corrections](audit.html#c24)); the v3.0.1 single-stream speedup range ([corrections](audit.html#c14)).

@@ -39,3 +39,7 @@ with no finding yet; its headline gives the values as the run's own result file 
 
 {{study 2026-11-10-context-probe}}
 
+{{study 2026-11-15-fp8-core-contrasts}}
+
+{{study 2026-11-16-row128-code-speed}}
+

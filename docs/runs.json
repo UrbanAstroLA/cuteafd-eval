@@ -7433,5 +7433,419 @@
    "configs/glm53-flash-exl3-k4-core-k6-hqa-2rtx.config",
    "configs/glm53-flash-exl3-k4-core-k6-bf16core-2rtx.config"
   ]
+ },
+ {
+  "id": "2026-11-15-fp8-core-contrasts",
+  "date": "2026-11-15",
+  "title": "FP8 conversions of the attention projections and the core on CuteAFD v5.0.0, and K3.25 experts under the same core",
+  "kind": "measurement",
+  "question": "On CuteAFD v5.0.0, does converting HQA's BF16 attention projections to FP8 at load (fp8c) or running the BF16-core checkpoint with the engine's default FP8 conversions (core-fp8) change distance from BF16 or graded accuracy from 4K to 127K, and does the K3.25 configuration's 127K loss come from its experts or its core?",
+  "engines": [
+   "tpurtell/cuteafd v5.0.0 (tag d8e566e85; coordinator image sha256:6194637e...), unmodified launcher; settings per launch with --set"
+  ],
+  "checkpoints": [
+   "anchor-amax, core-fp8: derived/GLM-5.3-Flash-EXL3-K4-Core-K6-BF16core @ 049c0180c693ebbad90190dca8d5f0a7ca4d3753 (local derived checkpoint, not a producer release)",
+   "fp8c: wrldsuksgo2mars/GLM-5.3-Flash-EXL3-K4-Core-K6-HQA @ e0ecc3d55d117e656a03d5790521cad0c4fcb624 (no longer on the hub; local copy), ATTENTION_MODE=fp8-compact",
+   "k325-hqa, k325-fp8c: local graft of the K3.25 routed experts (wrldsuksgo2mars/GLM-5.3-Flash-EXL3-K3.25-Core-FP8 @ d31ebc92) under the HQA core (prep/build_k325_hqa.py); not a producer release",
+   "baseline arms read unchanged from results/2026-11-10-context-probe: anchor, hqa, compact, exlr8-k4, k325-fp8",
+   "drafter in every arm: incoai/GLM-5.3-Flash-DFlash2 @ bf582e4e"
+  ],
+  "hardware": "2x NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition (300 W); GPU only, experts local",
+  "protocol": {
+   "file": "protocol/PROTOCOL.md",
+   "frozen": "2026-11-15T00:31:15-0800",
+   "amendments": [
+    "A1: protocol/AMENDMENT-1.md (protocol/AMENDMENT-1-FROZEN.json): written before the data it covers"
+   ]
+  },
+  "goals": [
+   {
+    "id": "FC-REPEAT",
+    "question": "Do second scoring launches of core-fp8 and fp8c repeat their fidelity-set scores exactly?",
+    "added": "check",
+    "design": {
+     "instrument": "fidelity set (P-B) scored twice, separate launches",
+     "arms": [
+      "core-fp8",
+      "fp8c"
+     ],
+     "items": "fidelity set: 64 windows, 15,104 generated positions in 53 windows",
+     "unit": "position",
+     "n": "15,104 positions per arm",
+     "repeats": "two launches",
+     "interval": "none (exact comparison)"
+    },
+    "files": [],
+    "result_docs": [
+     "REPORT.md"
+    ],
+    "status": "done",
+    "headline": "Both repeat exactly: KL difference 0.0, argmax agreement 1.0.",
+    "findings": [
+     "FC-pb-repeat"
+    ]
+   },
+   {
+    "id": "FC-RQ1",
+    "question": "On the BF16-core checkpoint with KDA, head and prefill FP8 off, does the scale rule (pow2 in anchor, amax in anchor-amax) change distance from BF16?",
+    "added": "protocol",
+    "design": {
+     "instrument": "distance from BF16: fidelity set (P-B) and full-vocabulary teacher panel (P-A)",
+     "arms": [
+      "anchor-amax",
+      "anchor"
+     ],
+     "items": "fidelity set (53 windows with generated positions); teacher panel (25 windows, 51,175 positions)",
+     "unit": "window",
+     "n": "53 / 25 windows",
+     "repeats": "one score launch per arm",
+     "interval": "95% percentile bootstrap over windows: fidelity set 5,000 SplitMix64 replicates (seed 20260829); teacher panel 20,000 replicates (numpy, seed 20260929)"
+    },
+    "files": [],
+    "result_docs": [
+     "REPORT.md"
+    ],
+    "status": "done",
+    "headline": "Not detected on either instrument: anchor-amax - anchor -0.0010 [-0.0028, +0.0010] (fidelity set), -0.0004 [-0.0034, +0.0035] (teacher panel).",
+    "findings": [
+     "FC-anchor-amax-kl"
+    ]
+   },
+   {
+    "id": "FC-RQ2",
+    "question": "How far are fp8c and core-fp8 from BF16, and do they score differently on the graded tasks over four passes?",
+    "added": "protocol",
+    "design": {
+     "instrument": "distance from BF16 (both instruments); graded tasks, 60 items x 4 lengths x 4 passes (drivers from results/2026-11-10-context-probe)",
+     "arms": [
+      "fp8c",
+      "core-fp8",
+      "anchor",
+      "hqa",
+      "compact"
+     ],
+     "items": "60 graded items (join, ledger, trace) at 4K, 16K, 64K, 127K; fidelity set; teacher panel",
+     "unit": "item (tasks); window (distance)",
+     "n": "960 requests per arm; 53 / 25 windows",
+     "repeats": "four passes, seeds as the context probe",
+     "interval": "95% percentile bootstrap over items, 10,000 draws, random.Random(5); 95% percentile bootstrap over windows: fidelity set 5,000 SplitMix64 replicates (seed 20260829); teacher panel 20,000 replicates (numpy, seed 20260929)"
+    },
+    "files": [],
+    "result_docs": [
+     "REPORT.md"
+    ],
+    "status": "done",
+    "headline": "On the tasks no difference from hqa or anchor is detected for either arm; fp8c recovers compact's 127K loss (+0.0406 [+0.0073, +0.0771]). Both sit slightly further from BF16 than hqa on the fidelity set.",
+    "findings": [
+     "FC-fp8c-kl",
+     "FC-core-fp8-kl",
+     "FC-fp8c-vs-hqa-tasks",
+     "FC-fp8c-vs-compact-tasks",
+     "FC-core-fp8-tasks"
+    ]
+   },
+   {
+    "id": "FC-RQ3",
+    "question": "With K3.25 routed experts under the HQA core, does the K3.25 configuration's distance from BF16 and 127K loss shrink, or do they follow the experts?",
+    "added": "protocol",
+    "design": {
+     "instrument": "distance from BF16 (both instruments); graded tasks over four passes (k325-fp8c, selected by the protocol's gate)",
+     "arms": [
+      "k325-hqa",
+      "k325-fp8c",
+      "k325-fp8",
+      "fp8c",
+      "hqa"
+     ],
+     "items": "as FC-RQ2",
+     "unit": "item (tasks); window (distance)",
+     "n": "960 requests (k325-fp8c); 53 / 25 windows",
+     "repeats": "four passes",
+     "interval": "95% percentile bootstrap over items, 10,000 draws, random.Random(5); 95% percentile bootstrap over windows: fidelity set 5,000 SplitMix64 replicates (seed 20260829); teacher panel 20,000 replicates (numpy, seed 20260929)"
+    },
+    "files": [],
+    "result_docs": [
+     "REPORT.md"
+    ],
+    "status": "done",
+    "headline": "They follow the experts: changing the core under K3.25 experts moves neither much, while K3.25 against K4 experts under the same core costs -0.0573 [-0.0979, -0.0198] at 127K.",
+    "findings": [
+     "FC-k325-graft-kl",
+     "FC-k325-fp8c-vs-k325-fp8-tasks",
+     "FC-k325-fp8c-vs-fp8c-tasks"
+    ]
+   },
+   {
+    "id": "FC-CAP",
+    "question": "How much weight and expert arena memory does each configuration reserve, and does each admit the full KV pool?",
+    "added": "accounting",
+    "design": {
+     "instrument": "launcher --dry-run --total-capacity (CPU) and nvidia-smi at launch",
+     "arms": [
+      "fp8c",
+      "core-fp8",
+      "anchor-amax",
+      "k325-hqa",
+      "k325-fp8c",
+      "k325-compact"
+     ],
+     "items": "capacity plans",
+     "unit": "configuration",
+     "n": "6 configurations",
+     "repeats": "one dry run each",
+     "interval": "none (planner accounting)"
+    },
+    "files": [],
+    "result_docs": [
+     "REPORT.md"
+    ],
+    "status": "done",
+    "headline": "Every configuration admits the 2,097,152-token pool on empty cards; fp8c reserves the smallest weight arenas among the K4 arms.",
+    "findings": [
+     "FC-capacity-vram"
+    ]
+   }
+  ],
+  "run_files": [
+   "README.md",
+   "RUN.json",
+   "MANIFEST.json",
+   "REPORT.md",
+   "SUMMARY.json",
+   "ENDINGS.json",
+   "protocol/*",
+   "analysis/*",
+   "code/*",
+   "prep/*",
+   "configs/*",
+   "bf16ref/*"
+  ]
+ },
+ {
+  "id": "2026-11-16-row128-code-speed",
+  "date": "2026-11-16",
+  "title": "What shortens code reasoning on CuteAFD v5.0.0's FP8 KDA path, whether it changes code correctness, and what each setting costs in speed",
+  "kind": "measurement",
+  "question": "On CuteAFD v5.0.0, which step of the FP8 KDA path (scale rule, output sharding, KDA weight format, FP8 head and prefill) shortens code reasoning, does any step change how often code passes its hidden tests (pre-registered), and what does each setting cost in decode and prefill speed?",
+  "engines": [
+   "tpurtell/cuteafd v5.0.0 (tag d8e566e85; coordinator image sha256:6194637e...), unmodified launcher; settings per launch with --set"
+  ],
+  "checkpoints": [
+   "core-fp8, row128-*, kdaoff-best, bf16kda-best, anchor-best: derived/GLM-5.3-Flash-EXL3-K4-Core-K6-BF16core @ 049c0180c693ebbad90190dca8d5f0a7ca4d3753 (local derived checkpoint, not a producer release)",
+   "fp8c: wrldsuksgo2mars/GLM-5.3-Flash-EXL3-K4-Core-K6-HQA @ e0ecc3d55d117e656a03d5790521cad0c4fcb624 (no longer on the hub; local copy), ATTENTION_MODE=fp8-compact",
+   "cross-version references read unchanged: results/2026-11-06-cuteafd-fp8-ablation and results/2026-11-05-code-thinking (CuteAFD v4.0.0)",
+   "drafter in every arm: incoai/GLM-5.3-Flash-DFlash2 @ bf582e4e"
+  ],
+  "hardware": "2x NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition (300 W); GPU only, experts local; about 3 GiB of desktop graphics on GPU 1 during every launch",
+  "protocol": {
+   "file": "protocol/PROTOCOL.md",
+   "frozen": "2026-11-16 before the first benchmark request (protocol/FROZEN-V0.json)",
+   "amendments": [
+    "A1: protocol/AMENDMENT-1.md (2026-11-16 15:19, protocol/FROZEN-AMEND1-FINAL.json): kdaoff-best replaces row128-partials in the code stage; m = 4 family; same-day speed comparisons primary",
+    "A2: protocol/AMENDMENT-2.md (2026-11-17 23:55, protocol/FROZEN.json): row128-best-partials added, splitting output sharding from KDA format; m = 6 family"
+   ]
+  },
+  "goals": [
+   {
+    "id": "RC-RQ1",
+    "question": "How much distance from BF16 does each step of the FP8 KDA path add: scale rule, output sharding, KDA weight format, FP8 head and prefill?",
+    "added": "protocol",
+    "design": {
+     "instrument": "distance from BF16: fidelity set (P-B) and teacher panel (P-A)",
+     "arms": [
+      "core-fp8",
+      "row128-partials",
+      "row128-best",
+      "row128-best-partials",
+      "kdaoff-best",
+      "bf16kda-best",
+      "anchor-best"
+     ],
+     "items": "fidelity set (53 windows with generated positions); teacher panel (25 windows)",
+     "unit": "window",
+     "n": "53 / 25 windows",
+     "repeats": "one score launch per arm",
+     "interval": "95% percentile bootstrap over windows: fidelity set 5,000 SplitMix64 replicates (seed 20260829); teacher panel 20,000 replicates (numpy, seed 20260929)"
+    },
+    "files": [],
+    "result_docs": [
+     "REPORT.md"
+    ],
+    "status": "done",
+    "headline": "The scale rule carries most of core-fp8's fidelity-set distance (row128-best - core-fp8 -0.0027 [-0.0045, -0.0009]); the KDA weight format step is not detected; the partials split adds +0.0018 on the fidelity set only.",
+    "findings": [
+     "RC-anchor-best-eq-amax",
+     "RC-kl-scale-step",
+     "RC-kl-partials-pow2",
+     "RC-kl-partials-best",
+     "RC-kl-kda-format-pure",
+     "RC-dnll-single-instrument",
+     "RC-kl-head-and-prefill-best"
+    ]
+   },
+   {
+    "id": "RC-RQ2",
+    "question": "What does each setting cost in decode and prefill speed on the speed grid, and in decode on long code replies?",
+    "added": "protocol",
+    "design": {
+     "instrument": "speed grid (22 cells: 1K-128K, code and prose, c1 and c4) plus a 32-request drift repeat; median decode over the code stage",
+     "arms": [
+      "core-fp8",
+      "row128-partials",
+      "fp8c",
+      "bf16kda-best",
+      "anchor-best"
+     ],
+     "items": "22 grid cells; 64 code replies per arm",
+     "unit": "cell; arm",
+     "n": "272 grid requests + 32 drift requests per arm",
+     "repeats": "drift repeat sets a per-arm noise band",
+     "interval": "none (cells classed against the drift band)"
+    },
+    "files": [],
+    "result_docs": [
+     "REPORT.md"
+    ],
+    "status": "done",
+    "headline": "Every geometric mean lies within its drift band except anchor-best (0.914 in c1 decode against core-fp8); fp8c's 128K first token is the slowest (23.7 s against 20.1 s).",
+    "findings": [
+     "RC-speed-partials-vs-corefp8",
+     "RC-speed-nonrow128-matrix",
+     "RC-code-decode-speed-and-pools"
+    ]
+   },
+   {
+    "id": "RC-RQ3",
+    "question": "Which step lengthens or shortens code reasoning?",
+    "added": "amendment",
+    "design": {
+     "instrument": "16 code prompts x 4 seeds, thinking on, 128K-token cap (prompts and seeds of results/2026-11-05-code-thinking)",
+     "arms": [
+      "core-fp8",
+      "row128-best",
+      "row128-best-partials",
+      "kdaoff-best",
+      "anchor-best",
+      "fp8c"
+     ],
+     "items": "16 prompts (primary p4-p15)",
+     "unit": "prompt",
+     "n": "64 replies per arm",
+     "repeats": "seed-paired across arms",
+     "interval": "95% bootstrap over prompts, 4,000 replicates, seed 20261116"
+    },
+    "files": [],
+    "result_docs": [
+     "REPORT.md"
+    ],
+    "status": "done",
+    "headline": "The KDA weight format step lengthens reasoning 1.348x [1.282, 1.413] (12 of 12 primary prompts); scale rule 0.928x; output sharding and head plus prefill not detected.",
+    "findings": [
+     "RC-len-step1-scales",
+     "RC-len-step2a-sharding",
+     "RC-len-step2b-format",
+     "RC-len-step3-and-endpoints"
+    ]
+   },
+   {
+    "id": "RC-RQ4",
+    "question": "Does any step change how often code passes all its hidden tests (pre-registered), or the share of tests passed?",
+    "added": "amendment",
+    "design": {
+     "instrument": "hidden pytest suites of the code study, run on every reply",
+     "arms": [
+      "core-fp8",
+      "row128-best",
+      "row128-best-partials",
+      "kdaoff-best",
+      "anchor-best",
+      "fp8c"
+     ],
+     "items": "16 prompts x 4 seeds",
+     "unit": "prompt",
+     "n": "64 seed pairs per contrast",
+     "repeats": "one reply per seed",
+     "interval": "prompt-cluster bootstrap: 95% unadjusted (4,000 draws) and Bonferroni m = 6 (20,000 draws), seed 20261116"
+    },
+    "files": [],
+    "result_docs": [
+     "REPORT.md"
+    ],
+    "status": "done",
+    "headline": "All-tests-pass: none of six contrasts detected (anchor-best - core-fp8 +0.062 [-0.016, +0.141]); share of tests passed: the format step +0.052 [+0.015, +0.097].",
+    "findings": [
+     "RC-pass-primary-allpass",
+     "RC-pass-format-share"
+    ]
+   },
+   {
+    "id": "RC-CTRL",
+    "question": "Do code generations repeat byte for byte across concurrency, launches and v4.0.0 on matched settings?",
+    "added": "check",
+    "design": {
+     "instrument": "byte comparison of reply texts and stream chunk counts",
+     "arms": [
+      "core-fp8-ctrl",
+      "core-fp8",
+      "row128-best-ctrl",
+      "row128-best"
+     ],
+     "items": "64 replies per pair; one control reply per gate",
+     "unit": "reply",
+     "n": "64 pairs",
+     "repeats": "control replay before each stage",
+     "interval": "none (exact comparison)"
+    },
+    "files": [],
+    "result_docs": [
+     "REPORT.md"
+    ],
+    "status": "done",
+    "headline": "Matched settings repeat byte for byte, including 64 of 64 replies against v4.0.0.",
+    "findings": [
+     "RC-code-controls-and-v4-identity"
+    ]
+   },
+   {
+    "id": "RC-SRC",
+    "question": "How does the v5.0.0 loader store KDA's gate matrices in the native K6 and BF16-core paths?",
+    "added": "source reading",
+    "design": {
+     "instrument": "engine source (weights.rs) and startup placement logs",
+     "arms": [
+      "hqa",
+      "fp8c",
+      "core-fp8"
+     ],
+     "items": "34 KDA layers",
+     "unit": "layer",
+     "n": "34 layers",
+     "repeats": "none",
+     "interval": "none"
+    },
+    "files": [],
+    "result_docs": [
+     "REPORT.md"
+    ],
+    "status": "done",
+    "headline": "Native K6 keeps the gate matrices in BF16; the BF16-core Row128 path converts them to E4M3 with q/k/v/o.",
+    "findings": [
+     "RC-source-kda-gates"
+    ]
+   }
+  ],
+  "run_files": [
+   "README.md",
+   "RUN.json",
+   "MANIFEST.json",
+   "REPORT.md",
+   "SUMMARY.json",
+   "protocol/*",
+   "analysis/*",
+   "speed/*",
+   "code/*",
+   "prep/*",
+   "bf16ref/*"
+  ]
  }
 ]
