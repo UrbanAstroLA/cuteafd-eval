@@ -8,6 +8,12 @@
   "tpurtell/cuteafd v5.0.0 (tag d8e566e85; coordinator image sha256:6194637e...), unmodified launcher",
   "CuteAFD build v5.0.0-1-g092f2168b (v5.0.0 tag plus one local commit: host configuration and a launcher guard; release coordinator image by digest), BF16-reference stage only"
  ],
+ "engine_scope": {
+  "cuteafd": "v5.0.0",
+  "vllm_fork": null,
+  "applies_to_later_versions": false,
+  "note": "Measured on CuteAFD v5.0.0. Not measured on CuteAFD v6.0.0 or later; its results are not claimed for later versions."
+ },
  "checkpoints": [
   "anchor: derived/GLM-5.3-Flash-EXL3-K4-Core-K6-BF16core @ 049c0180c693ebbad90190dca8d5f0a7ca4d3753 (local derived checkpoint, not a producer release)",
   "hqa, compact: wrldsuksgo2mars/GLM-5.3-Flash-EXL3-K4-Core-K6-HQA @ e0ecc3d55d117e656a03d5790521cad0c4fcb624 (no longer on the hub, checked 2026-11-11; local copy downloaded 2026-11-10)",
@@ -49,7 +55,7 @@
     "protocol/PROTOCOL.md"
    ],
    "status": "done",
-   "headline": "Exploratory. hqa ready in about 60 s with a KV pool of 2,097,152 tokens; anchor in about 80 s with 1,318,400 tokens, BF16 head, no FP8. Within one launch the decode-path capture repeated 64 of 64 rows hash-equal and cold prefill at 22K 32 of 32. The next turn's prompt reproduced prompt + generated exactly and the cache restored 22,431 of 22,452 tokens.",
+   "headline": "Exploratory. hqa ready in about 60 s with a KV pool of 2,097,152 tokens; anchor in about 80 s with 1,318,400 tokens, BF16 head; KDA, head and prefill FP8 off, MLA and FFN as FP8 copies (W8A16). Within one launch the decode-path capture repeated 64 of 64 rows hash-equal and cold prefill at 22K 32 of 32. The next turn's prompt reproduced prompt + generated exactly and the cache restored 22,431 of 22,452 tokens.",
    "findings": [
     "CP-start-checks"
    ]
@@ -269,7 +275,7 @@
   },
   {
    "id": "CP-HA",
-   "question": "On CuteAFD v5.0.0, does hqa (BF16 q_b_proj and o_proj, rest of the core and head K6) score differently from anchor (BF16 core and head) on the graded tasks, single message, two passes?",
+   "question": "On CuteAFD v5.0.0, does hqa (BF16 q_b_proj and o_proj, rest of the core and head K6) score differently from anchor (BF16-core checkpoint; BF16 KDA and head) on the graded tasks, single message, two passes?",
    "added": "protocol",
    "added_source": "protocol/PROTOCOL.md sections 5, 8 and 9; RESULTS.md section 2",
    "design": {
@@ -663,7 +669,7 @@
   },
   {
    "id": "KV",
-   "question": "On two RTX PRO 6000, do the cheaper core settings admit a larger KV pool than the BF16 core?",
+   "question": "On two RTX PRO 6000, do the cheaper core settings admit a larger KV pool than the anchor?",
    "added": "source reading",
    "added_source": "RESULTS.md sections 1 and 7 (correction dated 2026-11-11, line 42); protocol/PROTOCOL.md section 12",
    "design": {

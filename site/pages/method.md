@@ -101,12 +101,37 @@ fork runs with the local core loader are a local loader modification, not a rele
 
 {{setup}}
 
+## Engine versions {#versions}
+
+Every finding names the engine version it was measured on; CuteAFD results here come from v3.0.1 to v5.0.0. CuteAFD
+v6.0.0 (tag 15148d339, released 2026-11-19) changes the following on the GLM-5.3-Flash paths these studies measured.
+Each item is read from v6.0.0's source, documentation or commit history; none was measured here.
+
+- `ATTENTION_MODE` and `FULL_PREFILL_LOGITS` are no longer documented options (`docs/options.md`; `ATTENTION_MODE` was
+  replaced by `CORE_VIEW`, commit d4b301b3a).
+- The core views (`k8-compact`, `k6-compact`, `fp8-compact`) need a multi-core checkpoint that carries
+  `cuteafd-mc.json`; plain checkpoints support the original view only (`docs/mc-checkpoints.md:68`,
+  `docs/options.md:739`).
+- Target weights keep checkpoint precision unless a conversion option is set, including ordinary BF16 checkpoints
+  (`docs/options.md`, commit 96205e27e): `GLM5_FLASH_KDA_FP8` defaults to off and `GLM5_FLASH_FP8_HEAD` to the
+  checkpoint's BF16 head on one or two GPUs (`docs/options.md:910-911`).
+- GLM-5.3-Flash MLA prefill uses two-term E4M3 (Q2P2) (`docs/options.md:742`; commit cb4ed5394).
+- `ATTENTION_PRECISION` defaults to `bf16`, the BF16-quality attention tier for prefill, decode and verification
+  (`docs/options.md:742`).
+- The bundled SparkInfer kernels add BF16 rounding of the chunked-prefill KDA beta (commit 754be1e0e).
+- Speculation uses one history-based draft policy for every family (v6.0.0 release notes).
+- The KV pool grows into the remaining memory unless `KV_MAX_TOKENS` caps it (`docs/options.md:711`); v5.0.0's
+  planner sized pools up to 2M tokens (v5.0.0 `docs/options.md:209`).
+- fp8-compact keeps the fixed amax scale rule (`native_attention.rs:91`;
+  [results/2026-11-19-fp8-compact-scale-rule](studies.html#2026-11-19-fp8-compact-scale-rule)).
+
 ## Every run {#timeline}
 
 {{runs}}
 
 ## Changes {#changes}
 
+- **2026-11-19** Engine versions: what CuteAFD v6.0.0 changes on the measured paths, read from its source; the studies here are scoped to v5.0.0 and earlier.
 - **2026-11-19** A sixth lead that shrank on new data: the post hoc all-tests-pass lead on code, re-tested under
   pre-registration ([corrections](audit.html#c44)).
 - **2026-11-13** Rebuilt on findings. The instrument table, the protocol table, the setup table and the run list

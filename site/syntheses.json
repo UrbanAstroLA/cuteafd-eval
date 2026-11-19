@@ -2,7 +2,7 @@
  {
   "id": "S-experts",
   "question": "Where does most of a configuration's distance from the BF16 model come from: the routed experts, the core, or the engine?",
-  "judgement": "From the routed experts. On CuteAFD v4.0.0 the step from 3.25-bit to 4-bit experts (K3.25 to K4) changed teacher-panel KL by −0.0195. On the same checkpoint the engine changed it by +0.0017 (K3.25) and +0.0035 (K4). The core moved it less: on the fidelity set hqa was 0.0026 closer than the BF16 core, and on the teacher panel the BF16-core configuration was not the closest (anchor 0.0320, compact 0.0297, intervals overlapping). In the v5 study K3.25-Core-FP8 was farther than every 4-bit-expert configuration on both sets, by +0.0124 to +0.0183 on the fidelity set. Under one core, K3.25 experts sat +0.0168 [+0.0134, +0.0202] further from BF16 than K4 experts on the fidelity set (k325-fp8c - fp8c).",
+  "judgement": "From the routed experts. On CuteAFD v4.0.0 the step from 3.25-bit to 4-bit experts (K3.25 to K4) changed teacher-panel KL by −0.0195. On the same checkpoint the engine changed it by +0.0017 (K3.25) and +0.0035 (K4). The core moved it less: on the fidelity set hqa was 0.0026 closer than the BF16-core checkpoint (anchor), and on the teacher panel the BF16-core configuration was not the closest (anchor 0.0320, compact 0.0297, intervals overlapping). In the v5 study K3.25-Core-FP8 was farther than every 4-bit-expert configuration on both sets, by +0.0124 to +0.0183 on the fidelity set. Under one core, K3.25 experts sat +0.0168 [+0.0134, +0.0202] further from BF16 than K4 experts on the fidelity set (k325-fp8c - fp8c).",
   "strength": "established",
   "strength_basis": "Comparisons planned before their data, on two reference sets (teacher panel, fidelity set) and two engines, point the same way. The expert step is resolved on the teacher panel in the v4 run. The whole-checkpoint step is resolved on both sets in the v5 run (20 of 20 intervals exclude 0). The top-20 ratios agree in direction on both engines and both panels. Engine and core differences are resolved or bounded, and each is under a fifth of the expert step.",
   "scope": "GLM-5.3-Flash on two RTX PRO 6000; prefill path; contexts to 14.4K; CuteAFD v3.0.1, v4.0.0 and v5.0.0 and the vLLM fork v0.9.2.",
@@ -35,7 +35,7 @@
    {
     "finding": "CP-bf16-hqa-anchor",
     "role": "context",
-    "note": "core precision: BF16 core against hqa"
+    "note": "core precision: the anchor against hqa"
    },
    {
     "finding": "V4-fv-k6-vs-k4",
@@ -163,7 +163,7 @@
   "id": "S-fp8-settings",
   "page": "precision",
   "question": "How much of CuteAFD's long-code gap do its FP8 settings account for?",
-  "judgement": "On K3.25 (v3.0.1), most of it goes with the FP8 prefill: W8A16 prefill moved the 8-16K KL by −0.0032, leaving +0.0022 against the vLLM fork; with KDA, head and prefill FP8 all off it moved by −0.0038 and the remainder, +0.0016 [−0.0005, +0.0033], is not detected. The BF16 head alone moved it by −0.0003. On K4 the same W8A16 switch moved −0.0019 of a +0.0090 gap; W8A16 with the amax scale rule moved −0.0061 and all BF16 paths −0.0050, and each still left a resolved gap (+0.0030 and +0.0041); BF16 KDA projections alone moved −0.0035. On the BF16-core checkpoint under v5.0.0, measured against BF16 rather than against the vLLM fork: core-fp8 sits +0.0023 [+0.0007, +0.0038] further from BF16 than anchor on the fidelity set. Switching its scale rule from pow2 to best (row128-best - core-fp8) moved fidelity-set KL by −0.0027 overall, leaving row128-best +0.0006 [−0.0014, +0.0023] from anchor-best; in 8-16K long code it moved −0.0044, where anchor-best sits −0.0058 from core-fp8. With best scales, the partials split added +0.0018 [+0.0002, +0.0035], W8A8 prefill +0.00169 in 8-16K, the FP8 head +0.00013, and the Row128 KDA format step (+0.0014 [−0.0005, +0.0032]) was not detected.",
+  "judgement": "On K3.25 (v3.0.1), most of it goes with the FP8 prefill: W8A16 prefill moved the 8-16K KL by −0.0032, leaving +0.0022 against the vLLM fork; with KDA, head and prefill FP8 all off it moved by −0.0038 and the remainder, +0.0016 [−0.0005, +0.0033], is not detected. The BF16 head alone moved it by −0.0003. On K4 the same W8A16 switch moved −0.0019 of a +0.0090 gap; W8A16 with the amax scale rule moved −0.0061 and KDA, head and prefill in BF16 −0.0050, and each still left a resolved gap (+0.0030 and +0.0041); BF16 KDA projections alone moved −0.0035. On the BF16-core checkpoint under v5.0.0, measured against BF16 rather than against the vLLM fork: core-fp8 sits +0.0023 [+0.0007, +0.0038] further from BF16 than anchor on the fidelity set. Switching its scale rule from pow2 to best (row128-best - core-fp8) moved fidelity-set KL by −0.0027 overall, leaving row128-best +0.0006 [−0.0014, +0.0023] from anchor-best; in 8-16K long code it moved −0.0044, where anchor-best sits −0.0058 from core-fp8. With best scales, the partials split added +0.0018 [+0.0002, +0.0035], W8A8 prefill +0.00169 in 8-16K, the FP8 head +0.00013, and the Row128 KDA format step (+0.0014 [−0.0005, +0.0032]) was not detected. The scale-rule result is consistent with the weight-grid audit (not tested as its cause): the checkpoint's weights already sit on FP8 grids, the KDA q/k/v/o on a power-of-two grid (0.039% to 0.062% conversion error under pow2, 2.33% to 2.77% under amax) and the MLA and FFN weights on an amax grid (0.155% to 0.176% under amax, 2.28% to 2.50% under pow2); best takes the lower-error rule for each.",
   "short": "On K3.25 most of the long-code gap goes with W8A16 prefill; on K4 no setting tried closes it (best: W8A16 + amax, −0.0061 of +0.0090). On v5.0.0's BF16-core path, against BF16, the pow2-to-best scale switch moves fidelity-set KL by −0.0027, more than core-fp8's +0.0023 excess over anchor; the KDA format step is not detected.",
   "strength": "supported",
   "strength_basis": "Follow-ups declared after the engine result and before their own requests, on one item set (the fidelity set's 8-16K bucket, 18 windows) on each of two checkpoints under v3.0.1, which disagree on how much the prefill accounts for, so the result is per checkpoint; and a protocol-run v5.0.0 decomposition on the BF16-core checkpoint, measured against BF16 on both instruments.",
@@ -202,7 +202,7 @@
    {
     "finding": "K4-b-all16",
     "role": "limits",
-    "note": "K4, all BF16 paths"
+    "note": "K4, KDA, head and prefill in BF16 (MLA and FFN still FP8 copies)"
    },
    {
     "finding": "K4-b-kda16-head16",
@@ -243,6 +243,11 @@
     "finding": "RC-kl-head-and-prefill-best",
     "role": "context",
     "note": "FP8 head and W8A8 prefill"
+   },
+   {
+    "finding": "DC-grid-populations",
+    "role": "supports",
+    "note": "the core's FP8 grids"
    }
   ],
   "does_not_show": [
@@ -333,8 +338,8 @@
   "id": "S-long-fall",
   "page": "long-tasks",
   "question": "Does accuracy on long-context tasks fall with length, and does core precision cause the fall?",
-  "judgement": "It falls in every configuration, the BF16 core included: over four passes anchor went from 0.985 at 4K to 0.918 at 127K, hqa 0.984 to 0.924, compact 0.981 to 0.887 and exlr8-k4 0.983 to 0.920. Part of the fall is replies that did not finish: on finished replies at 127K, two passes, the three probe arms score 0.928 to 0.942, and finished join replies at 127K score 0.989 to 0.997. Accuracy by evidence position stayed within about 0.05 at every length.",
-  "short": "Yes, in every configuration including the BF16 core (anchor 0.985 at 4K to 0.918 at 127K); much of it is replies that did not finish.",
+  "judgement": "It falls in every configuration, the BF16-core checkpoint (anchor) included: over four passes anchor went from 0.985 at 4K to 0.918 at 127K, hqa 0.984 to 0.924, compact 0.981 to 0.887 and exlr8-k4 0.983 to 0.920. Part of the fall is replies that did not finish: on finished replies at 127K, two passes, the three probe arms score 0.928 to 0.942, and finished join replies at 127K score 0.989 to 0.997. Accuracy by evidence position stayed within about 0.05 at every length.",
+  "short": "Yes, in every configuration including the BF16-core checkpoint (anchor 0.985 at 4K to 0.918 at 127K); much of it is replies that did not finish.",
   "strength": "supported",
   "strength_basis": "A frozen protocol with four passes on one synthetic item set (60 items) and one engine; the fall has the same direction in all five configurations. One item set, so supported, not established.",
   "scope": "GLM-5.3-Flash on two RTX PRO 6000 Blackwell Max-Q (300 W); CuteAFD v5.0.0; generation with thinking on; synthetic join, ledger and trace items at 4K-127K.",
@@ -436,8 +441,8 @@
   "id": "S-long-cost-compact",
   "page": "long-tasks",
   "question": "Does the compact attention mode cost accuracy at long context?",
-  "judgement": "Against hqa, yes at 127K: hqa − compact +0.037 [+0.004, +0.073], and +0.013 [+0.002, +0.024] pooled over all lengths. Against the BF16 core it is not detected: compact − anchor −0.031 [−0.070, +0.008] at 127K. More of compact's join replies at 127K did not finish than hqa's.",
-  "short": "Against hqa at 127K, yes (+0.037); against the BF16 core, not detected.",
+  "judgement": "Against hqa, yes at 127K: hqa − compact +0.037 [+0.004, +0.073], and +0.013 [+0.002, +0.024] pooled over all lengths. Against the BF16-core checkpoint (anchor) it is not detected: compact − anchor −0.031 [−0.070, +0.008] at 127K. More of compact's join replies at 127K did not finish than hqa's.",
+  "short": "Against hqa at 127K, yes (+0.037); against the BF16-core checkpoint, not detected.",
   "strength": "indicated",
   "strength_basis": "Resolved against hqa only, in the four passes of amendment 1 (passes 3-4 added after the two-pass results were read); in neither pass set alone is the pooled difference resolved.",
   "scope": "GLM-5.3-Flash on two RTX PRO 6000 Blackwell Max-Q (300 W); CuteAFD v5.0.0; K4-Core-K6-HQA; graded synthetic tasks.",
@@ -455,7 +460,7 @@
    {
     "finding": "CP-fourpass-compact-anchor",
     "role": "limits",
-    "note": "against the BF16 core: not detected"
+    "note": "against the anchor: not detected"
    },
    {
     "finding": "CP-endings-share",
@@ -464,7 +469,7 @@
    }
   ],
   "does_not_show": [
-   "That compact costs accuracy against the BF16 core: that interval includes 0."
+   "That compact costs accuracy against the BF16-core checkpoint: that interval includes 0."
   ]
  },
  {
@@ -542,6 +547,105 @@
   "does_not_show": [
    "Accuracy on harder long-context tasks at these lengths.",
    "Anything about K4 or later engine versions."
+  ]
+ },
+ {
+  "id": "S-long-settings",
+  "page": "long-tasks",
+  "question": "Do CuteAFD v5.0.0's FP8 settings on the BF16-core checkpoint cost accuracy at 127K?",
+  "judgement": "Mostly not detected; one configuration scored lower. Over four passes, row128-best-partials (Row128 FP8 KDA, best scales, partials split) was not detected to differ from anchor (−0.0047 [−0.0323, +0.0240] at 127K) or from core-fp8 (−0.0026 [−0.0266, +0.0224]), and core-fp8 was not detected to differ from anchor (−0.0021 [−0.0266, +0.0240]). kdaoff-best (BF16 KDA with the FP8 head, FP8 MLA/FFN prefill and best scales) scored 0.0312 below anchor at 127K, unadjusted [−0.0651, −0.0005], which the replication's pre-stated rule reads as a difference, but not under m = 4 ([−0.0745, +0.0073]). Most of it is extra unfinished ledger replies (11 against 7 of 240); on cells where every pass of both arms finished the difference was −0.0140 [−0.0326, +0.0027]. Switching its FP8 head off (+0.0057, m = 2 [−0.0349, +0.0453]) or its FP8 prefill off (+0.0068, m = 2 [−0.0354, +0.0474]) was not detected to change it: not detected for either; neither is excluded as carrying the gap.",
+  "short": "Mostly not detected: row128-best-partials was not detected to differ from anchor or core-fp8 over four passes. kdaoff-best scored 0.0312 lower at 127K on the pre-stated unadjusted reading, not under m = 4, mostly in unfinished replies; neither its FP8 head nor its FP8 prefill was detected to carry it, and neither is excluded.",
+  "strength": "indicated",
+  "strength_basis": "Pre-stated rules on one item set, four passes per arm; the kdaoff-best difference holds on the unadjusted interval only, by 0.0005, and not under the m = 4 family.",
+  "scope": "GLM-5.3-Flash BF16-core checkpoint on two RTX PRO 6000 Blackwell Max-Q (300 W); CuteAFD v5.0.0; 60 graded items at 4K and 127K, single message.",
+  "basis": [
+   {
+    "finding": "R-row128-vs-anchor-4rep",
+    "role": "supports",
+    "note": "row128-best-partials against anchor and core-fp8"
+   },
+   {
+    "finding": "FC-core-fp8-tasks",
+    "role": "supports",
+    "note": "core-fp8 against anchor"
+   },
+   {
+    "finding": "R-kdaoff-vs-anchor-4rep",
+    "role": "supports",
+    "note": "kdaoff-best against anchor, four passes"
+   },
+   {
+    "finding": "HP-head-vs-kdaoff",
+    "role": "supports",
+    "note": "FP8 head off"
+   },
+   {
+    "finding": "HP-prefill-vs-kdaoff",
+    "role": "supports",
+    "note": "FP8 prefill off"
+   },
+   {
+    "finding": "DC-tasks-kdaoff-vs-anchor",
+    "role": "context",
+    "note": "the two-pass result"
+   },
+   {
+    "finding": "R-row128-vs-kdaoff-4rep",
+    "role": "context",
+    "note": "KDA format step"
+   },
+   {
+    "finding": "R-pass-spread",
+    "role": "limits",
+    "note": "per-pass spread"
+   }
+  ],
+  "does_not_show": [
+   "Which setting, if any, carries kdaoff-best's deficit: the best scale rule with BF16 KDA, the combination of settings, and noise all remain; the best rule with BF16 KDA has not run the task set on its own.",
+   "That row128-best-partials equals anchor: a 127K deficit down to −0.0323 is not excluded.",
+   "Anything beyond 127K, or on task families other than join, ledger and trace."
+  ]
+ },
+ {
+  "id": "S-turn-drift",
+  "page": "long-tasks",
+  "question": "Does history the model wrote itself move the next turn as a conversation grows?",
+  "judgement": "No growth with depth was detected, to about 90K tokens of history. A cold prefill repeated exactly on all four arms tested. History written by the model's own decode steps moved the next turn's opening by a mean KL of 0.00092 to 0.00166 nats against a cold prefill of the same tokens, with the same top token on 12 of 12 frontiers, about as much as splitting the prefill into chunks (0.00093 to 0.00198). Along 384 decode-written positions no growth with depth was detected for any pair: the 5%-trimmed change from under 25K to over 50K of history has upper bounds of at most +0.0062 nats over 4 conversations and +0.0096 over the 3 code conversations; Row128 FP8 KDA against BF16 KDA decreased, −0.0032 [−0.0055, −0.0003]; and no position differed by more than 1 nat.",
+  "short": "No growth with depth detected, to about 90K tokens: history the model wrote moves the next turn's opening little (upper bounds on growth +0.0062 nats, +0.0096 on code).",
+  "strength": "indicated",
+  "strength_basis": "One pre-registered set of 6 conversations, mostly code, one launch per arm; depth contrasts rest on 3 to 4 conversations.",
+  "scope": "GLM-5.3-Flash on two RTX PRO 6000 Blackwell Max-Q (300 W); CuteAFD v5.0.0; BF16-core checkpoint (anchor-best, kdaoff-best, row128-best-partials) and HQA checkpoint (fp8c); 6 conversations of 2 to 4 turns.",
+  "basis": [
+   {
+    "finding": "DC-turn-floor",
+    "role": "supports",
+    "note": "cold prefill repeats exactly"
+   },
+   {
+    "finding": "DC-turn-history",
+    "role": "supports",
+    "note": "decode-written history against cold prefill"
+   },
+   {
+    "finding": "DC-turn-drift-row128",
+    "role": "supports",
+    "note": "Row128 against BF16 KDA with depth"
+   },
+   {
+    "finding": "DC-turn-drift-vs-anchor",
+    "role": "supports",
+    "note": "three arms against anchor-best with depth"
+   },
+   {
+    "finding": "DC-turn-xnll",
+    "role": "context",
+    "note": "excess NLL of the written tokens"
+   }
+  ],
+  "does_not_show": [
+   "Behaviour beyond about 90K tokens of history, or in conversations that are not mostly code.",
+   "Whether row128-best-partials' excess NLL against anchor-best on these tokens (+0.0078) changes multi-turn task results: no graded multi-turn tasks were run.",
+   "Anything about the vLLM fork."
   ]
  },
  {
@@ -634,7 +738,7 @@
   "id": "S-think-code-kda",
   "page": "thinking",
   "question": "Why does CuteAFD's BF16-core arm think shorter on code than its native 6-bit-core arm?",
-  "judgement": "The shortening goes with the Row128 E4M3 format of CuteAFD's KDA projections, not with 2-GPU output sharding or the FP8 head and prefill; the scale rule moved length slightly the other way. On v4.0.0 the native 6-bit core thought 1.26 [1.24, 1.29] times as long as the BF16 core under default FP8 settings, and switching GLM5_FLASH_KDA_FP8 off lengthened reasoning 1.31 [1.24, 1.38] times. On v5.0.0 a four-step ladder on 12 primary prompts separated the bundled changes: pow2 to best scales 0.93 [0.88, 0.98]; output-shard to partials not detected (0.98; rules out ratios outside [0.92, 1.03]); Row128 to BF16 KDA format at matched split and scales 1.35 [1.28, 1.41] (12 of 12 prompts above 1; 1.42 [1.34, 1.52] on all 16); then W8A8 prefill and FP8 head off together not detected (1.04; rules out outside [1.00, 1.08]). fp8c (native K6 core) thought 1.19 [1.14, 1.25] times as long as core-fp8. On the vLLM fork, which runs neither core through these paths, the two cores thought alike (1.00 [0.96, 1.04]). In v5.0.0's source the Row128 path converts the KDA gate matrices (f_a, g_a, b) to E4M3 together with q/k/v/o, while the native K6 path keeps the gates in BF16. Which of these matrices carries the effect is not separated; the FP8 head, also E4M3, showed no detected length effect.",
+  "judgement": "The shortening goes with the Row128 E4M3 format of CuteAFD's KDA projections, not with 2-GPU output sharding or the FP8 head and prefill; the scale rule moved length slightly the other way. On v4.0.0 the native 6-bit core thought 1.26 [1.24, 1.29] times as long as the BF16-core checkpoint under default FP8 settings, and switching GLM5_FLASH_KDA_FP8 off lengthened reasoning 1.31 [1.24, 1.38] times. On v5.0.0 a four-step ladder on 12 primary prompts separated the bundled changes: pow2 to best scales 0.93 [0.88, 0.98]; output-shard to partials not detected (0.98; rules out ratios outside [0.92, 1.03]); Row128 to BF16 KDA format at matched split and scales 1.35 [1.28, 1.41] (12 of 12 prompts above 1; 1.42 [1.34, 1.52] on all 16); then W8A8 prefill and FP8 head off together not detected (1.04; rules out outside [1.00, 1.08]). fp8c (native K6 core) thought 1.19 [1.14, 1.25] times as long as core-fp8. On the vLLM fork, which runs neither core through these paths, the two cores thought alike (1.00 [0.96, 1.04]). In v5.0.0's source the Row128 path converts the KDA gate matrices (f_a, g_a, b) to E4M3 together with q/k/v/o, while the native K6 path keeps the gates in BF16. Which of these matrices carries the effect is not separated; the FP8 head, also E4M3, showed no detected length effect.",
   "short": "The Row128 E4M3 KDA weight format: switching it to BF16 at matched split and scales lengthened code thinking 1.35x (12/12 prompts); sharding (0.98x) and prefill plus head (1.04x) were not detected. Which KDA matrices carry it is open.",
   "strength": "supported",
   "strength_basis": "Pre-registered protocols on two CuteAFD releases and one engine contrast agree in direction; one prompt family (16 Python package specs, 12 primary) and one checkpoint pair, so supported rather than established.",
@@ -701,7 +805,7 @@
   "id": "S-think-correctness",
   "page": "thinking",
   "question": "Does shorter thinking cost correctness on code?",
-  "judgement": "Not settled, and the earlier post hoc lead did not reproduce. On v4.0.0 the 1.26x length gap came with no detected difference in all-tests-pass (+1.6 points [−7.8, +10.9]); a post hoc look had the all-FP8-off arm passing +17.5 points [+7.8, +28.6] more often than the BF16-core default. On v5.0.0 the closest comparison, anchor-best - core-fp8 (every FP8 path off against the default, with best instead of pow2 scales), was pre-registered before its data (amendment 1, m = 4, 64 paired replies): +0.062, not detected; it rules out effects outside [−0.016, +0.141] unadjusted and [−0.047, +0.156] under m = 4. The v4.0.0 lead is not confirmed, and not excluded either: its lower bound (+7.8 points) lies inside the new interval. Every non-Row128 arm passed all tests on 53 of 64 replies, the Row128 arms on 47 to 49; every binary contrast includes 0. On the share of tests passed, one of six contrasts excluded 0 after m=6: kdaoff-best - row128-best-partials +0.052 [+0.005, +0.116]. That gain sits on row128-best-partials' lower share: kdaoff-best - row128-best was +0.004 [−0.037, +0.036].",
+  "judgement": "Not settled, and the earlier post hoc lead did not reproduce. On v4.0.0 the 1.26x length gap came with no detected difference in all-tests-pass (+1.6 points [−7.8, +10.9]); a post hoc look had the arm with KDA, head and prefill FP8 off passing +17.5 points [+7.8, +28.6] more often than the BF16-core default. On v5.0.0 the closest comparison, anchor-best - core-fp8 (KDA, head and prefill FP8 off against the default, with best instead of pow2 scales; the MLA and FFN weights run as FP8 copies in both), was pre-registered before its data (amendment 1, m = 4, 64 paired replies): +0.062, not detected; it rules out effects outside [−0.016, +0.141] unadjusted and [−0.047, +0.156] under m = 4. The v4.0.0 lead is not confirmed, and not excluded either: its lower bound (+7.8 points) lies inside the new interval. Every non-Row128 arm passed all tests on 53 of 64 replies, the Row128 arms on 47 to 49; every binary contrast includes 0. On the share of tests passed, one of six contrasts excluded 0 after m=6: kdaoff-best - row128-best-partials +0.052 [+0.005, +0.116]. That gain sits on row128-best-partials' lower share: kdaoff-best - row128-best was +0.004 [−0.037, +0.036].",
   "short": "Not settled. The v4.0.0 post hoc +17.5-point lead was not confirmed when pre-registered (+0.062, not detected); binary pass-rate intervals include 0 everywhere. A +0.052 gain in test share on the format step rests on one Row128 arm's lower share.",
   "strength": "open",
   "strength_basis": "Pre-registered binary intervals all include 0; the one continuous contrast that excludes 0 after m=6 depends on one arm; the v4.0.0 post hoc lead did not reproduce.",
@@ -750,18 +854,18 @@
   ],
   "does_not_show": [
    "That shorter thinking is free: binary differences up to +0.141 (anchor-best − core-fp8, unadjusted) are inside the intervals, as is the size of the v4.0.0 lead.",
-   "That the FP8 paths cost correctness: the pre-registered test did not detect it.",
+   "That the KDA, head and prefill FP8 settings cost correctness: the pre-registered test did not detect it.",
    "That the test-share gain holds beyond this 16-project benchmark or beyond the one arm with the lower share."
   ]
  },
  {
   "id": "S-set-attention",
   "page": "settings",
-  "question": "What does CuteAFD v5's default attention mode (hqa) trade against a BF16 core?",
-  "judgement": "hqa holds 4,266 MiB less in weights outside the experts than the BF16 core over the two GPUs, 756 MiB of it the output head, with no task cost detected (hqa − anchor +0.003 [−0.005, +0.012] over four passes), and is 0.0026 closer to BF16 on the fidelity set. In these launches every configuration was admitted the same KV pool, so the saving stayed unused.",
-  "short": "4,266 MiB less than the BF16 core, with no task cost detected (+0.003 [−0.005, +0.012]).",
+  "question": "What does CuteAFD v5's default attention mode (hqa) trade against the BF16-core checkpoint?",
+  "judgement": "hqa holds 4,266 MiB less in weights outside the experts than the BF16-core checkpoint (anchor) over the two GPUs, 756 MiB of it the output head, with no task cost detected (hqa − anchor +0.003 [−0.005, +0.012] over four passes), and is 0.0026 closer to BF16 on the fidelity set. In these launches every configuration was admitted the same KV pool, so the saving stayed unused.",
+  "short": "4,266 MiB less than the BF16-core checkpoint, with no task cost detected (+0.003 [−0.005, +0.012]).",
   "strength": "supported",
-  "strength_basis": "hqa against the BF16 core is the frozen comparison, over four passes, not detected; one item set and one engine.",
+  "strength_basis": "hqa against the BF16-core checkpoint is the frozen comparison, over four passes, not detected; one item set and one engine.",
   "scope": "GLM-5.3-Flash on two RTX PRO 6000 Blackwell Max-Q (300 W); CuteAFD v5.0.0; K4-Core-K6-HQA; graded synthetic tasks at 4K-127K.",
   "basis": [
    {
@@ -772,7 +876,7 @@
    {
     "finding": "CP-fourpass-hqa-vs-anchor",
     "role": "supports",
-    "note": "hqa against the BF16 core"
+    "note": "hqa against the anchor"
    },
    {
     "finding": "CP-bf16-hqa-anchor",
@@ -786,7 +890,7 @@
    }
   ],
   "does_not_show": [
-   "That hqa equals the BF16 core: a cost up to −0.005 is not excluded.",
+   "That hqa equals the BF16-core checkpoint: a cost up to −0.005 is not excluded.",
    "What the saved memory buys: no launch used it for a larger pool."
   ]
  },
@@ -794,7 +898,7 @@
   "id": "S-set-compact",
   "page": "settings",
   "question": "What does the compact attention mode trade against hqa?",
-  "judgement": "compact holds a further 2,568 MiB less than hqa in weights outside the experts; it scored below hqa over all lengths (+0.013 [+0.002, +0.024]) and at 127K (+0.037), while against the BF16 core no difference was detected.",
+  "judgement": "compact holds a further 2,568 MiB less than hqa in weights outside the experts; it scored below hqa over all lengths (+0.013 [+0.002, +0.024]) and at 127K (+0.037), while against the BF16-core checkpoint no difference was detected.",
   "short": "2,568 MiB less than hqa, and below hqa at 127K (+0.037).",
   "strength": "indicated",
   "strength_basis": "As S-long-cost-compact: resolved against hqa only, in passes added after the first results were read.",
@@ -818,7 +922,7 @@
    {
     "finding": "CP-fourpass-compact-anchor",
     "role": "limits",
-    "note": "against the BF16 core: not detected"
+    "note": "against the anchor: not detected"
    }
   ],
   "does_not_show": [
@@ -829,10 +933,10 @@
   "id": "S-set-fp8-compact",
   "page": "settings",
   "question": "What does ATTENTION_MODE=fp8-compact buy and cost?",
-  "judgement": "It converts the HQA checkpoint's BF16 attention projections (q_b_proj, o_proj) to E4M3 at load. On the graded tasks over four passes it was not detected to differ from hqa (+0.0003 [−0.0092, +0.0099] pooled; +0.0031 [−0.0203, +0.0271] at 127K) and scored above compact (+0.0133 [+0.0026, +0.0240] pooled; +0.0406 [+0.0073, +0.0771] at 127K). It sits slightly further from BF16 than hqa on the fidelity set (+0.0025 [+0.0011, +0.0038]; teacher panel +0.0010 [−0.0005, +0.0026], not detected). Its weight arenas are 4,032 and 4,786 MiB on the two GPUs, against 7,570 and 7,570 MiB for the BF16 core. In decode it ran 0.943 of core-fp8 in c1, and its 128K first token took 23.7 s against 20.1 s for core-fp8; there is no same-day speed comparison with hqa.",
-  "short": "fp8-compact: no task difference from hqa detected over four passes, above compact at 127K (+0.0406), slightly further from BF16 than hqa on the fidelity set; smaller weight arenas; slower first token at 128K than core-fp8 (23.7 s against 20.1 s).",
+  "judgement": "It converts the HQA checkpoint's BF16 attention projections (q_b_proj, o_proj) to E4M3 at load. On the graded tasks over four passes it was not detected to differ from hqa (+0.0003 [−0.0092, +0.0099] pooled; +0.0031 [−0.0203, +0.0271] at 127K) and scored above compact (+0.0133 [+0.0026, +0.0240] pooled; +0.0406 [+0.0073, +0.0771] at 127K). It sits slightly further from BF16 than hqa on the fidelity set (+0.0025 [+0.0011, +0.0038]; teacher panel +0.0010 [−0.0005, +0.0026], not detected). Its weight arenas are 4,032 and 4,786 MiB on the two GPUs, against 7,570 and 7,570 MiB for the BF16-core checkpoint (anchor). In decode it ran 0.943 of core-fp8 in c1, and its 128K first token took 23.7 s against 20.1 s for core-fp8; there is no same-day speed comparison with hqa. The conversion uses a fixed amax scale rule whatever FP8_SCALES is set to. The override is deliberate in the engine's code and covered by a unit test; the FP8_SCALES documentation states no exception for it, and GLM-5.3-Flash's own default is pow2. On the 34 KDA output projections, which sit mostly on a power-of-two grid (about 84% of weights exact under pow2), amax leaves a median conversion error of 2.66% against 0.050% under pow2. Whether applying the fixed rule to these projections is intended is not known: it is possibly unintended; source and documentation do not say whether the fixed rule was meant to apply to GLM-5.3-Flash's KDA output projections. In a local build where fp8-compact uses the configured rule (a one-line change, not an upstream release, which reproduced the release's rows exactly under amax), changing the rule to pow2 or best did not detectably change fidelity-set KL (−0.0002 [−0.0019, +0.0015] and −0.0000 [−0.0013, +0.0013], m = 2), and fp8-compact stayed +0.0022 to +0.0025 above hqa under every rule, so that gap is not explained by the scale rule at this power. Task accuracy under the other rules was not tested.",
+  "short": "fp8-compact: no task difference from hqa detected over four passes, above compact at 127K (+0.0406), slightly further from BF16 than hqa on the fidelity set; smaller weight arenas; slower first token at 128K than core-fp8 (23.7 s against 20.1 s). Its conversion uses a fixed amax rule, which on the KDA output projections leaves 2.66% error against 0.050% under GLM-5.3-Flash's default pow2: possibly unintended. Changing it to pow2 or best in a local build was not detected to change fidelity-set KL (−0.0002, −0.0000); accuracy not tested.",
   "strength": "supported",
-  "strength_basis": "Frozen four-pass task rule on one item set and two distance instruments, one launch each; speed from one same-day grid with drift bands.",
+  "strength_basis": "Frozen four-pass task rule on one item set and two distance instruments, one launch each; speed from one same-day grid with drift bands. The scale-rule result: a frozen m = 2 contrast on the fidelity set, one launch per arm, gate 0 exact; it supports \"not detected on the fidelity set\" only.",
   "scope": "GLM-5.3-Flash K4-Core-K6-HQA on two RTX PRO 6000 Blackwell Max-Q (300 W); CuteAFD v5.0.0; 60 graded items at 4K-127K; fidelity set and teacher panel to 14.4K.",
   "basis": [
    {
@@ -859,12 +963,43 @@
     "finding": "RC-speed-nonrow128-matrix",
     "role": "context",
     "note": "decode and first-token time"
+   },
+   {
+    "finding": "SR-fp8-compact-amax",
+    "role": "context",
+    "note": "fixed amax scale rule (source, v5.0.0 and v6.0.0)"
+   },
+   {
+    "finding": "SR-conversion-error",
+    "role": "context",
+    "note": "conversion error of each rule"
+   },
+   {
+    "finding": "VL-pow2-vs-amax",
+    "role": "supports",
+    "note": "pow2 against the fixed amax rule"
+   },
+   {
+    "finding": "VL-best-vs-amax",
+    "role": "supports",
+    "note": "best against the fixed amax rule"
+   },
+   {
+    "finding": "VL-vs-hqa",
+    "role": "supports",
+    "note": "the gap to hqa under every rule"
+   },
+   {
+    "finding": "VL-gate0",
+    "role": "context",
+    "note": "the local build reproduces the release at amax"
    }
   ],
   "does_not_show": [
    "That fp8-compact equals hqa: a pooled cost down to −0.0092 is not excluded.",
    "What the saved memory buys: every configuration was admitted the same KV pool on empty cards.",
-   "Same-day speed of fp8-compact against hqa."
+   "Same-day speed of fp8-compact against hqa.",
+   "Whether the scale rule changes task accuracy: not tested; and fidelity-set effects up to about 0.0019 in either direction are not excluded; the distance measures cover the prefill path to 14.4K only, and the decode path was not scored."
   ]
  },
  {
@@ -1280,7 +1415,7 @@
   "id": "M-leads",
   "page": "method",
   "question": "Do leads found after looking at the data hold on new data?",
-  "judgement": "Not in these runs. A layout lead found on 11 questions (+0.0118) was not detected on 30 new ones (−0.0032 [−0.0161, +0.0064]). exlr8-k4 above compact at two passes (+0.016 [+0.004, +0.029]) was not detected at four (+0.009 [−0.003, +0.021]). compact below anchor on ledger, read after two passes, is not detected at four (−0.026 [−0.070, +0.019]). A top-1 difference against one vLLM run (+0.39 points) was not detected against a second. A code length ratio of 1.43 on old seeds was 1.27 on new ones. On code, all-tests-pass with every FP8 path off, +17.5 points post hoc on v4.0.0, was +0.062 [−0.016, +0.141] (not detected) when pre-registered on v5.0.0.",
+  "judgement": "Not in these runs. A layout lead found on 11 questions (+0.0118) was not detected on 30 new ones (−0.0032 [−0.0161, +0.0064]). exlr8-k4 above compact at two passes (+0.016 [+0.004, +0.029]) was not detected at four (+0.009 [−0.003, +0.021]). compact below anchor on ledger, read after two passes, is not detected at four (−0.026 [−0.070, +0.019]). A top-1 difference against one vLLM run (+0.39 points) was not detected against a second. A code length ratio of 1.43 on old seeds was 1.27 on new ones. On code, all-tests-pass with KDA, head and prefill FP8 off, +17.5 points post hoc on v4.0.0, was +0.062 [−0.016, +0.141] (not detected) when pre-registered on v5.0.0.",
   "short": "Not in these runs: six leads found after looking each shrank or failed on new data or more passes.",
   "strength": "established",
   "strength_basis": "Six independent leads, each followed by a pre-set check on new data, seeds or passes.",

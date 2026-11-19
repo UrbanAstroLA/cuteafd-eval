@@ -449,11 +449,37 @@
   "id": "c44",
   "where": "S-think-correctness (Thinking length page)",
   "said": "In a post hoc look the arm with every FP8 path off passed more often than either CuteAFD arm (+17.5 points [+7.8, +28.6] against the BF16-core default), which also holds after a correction for 13 looks.",
-  "now": "On CuteAFD v5.0.0 (results/2026-11-16-row128-code-speed, 64 paired replies per arm) the closest comparison, anchor-best − core-fp8 in all-tests-pass (every FP8 path off against the default, with best instead of pow2 scales), was pre-registered before its data (amendment 1, m = 4): +0.062, not detected; it rules out effects outside [−0.016, +0.141] unadjusted and [−0.047, +0.156] under m = 4. The v4.0.0 lead is not confirmed; its lower bound lies inside the new interval, so it is not excluded either. The judgement is now written from the pre-registered result, with the v4.0.0 figure kept as context.",
+  "now": "On CuteAFD v5.0.0 (results/2026-11-16-row128-code-speed, 64 paired replies per arm) the closest comparison, anchor-best − core-fp8 in all-tests-pass (KDA, head and prefill FP8 off against the default, with best instead of pow2 scales), was pre-registered before its data (amendment 1, m = 4): +0.062, not detected; it rules out effects outside [−0.016, +0.141] unadjusted and [−0.047, +0.156] under m = 4. The v4.0.0 lead is not confirmed; its lower bound lies inside the new interval, so it is not excluded either. The judgement is now written from the pre-registered result, with the v4.0.0 figure kept as context.",
   "findings": [
    "FA-pass-fpre",
    "RC-pass-primary-allpass"
   ],
   "kind": "post hoc lead not confirmed"
+ },
+ {
+  "id": "c45",
+  "where": "Terms page (anchor, anchor-best), the v5 study record, the long-tasks, settings and thinking judgements, correction c44 and the 2026-11-10 run index, the precision table and the K4 all16 note",
+  "said": "anchor: \"the original BF16 core and BF16 head, FP8 conversions off\"; anchor-best: \"every FP8 path off\"; elsewhere the anchor was called \"the BF16 core\" and an arm \"all-FP8-off\".",
+  "now": "On every v5.0.0 GLM-5.3-Flash configuration, anchor, anchor-amax, anchor-best and bf16kda-best included, the MLA and shared/dense FFN weights run as FP8 block-128 copies made at load (W8A16 when the FP8 prefill is off); these configurations keep KDA and the head in BF16. CuteAFD v3.0.1 and v4.0.0 load the same weights the same way, so their configurations with KDA, head and prefill FP8 off (all16 on K4) also ran MLA and FFN as FP8 copies. On the BF16-core checkpoint those copies have a relative RMS conversion error of 2.28% to 2.50% under the pow2 rule the original anchor used, and 0.155% to 0.176% under amax and best (anchor-amax, anchor-best). The measured difference between them, anchor-amax − anchor, is −0.0010 [−0.0028, +0.0010] on the fidelity set, not detected. The pages now name the configuration by its checkpoint and settings. This corrects a definition; no measured number changes.",
+  "findings": [
+   "SR-mla-ffn-fp8-copies",
+   "DC-grid-populations",
+   "FC-anchor-amax-kl",
+   "SR-mla-ffn-fp8-copies-v3-v4"
+  ],
+  "kind": "definition corrected"
+ },
+ {
+  "id": "c46",
+  "where": "Thinking length page, Changes entry of 2026-11-19",
+  "said": "the Row128 weight format carries it; output sharding, scale rule and FP8 head and prefill do not.",
+  "now": "Switching the Row128 weight format to BF16 lengthened code reasoning (1.348 [1.282, 1.413]); the pow2-to-best scale switch shortened it slightly (0.928 [0.884, 0.976]); output sharding (0.978 [0.922, 1.033]) and the FP8 head and prefill (1.037 [0.998, 1.083]) were not detected to change it.",
+  "findings": [
+   "RC-len-step2b-format",
+   "RC-len-step1-scales",
+   "RC-len-step2a-sharding",
+   "RC-len-step3-and-endpoints"
+  ],
+  "kind": "changelog wording"
  }
 ]

@@ -8,7 +8,7 @@ quantisation. Site page: [CuteAFD v5](../../docs/v5.html).
 
 | arm | what runs | checkpoint |
 |---|---|---|
-| `anchor` | every core matrix and the output head at original precision (BF16), FP8 conversions off: the reference, not a recommendation | locally derived BF16-core checkpoint (not a producer release) |
+| `anchor` | the BF16-core checkpoint with KDA, head and prefill FP8 off (BF16 KDA and head); its MLA and shared/dense FFN weights run as FP8 block-128 copies made at load (W8A16), as on every v5.0.0 GLM-5.3-Flash configuration: the reference, not a recommendation | locally derived BF16-core checkpoint (not a producer release) |
 | `hqa` | BF16 `q_b_proj` and `o_proj`, rest of the core and the head K6 | K4-Core-K6-HQA, default mode |
 | `compact` | K6 core and head | the same checkpoint, `ATTENTION_MODE=compact` |
 

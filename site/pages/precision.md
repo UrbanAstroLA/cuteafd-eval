@@ -81,6 +81,7 @@ The judgements above pair CuteAFD against the mean of three vLLM runs; this tabl
 
 ## Changes {#changes}
 
+- **2026-11-19** The FP8 settings judgement now sets the scale-rule result beside the weight-grid audit of the BF16-core checkpoint (consistent with it; not tested as its cause) ([results/2026-11-18-decision-closure](studies.html#2026-11-18-decision-closure)).
 - **2026-11-19** Added CuteAFD v5.0.0's BF16-core path to the FP8 settings judgement: the scale rule carries most of its
   distance from BF16 ([results/2026-11-16-row128-code-speed](studies.html#2026-11-16-row128-code-speed)).
 - **2026-11-13** Rebuilt on the cross-study findings. Changes from the earlier page:

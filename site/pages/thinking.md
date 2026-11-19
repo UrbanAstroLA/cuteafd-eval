@@ -43,8 +43,10 @@ tested on 30 new ones, where it was not detected; see [leads that did not repeat
 ## Changes {#changes}
 
 - **2026-11-19** Code: the KDA result is now split into steps on v5.0.0 ([results/2026-11-16-row128-code-speed](studies.html#2026-11-16-row128-code-speed)):
-  the Row128 weight format carries it; output sharding, scale rule and FP8 head and prefill do not. Corrected: the
-  post hoc all-tests-pass lead (+17.5 points) was not confirmed under pre-registration ([corrections](audit.html#c44)).
+  switching the Row128 weight format to BF16 lengthened reasoning (1.348); the pow2-to-best scale switch shortened it
+  slightly (0.928 [0.884, 0.976]); output sharding and the FP8 head and prefill were not detected to change it.
+  Corrected: the post hoc all-tests-pass lead (+17.5 points) was not confirmed under pre-registration
+  ([corrections](audit.html#c44)). This entry first said the other steps "do not" change it ([corrections](audit.html#c46)).
 - **2026-11-13** Rebuilt on findings. Corrected: the earlier page said neither thinking length nor the stop decision
   changes with the core, "on 41 questions and both engines". The stop decision was measured on both engines; free
   generation on science questions was one question on one engine, inconclusive ([corrections](audit.html#c01)).

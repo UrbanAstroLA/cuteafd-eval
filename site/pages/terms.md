@@ -7,8 +7,9 @@ the run's own definition is in its study record.
 
 ### CuteAFD {#t-cuteafd}
 tpurtell's engine, built for attention/FFN disaggregation. Here it always ran on two GPUs with the experts local.
-Versions tested: v3.0.1 (2026-10-26/27), v4.0.0 (2026-10-30 to 11-06) and v5.0.0 (2026-11-10 to 11-12), all with
-the launcher unmodified. Settings are named by their environment variables (e.g. `GLM5_FLASH_KDA_FP8`).
+Versions tested: v3.0.1 (2026-10-26/27), v4.0.0 (2026-10-30 to 11-06) and v5.0.0 (2026-11-10 to 11-19), all with
+the release launcher unmodified; one run (2026-11-19-fp8c-scale-rule-validation) used a local build of v5.0.0 with
+one line changed, not an upstream release. Settings are named by their environment variables (e.g. `GLM5_FLASH_KDA_FP8`).
 
 ### vLLM fork {#t-vllm-fork}
 tpurtell's vLLM fork for GLM-5.3-Flash on two RTX GPUs. v0.9.2 is the release image in every run. The thinking-length
@@ -33,8 +34,11 @@ runs swapped only part of the core; their pages name the part.
 
 ### KDA and MLA {#t-kda}
 The model has two kinds of attention layer. The engine calls one kind KDA (in v5.0.0's loader source) and the other
-MLA. `q_b_proj` and `o_proj` are two of the MLA projections (12 and 46 matrices); they are the projections that the
-HQA and compact modes treat differently.
+MLA. `q_b_proj` (11 MLA layers and the MTP layer: 12 matrices) and `o_proj` (34 KDA, 11 MLA and 1 MTP: 46 matrices)
+are the attention projections that the HQA, compact and fp8-compact modes treat differently.
+
+### MTP layer {#t-mtp}
+The model's extra multi-token-prediction layer (layer 45 of GLM-5.3-Flash), with its own attention projections; used for drafting.
 
 ### Output head {#t-head}
 The final projection from hidden state to vocabulary logits.
@@ -48,7 +52,7 @@ The final projection from hidden state to vocabulary logits.
 | K4 | brandonmusic GLM-5.3-Flash-tr3-4bpw: routed experts at 4 bits, core BF16 (CuteAFD converts the BF16 projections to FP8 at load by default) |
 | K4-Core-K6 | wrldsuksgo2mars (tpurtell) checkpoint: its own 4-bit routed experts, a different quantization and calibration from K4's, with a 6-bit (K6) core |
 | K4-Core-K6-HQA | the same experts and K6 core, plus BF16 copies of `q_b_proj` and `o_proj`; `ATTENTION_MODE` picks which copy loads |
-| anchor | v5 study: the K4-Core-K6 experts with the original BF16 core and BF16 head, FP8 conversions off. A locally derived checkpoint, used as the reference, not as a recommendation |
+| anchor | v5 study: the K4-Core-K6 experts with the original BF16 core (the BF16-core checkpoint), run with KDA, head and prefill FP8 off: KDA and the head in BF16, while the MLA and shared/dense FFN weights run as FP8 block-128 copies made at load (W8A16), as on every v5.0.0 GLM-5.3-Flash configuration. A locally derived checkpoint, used as the reference, not as a recommendation |
 | hqa | v5 study: K4-Core-K6-HQA in its default mode: BF16 `q_b_proj` and `o_proj`, the rest of the core and the head K6 |
 | compact | v5 study: the same checkpoint with `ATTENTION_MODE=compact`: K6 core and head |
 | exlr8-k4 | v5 study: kindlingai EXLR8 K4 checkpoint, a different quantization of the whole model; differences from it are whole-checkpoint differences |
@@ -57,13 +61,15 @@ The final projection from hidden state to vocabulary logits.
 | row128-partials, row128-best, row128-best-partials | core-fp8 with `GLM5_FLASH_KDA_SPLIT=partials`, with `FP8_SCALES=best`, and with both |
 | kdaoff-best | the anchor checkpoint with `GLM5_FLASH_KDA_FP8=off` (BF16 KDA; on two GPUs this also replaces output sharding with partials) and `FP8_SCALES=best`; FP8 head and prefill on |
 | bf16kda-best | kdaoff-best with FP8 prefill also off |
-| anchor-best | bf16kda-best with the FP8 head also off: every FP8 path off, best scale rule. anchor-amax is the same with the amax rule; the two score identically |
+| anchor-best | bf16kda-best with the FP8 head also off: KDA, head and prefill FP8 off, best scale rule; the MLA and shared/dense FFN weights still run as FP8 block-128 copies made at load (W8A16). anchor-amax is the same with the amax rule; the two score identically |
+| headoff-best, prefilloff-best | kdaoff-best with the FP8 head off, or with the FP8 MLA/FFN prefill off (W8A16) |
+| w-amax, w-pow2, w-best | fp8c in a local validation build (one line changed, not an upstream release) in which fp8-compact uses the configured `FP8_SCALES`: amax, pow2 or best |
 | fp8c | K4-Core-K6-HQA with `ATTENTION_MODE=fp8-compact`: the BF16 `q_b_proj` and `o_proj` converted to E4M3 at load |
 | k325-hqa, k325-fp8c | a local graft: the K3.25 routed experts under the K4-Core-K6-HQA core, in hqa and fp8-compact mode; not a producer release |
 
 **Row128** is CuteAFD's FP8 storage of the KDA projections on the BF16-core checkpoint. The **scale rule**
 (`FP8_SCALES`) sets each FP8 block's scale: amax (largest value / 448), pow2 (the next power of two up) or best (per
-block, whichever leaves the smaller error); GLM-5.3-Flash's default is pow2. **c1, c4**: one or four concurrent
+block, whichever leaves the smaller error); GLM-5.3-Flash's default is pow2; fp8-compact always uses amax. **W8A8, W8A16**: FP8 weights with FP8 or with BF16 activations. **c1, c4**: one or four concurrent
 requests in the speed grid.
 
 ## Measures {#measures}
@@ -91,6 +97,11 @@ windows. Its relation to any checkpoint's calibration data is not known.
 Negative log-likelihood of given text, in nats per token. It is per tokenizer, so it is comparable only within one
 model family. Q2 used it to compare the two engines at 32K-128K, where there is no BF16 reference.
 
+### 127K and 128K {#t-127k}
+The graded long-context items at their longest length have about 127K prompt tokens (126,692 to 127,301), so the
+pages call that length 127K; run reports and receipts label the same bucket `128k`. The speed grid's 128K cells use
+prompts of 131,072 tokens.
+
 ### Field score {#t-field-score}
 The v5 graded tasks: correct fields / fields in a reply that finished on its own. A reply that hit the cap or the
 repetition abort scores 0. **Every field right** is the share of replies scoring 1.
@@ -106,6 +117,18 @@ only pairs where both replies finished. The interval is a bootstrap over prompts
 On fixed reasoning traces: the log-probability the model gives to closing its reasoning (`</think>`) at the point
 where the trace closed. It is used to ask whether a change to the weights moves *when* the model decides to stop,
 without sampling.
+
+### Excess NLL {#t-excess-nll}
+The NLL a configuration assigns to a fixed sequence of tokens minus the NLL a reference configuration assigns to the same tokens, in nats per token; above 0 means the configuration finds the tokens less likely.
+
+### Turn opening, frontier, decode-scored position {#t-turns}
+The multi-turn check: a *frontier* is the point in a conversation where a new user turn ends; the *turn opening* is the model's next-token distribution there. *Decode-scored* positions are tokens of the conversation's earlier replies scored as the decode path computes them, rather than by one prefill.
+
+### Finished-only and ITT {#t-itt}
+*ITT* (intention to treat) scores every request, unfinished replies as 0; *finished-only* scores only replies that finished.
+
+### 5%-trimmed mean {#t-trimmed}
+The mean after dropping the highest and lowest 5% of values, so that a few outlying positions do not decide it.
 
 ## Status of a result {#status}
 
@@ -144,4 +167,4 @@ A synthesis is a judgement across findings. Its strength can be no higher than i
 Intervals are 95% percentile bootstraps over the unit each finding names: items, prompts, windows, documents or
 questions. The number of draws and the seed are stated per finding. Where many intervals were computed in one
 family, each finding says how many and how many exclude 0. About 1 in 20 would exclude 0 by chance if there were no
-difference anywhere. No correction is applied unless the protocol said so.
+difference anywhere. No correction is applied unless the protocol said so. Where it did, the finding gives a **Bonferroni** interval beside the 95% one: each of the family's m contrasts gets an interval widened by a factor set by m, so that the family as a whole keeps the 95% level.

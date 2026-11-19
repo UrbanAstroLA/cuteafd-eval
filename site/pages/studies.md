@@ -43,3 +43,13 @@ with no finding yet; its headline gives the values as the run's own result file 
 
 {{study 2026-11-16-row128-code-speed}}
 
+{{study 2026-11-18-decision-closure}}
+
+{{study 2026-11-19-phase3-replication}}
+
+{{study 2026-11-19-head-prefill-ablation}}
+
+{{study 2026-11-19-fp8-compact-scale-rule}}
+
+{{study 2026-11-19-fp8c-scale-rule-validation}}
+
