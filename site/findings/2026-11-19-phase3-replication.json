@@ -1,0 +1,689 @@
+[
+ {
+  "id": "R-kdaoff-vs-anchor-4rep",
+  "run": "2026-11-19-phase3-replication",
+  "goal": "R-primary",
+  "question": "Over four passes on each arm, does kdaoff-best score below anchor at 127K?",
+  "statement": "Yes on the pre-stated unadjusted reading, not under m = 4: kdaoff-best scored 0.8865 at 127K against anchor's 0.9177, −0.0312, unadjusted [−0.0651, −0.0005], m = 4 [−0.0745, +0.0073]. The four-pass estimate includes the two passes that raised the question. The two new passes alone, paired with anchor's seed-matched passes 2 and 3 (from 2026-11-10; same seeds per pass; anchor ran no new passes), gave −0.0406 [−0.0927, +0.0073], the same direction, not detected. Anchor's four passes at 127K scored 0.8750, 0.9313, 0.9229 and 0.9417, so its passes 2 and 3 include its highest; against all four anchor passes the new kdaoff-best passes gave −0.0260 [−0.0745, +0.0182] (exploratory sensitivity, added after the run). Eleven of 240 kdaoff-best replies at 127K did not finish (9 at the cap, 2 stopped for repetition) against 7 of 240 for anchor, and the gap sits in the ledger family (exploratory, −0.0719 [−0.131, −0.0141]). On the 47 item-length cells where every pass of both arms finished, the 127K difference was −0.0140 [−0.0326, +0.0027] (exploratory, conditional on finishing).",
+  "class": "difference",
+  "status": "protocol",
+  "quantity": "field score at 127K, kdaoff-best − anchor",
+  "sign": "kdaoff-best − anchor: above 0 = kdaoff-best scored higher",
+  "unit": "item",
+  "n": "60 items; 240 requests per arm at 127K (four passes; kdaoff-best passes 0-1 from 2026-11-18-decision-closure)",
+  "interval": "95% percentile bootstrap over items, 10,000 draws, random.Random(5); m = 4 Bonferroni alongside; estimator functions imported unchanged from the decision closure",
+  "scope": {
+   "engine": "CuteAFD v5.0.0, unmodified launcher (coordinator image sha256:6194637e...)",
+   "checkpoint": "derived K4-Core-K6-BF16core @ 049c0180",
+   "items": "60 synthetic graded items (20 each of join, ledger, trace) at 4K and 127K",
+   "context": "4K and 127K",
+   "path": "generation (sampled replies, thinking on, concurrency 8)",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+  },
+  "family": {
+   "size": 4,
+   "excluding_0": 0,
+   "note": "read on the pre-stated unadjusted interval; the m = 4 interval is given alongside"
+  },
+  "replication": "passes 2-3 are new; passes 0-1 are the 2026-11-18-decision-closure passes that raised the question",
+  "evidence": [
+   {
+    "file": "results/2026-11-19-phase3-replication/SUMMARY.json",
+    "pointer": "/descriptives/kdaoff-best/128k/field_score_all_reps/estimate",
+    "what": "kdaoff-best 127K",
+    "value": 0.886458
+   },
+   {
+    "file": "results/2026-11-19-phase3-replication/SUMMARY.json",
+    "pointer": "/descriptives/anchor/128k/field_score_all_reps/estimate",
+    "what": "anchor 127K",
+    "value": 0.917708
+   },
+   {
+    "file": "results/2026-11-19-phase3-replication/SUMMARY.json",
+    "pointer": "/pre_stated_read/estimate",
+    "what": "127K estimate",
+    "value": -0.03125
+   },
+   {
+    "file": "results/2026-11-19-phase3-replication/SUMMARY.json",
+    "pointer": "/pre_stated_read/ci95_unadjusted",
+    "what": "unadjusted",
+    "value": [
+     -0.065104,
+     -0.000521
+    ]
+   },
+   {
+    "file": "results/2026-11-19-phase3-replication/SUMMARY.json",
+    "pointer": "/pre_stated_read/ci_bonferroni_m4",
+    "what": "m = 4",
+    "value": [
+     -0.074479,
+     0.007292
+    ]
+   },
+   {
+    "file": "results/2026-11-19-phase3-replication/SUMMARY.json",
+    "pointer": "/new_reps_only_contrast/kdaoff-best(r2,3) - anchor(r2,3)/all_rep_item_paired/at_128k/estimate",
+    "what": "new passes only",
+    "value": -0.040625
+   },
+   {
+    "file": "results/2026-11-19-phase3-replication/SUMMARY.json",
+    "pointer": "/new_reps_only_contrast/kdaoff-best(r2,3) - anchor(r2,3)/all_rep_item_paired/at_128k/ci95_unadjusted",
+    "what": "new passes only, interval",
+    "value": [
+     -0.092708,
+     0.007292
+    ]
+   },
+   {
+    "file": "results/2026-11-10-context-probe/SUMMARY.json",
+    "pointer": "/four_pass/by_length/anchor/score_by_pass/128k",
+    "what": "anchor per pass at 127K (context probe)",
+    "value": [
+     0.875,
+     0.9313,
+     0.9229,
+     0.9417
+    ]
+   },
+   {
+    "file": "results/2026-11-19-phase3-replication/analysis/SENSITIVITY_NEW_PASSES.json",
+    "pointer": "/kdaoff_r23_minus_anchor_all4_128k",
+    "what": "new passes against all four anchor passes",
+    "value": {
+     "estimate": -0.026042,
+     "ci95_unadjusted": [
+      -0.074479,
+      0.018229
+     ],
+     "n_items": 60
+    }
+   },
+   {
+    "file": "results/2026-11-19-phase3-replication/SUMMARY.json",
+    "pointer": "/descriptives/kdaoff-best/128k/unfinished_total",
+    "what": "kdaoff-best unfinished",
+    "value": {
+     "cap": 9,
+     "repetition": 2
+    }
+   },
+   {
+    "file": "results/2026-11-19-phase3-replication/SUMMARY.json",
+    "pointer": "/descriptives/anchor/128k/unfinished_total",
+    "what": "anchor unfinished",
+    "value": {
+     "cap": 5,
+     "repetition": 2
+    }
+   },
+   {
+    "file": "results/2026-11-19-phase3-replication/SUMMARY.json",
+    "pointer": "/primary/all_rep_item_paired/exploratory_ledger_128k",
+    "what": "ledger only",
+    "value": {
+     "estimate": -0.071875,
+     "ci95_unadjusted": [
+      -0.13125,
+      -0.014063
+     ],
+     "n_items": 20,
+     "decision": "indicated (unadjusted 95% excludes 0)"
+    }
+   },
+   {
+    "file": "results/2026-11-19-phase3-replication/SUMMARY.json",
+    "pointer": "/primary/finished_cells_only_exploratory/cells_128k",
+    "what": "finished cells",
+    "value": 47
+   },
+   {
+    "file": "results/2026-11-19-phase3-replication/SUMMARY.json",
+    "pointer": "/primary/finished_cells_only_exploratory/at_128k",
+    "what": "finished cells only",
+    "value": {
+     "estimate": -0.013963,
+     "ci95_unadjusted": [
+      -0.03258,
+      0.00266
+     ],
+     "n_items": 47,
+     "decision": "not detected; rules out values outside [-0.033, +0.003] unadjusted"
+    }
+   }
+  ]
+ },
+ {
+  "id": "R-row128-vs-kdaoff-4rep",
+  "run": "2026-11-19-phase3-replication",
+  "goal": "R-secondary",
+  "question": "Over four passes on each arm, does the KDA format step alone change graded accuracy?",
+  "statement": "Not detected: row128-best-partials − kdaoff-best pooled +0.0117, m = 4 [−0.0120, +0.0372]; 127K +0.0266, unadjusted [−0.0104, +0.0651], m = 4 [−0.0188, +0.0760].",
+  "class": "not detected",
+  "status": "protocol",
+  "quantity": "field score, row128-best-partials − kdaoff-best",
+  "sign": "row128-best-partials − kdaoff-best: above 0 = row128-best-partials scored higher",
+  "unit": "item",
+  "n": "60 items; 480 requests per arm at the two lengths",
+  "interval": "95% percentile bootstrap over items, 10,000 draws, random.Random(5); m = 4 alongside",
+  "scope": {
+   "engine": "CuteAFD v5.0.0, unmodified launcher (coordinator image sha256:6194637e...)",
+   "checkpoint": "derived K4-Core-K6-BF16core @ 049c0180",
+   "items": "60 synthetic graded items (20 each of join, ledger, trace) at 4K and 127K",
+   "context": "4K and 127K",
+   "path": "generation (sampled replies, thinking on, concurrency 8)",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+  },
+  "family": {
+   "size": 4,
+   "excluding_0": 0,
+   "note": "secondary; m = 4 alongside"
+  },
+  "replication": "none",
+  "evidence": [
+   {
+    "file": "results/2026-11-19-phase3-replication/SUMMARY.json",
+    "pointer": "/secondary/row128-best-partials - kdaoff-best/all_rep_item_paired/pooled_4k_128k",
+    "what": "pooled",
+    "value": {
+     "estimate": 0.011719,
+     "ci95_unadjusted": [
+      -0.007552,
+      0.03151
+     ],
+     "n_items": 60,
+     "ci95_bonferroni_m4": [
+      -0.011719,
+      0.03724
+     ],
+     "decision": "not detected; rules out values outside [-0.008, +0.032] unadjusted / [-0.012, +0.037] Bonferroni (m=4)"
+    }
+   },
+   {
+    "file": "results/2026-11-19-phase3-replication/SUMMARY.json",
+    "pointer": "/secondary/row128-best-partials - kdaoff-best/all_rep_item_paired/at_128k",
+    "what": "127K",
+    "value": {
+     "estimate": 0.026562,
+     "ci95_unadjusted": [
+      -0.010417,
+      0.065104
+     ],
+     "n_items": 60,
+     "ci95_bonferroni_m4": [
+      -0.01875,
+      0.076042
+     ],
+     "decision": "not detected; rules out values outside [-0.010, +0.065] unadjusted / [-0.019, +0.076] Bonferroni (m=4)"
+    }
+   }
+  ],
+  "bound": "a 127K difference from −0.0188 to +0.0760 (m = 4) is not excluded"
+ },
+ {
+  "id": "R-row128-vs-anchor-4rep",
+  "run": "2026-11-19-phase3-replication",
+  "goal": "R-secondary",
+  "question": "Over four passes, does row128-best-partials keep the graded accuracy of anchor and of core-fp8?",
+  "statement": "Not detected against either: row128-best-partials scored 0.9786 at 4K and 0.9130 at 127K. Against anchor, pooled −0.0057 [−0.0211, +0.0099] and 127K −0.0047 [−0.0323, +0.0240]; against core-fp8, pooled −0.0016 [−0.0154, +0.0125] and 127K −0.0026 [−0.0266, +0.0224].",
+  "class": "not detected",
+  "status": "protocol",
+  "quantity": "field score, row128-best-partials − anchor and − core-fp8",
+  "sign": "row128-best-partials − reference: above 0 = row128-best-partials scored higher",
+  "unit": "item",
+  "n": "60 items; 480 requests per arm at the two lengths",
+  "interval": "95% percentile bootstrap over items, 10,000 draws, random.Random(5)",
+  "scope": {
+   "engine": "CuteAFD v5.0.0, unmodified launcher (coordinator image sha256:6194637e...)",
+   "checkpoint": "derived K4-Core-K6-BF16core @ 049c0180",
+   "items": "60 synthetic graded items (20 each of join, ledger, trace) at 4K and 127K",
+   "context": "4K and 127K",
+   "path": "generation (sampled replies, thinking on, concurrency 8)",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+  },
+  "family": null,
+  "replication": "none",
+  "evidence": [
+   {
+    "file": "results/2026-11-19-phase3-replication/SUMMARY.json",
+    "pointer": "/descriptives/row128-best-partials/4k/field_score_all_reps/estimate",
+    "what": "row128-best-partials 4K",
+    "value": 0.978646
+   },
+   {
+    "file": "results/2026-11-19-phase3-replication/SUMMARY.json",
+    "pointer": "/descriptives/row128-best-partials/128k/field_score_all_reps/estimate",
+    "what": "row128-best-partials 127K",
+    "value": 0.913021
+   },
+   {
+    "file": "results/2026-11-19-phase3-replication/SUMMARY.json",
+    "pointer": "/secondary/row128-best-partials - anchor/all_rep_item_paired/pooled_4k_128k",
+    "what": "against anchor, pooled",
+    "value": {
+     "estimate": -0.005729,
+     "ci95_unadjusted": [
+      -0.021094,
+      0.009896
+     ],
+     "n_items": 60,
+     "decision": "not detected; rules out values outside [-0.021, +0.010] unadjusted"
+    }
+   },
+   {
+    "file": "results/2026-11-19-phase3-replication/SUMMARY.json",
+    "pointer": "/secondary/row128-best-partials - anchor/all_rep_item_paired/at_128k",
+    "what": "against anchor, 127K",
+    "value": {
+     "estimate": -0.004687,
+     "ci95_unadjusted": [
+      -0.032292,
+      0.023958
+     ],
+     "n_items": 60,
+     "decision": "not detected; rules out values outside [-0.032, +0.024] unadjusted"
+    }
+   },
+   {
+    "file": "results/2026-11-19-phase3-replication/SUMMARY.json",
+    "pointer": "/secondary/row128-best-partials - core-fp8/all_rep_item_paired/pooled_4k_128k",
+    "what": "against core-fp8, pooled",
+    "value": {
+     "estimate": -0.001563,
+     "ci95_unadjusted": [
+      -0.015365,
+      0.0125
+     ],
+     "n_items": 60,
+     "decision": "not detected; rules out values outside [-0.015, +0.013] unadjusted"
+    }
+   },
+   {
+    "file": "results/2026-11-19-phase3-replication/SUMMARY.json",
+    "pointer": "/secondary/row128-best-partials - core-fp8/all_rep_item_paired/at_128k",
+    "what": "against core-fp8, 127K",
+    "value": {
+     "estimate": -0.002604,
+     "ci95_unadjusted": [
+      -0.026562,
+      0.022396
+     ],
+     "n_items": 60,
+     "decision": "not detected; rules out values outside [-0.027, +0.022] unadjusted"
+    }
+   }
+  ],
+  "bound": "a 127K deficit down to −0.0323 against anchor and −0.0266 against core-fp8 is not excluded"
+ },
+ {
+  "id": "R-kdaoff-vs-corefp8-4rep",
+  "run": "2026-11-19-phase3-replication",
+  "goal": "R-secondary",
+  "question": "Over four passes, does kdaoff-best differ from CuteAFD's default core-fp8 on graded accuracy?",
+  "statement": "Not detected at 127K: −0.0292 [−0.0604, +0.0010]; pooled −0.0133 [−0.0289, +0.0016]. The 127K-minus-4K difference, −0.0318 [−0.0651, −0.0005], excludes 0 (secondary, unadjusted).",
+  "class": "not detected",
+  "status": "protocol",
+  "quantity": "field score, kdaoff-best − core-fp8",
+  "sign": "kdaoff-best − core-fp8: above 0 = kdaoff-best scored higher",
+  "unit": "item",
+  "n": "60 items; 480 requests per arm at the two lengths",
+  "interval": "95% percentile bootstrap over items, 10,000 draws, random.Random(5)",
+  "scope": {
+   "engine": "CuteAFD v5.0.0, unmodified launcher (coordinator image sha256:6194637e...)",
+   "checkpoint": "derived K4-Core-K6-BF16core @ 049c0180",
+   "items": "60 synthetic graded items (20 each of join, ledger, trace) at 4K and 127K",
+   "context": "4K and 127K",
+   "path": "generation (sampled replies, thinking on, concurrency 8)",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+  },
+  "family": null,
+  "replication": "none",
+  "evidence": [
+   {
+    "file": "results/2026-11-19-phase3-replication/SUMMARY.json",
+    "pointer": "/secondary/kdaoff-best - core-fp8/all_rep_item_paired/at_128k",
+    "what": "127K",
+    "value": {
+     "estimate": -0.029167,
+     "ci95_unadjusted": [
+      -0.060417,
+      0.000521
+     ],
+     "n_items": 60,
+     "decision": "not detected; rules out values outside [-0.060, +0.001] unadjusted"
+    }
+   },
+   {
+    "file": "results/2026-11-19-phase3-replication/SUMMARY.json",
+    "pointer": "/secondary/kdaoff-best - core-fp8/all_rep_item_paired/pooled_4k_128k",
+    "what": "pooled",
+    "value": {
+     "estimate": -0.013281,
+     "ci95_unadjusted": [
+      -0.028906,
+      0.001563
+     ],
+     "n_items": 60,
+     "decision": "not detected; rules out values outside [-0.029, +0.002] unadjusted"
+    }
+   },
+   {
+    "file": "results/2026-11-19-phase3-replication/SUMMARY.json",
+    "pointer": "/secondary/kdaoff-best - core-fp8/all_rep_item_paired/interaction_128k_minus_4k",
+    "what": "127K minus 4K",
+    "value": {
+     "estimate": -0.031771,
+     "ci95_unadjusted": [
+      -0.065104,
+      -0.000521
+     ],
+     "n_items": 60,
+     "decision": "indicated (unadjusted 95% excludes 0)"
+    }
+   }
+  ],
+  "bound": "a 127K deficit down to −0.0604 is not excluded"
+ },
+ {
+  "id": "R-pass-spread",
+  "run": "2026-11-19-phase3-replication",
+  "goal": "R-descriptive",
+  "question": "How much do single passes of the same configuration vary at 127K?",
+  "statement": "Single passes at 127K ranged as follows: kdaoff-best 0.8792 to 0.9021, row128-best-partials 0.9000 to 0.9292, anchor 0.8750 to 0.9417.",
+  "class": "descriptive",
+  "status": "protocol",
+  "quantity": "field score at 127K per pass",
+  "sign": "none",
+  "unit": "pass",
+  "n": "4 passes x 60 items per arm",
+  "interval": "none (descriptive)",
+  "scope": {
+   "engine": "CuteAFD v5.0.0, unmodified launcher (coordinator image sha256:6194637e...)",
+   "checkpoint": "derived K4-Core-K6-BF16core @ 049c0180",
+   "items": "60 synthetic graded items (20 each of join, ledger, trace) at 4K and 127K",
+   "context": "127K",
+   "path": "generation (sampled replies, thinking on, concurrency 8)",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+  },
+  "family": null,
+  "replication": "none",
+  "evidence": [
+   {
+    "file": "results/2026-11-19-phase3-replication/SUMMARY.json",
+    "pointer": "/descriptives/kdaoff-best/128k/per_rep",
+    "what": "kdaoff-best: per pass",
+    "value": {
+     "rep0": {
+      "n": 60,
+      "field_score": 0.8833,
+      "finished_only_field_score": 0.9138,
+      "all_fields_correct": 0.6,
+      "unfinished": {
+       "cap": 1,
+       "repetition": 1,
+       "other": 0
+      },
+      "by_family": {
+       "join": 0.9437,
+       "ledger": 0.7688,
+       "trace": 0.9375
+      },
+      "reasoning_chars_median": 8941.5,
+      "completion_tokens_median": 4178.5,
+      "decode_tok_s_median": 34.11,
+      "ttft_s_median": 21.45,
+      "wall_sum_dur_s": 13329.7
+     },
+     "rep1": {
+      "n": 60,
+      "field_score": 0.8792,
+      "finished_only_field_score": 0.9254,
+      "all_fields_correct": 0.6,
+      "unfinished": {
+       "cap": 3,
+       "repetition": 0,
+       "other": 0
+      },
+      "by_family": {
+       "join": 0.9375,
+       "ledger": 0.725,
+       "trace": 0.975
+      },
+      "reasoning_chars_median": 10199.5,
+      "completion_tokens_median": 4680.0,
+      "decode_tok_s_median": 36.42,
+      "ttft_s_median": 21.41,
+      "wall_sum_dur_s": 13506.8
+     },
+     "rep2": {
+      "n": 60,
+      "field_score": 0.8812,
+      "finished_only_field_score": 0.9614,
+      "all_fields_correct": 0.7,
+      "unfinished": {
+       "cap": 4,
+       "repetition": 1,
+       "other": 0
+      },
+      "by_family": {
+       "join": 0.8938,
+       "ledger": 0.7625,
+       "trace": 0.9875
+      },
+      "reasoning_chars_median": 11830.5,
+      "completion_tokens_median": 5632.5,
+      "decode_tok_s_median": 37.46,
+      "ttft_s_median": 21.27,
+      "wall_sum_dur_s": 14434.0
+     },
+     "rep3": {
+      "n": 60,
+      "field_score": 0.9021,
+      "finished_only_field_score": 0.9174,
+      "all_fields_correct": 0.5667,
+      "unfinished": {
+       "cap": 1,
+       "repetition": 0,
+       "other": 0
+      },
+      "by_family": {
+       "join": 0.9812,
+       "ledger": 0.8125,
+       "trace": 0.9125
+      },
+      "reasoning_chars_median": 12719.0,
+      "completion_tokens_median": 5785.0,
+      "decode_tok_s_median": 33.02,
+      "ttft_s_median": 21.21,
+      "wall_sum_dur_s": 13815.5
+     }
+    }
+   },
+   {
+    "file": "results/2026-11-19-phase3-replication/SUMMARY.json",
+    "pointer": "/descriptives/row128-best-partials/128k/per_rep",
+    "what": "row128-best-partials: per pass",
+    "value": {
+     "rep0": {
+      "n": 60,
+      "field_score": 0.9292,
+      "finished_only_field_score": 0.9292,
+      "all_fields_correct": 0.6333,
+      "unfinished": {
+       "cap": 0,
+       "repetition": 0,
+       "other": 0
+      },
+      "by_family": {
+       "join": 0.9938,
+       "ledger": 0.825,
+       "trace": 0.9688
+      },
+      "reasoning_chars_median": 8771.5,
+      "completion_tokens_median": 4474.5,
+      "decode_tok_s_median": 33.98,
+      "ttft_s_median": 22.05,
+      "wall_sum_dur_s": 13455.5
+     },
+     "rep1": {
+      "n": 60,
+      "field_score": 0.9021,
+      "finished_only_field_score": 0.9332,
+      "all_fields_correct": 0.6,
+      "unfinished": {
+       "cap": 2,
+       "repetition": 0,
+       "other": 0
+      },
+      "by_family": {
+       "join": 0.9375,
+       "ledger": 0.8375,
+       "trace": 0.9313
+      },
+      "reasoning_chars_median": 8386.5,
+      "completion_tokens_median": 4546.0,
+      "decode_tok_s_median": 34.46,
+      "ttft_s_median": 22.07,
+      "wall_sum_dur_s": 13215.3
+     },
+     "rep2": {
+      "n": 60,
+      "field_score": 0.9208,
+      "finished_only_field_score": 0.9364,
+      "all_fields_correct": 0.6167,
+      "unfinished": {
+       "cap": 0,
+       "repetition": 1,
+       "other": 0
+      },
+      "by_family": {
+       "join": 0.9875,
+       "ledger": 0.8375,
+       "trace": 0.9375
+      },
+      "reasoning_chars_median": 10473.0,
+      "completion_tokens_median": 5278.5,
+      "decode_tok_s_median": 32.0,
+      "ttft_s_median": 21.9,
+      "wall_sum_dur_s": 13467.9
+     },
+     "rep3": {
+      "n": 60,
+      "field_score": 0.9,
+      "finished_only_field_score": 0.931,
+      "all_fields_correct": 0.6167,
+      "unfinished": {
+       "cap": 2,
+       "repetition": 0,
+       "other": 0
+      },
+      "by_family": {
+       "join": 0.8938,
+       "ledger": 0.8938,
+       "trace": 0.9125
+      },
+      "reasoning_chars_median": 11024.5,
+      "completion_tokens_median": 5276.5,
+      "decode_tok_s_median": 31.83,
+      "ttft_s_median": 21.86,
+      "wall_sum_dur_s": 13560.2
+     }
+    }
+   },
+   {
+    "file": "results/2026-11-19-phase3-replication/SUMMARY.json",
+    "pointer": "/descriptives/anchor/128k/per_rep",
+    "what": "anchor: per pass",
+    "value": {
+     "rep0": {
+      "n": 60,
+      "field_score": 0.875,
+      "finished_only_field_score": 0.9375,
+      "all_fields_correct": 0.65,
+      "unfinished": {
+       "cap": 3,
+       "repetition": 1,
+       "other": 0
+      },
+      "by_family": {
+       "join": 0.85,
+       "ledger": 0.8125,
+       "trace": 0.9625
+      },
+      "reasoning_chars_median": 11458.5,
+      "completion_tokens_median": 5720.0,
+      "decode_tok_s_median": 38.92,
+      "ttft_s_median": 21.79,
+      "wall_sum_dur_s": 14329.5
+     },
+     "rep1": {
+      "n": 60,
+      "field_score": 0.9313,
+      "finished_only_field_score": 0.947,
+      "all_fields_correct": 0.7,
+      "unfinished": {
+       "cap": 1,
+       "repetition": 0,
+       "other": 0
+      },
+      "by_family": {
+       "join": 0.9437,
+       "ledger": 0.8812,
+       "trace": 0.9688
+      },
+      "reasoning_chars_median": 10928.0,
+      "completion_tokens_median": 5070.5,
+      "decode_tok_s_median": 41.23,
+      "ttft_s_median": 21.83,
+      "wall_sum_dur_s": 12336.4
+     },
+     "rep2": {
+      "n": 60,
+      "field_score": 0.9229,
+      "finished_only_field_score": 0.9386,
+      "all_fields_correct": 0.65,
+      "unfinished": {
+       "cap": 1,
+       "repetition": 0,
+       "other": 0
+      },
+      "by_family": {
+       "join": 1.0,
+       "ledger": 0.8125,
+       "trace": 0.9563
+      },
+      "reasoning_chars_median": 10212.5,
+      "completion_tokens_median": 4876.0,
+      "decode_tok_s_median": 39.12,
+      "ttft_s_median": 21.86,
+      "wall_sum_dur_s": 12265.0
+     },
+     "rep3": {
+      "n": 60,
+      "field_score": 0.9417,
+      "finished_only_field_score": 0.9576,
+      "all_fields_correct": 0.75,
+      "unfinished": {
+       "cap": 0,
+       "repetition": 1,
+       "other": 0
+      },
+      "by_family": {
+       "join": 0.9875,
+       "ledger": 0.85,
+       "trace": 0.9875
+      },
+      "reasoning_chars_median": 9888.5,
+      "completion_tokens_median": 5069.0,
+      "decode_tok_s_median": 38.22,
+      "ttft_s_median": 21.8,
+      "wall_sum_dur_s": 11916.4
+     }
+    }
+   }
+  ]
+ }
+]

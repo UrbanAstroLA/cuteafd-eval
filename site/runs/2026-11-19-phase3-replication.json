@@ -1,0 +1,153 @@
+{
+ "id": "2026-11-19-phase3-replication",
+ "date": "2026-11-19",
+ "title": "Two more passes of kdaoff-best and row128-best-partials on CuteAFD v5.0.0, and a recompute of the decision closure",
+ "kind": "measurement",
+ "question": "With four passes on each arm, does kdaoff-best still score below anchor at 127K, and does row128-best-partials keep the accuracy of anchor and core-fp8?",
+ "engines": [
+  "tpurtell/cuteafd v5.0.0 (tag d8e566e85; coordinator image sha256:6194637e...), unmodified launcher; settings per launch with --set"
+ ],
+ "engine_scope": {
+  "cuteafd": "v5.0.0",
+  "vllm_fork": null,
+  "applies_to_later_versions": false,
+  "note": "Measured on CuteAFD v5.0.0. Not measured on CuteAFD v6.0.0 or later; its results are not claimed for later versions."
+ },
+ "checkpoints": [
+  "kdaoff-best, row128-best-partials: derived/GLM-5.3-Flash-EXL3-K4-Core-K6-BF16core @ 049c0180c693ebbad90190dca8d5f0a7ca4d3753 (local derived checkpoint, not a producer release)",
+  "passes 0-1 read from results/2026-11-18-decision-closure; anchor, core-fp8 and fp8c read unchanged",
+  "drafter in every arm: incoai/GLM-5.3-Flash-DFlash2 @ bf582e4e"
+ ],
+ "hardware": "2x NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition (300 W); GPU only, experts local; about 3 GiB of desktop graphics on GPU 1",
+ "protocol": {
+  "file": "protocol/PROTOCOL.md",
+  "frozen": "2026-11-18T22:03:57-0800",
+  "amendments": []
+ },
+ "goals": [
+  {
+   "id": "R-primary",
+   "question": "Over four passes, does kdaoff-best score below anchor at 127K?",
+   "added": "protocol",
+   "design": {
+    "instrument": "graded tasks, field score",
+    "arms": [
+     "kdaoff-best",
+     "anchor"
+    ],
+    "items": "60 synthetic graded items (join, ledger, trace) at 4K and 127K, the context probe's set and seeds",
+    "unit": "item",
+    "n": "60 items; 240 requests per arm at 127K",
+    "repeats": "four passes (two new)",
+    "interval": "95% percentile bootstrap over items, 10,000 draws, random.Random(5); read on the unadjusted interval, m = 4 alongside"
+   },
+   "files": [
+    "analysis/samples.csv",
+    "analysis/sensitivity_new_passes.py",
+    "analysis/SENSITIVITY_NEW_PASSES.json"
+   ],
+   "result_docs": [
+    "REPORT.md",
+    "SUMMARY.json"
+   ],
+   "status": "done",
+   "headline": "Yes on the pre-stated unadjusted reading (−0.031), not under m = 4; mostly extra unfinished ledger replies.",
+   "findings": [
+    "R-kdaoff-vs-anchor-4rep"
+   ]
+  },
+  {
+   "id": "R-secondary",
+   "question": "Over four passes, how do row128-best-partials and kdaoff-best compare with each other and with core-fp8?",
+   "added": "protocol",
+   "design": {
+    "instrument": "graded tasks, field score",
+    "arms": [
+     "row128-best-partials",
+     "kdaoff-best",
+     "anchor",
+     "core-fp8"
+    ],
+    "items": "60 synthetic graded items (join, ledger, trace) at 4K and 127K, the context probe's set and seeds",
+    "unit": "item",
+    "n": "60 items; 480 requests per arm",
+    "repeats": "four passes",
+    "interval": "95% percentile bootstrap over items, 10,000 draws, random.Random(5)"
+   },
+   "files": [],
+   "result_docs": [
+    "REPORT.md",
+    "SUMMARY.json"
+   ],
+   "status": "done",
+   "headline": "Not detected.",
+   "findings": [
+    "R-row128-vs-kdaoff-4rep",
+    "R-row128-vs-anchor-4rep",
+    "R-kdaoff-vs-corefp8-4rep"
+   ]
+  },
+  {
+   "id": "R-descriptive",
+   "question": "How much do single passes vary?",
+   "added": "protocol",
+   "design": {
+    "instrument": "field score per pass",
+    "arms": [
+     "kdaoff-best",
+     "row128-best-partials",
+     "anchor"
+    ],
+    "items": "60 synthetic graded items (join, ledger, trace) at 4K and 127K, the context probe's set and seeds",
+    "unit": "pass",
+    "n": "4 passes per arm",
+    "repeats": "four passes",
+    "interval": "none (descriptive)"
+   },
+   "files": [],
+   "result_docs": [
+    "SUMMARY.json"
+   ],
+   "status": "done",
+   "headline": "Per-pass 127K scores of each arm, beside the rule.",
+   "findings": [
+    "R-pass-spread"
+   ]
+  },
+  {
+   "id": "R-recompute",
+   "question": "Do the decision closure's tables reproduce from raw receipts?",
+   "added": "check",
+   "design": {
+    "instrument": "independent recompute from per-request receipts and log-probability rows",
+    "arms": [
+     "all decision-closure arms"
+    ],
+    "items": "the decision closure's tables",
+    "unit": "table cell",
+    "n": "every cell",
+    "repeats": "one recompute",
+    "interval": "as in the source tables"
+   },
+   "files": [
+    "recompute/*"
+   ],
+   "result_docs": [
+    "recompute/RECONCILE-DC.md"
+   ],
+   "status": "done",
+   "headline": "Every point estimate and contrast reproduces; three per-arm 127K intervals in the report differ from the run's own JSON.",
+   "findings": [],
+   "no_findings_reason": "an audit of another run's tables; its corrections are applied to that run's published copy and listed in recompute/RECONCILE-DC.md"
+  }
+ ],
+ "run_files": [
+  "README.md",
+  "RUN.json",
+  "MANIFEST.json",
+  "REPORT.md",
+  "SUMMARY.json",
+  "protocol/*",
+  "code/*"
+ ]
+}
