@@ -1,0 +1,98 @@
+{
+ "id": "2026-11-19-head-prefill-ablation",
+ "date": "2026-11-19",
+ "title": "Does the FP8 head or the FP8 MLA/FFN prefill carry kdaoff-best's 127K difference from anchor? (CuteAFD v5.0.0)",
+ "kind": "measurement",
+ "question": "With KDA in BF16 and best scales, does turning the FP8 head off, or the FP8 MLA/FFN prefill off, move 127K accuracy?",
+ "engines": [
+  "tpurtell/cuteafd v5.0.0 (tag d8e566e85; coordinator image sha256:6194637e...), unmodified launcher; settings per launch with --set"
+ ],
+ "engine_scope": {
+  "cuteafd": "v5.0.0",
+  "vllm_fork": null,
+  "applies_to_later_versions": false,
+  "note": "Measured on CuteAFD v5.0.0. Not measured on CuteAFD v6.0.0 or later; its results are not claimed for later versions."
+ },
+ "checkpoints": [
+  "headoff-best, prefilloff-best: derived/GLM-5.3-Flash-EXL3-K4-Core-K6-BF16core @ 049c0180c693ebbad90190dca8d5f0a7ca4d3753 (local derived checkpoint, not a producer release)",
+  "kdaoff-best (four passes) and anchor read unchanged",
+  "drafter in every arm: incoai/GLM-5.3-Flash-DFlash2 @ bf582e4e"
+ ],
+ "hardware": "2x NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition (300 W); GPU only, experts local; about 3 GiB of desktop graphics on GPU 1",
+ "protocol": {
+  "file": "protocol/PROTOCOL.md",
+  "frozen": "2026-11-19T02:53:25-0800",
+  "amendments": []
+ },
+ "goals": [
+  {
+   "id": "HP-primary",
+   "question": "Does either setting, switched off alone, move 127K accuracy against kdaoff-best?",
+   "added": "protocol",
+   "design": {
+    "instrument": "graded tasks, field score",
+    "arms": [
+     "headoff-best",
+     "prefilloff-best",
+     "kdaoff-best"
+    ],
+    "items": "60 synthetic graded items (join, ledger, trace) at 4K and 127K, the context probe's set and seeds",
+    "unit": "item",
+    "n": "60 items; 240 requests per arm at 127K",
+    "repeats": "four passes",
+    "interval": "95% percentile bootstrap over items, 10,000 draws, random.Random(5); m = 2 Bonferroni"
+   },
+   "files": [
+    "analysis/samples.csv"
+   ],
+   "result_docs": [
+    "REPORT.md",
+    "SUMMARY.json"
+   ],
+   "status": "done",
+   "headline": "Neither detected.",
+   "findings": [
+    "HP-head-vs-kdaoff",
+    "HP-prefill-vs-kdaoff"
+   ]
+  },
+  {
+   "id": "HP-secondary",
+   "question": "Do the two arms differ from anchor, and how did their replies finish?",
+   "added": "protocol",
+   "design": {
+    "instrument": "graded tasks, field score",
+    "arms": [
+     "headoff-best",
+     "prefilloff-best",
+     "anchor"
+    ],
+    "items": "60 synthetic graded items (join, ledger, trace) at 4K and 127K, the context probe's set and seeds",
+    "unit": "item",
+    "n": "60 items; 240 requests per arm at 127K",
+    "repeats": "four passes",
+    "interval": "95% percentile bootstrap over items, 10,000 draws, random.Random(5)"
+   },
+   "files": [],
+   "result_docs": [
+    "REPORT.md",
+    "SUMMARY.json"
+   ],
+   "status": "done",
+   "headline": "Not detected against anchor.",
+   "findings": [
+    "HP-vs-anchor",
+    "HP-descriptives"
+   ]
+  }
+ ],
+ "run_files": [
+  "README.md",
+  "RUN.json",
+  "MANIFEST.json",
+  "REPORT.md",
+  "SUMMARY.json",
+  "protocol/*",
+  "code/*"
+ ]
+}

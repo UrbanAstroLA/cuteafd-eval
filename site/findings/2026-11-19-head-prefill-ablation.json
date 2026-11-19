@@ -1,0 +1,471 @@
+[
+ {
+  "id": "HP-head-vs-kdaoff",
+  "run": "2026-11-19-head-prefill-ablation",
+  "goal": "HP-primary",
+  "question": "Does turning FP8 head off (everything else as kdaoff-best) move 127K accuracy?",
+  "statement": "Not detected: headoff-best scored 0.8922 at 127K against kdaoff-best's 0.8865; headoff-best − kdaoff-best +0.0057, m = 2 [−0.0349, +0.0453] (unadjusted [−0.0297, +0.0401]).",
+  "class": "not detected",
+  "status": "protocol",
+  "quantity": "field score at 127K, headoff-best - kdaoff-best",
+  "sign": "headoff-best - kdaoff-best: above 0 = headoff-best scored higher; a factor that carries kdaoff-best's deficit would show above 0",
+  "unit": "item",
+  "n": "60 items; 240 requests per arm at 127K (four passes)",
+  "interval": "95% percentile bootstrap over items, 10,000 draws, random.Random(5); read on the m = 2 Bonferroni (97.5%) interval",
+  "scope": {
+   "engine": "CuteAFD v5.0.0, unmodified launcher (coordinator image sha256:6194637e...)",
+   "checkpoint": "derived K4-Core-K6-BF16core @ 049c0180",
+   "items": "60 synthetic graded items (20 each of join, ledger, trace) at 4K and 127K",
+   "context": "4K and 127K",
+   "path": "generation (sampled replies, thinking on, concurrency 8)",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+  },
+  "family": {
+   "size": 2,
+   "excluding_0": 0,
+   "note": "m = 2: head off and prefill off, each against kdaoff-best"
+  },
+  "replication": "none",
+  "evidence": [
+   {
+    "file": "results/2026-11-19-head-prefill-ablation/SUMMARY.json",
+    "pointer": "/primary/headoff-best - kdaoff-best/all_rep_item_paired/at_128k",
+    "what": "127K",
+    "value": {
+     "estimate": 0.005729,
+     "ci95_unadjusted": [
+      -0.029687,
+      0.040104
+     ],
+     "n_items": 60,
+     "ci95_bonferroni_m2": [
+      -0.034896,
+      0.045312
+     ],
+     "decision": "not detected; rules out values outside [-0.030, +0.040] unadjusted / [-0.035, +0.045] Bonferroni (m=2)"
+    }
+   },
+   {
+    "file": "results/2026-11-19-head-prefill-ablation/SUMMARY.json",
+    "pointer": "/descriptives/headoff-best/128k/field_score_all_reps/estimate",
+    "what": "headoff-best 127K",
+    "value": 0.892188
+   },
+   {
+    "file": "results/2026-11-19-head-prefill-ablation/SUMMARY.json",
+    "pointer": "/descriptives/kdaoff-best/128k/field_score_all_reps/estimate",
+    "what": "kdaoff-best 127K",
+    "value": 0.886458
+   }
+  ],
+  "bound": "a 127K difference from −0.0349 to +0.0453 (m = 2) is not excluded"
+ },
+ {
+  "id": "HP-prefill-vs-kdaoff",
+  "run": "2026-11-19-head-prefill-ablation",
+  "goal": "HP-primary",
+  "question": "Does turning FP8 MLA/FFN prefill off (everything else as kdaoff-best) move 127K accuracy?",
+  "statement": "Not detected: prefilloff-best scored 0.8932 at 127K against kdaoff-best's 0.8865; prefilloff-best − kdaoff-best +0.0068, m = 2 [−0.0354, +0.0474] (unadjusted [−0.0302, +0.0432]).",
+  "class": "not detected",
+  "status": "protocol",
+  "quantity": "field score at 127K, prefilloff-best - kdaoff-best",
+  "sign": "prefilloff-best - kdaoff-best: above 0 = prefilloff-best scored higher; a factor that carries kdaoff-best's deficit would show above 0",
+  "unit": "item",
+  "n": "60 items; 240 requests per arm at 127K (four passes)",
+  "interval": "95% percentile bootstrap over items, 10,000 draws, random.Random(5); read on the m = 2 Bonferroni (97.5%) interval",
+  "scope": {
+   "engine": "CuteAFD v5.0.0, unmodified launcher (coordinator image sha256:6194637e...)",
+   "checkpoint": "derived K4-Core-K6-BF16core @ 049c0180",
+   "items": "60 synthetic graded items (20 each of join, ledger, trace) at 4K and 127K",
+   "context": "4K and 127K",
+   "path": "generation (sampled replies, thinking on, concurrency 8)",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+  },
+  "family": {
+   "size": 2,
+   "excluding_0": 0,
+   "note": "m = 2: head off and prefill off, each against kdaoff-best"
+  },
+  "replication": "none",
+  "evidence": [
+   {
+    "file": "results/2026-11-19-head-prefill-ablation/SUMMARY.json",
+    "pointer": "/primary/prefilloff-best - kdaoff-best/all_rep_item_paired/at_128k",
+    "what": "127K",
+    "value": {
+     "estimate": 0.006771,
+     "ci95_unadjusted": [
+      -0.030208,
+      0.043229
+     ],
+     "n_items": 60,
+     "ci95_bonferroni_m2": [
+      -0.035417,
+      0.047396
+     ],
+     "decision": "not detected; rules out values outside [-0.030, +0.043] unadjusted / [-0.035, +0.047] Bonferroni (m=2)"
+    }
+   },
+   {
+    "file": "results/2026-11-19-head-prefill-ablation/SUMMARY.json",
+    "pointer": "/descriptives/prefilloff-best/128k/field_score_all_reps/estimate",
+    "what": "prefilloff-best 127K",
+    "value": 0.893229
+   },
+   {
+    "file": "results/2026-11-19-head-prefill-ablation/SUMMARY.json",
+    "pointer": "/descriptives/kdaoff-best/128k/field_score_all_reps/estimate",
+    "what": "kdaoff-best 127K",
+    "value": 0.886458
+   }
+  ],
+  "bound": "a 127K difference from −0.0354 to +0.0474 (m = 2) is not excluded"
+ },
+ {
+  "id": "HP-vs-anchor",
+  "run": "2026-11-19-head-prefill-ablation",
+  "goal": "HP-secondary",
+  "question": "Do the two ablation arms differ from anchor at 127K?",
+  "statement": "Not detected for either: headoff-best − anchor −0.0255 [−0.0604, +0.0068]; prefilloff-best − anchor −0.0245 [−0.0563, +0.0057] (unadjusted).",
+  "class": "not detected",
+  "status": "protocol",
+  "quantity": "field score at 127K, arm − anchor",
+  "sign": "arm − anchor: above 0 = the arm scored higher",
+  "unit": "item",
+  "n": "60 items; 240 requests per arm at 127K (four passes)",
+  "interval": "95% percentile bootstrap over items, 10,000 draws, random.Random(5)",
+  "scope": {
+   "engine": "CuteAFD v5.0.0, unmodified launcher (coordinator image sha256:6194637e...)",
+   "checkpoint": "derived K4-Core-K6-BF16core @ 049c0180",
+   "items": "60 synthetic graded items (20 each of join, ledger, trace) at 4K and 127K",
+   "context": "127K",
+   "path": "generation (sampled replies, thinking on, concurrency 8)",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+  },
+  "family": null,
+  "replication": "none",
+  "evidence": [
+   {
+    "file": "results/2026-11-19-head-prefill-ablation/SUMMARY.json",
+    "pointer": "/secondary/headoff-best - anchor/all_rep_item_paired/at_128k",
+    "what": "headoff-best − anchor",
+    "value": {
+     "estimate": -0.025521,
+     "ci95_unadjusted": [
+      -0.060417,
+      0.006771
+     ],
+     "n_items": 60,
+     "decision": "not detected; rules out values outside [-0.060, +0.007] unadjusted"
+    }
+   },
+   {
+    "file": "results/2026-11-19-head-prefill-ablation/SUMMARY.json",
+    "pointer": "/secondary/prefilloff-best - anchor/all_rep_item_paired/at_128k",
+    "what": "prefilloff-best − anchor",
+    "value": {
+     "estimate": -0.024479,
+     "ci95_unadjusted": [
+      -0.05625,
+      0.005729
+     ],
+     "n_items": 60,
+     "decision": "not detected; rules out values outside [-0.056, +0.006] unadjusted"
+    }
+   }
+  ],
+  "bound": "a 127K deficit down to −0.0604 (headoff-best) and −0.0563 (prefilloff-best) is not excluded"
+ },
+ {
+  "id": "HP-descriptives",
+  "run": "2026-11-19-head-prefill-ablation",
+  "goal": "HP-secondary",
+  "question": "How did the two ablation arms finish at 127K?",
+  "statement": "headoff-best left 10 of 240 replies unfinished at 127K, all at the cap, 7 of them ledger; prefilloff-best left 12 (11 at the cap, 1 stopped for repetition). Single passes ranged 0.8583 to 0.9167 (headoff-best) and 0.8708 to 0.9396 (prefilloff-best).",
+  "class": "descriptive",
+  "status": "protocol",
+  "quantity": "finish classes and per-pass field score at 127K",
+  "sign": "none",
+  "unit": "pass",
+  "n": "4 passes x 60 items per arm",
+  "interval": "none (descriptive)",
+  "scope": {
+   "engine": "CuteAFD v5.0.0, unmodified launcher (coordinator image sha256:6194637e...)",
+   "checkpoint": "derived K4-Core-K6-BF16core @ 049c0180",
+   "items": "60 synthetic graded items (20 each of join, ledger, trace) at 4K and 127K",
+   "context": "127K",
+   "path": "generation (sampled replies, thinking on, concurrency 8)",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+  },
+  "family": null,
+  "replication": "none",
+  "evidence": [
+   {
+    "file": "results/2026-11-19-head-prefill-ablation/SUMMARY.json",
+    "pointer": "/descriptives/headoff-best/128k/unfinished_total",
+    "what": "headoff-best unfinished",
+    "value": {
+     "cap": 10,
+     "repetition": 0
+    }
+   },
+   {
+    "file": "results/2026-11-19-head-prefill-ablation/SUMMARY.json",
+    "pointer": "/descriptives/headoff-best/128k/unfinished_by_family",
+    "what": "headoff-best unfinished by family",
+    "value": {
+     "join": 2,
+     "ledger": 7,
+     "trace": 1
+    }
+   },
+   {
+    "file": "results/2026-11-19-head-prefill-ablation/SUMMARY.json",
+    "pointer": "/descriptives/prefilloff-best/128k/unfinished_total",
+    "what": "prefilloff-best unfinished",
+    "value": {
+     "cap": 11,
+     "repetition": 1
+    }
+   },
+   {
+    "file": "results/2026-11-19-head-prefill-ablation/SUMMARY.json",
+    "pointer": "/descriptives/headoff-best/128k/per_rep",
+    "what": "headoff-best per pass",
+    "value": {
+     "rep0": {
+      "n": 60,
+      "field_score": 0.8583,
+      "finished_only_field_score": 0.9364,
+      "unfinished_by_family": {
+       "join": {
+        "cap": 1,
+        "repetition": 0
+       },
+       "ledger": {
+        "cap": 4,
+        "repetition": 0
+       },
+       "trace": {
+        "cap": 0,
+        "repetition": 0
+       }
+      },
+      "by_family": {
+       "join": 0.9375,
+       "ledger": 0.6813,
+       "trace": 0.9563
+      },
+      "reasoning_chars_median": 10727.0,
+      "completion_tokens_median": 5338.5,
+      "decode_tok_s_median": 37.14,
+      "ttft_s_median": 21.18
+     },
+     "rep1": {
+      "n": 60,
+      "field_score": 0.9167,
+      "finished_only_field_score": 0.9322,
+      "unfinished_by_family": {
+       "join": {
+        "cap": 0,
+        "repetition": 0
+       },
+       "ledger": {
+        "cap": 1,
+        "repetition": 0
+       },
+       "trace": {
+        "cap": 0,
+        "repetition": 0
+       }
+      },
+      "by_family": {
+       "join": 0.9938,
+       "ledger": 0.7688,
+       "trace": 0.9875
+      },
+      "reasoning_chars_median": 11120.0,
+      "completion_tokens_median": 5103.5,
+      "decode_tok_s_median": 35.07,
+      "ttft_s_median": 21.12
+     },
+     "rep2": {
+      "n": 60,
+      "field_score": 0.8854,
+      "finished_only_field_score": 0.9159,
+      "unfinished_by_family": {
+       "join": {
+        "cap": 1,
+        "repetition": 0
+       },
+       "ledger": {
+        "cap": 1,
+        "repetition": 0
+       },
+       "trace": {
+        "cap": 0,
+        "repetition": 0
+       }
+      },
+      "by_family": {
+       "join": 0.9375,
+       "ledger": 0.8187,
+       "trace": 0.9
+      },
+      "reasoning_chars_median": 11420.5,
+      "completion_tokens_median": 5283.0,
+      "decode_tok_s_median": 36.03,
+      "ttft_s_median": 21.12
+     },
+     "rep3": {
+      "n": 60,
+      "field_score": 0.9083,
+      "finished_only_field_score": 0.9397,
+      "unfinished_by_family": {
+       "join": {
+        "cap": 0,
+        "repetition": 0
+       },
+       "ledger": {
+        "cap": 1,
+        "repetition": 0
+       },
+       "trace": {
+        "cap": 1,
+        "repetition": 0
+       }
+      },
+      "by_family": {
+       "join": 0.9875,
+       "ledger": 0.8125,
+       "trace": 0.925
+      },
+      "reasoning_chars_median": 10603.5,
+      "completion_tokens_median": 5171.0,
+      "decode_tok_s_median": 36.45,
+      "ttft_s_median": 21.14
+     }
+    }
+   },
+   {
+    "file": "results/2026-11-19-head-prefill-ablation/SUMMARY.json",
+    "pointer": "/descriptives/prefilloff-best/128k/per_rep",
+    "what": "prefilloff-best per pass",
+    "value": {
+     "rep0": {
+      "n": 60,
+      "field_score": 0.8708,
+      "finished_only_field_score": 0.933,
+      "unfinished_by_family": {
+       "join": {
+        "cap": 3,
+        "repetition": 0
+       },
+       "ledger": {
+        "cap": 1,
+        "repetition": 0
+       },
+       "trace": {
+        "cap": 0,
+        "repetition": 0
+       }
+      },
+      "by_family": {
+       "join": 0.8375,
+       "ledger": 0.8063,
+       "trace": 0.9688
+      },
+      "reasoning_chars_median": 10576.0,
+      "completion_tokens_median": 5248.5,
+      "decode_tok_s_median": 35.37,
+      "ttft_s_median": 22.03
+     },
+     "rep1": {
+      "n": 60,
+      "field_score": 0.9396,
+      "finished_only_field_score": 0.9555,
+      "unfinished_by_family": {
+       "join": {
+        "cap": 0,
+        "repetition": 0
+       },
+       "ledger": {
+        "cap": 1,
+        "repetition": 0
+       },
+       "trace": {
+        "cap": 0,
+        "repetition": 0
+       }
+      },
+      "by_family": {
+       "join": 1.0,
+       "ledger": 0.8625,
+       "trace": 0.9563
+      },
+      "reasoning_chars_median": 10067.0,
+      "completion_tokens_median": 4490.5,
+      "decode_tok_s_median": 34.52,
+      "ttft_s_median": 21.99
+     },
+     "rep2": {
+      "n": 60,
+      "field_score": 0.8812,
+      "finished_only_field_score": 0.9442,
+      "unfinished_by_family": {
+       "join": {
+        "cap": 2,
+        "repetition": 0
+       },
+       "ledger": {
+        "cap": 2,
+        "repetition": 0
+       },
+       "trace": {
+        "cap": 0,
+        "repetition": 0
+       }
+      },
+      "by_family": {
+       "join": 0.8938,
+       "ledger": 0.7688,
+       "trace": 0.9812
+      },
+      "reasoning_chars_median": 12306.5,
+      "completion_tokens_median": 5573.5,
+      "decode_tok_s_median": 35.75,
+      "ttft_s_median": 22.1
+     },
+     "rep3": {
+      "n": 60,
+      "field_score": 0.8812,
+      "finished_only_field_score": 0.9276,
+      "unfinished_by_family": {
+       "join": {
+        "cap": 1,
+        "repetition": 1
+       },
+       "ledger": {
+        "cap": 1,
+        "repetition": 0
+       },
+       "trace": {
+        "cap": 0,
+        "repetition": 0
+       }
+      },
+      "by_family": {
+       "join": 0.8875,
+       "ledger": 0.8375,
+       "trace": 0.9187
+      },
+      "reasoning_chars_median": 11773.0,
+      "completion_tokens_median": 5005.0,
+      "decode_tok_s_median": 33.67,
+      "ttft_s_median": 22.07
+     }
+    }
+   }
+  ]
+ }
+]

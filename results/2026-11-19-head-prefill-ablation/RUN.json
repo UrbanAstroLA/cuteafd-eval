@@ -1,0 +1,35 @@
+{
+ "id": "2026-11-19-head-prefill-ablation",
+ "kind": "measurement",
+ "title": "Does the FP8 head or the FP8 MLA/FFN prefill carry kdaoff-best's 127K difference from anchor? (CuteAFD v5.0.0)",
+ "protocol": "frozen 2026-11-19 02:53:25 before the first request (protocol/FROZEN.json)",
+ "hardware": "2x NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition (300 W); GPU only, experts local",
+ "engine": "tpurtell/cuteafd v5.0.0 (coordinator image sha256:6194637e...), unmodified launcher",
+ "checkpoints": {
+  "headoff-best, prefilloff-best": "derived/GLM-5.3-Flash-EXL3-K4-Core-K6-BF16core @ 049c0180 (local derived checkpoint, not a producer release)"
+ },
+ "slots": {
+  "hp": {
+   "title": "two arms x four passes at 4K and 127K",
+   "status": "done",
+   "files": [
+    "protocol/PROTOCOL.md",
+    "protocol/FROZEN.json",
+    "REPORT.md",
+    "SUMMARY.json",
+    "analysis/samples.csv",
+    "code/drivers/analyze_ablation.py",
+    "code/drivers/analyze_replication_ref.py",
+    "code/drivers/analyze_tasks_dc.py",
+    "code/drivers/check_launch_abl.py",
+    "code/drivers/check_launch_dc.py",
+    "code/drivers/probelib_dc.py",
+    "code/drivers/run_tasks_dc.py",
+    "code/drivers/tasklib_dc.py",
+    "code/drivers/SOURCE-SHA256.txt",
+    "code/run_ablation.sh",
+    "code/freeze.py"
+   ]
+  }
+ }
+}
