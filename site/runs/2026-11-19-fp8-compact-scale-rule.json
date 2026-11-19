@@ -1,0 +1,120 @@
+{
+ "id": "2026-11-19-fp8-compact-scale-rule",
+ "date": "2026-11-19",
+ "title": "Which FP8 scale rule ATTENTION_MODE=fp8-compact applies on CuteAFD v5.0.0 and v6.0.0, and the conversion error of each rule",
+ "kind": "check",
+ "question": "Which scale rule does fp8-compact use, how large is each rule's conversion error on the HQA checkpoint's BF16 attention projections, and in what precision does v5.0.0 run the MLA and FFN weights of a BF16 checkpoint?",
+ "engines": [
+  "tpurtell/cuteafd source at v5.0.0 (d8e566e85) and v6.0.0 (15148d339); no engine run"
+ ],
+ "engine_scope": {
+  "cuteafd": "v3.0.1 to v6.0.0 (source reading only; no engine run)",
+  "vllm_fork": null,
+  "applies_to_later_versions": false,
+  "note": "Source reading at CuteAFD v3.0.1, v4.0.0, v5.0.0 and v6.0.0 and an offline weight conversion; nothing was run or measured on any engine version. The v6.0.0 reading is a source reading only."
+ },
+ "checkpoints": [
+  "HQA: wrldsuksgo2mars/GLM-5.3-Flash-EXL3-K4-Core-K6-HQA @ e0ecc3d55d117e656a03d5790521cad0c4fcb624 (no longer on the hub; local copy)"
+ ],
+ "hardware": "CPU only",
+ "protocol": {
+  "file": "SOURCE.md",
+  "frozen": "none: source reading and a deterministic offline conversion",
+  "amendments": []
+ },
+ "goals": [
+  {
+   "id": "SR-rule",
+   "question": "Which scale rule does the fp8-compact conversion use?",
+   "added": "source reading",
+   "design": {
+    "instrument": "source lines at both tags; fp8c launch logs",
+    "arms": [
+     "fp8c"
+    ],
+    "items": "engine source",
+    "unit": "source line",
+    "n": "9 locations",
+    "repeats": "none",
+    "interval": "none"
+   },
+   "files": [
+    "receipts/fp8c-launch-logs.txt"
+   ],
+   "result_docs": [
+    "SOURCE.md"
+   ],
+   "status": "done",
+   "headline": "A fixed amax rule, whatever FP8_SCALES says; deliberate in code; not stated in the FP8_SCALES documentation.",
+   "findings": [
+    "SR-fp8-compact-amax"
+   ]
+  },
+  {
+   "id": "SR-error",
+   "question": "How large is each rule's conversion error on these projections?",
+   "added": "accounting",
+   "design": {
+    "instrument": "independent E4M3 converter, 128x128 blocks",
+    "arms": [
+     "amax",
+     "pow2",
+     "best"
+    ],
+    "items": "58 BF16 projections of the HQA checkpoint",
+    "unit": "matrix",
+    "n": "58",
+    "repeats": "one deterministic pass",
+    "interval": "none"
+   },
+   "files": [
+    "scale_rule_check.py",
+    "summarize.py",
+    "SUMMARY.json",
+    "receipts/scale_rule_check.*",
+    "amax_check_first4.py",
+    "receipts/amax_check_first4.out"
+   ],
+   "result_docs": [
+    "SUMMARY.json"
+   ],
+   "status": "done",
+   "headline": "On the 34 KDA output projections amax leaves about 52 times the error of pow2; on the MLA projections pow2 is the worse rule.",
+   "findings": [
+    "SR-conversion-error"
+   ]
+  },
+  {
+   "id": "SR-w8",
+   "question": "In what precision do v3.0.1, v4.0.0 and v5.0.0 run a BF16 checkpoint's MLA and shared/dense FFN weights?",
+   "added": "source reading",
+   "design": {
+    "instrument": "source lines at v5.0.0",
+    "arms": [
+     "every GLM-5.3-Flash configuration"
+    ],
+    "items": "engine source",
+    "unit": "source line",
+    "n": "5 locations",
+    "repeats": "none",
+    "interval": "none"
+   },
+   "files": [],
+   "result_docs": [
+    "SOURCE.md"
+   ],
+   "status": "done",
+   "headline": "As FP8 copies, on all three versions (W8A16 on v5.0.0 with the FP8 prefill off, per the documentation).",
+   "findings": [
+    "SR-mla-ffn-fp8-copies",
+    "SR-mla-ffn-fp8-copies-v3-v4"
+   ]
+  }
+ ],
+ "run_files": [
+  "README.md",
+  "RUN.json",
+  "MANIFEST.json",
+  "SOURCE.md"
+ ]
+}

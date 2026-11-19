@@ -1,0 +1,406 @@
+[
+ {
+  "id": "SR-fp8-compact-amax",
+  "run": "2026-11-19-fp8-compact-scale-rule",
+  "goal": "SR-rule",
+  "question": "Which scale rule does ATTENTION_MODE=fp8-compact use when it converts the HQA checkpoint's BF16 attention projections?",
+  "statement": "A fixed amax rule, whatever FP8_SCALES is set to. In v5.0.0 shared/native_attention.rs:74 replaces the configured rule with amax for this mode, and a unit test (glm5_flash/weights.rs:1551, 1567) requests pow2 and checks that the conversion uses amax; the override is deliberate in code. The fp8c and k325-fp8c launches of 2026-11-15 set no FP8_SCALES, so GLM-5.3-Flash's default, pow2 (glm5_flash/mod.rs:303), was the configured rule, and their logs record the recipe row-major-e4m3-f32-block128-rne-amax448-v1. The documentation describes FP8_SCALES as the scale rule for FP8 copies made at load, with default amax, and states no exception for fp8-compact. v6.0.0 keeps the same override and test (native_attention.rs:91; weights.rs:1635, 1651), its caller passes Fp8Role::exact (weights.rs:871), and its recipe id is row-major-e4m3-f32-block128-rne-amax448-qualified-mtp-v3 (view.rs:10). On v6.0.0 the core views need a multi-core checkpoint (cuteafd-mc.json), so whether a plain HQA checkpoint can select fp8-compact there is not established.",
+  "class": "source reading",
+  "status": "source reading",
+  "quantity": "scale rule applied by the fp8-compact conversion",
+  "sign": "none",
+  "unit": "source line",
+  "n": "5 source locations at v5.0.0, 4 at v6.0.0, 13 launch logs (fp8c and k325-fp8c)",
+  "interval": "none (source reading)",
+  "scope": {
+   "engine": "tpurtell/cuteafd source at v5.0.0 (d8e566e85) and v6.0.0 (15148d339)",
+   "checkpoint": "wrldsuksgo2mars K4-Core-K6-HQA @ e0ecc3d5 (ATTENTION_MODE=fp8-compact)",
+   "items": "engine source at v5.0.0 and v6.0.0; fp8c launch logs",
+   "context": "none",
+   "path": "load-time FP8 conversion of attention projections",
+   "hardware": "none (source)"
+  },
+  "family": null,
+  "replication": "none",
+  "evidence": [
+   {
+    "file": "results/2026-11-19-fp8-compact-scale-rule/SOURCE.md",
+    "lines": [
+     9,
+     9
+    ],
+    "what": "v5.0.0 native_attention.rs:74",
+    "text": "        let rule = if mode == AttentionMode::Fp8Compact { crate::shared::fp8_linear::Fp8Scales::Amax } else { rule };"
+   },
+   {
+    "file": "results/2026-11-19-fp8-compact-scale-rule/SOURCE.md",
+    "lines": [
+     34,
+     35
+    ],
+    "what": "v5.0.0 test: requests Pow2",
+    "text": "                                Fp8Scales::Pow2, buffer(256*256*2), fp8.then(|| buffer(256)));\n                                assert_eq!(*rule,Fp8Scales::Amax);"
+   },
+   {
+    "file": "results/2026-11-19-fp8-compact-scale-rule/SOURCE.md",
+    "lines": [
+     29,
+     29
+    ],
+    "what": "v5.0.0 GLM-5.3-Flash default",
+    "text": "        #[arg(long, value_enum, default_value_t = crate::shared::fp8_linear::Fp8Scales::Pow2)]"
+   },
+   {
+    "file": "results/2026-11-19-fp8-compact-scale-rule/SOURCE.md",
+    "lines": [
+     39,
+     39
+    ],
+    "what": "v5.0.0 documentation row",
+    "text": "    | `FP8_SCALES` | `amax` | `amax`, `pow2`, `best` | Scale rule for FP8 copies made at load. |"
+   },
+   {
+    "file": "results/2026-11-19-fp8-compact-scale-rule/SOURCE.md",
+    "lines": [
+     45,
+     45
+    ],
+    "what": "v6.0.0 native_attention.rs:91",
+    "text": "        let rule = if mode == CoreView::Fp8Compact { crate::shared::fp8_linear::Fp8Scales::Amax } else { rule };"
+   },
+   {
+    "file": "results/2026-11-19-fp8-compact-scale-rule/SOURCE.md",
+    "lines": [
+     73,
+     73
+    ],
+    "what": "recipe in the fp8c launch logs",
+    "text": "    fp8_recipe=\"row-major-e4m3-f32-block128-rne-amax448-v1\""
+   },
+   {
+    "file": "results/2026-11-19-fp8-compact-scale-rule/SOURCE.md",
+    "lines": [
+     50,
+     50
+    ],
+    "what": "v6.0.0 caller (weights.rs:871)",
+    "text": "                        &layout, cuteafd_loader::formats::native_attention::Fp8Role::exact(\"projection\", true), self.fp8_scales, values.buffer, scales.as_ref().map(|s| s.buffer))?;"
+   },
+   {
+    "file": "results/2026-11-19-fp8-compact-scale-rule/SOURCE.md",
+    "lines": [
+     59,
+     59
+    ],
+    "what": "v6.0.0 recipe id (view.rs:10)",
+    "text": "    pub const FP8_RECIPE: &str = \"row-major-e4m3-f32-block128-rne-amax448-qualified-mtp-v3\";"
+   },
+   {
+    "file": "results/2026-11-19-fp8-compact-scale-rule/SOURCE.md",
+    "lines": [
+     121,
+     121
+    ],
+    "what": "v6.0.0 docs/mc-checkpoints.md:68",
+    "text": "    A repository is MC only when `cuteafd-mc.json` exists. Its size and every selected"
+   }
+  ],
+  "engine_scope": {
+   "cuteafd": "v5.0.0 and v6.0.0 (source reading only; no engine run)",
+   "vllm_fork": null,
+   "applies_to_later_versions": false,
+   "note": "Source reading at CuteAFD v5.0.0 and v6.0.0 plus the v5.0.0 launch logs; the v6.0.0 part is a source reading only, nothing was run on v6.0.0."
+  }
+ },
+ {
+  "id": "SR-conversion-error",
+  "run": "2026-11-19-fp8-compact-scale-rule",
+  "goal": "SR-error",
+  "question": "How large is the E4M3 conversion error of each scale rule on the HQA checkpoint's BF16 attention projections?",
+  "statement": "With an independent converter (128x128 blocks): the 34 KDA output projections have a median relative RMS error of 2.66% under amax and 0.050% under pow2, which reproduces 84% of their entries exactly; the 11 MLA output and 11 MLA q_b projections have 0.16% and 0.15% under amax against 2.40% and 2.47% under pow2; the MTP layer's two projections sit on neither grid (2.62% and 2.67% under amax, 2.13% and 2.17% under pow2). The best rule takes the smaller per block. Under fp8-compact's fixed amax rule the KDA output projections therefore carry about 52 times the error of GLM-5.3-Flash's default rule. Its effect on accuracy was not measured; fp8c sits +0.0025 [+0.0011, +0.0038] further from BF16 than hqa on the fidelity set (FC-fp8c-kl). A local build that changes the rule was scored afterwards (2026-11-19-fp8c-scale-rule-validation).",
+  "class": "accounting",
+  "status": "check",
+  "quantity": "E4M3 round-trip relative RMS error and exact fraction, median per projection kind",
+  "sign": "none",
+  "unit": "matrix",
+  "n": "58 BF16 projections: 34 KDA o_proj, 11 MLA o_proj, 11 MLA q_b_proj, 1 MTP o_proj, 1 MTP q_b_proj",
+  "interval": "none (deterministic; medians over matrices)",
+  "scope": {
+   "engine": "independent converter (scale_rule_check.py), not the engine kernel",
+   "checkpoint": "wrldsuksgo2mars K4-Core-K6-HQA @ e0ecc3d5",
+   "items": "58 BF16 attention projections",
+   "context": "none (weights only)",
+   "path": "load-time FP8 conversion, offline",
+   "hardware": "CPU"
+  },
+  "family": null,
+  "replication": "none",
+  "evidence": [
+   {
+    "file": "results/2026-11-19-fp8-compact-scale-rule/SUMMARY.json",
+    "pointer": "/groups/kda o_proj/amax/rel_rms_median",
+    "what": "KDA o_proj, amax",
+    "value": 0.02661513255849838
+   },
+   {
+    "file": "results/2026-11-19-fp8-compact-scale-rule/SUMMARY.json",
+    "pointer": "/groups/kda o_proj/pow2/rel_rms_median",
+    "what": "KDA o_proj, pow2",
+    "value": 0.0004952083319726127
+   },
+   {
+    "file": "results/2026-11-19-fp8-compact-scale-rule/SUMMARY.json",
+    "pointer": "/groups/kda o_proj/pow2/exact_fraction_median",
+    "what": "KDA o_proj, exact under pow2",
+    "value": 0.8385061919689178
+   },
+   {
+    "file": "results/2026-11-19-fp8-compact-scale-rule/SUMMARY.json",
+    "pointer": "/groups/kda o_proj/amax_over_pow2_rel_rms_median",
+    "what": "KDA o_proj, amax / pow2",
+    "value": 52.03610954983276
+   },
+   {
+    "file": "results/2026-11-19-fp8-compact-scale-rule/SUMMARY.json",
+    "pointer": "/groups/mla o_proj/amax/rel_rms_median",
+    "what": "MLA o_proj, amax",
+    "value": 0.0016225765263101677
+   },
+   {
+    "file": "results/2026-11-19-fp8-compact-scale-rule/SUMMARY.json",
+    "pointer": "/groups/mla o_proj/pow2/rel_rms_median",
+    "what": "MLA o_proj, pow2",
+    "value": 0.023960536388312432
+   },
+   {
+    "file": "results/2026-11-19-fp8-compact-scale-rule/SUMMARY.json",
+    "pointer": "/groups/mla q_b_proj/amax/rel_rms_median",
+    "what": "MLA q_b, amax",
+    "value": 0.0015466930178245745
+   },
+   {
+    "file": "results/2026-11-19-fp8-compact-scale-rule/SUMMARY.json",
+    "pointer": "/groups/mla q_b_proj/pow2/rel_rms_median",
+    "what": "MLA q_b, pow2",
+    "value": 0.024724902476830197
+   },
+   {
+    "file": "results/2026-11-19-fp8-compact-scale-rule/SUMMARY.json",
+    "pointer": "/groups/mtp o_proj/amax/rel_rms_median",
+    "what": "MTP o_proj, amax",
+    "value": 0.026206286165029485
+   },
+   {
+    "file": "results/2026-11-19-fp8-compact-scale-rule/SUMMARY.json",
+    "pointer": "/groups/mtp o_proj/pow2/rel_rms_median",
+    "what": "MTP o_proj, pow2",
+    "value": 0.0212561662684174
+   },
+   {
+    "file": "results/2026-11-19-fp8-compact-scale-rule/SUMMARY.json",
+    "pointer": "/groups/mtp q_b_proj/amax/rel_rms_median",
+    "what": "MTP q_b, amax",
+    "value": 0.026717770865972223
+   },
+   {
+    "file": "results/2026-11-19-fp8-compact-scale-rule/SUMMARY.json",
+    "pointer": "/groups/mtp q_b_proj/pow2/rel_rms_median",
+    "what": "MTP q_b, pow2",
+    "value": 0.02168000238411431
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/bf16ref/local/pb_pairs/hqa-vs-fp8c/dKL_B_minus_A",
+    "what": "fp8c − hqa, fidelity set",
+    "value": 0.002458898758163998
+   },
+   {
+    "file": "results/2026-11-15-fp8-core-contrasts/SUMMARY.json",
+    "pointer": "/bf16ref/local/pb_pairs/hqa-vs-fp8c/ci95",
+    "what": "fp8c − hqa, 95% interval",
+    "value": [
+     0.0011012193475822692,
+     0.0038454961345431547
+    ]
+   }
+  ],
+  "engine_scope": {
+   "cuteafd": "v5.0.0 (scale rules as defined there; offline converter, no engine run)",
+   "vllm_fork": null,
+   "applies_to_later_versions": false,
+   "note": "Offline conversion under the scale rules CuteAFD v5.0.0 defines; no engine was run. Not measured on v6.0.0 or later."
+  }
+ },
+ {
+  "id": "SR-mla-ffn-fp8-copies",
+  "run": "2026-11-19-fp8-compact-scale-rule",
+  "goal": "SR-w8",
+  "question": "On CuteAFD v5.0.0, does any GLM-5.3-Flash configuration run its BF16 MLA and shared/dense FFN weights in BF16?",
+  "statement": "No. When the checkpoint stores them in BF16, the loader converts the MLA projections (glm5_flash/weights.rs:757-762) and the shared/dense FFN weights (:975-980) to FP8 block-128 copies at load through one helper (:393-401) that has no setting to keep them in BF16, using the configured FP8_SCALES rule (:523). On two GPUs, the path every run here used, the same weights go through fp8_on and fp8_split (:591-600, :1159-1166; MLA :1346-1356, FFN :1369-1375), which convert BF16 sources the same way. This weight conversion is read from source. Per the documentation (options.md:310), GLM5_FLASH_FP8_PREFILL runs these layers W8A8 in prefill; with it off they run with BF16 activations (W8A16). anchor, anchor-amax, anchor-best and bf16kda-best therefore ran these weights as FP8 copies (W8A16); what those configurations keep in BF16 is KDA and the head.",
+  "class": "source reading",
+  "status": "source reading",
+  "quantity": "precision of the MLA and shared/dense FFN weights as run",
+  "sign": "none",
+  "unit": "source line",
+  "n": "4 source locations and 1 documentation row at v5.0.0",
+  "interval": "none (source reading)",
+  "scope": {
+   "engine": "tpurtell/cuteafd source at v5.0.0 (d8e566e85)",
+   "checkpoint": "derived K4-Core-K6-BF16core @ 049c0180",
+   "items": "engine source at v5.0.0",
+   "context": "none",
+   "path": "load-time FP8 conversion of MLA and FFN weights",
+   "hardware": "none (source)"
+  },
+  "family": null,
+  "replication": "none",
+  "evidence": [
+   {
+    "file": "results/2026-11-19-fp8-compact-scale-rule/SOURCE.md",
+    "lines": [
+     84,
+     86
+    ],
+    "what": "v5.0.0 weights.rs: BF16 sources converted at load",
+    "text": "            if self.all_bf16(names)? {\n                let parts = names.iter().map(|n| QuantPart::Tensor(n)).collect::<Vec<_>>();\n                return self.gpu_fp8(&parts, layout, false, 0);"
+   },
+   {
+    "file": "results/2026-11-19-fp8-compact-scale-rule/SOURCE.md",
+    "lines": [
+     91,
+     91
+    ],
+    "what": "v5.0.0 weights.rs:523",
+    "text": "                let job = Job::Quant { rows: 0..rows.len(), pitch, col0, cols, layout, rule: self.fp8_scales,"
+   },
+   {
+    "file": "results/2026-11-19-fp8-compact-scale-rule/SOURCE.md",
+    "lines": [
+     95,
+     95
+    ],
+    "what": "v5.0.0 weights.rs:757 (MLA)",
+    "text": "            let projections: Vec<_> = cuteafd_loader::families::glm5_flash::core_fp8_projections(\"mla\")"
+   },
+   {
+    "file": "results/2026-11-19-fp8-compact-scale-rule/SOURCE.md",
+    "lines": [
+     104,
+     104
+    ],
+    "what": "v5.0.0 weights.rs:975 (FFN)",
+    "text": "                let projections: Vec<_> = cuteafd_loader::families::glm5_flash::core_fp8_projections(\"mlp\")"
+   },
+   {
+    "file": "results/2026-11-19-fp8-compact-scale-rule/SOURCE.md",
+    "lines": [
+     113,
+     113
+    ],
+    "what": "v5.0.0 documentation row",
+    "text": "    | `GLM5_FLASH_FP8_PREFILL` (alias `GLMF_FP8_PREFILL`) | unset | pass list (`kda-o`, …) | GLM Flash prefill layers run W8A8. |"
+   },
+   {
+    "file": "results/2026-11-19-fp8-compact-scale-rule/SOURCE.md",
+    "lines": [
+     165,
+     165
+    ],
+    "what": "two-GPU section",
+    "text": "## Two-GPU (TP2) loader path: what the runs on this site executed"
+   },
+   {
+    "file": "results/2026-11-19-fp8-compact-scale-rule/SOURCE.md",
+    "lines": [
+     191,
+     191
+    ],
+    "what": "v5.0.0 two-GPU MLA and FFN lines (heading)",
+    "text": "v5.0.0 rust/crates/cuteafd-daemon/src/families/glm5_flash/weights.rs:1346-1356 (MLA, two GPUs) and :1369-1375 (FFN, two GPUs):"
+   }
+  ],
+  "engine_scope": {
+   "cuteafd": "v5.0.0 (source reading)",
+   "vllm_fork": null,
+   "applies_to_later_versions": false,
+   "note": "Source reading at CuteAFD v5.0.0 only. Not read or measured on v6.0.0 or later."
+  }
+ },
+ {
+  "id": "SR-mla-ffn-fp8-copies-v3-v4",
+  "run": "2026-11-19-fp8-compact-scale-rule",
+  "goal": "SR-w8",
+  "question": "Did CuteAFD v3.0.1 and v4.0.0 also run a BF16 checkpoint's MLA and shared/dense FFN weights as FP8 copies?",
+  "statement": "Yes, read from source: both route the MLA projections and the shared/dense FFN weights through the same fp8() helper, which uses the checkpoint's own FP8 blocks when it stores them and otherwise converts BF16 to FP8 at load (v4.0.0 glm5_flash/weights.rs:305-312, :656, :860; v3.0.1 :318-327, :489, :580), and on two GPUs through fp8_on / fp8_split (v4.0.0 :1230-1236, :1254-1258; v3.0.1 :837-842, :858-862). So the K4 and BF16-core configurations measured on those versions with KDA, head and prefill FP8 off still ran these weights as FP8 copies.",
+  "class": "source reading",
+  "status": "source reading",
+  "quantity": "precision of the MLA and shared/dense FFN weights as run",
+  "sign": "none",
+  "unit": "source line",
+  "n": "3 source locations at each of v4.0.0 and v3.0.1",
+  "interval": "none (source reading)",
+  "scope": {
+   "engine": "tpurtell/cuteafd source at v3.0.1 (9098781f7) and v4.0.0",
+   "checkpoint": "K4 (brandonmusic tr3-4bpw) and derived K4-Core-K6-BF16core @ 049c0180",
+   "items": "engine source at v3.0.1 and v4.0.0",
+   "context": "none",
+   "path": "load-time FP8 conversion of MLA and FFN weights",
+   "hardware": "none (source)"
+  },
+  "family": null,
+  "replication": "none",
+  "evidence": [
+   {
+    "file": "results/2026-11-19-fp8-compact-scale-rule/SOURCE.md",
+    "lines": [
+     129,
+     129
+    ],
+    "what": "section heading",
+    "text": "## v3.0.1 and v4.0.0: the same load-time FP8 copies of MLA and FFN weights"
+   },
+   {
+    "file": "results/2026-11-19-fp8-compact-scale-rule/SOURCE.md",
+    "lines": [
+     156,
+     156
+    ],
+    "what": "v3.0.1 fp8(): host conversion of non-FP8 sources",
+    "text": "            let (values, scales, _) = self.fp8_host(names, layout)?;"
+   },
+   {
+    "file": "results/2026-11-19-fp8-compact-scale-rule/SOURCE.md",
+    "lines": [
+     162,
+     162
+    ],
+    "what": "v3.0.1 MLA through fp8()",
+    "text": "            let (q, s) = self.fp8(&[a(\"q_a_proj.weight\"), a(\"kv_a_proj_with_mqa.weight\")], block)?;"
+   },
+   {
+    "file": "results/2026-11-19-fp8-compact-scale-rule/SOURCE.md",
+    "lines": [
+     213,
+     213
+    ],
+    "what": "v4.0.0 two-GPU lines (heading)",
+    "text": "v4.0.0 rust/crates/cuteafd-daemon/src/families/glm5_flash/weights.rs:1230-1236 (MLA, two GPUs) and :1254-1258 (FFN, two GPUs); fp8_on at :490, fp8_split at :1043:"
+   },
+   {
+    "file": "results/2026-11-19-fp8-compact-scale-rule/SOURCE.md",
+    "lines": [
+     229,
+     229
+    ],
+    "what": "v3.0.1 two-GPU lines (heading)",
+    "text": "v3.0.1 rust/crates/cuteafd-daemon/src/families/glm5_flash/weights.rs:837-842 (MLA, two GPUs) and :858-862 (FFN, two GPUs); fp8_split at :703:"
+   }
+  ],
+  "engine_scope": {
+   "cuteafd": "v3.0.1 and v4.0.0 (source reading)",
+   "vllm_fork": null,
+   "applies_to_later_versions": false,
+   "note": "Source reading at CuteAFD v3.0.1 and v4.0.0. Not read or measured on v6.0.0 or later."
+  }
+ }
+]

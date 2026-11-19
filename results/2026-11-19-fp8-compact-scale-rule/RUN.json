@@ -1,0 +1,28 @@
+{
+ "id": "2026-11-19-fp8-compact-scale-rule",
+ "kind": "check",
+ "title": "Which FP8 scale rule ATTENTION_MODE=fp8-compact applies on CuteAFD v5.0.0 and v6.0.0, and the conversion error of each rule",
+ "protocol": "none: source reading and a deterministic offline conversion (CPU only)",
+ "hardware": "CPU only",
+ "engine": "tpurtell/cuteafd source at v5.0.0 (d8e566e85) and v6.0.0 (15148d339); no engine run",
+ "checkpoints": {
+  "HQA": "wrldsuksgo2mars/GLM-5.3-Flash-EXL3-K4-Core-K6-HQA @ e0ecc3d55d117e656a03d5790521cad0c4fcb624"
+ },
+ "slots": {
+  "sr": {
+   "title": "source lines; E4M3 conversion error of 58 BF16 projections under amax, pow2 and best",
+   "status": "done",
+   "files": [
+    "SOURCE.md",
+    "SUMMARY.json",
+    "scale_rule_check.py",
+    "summarize.py",
+    "receipts/scale_rule_check.json",
+    "receipts/scale_rule_check.log",
+    "receipts/fp8c-launch-logs.txt",
+    "amax_check_first4.py",
+    "receipts/amax_check_first4.out"
+   ]
+  }
+ }
+}
