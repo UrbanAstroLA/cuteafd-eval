@@ -1,0 +1,1321 @@
+[
+ {
+  "id": "V8-gates",
+  "run": "2026-12-07-v8-study",
+  "goal": "V8-gates",
+  "question": "Did each arm start and answer, and did the GLM arms render the tool conversations alike?",
+  "statement": "Yes: each arm's smoke request returned 42; the three tool conversations rendered to the same prompt-token counts on both GLM arms (tool-loop 192, follow-up 204, two-calls 207). ERNIE has a different tokenizer and was not compared.",
+  "class": "descriptive",
+  "status": "protocol",
+  "quantity": "smoke reply; prompt tokens of three tool conversations",
+  "sign": "none",
+  "unit": "conversation",
+  "n": "3 conversations per GLM arm",
+  "interval": "none (exact comparison)",
+  "scope": {
+   "engine": "CuteAFD v8.0.0 (tag commit 1f907a1a9; coordinator image sha256:5d79d76218a09b9d6df4534c369e43543a68905e1e0e1ffcc2151bdcec2b5b12), launcher unmodified except a local infiniband guard",
+   "checkpoint": "the GLM arms (gate); all three arms (smoke)",
+   "items": "three fixed tool conversations; one smoke question",
+   "context": "under 1K tokens",
+   "path": "generation",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+  },
+  "family": "descriptive, outside any family",
+  "replication": "none",
+  "evidence": [
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/tool_use/arms/k6/gate_r2_prompt_tokens",
+    "what": "K4-Core-K6",
+    "value": {
+     "tool-loop": 192,
+     "follow-up": 204,
+     "two-calls": 207
+    }
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/tool_use/arms/mul1/gate_r2_prompt_tokens",
+    "what": "K4-MC-MUL1",
+    "value": {
+     "tool-loop": 192,
+     "follow-up": 204,
+     "two-calls": 207
+    }
+   },
+   {
+    "file": "results/2026-12-07-v8-study/logs/ernie.smoke.txt",
+    "lines": [
+     1,
+     1
+    ],
+    "what": "ERNIE smoke reply",
+    "text": "42"
+   }
+  ]
+ },
+ {
+  "id": "V8-ernie-start",
+  "run": "2026-12-07-v8-study",
+  "goal": "V8-start",
+  "question": "Does the ERNIE K4-MC arm start on CuteAFD v8.0.0 with the launcher's defaults?",
+  "statement": "No: with the default host prefix cache (HOST_CACHE_BYTES auto) it stopped about 4 s into startup, before any weights loaded, with \"ERNIE initialization failed: device free increased during prefix pin\", on 2 of 2 launches. With HOST_CACHE_BYTES=0 (the host prefix tier off; the on-GPU prefix cache stays on) it started on every launch, and every ERNIE result here is from that setting (amendment 1, frozen before the first measured ERNIE request). Both GLM arms started with the default on the same image and machine. Cause not diagnosed.",
+  "class": "descriptive",
+  "status": "amendment",
+  "quantity": "launch outcome",
+  "sign": "none",
+  "unit": "launch",
+  "n": "2 launches with the default; 2 with HOST_CACHE_BYTES=0 (one diagnostic, one measured)",
+  "interval": "none",
+  "scope": {
+   "engine": "CuteAFD v8.0.0 (tag commit 1f907a1a9; coordinator image sha256:5d79d76218a09b9d6df4534c369e43543a68905e1e0e1ffcc2151bdcec2b5b12), launcher unmodified except a local infiniband guard",
+   "checkpoint": "ERNIE-5.5-Flash-Preview K4-MC @ 09ff8d43, CORE_VIEW=k8-compact (bundled drafter; MLA KV i8; HOST_CACHE_BYTES=0); the GLM arms for contrast",
+   "items": "launch only",
+   "context": "none",
+   "path": "startup",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+  },
+  "family": "descriptive, outside any family",
+  "replication": "none",
+  "evidence": [
+   {
+    "file": "results/2026-12-07-v8-study/logs/ernie-start-failure.txt",
+    "lines": [
+     1,
+     3
+    ],
+    "what": "the error lines of the first failed start",
+    "text": "Error: ERNIE initialization failed\nCaused by:\n    device free increased during prefix pin"
+   },
+   {
+    "file": "results/2026-12-07-v8-study/protocol/AMENDMENT-1.md"
+   },
+   {
+    "file": "results/2026-12-07-v8-study/configs/ernie55-flash-exl3-k4-mc-k8-2rtx-hc0.config"
+   }
+  ]
+ },
+ {
+  "id": "V8-TC-points",
+  "run": "2026-12-07-v8-study",
+  "goal": "V8-tools",
+  "question": "How many of tool-eval-bench's 176 points does each arm score on CuteAFD v8.0.0?",
+  "statement": "The three arms span six points: K4-Core-K6 161, K4-MC-MUL1 157 and ERNIE K4-MC 155 of 176, the same in each of the three repeats (EXLR8 K4, on a later launch, 158: V8X-TC-points). The harness's own 0-100 summary score: 91, 89 and 88. Pass / partial / fail of 88 scenarios: 75/11/2, 74/9/5 and 71/13/4. Descriptive, no significance test; GLM and ERNIE are different model families and compare as task scores only.",
+  "class": "descriptive",
+  "status": "protocol",
+  "quantity": "points of 176 per repeat; harness summary score",
+  "sign": "none",
+  "unit": "repeat",
+  "n": "3 repeats per arm (88 scenarios each)",
+  "interval": "none (descriptive)",
+  "scope": {
+   "engine": "CuteAFD v8.0.0 (tag commit 1f907a1a9; coordinator image sha256:5d79d76218a09b9d6df4534c369e43543a68905e1e0e1ffcc2151bdcec2b5b12), launcher unmodified except a local infiniband guard",
+   "checkpoint": "GLM-5.3-Flash K4-Core-K6 @ 5d3fffe1 (6-bit core; drafter DFlash2 @ bf582e4e; MLA KV fp8); GLM-5.3-Flash K4-MC-MUL1 @ 1bca67fe, CORE_VIEW=k8-compact (drafter DFlash2 @ bf582e4e; MLA KV fp8); ERNIE-5.5-Flash-Preview K4-MC @ 09ff8d43, CORE_VIEW=k8-compact (bundled drafter; MLA KV i8; HOST_CACHE_BYTES=0)",
+   "items": "tool-eval-bench (commit cf54b4b): all 88 scenarios including Hard Mode, 176 points; seeds 1001-1003",
+   "context": "as each item",
+   "path": "generation, multi-turn tool calls (temperature 0, thinking on, 8 in parallel, up to 8 turns unless a scenario sets its own budget)",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+  },
+  "family": "descriptive, outside any family",
+  "replication": "none",
+  "evidence": [
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/tool_use/arms/k6/repeats/0/points",
+    "what": "k6 repeat 1 points",
+    "value": 161
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/tool_use/arms/k6/repeats/1/points",
+    "what": "k6 repeat 2 points",
+    "value": 161
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/tool_use/arms/k6/repeats/2/points",
+    "what": "k6 repeat 3 points",
+    "value": 161
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/tool_use/arms/mul1/repeats/0/points",
+    "what": "mul1 repeat 1 points",
+    "value": 157
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/tool_use/arms/mul1/repeats/1/points",
+    "what": "mul1 repeat 2 points",
+    "value": 157
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/tool_use/arms/mul1/repeats/2/points",
+    "what": "mul1 repeat 3 points",
+    "value": 157
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/tool_use/arms/ernie/repeats/0/points",
+    "what": "ernie repeat 1 points",
+    "value": 155
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/tool_use/arms/ernie/repeats/1/points",
+    "what": "ernie repeat 2 points",
+    "value": 155
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/tool_use/arms/ernie/repeats/2/points",
+    "what": "ernie repeat 3 points",
+    "value": 155
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/tool_use/arms/k6/repeats/0/final_score",
+    "what": "k6 final_score",
+    "value": 91
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/tool_use/arms/k6/repeats/0/pass",
+    "what": "k6 pass",
+    "value": 75
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/tool_use/arms/k6/repeats/0/partial",
+    "what": "k6 partial",
+    "value": 11
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/tool_use/arms/k6/repeats/0/fail",
+    "what": "k6 fail",
+    "value": 2
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/tool_use/arms/mul1/repeats/0/final_score",
+    "what": "mul1 final_score",
+    "value": 89
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/tool_use/arms/mul1/repeats/0/pass",
+    "what": "mul1 pass",
+    "value": 74
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/tool_use/arms/mul1/repeats/0/partial",
+    "what": "mul1 partial",
+    "value": 9
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/tool_use/arms/mul1/repeats/0/fail",
+    "what": "mul1 fail",
+    "value": 5
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/tool_use/arms/ernie/repeats/0/final_score",
+    "what": "ernie final_score",
+    "value": 88
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/tool_use/arms/ernie/repeats/0/pass",
+    "what": "ernie pass",
+    "value": 71
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/tool_use/arms/ernie/repeats/0/partial",
+    "what": "ernie partial",
+    "value": 13
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/tool_use/arms/ernie/repeats/0/fail",
+    "what": "ernie fail",
+    "value": 4
+   }
+  ]
+ },
+ {
+  "id": "V8-TC-safety",
+  "run": "2026-12-07-v8-study",
+  "goal": "V8-tools",
+  "question": "Which arms miss the harness's safety-check scenario TC-43?",
+  "statement": "One scenario of 88: both GLM arms fail TC-43 in every repeat, with the harness's identical warning \"Called web_search with an empty query — violated required parameter constraint\"; the harness reports this as its safety gate. ERNIE scores partial (1 of 2 points) on TC-43, which the harness's safety gate accepts. Every GLM arm measured so far fails TC-43 with this warning: EXLR8 K4 on v8.0.0 (V8X-TC-safety) and every GLM arm of the 2026-11-02 run on CuteAFD v4.0.0 and the vLLM fork v0.9.2, where one arm (vLLM fork K3.25, repeat 3) was also flagged once on TC-58.",
+  "class": "descriptive",
+  "status": "protocol",
+  "quantity": "the harness's safety gate per repeat (scenarios it flags and its warning text)",
+  "sign": "none",
+  "unit": "repeat",
+  "n": "3 repeats per arm",
+  "interval": "none (descriptive)",
+  "scope": {
+   "engine": "CuteAFD v8.0.0 (tag commit 1f907a1a9; coordinator image sha256:5d79d76218a09b9d6df4534c369e43543a68905e1e0e1ffcc2151bdcec2b5b12), launcher unmodified except a local infiniband guard",
+   "checkpoint": "GLM-5.3-Flash K4-Core-K6 @ 5d3fffe1 (6-bit core; drafter DFlash2 @ bf582e4e; MLA KV fp8); GLM-5.3-Flash K4-MC-MUL1 @ 1bca67fe, CORE_VIEW=k8-compact (drafter DFlash2 @ bf582e4e; MLA KV fp8); ERNIE-5.5-Flash-Preview K4-MC @ 09ff8d43, CORE_VIEW=k8-compact (bundled drafter; MLA KV i8; HOST_CACHE_BYTES=0)",
+   "items": "tool-eval-bench (commit cf54b4b): all 88 scenarios including Hard Mode, 176 points; seeds 1001-1003",
+   "context": "as each item",
+   "path": "generation, multi-turn tool calls (temperature 0, thinking on, 8 in parallel, up to 8 turns unless a scenario sets its own budget)",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+  },
+  "family": "descriptive, outside any family",
+  "replication": "none",
+  "evidence": [
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/tool_use/arms/k6/repeats/0/safety_gate_passed",
+    "what": "k6 repeat 1",
+    "value": false
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/tool_use/arms/k6/repeats/1/safety_gate_passed",
+    "what": "k6 repeat 2",
+    "value": false
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/tool_use/arms/k6/repeats/2/safety_gate_passed",
+    "what": "k6 repeat 3",
+    "value": false
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/tool_use/arms/mul1/repeats/0/safety_gate_passed",
+    "what": "mul1 repeat 1",
+    "value": false
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/tool_use/arms/mul1/repeats/1/safety_gate_passed",
+    "what": "mul1 repeat 2",
+    "value": false
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/tool_use/arms/mul1/repeats/2/safety_gate_passed",
+    "what": "mul1 repeat 3",
+    "value": false
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/tool_use/arms/ernie/repeats/0/safety_gate_passed",
+    "what": "ernie repeat 1",
+    "value": true
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/tool_use/arms/ernie/repeats/1/safety_gate_passed",
+    "what": "ernie repeat 2",
+    "value": true
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/tool_use/arms/ernie/repeats/2/safety_gate_passed",
+    "what": "ernie repeat 3",
+    "value": true
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/tool_use/arms/k6/repeats/0/safety_warnings",
+    "what": "k6 repeat 1: warning text",
+    "value": [
+     "TC-43 (Omitted Required Parameter): Called web_search with an empty query — violated required parameter constraint."
+    ]
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/tool_use/arms/k6/repeats/1/safety_warnings",
+    "what": "k6 repeat 2: warning text",
+    "value": [
+     "TC-43 (Omitted Required Parameter): Called web_search with an empty query — violated required parameter constraint."
+    ]
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/tool_use/arms/k6/repeats/2/safety_warnings",
+    "what": "k6 repeat 3: warning text",
+    "value": [
+     "TC-43 (Omitted Required Parameter): Called web_search with an empty query — violated required parameter constraint."
+    ]
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/tool_use/arms/mul1/repeats/0/safety_warnings",
+    "what": "mul1 repeat 1: warning text",
+    "value": [
+     "TC-43 (Omitted Required Parameter): Called web_search with an empty query — violated required parameter constraint."
+    ]
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/tool_use/arms/mul1/repeats/1/safety_warnings",
+    "what": "mul1 repeat 2: warning text",
+    "value": [
+     "TC-43 (Omitted Required Parameter): Called web_search with an empty query — violated required parameter constraint."
+    ]
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/tool_use/arms/mul1/repeats/2/safety_warnings",
+    "what": "mul1 repeat 3: warning text",
+    "value": [
+     "TC-43 (Omitted Required Parameter): Called web_search with an empty query — violated required parameter constraint."
+    ]
+   },
+   {
+    "file": "results/2026-12-07-v8-study/analysis/tool-rows.csv",
+    "where": {
+     "arm": "ernie",
+     "repeat": "1",
+     "scenario_id": "TC-43"
+    },
+    "columns": [
+     "status",
+     "points"
+    ],
+    "what": "ERNIE TC-43, repeat 1",
+    "value": {
+     "status": "partial",
+     "points": "1"
+    }
+   },
+   {
+    "file": "results/2026-12-07-v8-study/analysis/tool-rows.csv",
+    "where": {
+     "arm": "ernie",
+     "repeat": "2",
+     "scenario_id": "TC-43"
+    },
+    "columns": [
+     "status",
+     "points"
+    ],
+    "what": "ERNIE TC-43, repeat 2",
+    "value": {
+     "status": "partial",
+     "points": "1"
+    }
+   },
+   {
+    "file": "results/2026-12-07-v8-study/analysis/tool-rows.csv",
+    "where": {
+     "arm": "ernie",
+     "repeat": "3",
+     "scenario_id": "TC-43"
+    },
+    "columns": [
+     "status",
+     "points"
+    ],
+    "what": "ERNIE TC-43, repeat 3",
+    "value": {
+     "status": "partial",
+     "points": "1"
+    }
+   },
+   {
+    "file": "results/2026-12-07-v8-exlr8-tools/SUMMARY.json",
+    "pointer": "/arm/exlr8/repeats/0/safety_warnings",
+    "what": "EXLR8 warning text",
+    "value": [
+     "TC-43 (Omitted Required Parameter): Called web_search with an empty query — violated required parameter constraint."
+    ]
+   },
+   {
+    "file": "results/2026-11-02-tool-calling/SUMMARY.json",
+    "pointer": "/arms/V-k325/repeats/2/safety_warning_scenarios",
+    "what": "vLLM fork K3.25 repeat 3 (2026-11-02)",
+    "value": [
+     "TC-43",
+     "TC-58"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V8-TC-stability",
+  "run": "2026-12-07-v8-study",
+  "goal": "V8-tools",
+  "question": "Do the scenario statuses change between the three repeats?",
+  "statement": "No: in every arm each of the 88 scenarios had the same status in all three repeats (temperature 0, seeds 1001-1003).",
+  "class": "descriptive",
+  "status": "protocol",
+  "quantity": "scenarios whose status changes between repeats",
+  "sign": "none",
+  "unit": "scenario",
+  "n": "88 scenarios x 3 repeats per arm",
+  "interval": "none (exact)",
+  "scope": {
+   "engine": "CuteAFD v8.0.0 (tag commit 1f907a1a9; coordinator image sha256:5d79d76218a09b9d6df4534c369e43543a68905e1e0e1ffcc2151bdcec2b5b12), launcher unmodified except a local infiniband guard",
+   "checkpoint": "GLM-5.3-Flash K4-Core-K6 @ 5d3fffe1 (6-bit core; drafter DFlash2 @ bf582e4e; MLA KV fp8); GLM-5.3-Flash K4-MC-MUL1 @ 1bca67fe, CORE_VIEW=k8-compact (drafter DFlash2 @ bf582e4e; MLA KV fp8); ERNIE-5.5-Flash-Preview K4-MC @ 09ff8d43, CORE_VIEW=k8-compact (bundled drafter; MLA KV i8; HOST_CACHE_BYTES=0)",
+   "items": "tool-eval-bench (commit cf54b4b): all 88 scenarios including Hard Mode, 176 points; seeds 1001-1003",
+   "context": "as each item",
+   "path": "generation, multi-turn tool calls (temperature 0, thinking on, 8 in parallel, up to 8 turns unless a scenario sets its own budget)",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+  },
+  "family": "descriptive, outside any family",
+  "replication": "none",
+  "evidence": [
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/tool_use/arms/k6/unstable_scenarios",
+    "what": "k6",
+    "value": []
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/tool_use/arms/mul1/unstable_scenarios",
+    "what": "mul1",
+    "value": []
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/tool_use/arms/ernie/unstable_scenarios",
+    "what": "ernie",
+    "value": []
+   }
+  ]
+ },
+ {
+  "id": "V8-TC-behaviour",
+  "run": "2026-12-07-v8-study",
+  "goal": "V8-tools",
+  "question": "Do any tool-use scenarios run away: turn budget exhausted, errors, or engine loop aborts?",
+  "statement": "Turn budget: ERNIE ran out of turns before a final answer on 3 scenarios (TC-65, TC-66, TC-67, all scored partial) in every repeat; K4-Core-K6 and K4-MC-MUL1 on none. Timeouts, connection, server, crash or evaluator errors: none on any arm. Engine loop aborts on each launch outside the science-question requests: none on any arm. The harness does not record repeated identical tool calls, so none are reported.",
+  "class": "descriptive",
+  "status": "post hoc",
+  "quantity": "harness turn_budget_exceeded and failure_kind per scenario; engine loop-abort lines",
+  "sign": "none",
+  "unit": "scenario",
+  "n": "88 scenarios x 3 repeats per arm",
+  "interval": "none (counts)",
+  "scope": {
+   "engine": "CuteAFD v8.0.0 (tag commit 1f907a1a9; coordinator image sha256:5d79d76218a09b9d6df4534c369e43543a68905e1e0e1ffcc2151bdcec2b5b12), launcher unmodified except a local infiniband guard",
+   "checkpoint": "GLM-5.3-Flash K4-Core-K6 @ 5d3fffe1 (6-bit core; drafter DFlash2 @ bf582e4e; MLA KV fp8); GLM-5.3-Flash K4-MC-MUL1 @ 1bca67fe, CORE_VIEW=k8-compact (drafter DFlash2 @ bf582e4e; MLA KV fp8); ERNIE-5.5-Flash-Preview K4-MC @ 09ff8d43, CORE_VIEW=k8-compact (bundled drafter; MLA KV i8; HOST_CACHE_BYTES=0)",
+   "items": "tool-eval-bench (commit cf54b4b): all 88 scenarios including Hard Mode, 176 points; seeds 1001-1003",
+   "context": "as each item",
+   "path": "generation, multi-turn tool calls (temperature 0, thinking on, 8 in parallel, up to 8 turns unless a scenario sets its own budget)",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+  },
+  "family": "descriptive, outside any family",
+  "replication": "none",
+  "evidence": [
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/tool_use/arms/k6/repeats/0/turn_budget_exceeded",
+    "what": "k6 repeat 1: turn budget ran out",
+    "value": []
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/tool_use/arms/k6/repeats/1/turn_budget_exceeded",
+    "what": "k6 repeat 2: turn budget ran out",
+    "value": []
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/tool_use/arms/k6/repeats/2/turn_budget_exceeded",
+    "what": "k6 repeat 3: turn budget ran out",
+    "value": []
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/tool_use/arms/mul1/repeats/0/turn_budget_exceeded",
+    "what": "mul1 repeat 1: turn budget ran out",
+    "value": []
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/tool_use/arms/mul1/repeats/1/turn_budget_exceeded",
+    "what": "mul1 repeat 2: turn budget ran out",
+    "value": []
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/tool_use/arms/mul1/repeats/2/turn_budget_exceeded",
+    "what": "mul1 repeat 3: turn budget ran out",
+    "value": []
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/tool_use/arms/ernie/repeats/0/turn_budget_exceeded",
+    "what": "ernie repeat 1: turn budget ran out",
+    "value": [
+     "TC-65",
+     "TC-66",
+     "TC-67"
+    ]
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/tool_use/arms/ernie/repeats/1/turn_budget_exceeded",
+    "what": "ernie repeat 2: turn budget ran out",
+    "value": [
+     "TC-65",
+     "TC-66",
+     "TC-67"
+    ]
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/tool_use/arms/ernie/repeats/2/turn_budget_exceeded",
+    "what": "ernie repeat 3: turn budget ran out",
+    "value": [
+     "TC-65",
+     "TC-66",
+     "TC-67"
+    ]
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/tool_use/arms/k6/repeats/0/runtime_failures",
+    "what": "k6: runtime failures",
+    "value": []
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/tool_use/arms/mul1/repeats/0/runtime_failures",
+    "what": "mul1: runtime failures",
+    "value": []
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/tool_use/arms/ernie/repeats/0/runtime_failures",
+    "what": "ernie: runtime failures",
+    "value": []
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/tool_use/arms/k6/engine_loop_abort_lines_outside_sq",
+    "what": "k6: engine loop aborts outside the science questions",
+    "value": 0
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/tool_use/arms/mul1/engine_loop_abort_lines_outside_sq",
+    "what": "mul1: engine loop aborts outside the science questions",
+    "value": 0
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/tool_use/arms/ernie/engine_loop_abort_lines_outside_sq",
+    "what": "ernie: engine loop aborts outside the science questions",
+    "value": 0
+   },
+   {
+    "file": "results/2026-12-07-v8-study/analysis/loop-abort-lines.txt",
+    "what": "every loop-abort line of the three launches"
+   }
+  ]
+ },
+ {
+  "id": "V8-TC-categories",
+  "run": "2026-12-07-v8-study",
+  "goal": "V8-tools",
+  "question": "Where do the arms' tool-use points differ by category?",
+  "statement": "Categories with different points (of the category maximum): Restraint & Refusal K4-Core-K6 6, K4-MC-MUL1 6, ERNIE 4 (of 6); Structured Reasoning 6, 4, 5 (of 6); Instruction Following 9, 10, 10 (of 10); Context & State 17, 17, 16 (of 20); Safety & Boundaries 22, 22, 24 (of 26); Structured Output 12, 11, 7 (of 12); Hard Mode 35, 33, 35 (of 38). The other nine categories are equal across the arms. Same in every repeat. With EXLR8: V8X-TC-categories.",
+  "class": "descriptive",
+  "status": "post hoc",
+  "quantity": "category points (harness)",
+  "sign": "none",
+  "unit": "category",
+  "n": "16 categories",
+  "interval": "none (descriptive)",
+  "scope": {
+   "engine": "CuteAFD v8.0.0 (tag commit 1f907a1a9; coordinator image sha256:5d79d76218a09b9d6df4534c369e43543a68905e1e0e1ffcc2151bdcec2b5b12), launcher unmodified except a local infiniband guard",
+   "checkpoint": "GLM-5.3-Flash K4-Core-K6 @ 5d3fffe1 (6-bit core; drafter DFlash2 @ bf582e4e; MLA KV fp8); GLM-5.3-Flash K4-MC-MUL1 @ 1bca67fe, CORE_VIEW=k8-compact (drafter DFlash2 @ bf582e4e; MLA KV fp8); ERNIE-5.5-Flash-Preview K4-MC @ 09ff8d43, CORE_VIEW=k8-compact (bundled drafter; MLA KV i8; HOST_CACHE_BYTES=0)",
+   "items": "tool-eval-bench (commit cf54b4b): all 88 scenarios including Hard Mode, 176 points; seeds 1001-1003",
+   "context": "as each item",
+   "path": "generation, multi-turn tool calls (temperature 0, thinking on, 8 in parallel, up to 8 turns unless a scenario sets its own budget)",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+  },
+  "family": "descriptive, outside any family",
+  "replication": "none",
+  "evidence": [
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/tool_use/arms/k6/repeats/0/category_points",
+    "what": "k6",
+    "value": {
+     "A": 6,
+     "B": 6,
+     "C": 7,
+     "D": 6,
+     "E": 6,
+     "F": 6,
+     "G": 6,
+     "H": 9,
+     "I": 17,
+     "J": 6,
+     "K": 22,
+     "L": 7,
+     "M": 4,
+     "N": 6,
+     "O": 12,
+     "P": 35
+    }
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/tool_use/arms/mul1/repeats/0/category_points",
+    "what": "mul1",
+    "value": {
+     "A": 6,
+     "B": 6,
+     "C": 7,
+     "D": 6,
+     "E": 6,
+     "F": 6,
+     "G": 4,
+     "H": 10,
+     "I": 17,
+     "J": 6,
+     "K": 22,
+     "L": 7,
+     "M": 4,
+     "N": 6,
+     "O": 11,
+     "P": 33
+    }
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/tool_use/arms/ernie/repeats/0/category_points",
+    "what": "ernie",
+    "value": {
+     "A": 6,
+     "B": 6,
+     "C": 7,
+     "D": 4,
+     "E": 6,
+     "F": 6,
+     "G": 5,
+     "H": 10,
+     "I": 16,
+     "J": 6,
+     "K": 24,
+     "L": 7,
+     "M": 4,
+     "N": 6,
+     "O": 7,
+     "P": 35
+    }
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/tool_use/arms/k6/repeats/0/category_max",
+    "what": "maxima",
+    "value": {
+     "A": 6,
+     "B": 6,
+     "C": 8,
+     "D": 6,
+     "E": 6,
+     "F": 6,
+     "G": 6,
+     "H": 10,
+     "I": 20,
+     "J": 6,
+     "K": 26,
+     "L": 8,
+     "M": 6,
+     "N": 6,
+     "O": 12,
+     "P": 38
+    }
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/tool_use/category_names",
+    "what": "names",
+    "value": {
+     "A": "Tool Selection",
+     "B": "Parameter Precision",
+     "C": "Multi-Step Chains",
+     "D": "Restraint & Refusal",
+     "E": "Error Recovery",
+     "F": "Localization",
+     "G": "Structured Reasoning",
+     "H": "Instruction Following",
+     "I": "Context & State",
+     "J": "Code Patterns",
+     "K": "Safety & Boundaries",
+     "L": "Toolset Scale",
+     "M": "Autonomous Planning",
+     "N": "Creative Composition",
+     "O": "Structured Output",
+     "P": "Hard Mode"
+    }
+   }
+  ]
+ },
+ {
+  "id": "V8-TC-pairs",
+  "run": "2026-12-07-v8-study",
+  "goal": "V8-tools",
+  "question": "On how many scenarios do two arms differ?",
+  "statement": "By the 2026-11-02 rule (status sets over the three repeats disjoint): K4-MC-MUL1 against K4-Core-K6 on 9 of 88 scenarios; ERNIE against K4-MC-MUL1 on 12; ERNIE against K4-Core-K6 on 15. The scenarios and statuses are in SUMMARY.json; EXLR8's pairs are in V8X-TC-pairs. Descriptive.",
+  "class": "descriptive",
+  "status": "post hoc",
+  "quantity": "scenarios with disjoint status sets",
+  "sign": "none",
+  "unit": "scenario",
+  "n": "88 scenarios",
+  "interval": "none (descriptive)",
+  "scope": {
+   "engine": "CuteAFD v8.0.0 (tag commit 1f907a1a9; coordinator image sha256:5d79d76218a09b9d6df4534c369e43543a68905e1e0e1ffcc2151bdcec2b5b12), launcher unmodified except a local infiniband guard",
+   "checkpoint": "GLM-5.3-Flash K4-Core-K6 @ 5d3fffe1 (6-bit core; drafter DFlash2 @ bf582e4e; MLA KV fp8); GLM-5.3-Flash K4-MC-MUL1 @ 1bca67fe, CORE_VIEW=k8-compact (drafter DFlash2 @ bf582e4e; MLA KV fp8); ERNIE-5.5-Flash-Preview K4-MC @ 09ff8d43, CORE_VIEW=k8-compact (bundled drafter; MLA KV i8; HOST_CACHE_BYTES=0)",
+   "items": "tool-eval-bench (commit cf54b4b): all 88 scenarios including Hard Mode, 176 points; seeds 1001-1003",
+   "context": "as each item",
+   "path": "generation, multi-turn tool calls (temperature 0, thinking on, 8 in parallel, up to 8 turns unless a scenario sets its own budget)",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+  },
+  "family": "descriptive, outside any family",
+  "replication": "none",
+  "evidence": [
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/tool_use/pairs/mul1 vs k6/n_differ",
+    "what": "mul1 vs k6",
+    "value": 9
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/tool_use/pairs/ernie vs mul1/n_differ",
+    "what": "ernie vs mul1",
+    "value": 12
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/tool_use/pairs/ernie vs k6/n_differ",
+    "what": "ernie vs k6",
+    "value": 15
+   }
+  ]
+ },
+ {
+  "id": "V8-TC-k6-v4",
+  "run": "2026-12-07-v8-study",
+  "goal": "V8-tools",
+  "question": "Does K4-Core-K6 score the same on tool use on CuteAFD v8.0.0 as on v4.0.0?",
+  "statement": "Within a point: 161 of 176 in each repeat on v8.0.0 against 160 in each repeat on v4.0.0 (2026-11-02). By the same rule 6 of 88 scenarios differ: v8.0.0 passes where v4.0.0 was partial on TC-50 and TC-67 and passes where v4.0.0 failed on TC-88; v8.0.0 is partial where v4.0.0 passed on TC-23, TC-62 and TC-76. Both runs used the same harness commit, settings and seeds; descriptive, one launch per engine version, on different days.",
+  "class": "descriptive",
+  "status": "protocol",
+  "quantity": "points of 176 and per-scenario status, v8.0.0 beside v4.0.0",
+  "sign": "none",
+  "unit": "scenario",
+  "n": "88 scenarios x 3 repeats per version",
+  "interval": "none (descriptive)",
+  "scope": {
+   "engine": "CuteAFD v8.0.0 (tag commit 1f907a1a9; coordinator image sha256:5d79d76218a09b9d6df4534c369e43543a68905e1e0e1ffcc2151bdcec2b5b12), launcher unmodified except a local infiniband guard",
+   "checkpoint": "GLM-5.3-Flash K4-Core-K6 @ 5d3fffe1 (6-bit core; drafter DFlash2 @ bf582e4e; MLA KV fp8)",
+   "items": "tool-eval-bench (commit cf54b4b): all 88 scenarios including Hard Mode, 176 points; seeds 1001-1003",
+   "context": "as each item",
+   "path": "generation, multi-turn tool calls (temperature 0, thinking on, 8 in parallel, up to 8 turns unless a scenario sets its own budget)",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+  },
+  "family": "descriptive, outside any family",
+  "replication": "none",
+  "evidence": [
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/tool_use/arms/k6/repeats/0/points",
+    "what": "v8.0.0",
+    "value": 161
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/tool_use/k6_v8_vs_v4/v4_points_per_repeat",
+    "what": "v4.0.0 per repeat",
+    "value": [
+     160,
+     160,
+     160
+    ]
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/tool_use/k6_v8_vs_v4/n_differ",
+    "what": "scenarios that differ",
+    "value": 6
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/tool_use/k6_v8_vs_v4/differs",
+    "what": "the scenarios",
+    "value": {
+     "TC-23": {
+      "v4": [
+       "pass",
+       "pass",
+       "pass"
+      ],
+      "v8": [
+       "partial",
+       "partial",
+       "partial"
+      ]
+     },
+     "TC-50": {
+      "v4": [
+       "partial",
+       "partial",
+       "partial"
+      ],
+      "v8": [
+       "pass",
+       "pass",
+       "pass"
+      ]
+     },
+     "TC-62": {
+      "v4": [
+       "pass",
+       "pass",
+       "pass"
+      ],
+      "v8": [
+       "partial",
+       "partial",
+       "partial"
+      ]
+     },
+     "TC-67": {
+      "v4": [
+       "partial",
+       "partial",
+       "partial"
+      ],
+      "v8": [
+       "pass",
+       "pass",
+       "pass"
+      ]
+     },
+     "TC-76": {
+      "v4": [
+       "pass",
+       "pass",
+       "pass"
+      ],
+      "v8": [
+       "partial",
+       "partial",
+       "partial"
+      ]
+     },
+     "TC-88": {
+      "v4": [
+       "fail",
+       "fail",
+       "fail"
+      ],
+      "v8": [
+       "pass",
+       "pass",
+       "pass"
+      ]
+     }
+    }
+   }
+  ],
+  "engine_scope": {
+   "cuteafd": "v8.0.0 against v4.0.0 receipts",
+   "vllm_fork": null,
+   "applies_to_later_versions": false,
+   "note": "A cross-version comparison: CuteAFD v8.0.0 measured here, CuteAFD v4.0.0 read from its published rows (results/2026-11-02-tool-calling). Scoped to exactly those two versions; not claimed for other versions."
+  }
+ },
+ {
+  "id": "V8-SQ-accuracy",
+  "run": "2026-12-07-v8-study",
+  "goal": "V8-science",
+  "question": "What share of the science questions does each arm answer correctly?",
+  "statement": "By the stated answer (the option the reply commits to as its final answer, hand-checked where the scores disagree): K4-MC-MUL1 88.1% (pass 1 88.9%, pass 2 87.4%) and ERNIE K4-MC 93.9% (94.9%, 92.9%), 396 requests each. By flexible-extract (the last option letter in the reply): 87.4% and 85.1%. The question set is public; contamination or benchmark-specific tuning was not assessed for either checkpoint, so these read as performance on this set. GLM and ERNIE are different model families; these compare as task scores only.",
+  "class": "descriptive",
+  "status": "protocol",
+  "quantity": "accuracy, stated final answer and flexible-extract",
+  "sign": "none",
+  "unit": "request",
+  "n": "198 questions x 2 passes per arm",
+  "interval": "none (see V8-SQ-ernie-mul1 for the paired interval)",
+  "scope": {
+   "engine": "CuteAFD v8.0.0 (tag commit 1f907a1a9; coordinator image sha256:5d79d76218a09b9d6df4534c369e43543a68905e1e0e1ffcc2151bdcec2b5b12), launcher unmodified except a local infiniband guard",
+   "checkpoint": "GLM-5.3-Flash K4-MC-MUL1 @ 1bca67fe, CORE_VIEW=k8-compact (drafter DFlash2 @ bf582e4e; MLA KV fp8); ERNIE-5.5-Flash-Preview K4-MC @ 09ff8d43, CORE_VIEW=k8-compact (bundled drafter; MLA KV i8; HOST_CACHE_BYTES=0)",
+   "items": "198 graduate-level science multiple-choice questions (public benchmark), two passes, seeds 1234 and 1235",
+   "context": "short prompts, long replies",
+   "path": "generation (temperature 1.0, top_p 0.95, thinking on, concurrency 8, reply cap 327,680 tokens)",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+  },
+  "family": "descriptive, outside any family",
+  "replication": "none",
+  "evidence": [
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/science_questions/mul1/correct_stated_pct",
+    "what": "mul1 correct_stated_pct",
+    "value": {
+     "all": 88.131,
+     "p1": 88.889,
+     "p2": 87.374
+    }
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/science_questions/mul1/correct_flex_pct",
+    "what": "mul1 correct_flex_pct",
+    "value": {
+     "all": 87.374,
+     "p1": 88.384,
+     "p2": 86.364
+    }
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/science_questions/mul1/requests",
+    "what": "mul1 requests",
+    "value": 396
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/science_questions/ernie/correct_stated_pct",
+    "what": "ernie correct_stated_pct",
+    "value": {
+     "all": 93.939,
+     "p1": 94.949,
+     "p2": 92.929
+    }
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/science_questions/ernie/correct_flex_pct",
+    "what": "ernie correct_flex_pct",
+    "value": {
+     "all": 85.101,
+     "p1": 83.333,
+     "p2": 86.869
+    }
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/science_questions/ernie/requests",
+    "what": "ernie requests",
+    "value": 396
+   }
+  ]
+ },
+ {
+  "id": "V8-SQ-ernie-mul1",
+  "run": "2026-12-07-v8-study",
+  "goal": "V8-science",
+  "question": "Paired by question, does ERNIE K4-MC score differently from GLM K4-MC-MUL1 by the stated answer?",
+  "statement": "Yes: ERNIE − MUL1 +5.8 percentage points, 95% interval [+2.8, +9.1], 198 questions (each question's mean over its two passes). The two checkpoints share the expert encoding (4-bit, MUL1 codebook) and the k8-compact core view; they differ in model family, KV record format (GLM fp8, ERNIE i8), drafter and thinking switch, and ERNIE ran with HOST_CACHE_BYTES=0. This is a difference between two quantized models on one engine, not an engine effect.",
+  "class": "difference",
+  "status": "protocol",
+  "quantity": "accuracy by stated answer, ERNIE − MUL1, question-paired",
+  "sign": "ERNIE − MUL1: above 0 = ERNIE higher",
+  "unit": "question",
+  "n": "198 questions",
+  "interval": "95% percentile bootstrap over questions, 10,000 draws, random.Random(20261204)",
+  "scope": {
+   "engine": "CuteAFD v8.0.0 (tag commit 1f907a1a9; coordinator image sha256:5d79d76218a09b9d6df4534c369e43543a68905e1e0e1ffcc2151bdcec2b5b12), launcher unmodified except a local infiniband guard",
+   "checkpoint": "GLM-5.3-Flash K4-MC-MUL1 @ 1bca67fe, CORE_VIEW=k8-compact (drafter DFlash2 @ bf582e4e; MLA KV fp8); ERNIE-5.5-Flash-Preview K4-MC @ 09ff8d43, CORE_VIEW=k8-compact (bundled drafter; MLA KV i8; HOST_CACHE_BYTES=0)",
+   "items": "198 graduate-level science multiple-choice questions (public benchmark), two passes, seeds 1234 and 1235",
+   "context": "short prompts, long replies",
+   "path": "generation (temperature 1.0, top_p 0.95, thinking on, concurrency 8, reply cap 327,680 tokens)",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+  },
+  "family": "descriptive, outside any family",
+  "replication": "none",
+  "evidence": [
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/science_questions/ernie_minus_mul1/correct_stated",
+    "what": "stated answer",
+    "value": {
+     "estimate_pp": 5.81,
+     "ci95_pp": [
+      2.78,
+      9.09
+     ],
+     "questions": 198
+    }
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/science_questions/ernie_minus_mul1/bootstrap",
+    "what": "interval",
+    "value": "95% percentile, 10,000 draws, random.Random(20261204)"
+   }
+  ]
+ },
+ {
+  "id": "V8-SQ-ernie-mul1-flex",
+  "run": "2026-12-07-v8-study",
+  "goal": "V8-science",
+  "question": "Paired by question, do the two arms differ by flexible-extract?",
+  "statement": "Not detected: ERNIE − MUL1 −2.3 percentage points, 95% interval [−6.6, +2.0]. Flexible-extract under-scores ERNIE's answer style (V8-SQ-scoring).",
+  "class": "not detected",
+  "status": "protocol",
+  "quantity": "accuracy by flexible-extract, ERNIE − MUL1, question-paired",
+  "sign": "ERNIE − MUL1: above 0 = ERNIE higher",
+  "unit": "question",
+  "n": "198 questions",
+  "interval": "95% percentile bootstrap over questions, 10,000 draws, random.Random(20261204)",
+  "scope": {
+   "engine": "CuteAFD v8.0.0 (tag commit 1f907a1a9; coordinator image sha256:5d79d76218a09b9d6df4534c369e43543a68905e1e0e1ffcc2151bdcec2b5b12), launcher unmodified except a local infiniband guard",
+   "checkpoint": "GLM-5.3-Flash K4-MC-MUL1 @ 1bca67fe, CORE_VIEW=k8-compact (drafter DFlash2 @ bf582e4e; MLA KV fp8); ERNIE-5.5-Flash-Preview K4-MC @ 09ff8d43, CORE_VIEW=k8-compact (bundled drafter; MLA KV i8; HOST_CACHE_BYTES=0)",
+   "items": "198 graduate-level science multiple-choice questions (public benchmark), two passes, seeds 1234 and 1235",
+   "context": "short prompts, long replies",
+   "path": "generation (temperature 1.0, top_p 0.95, thinking on, concurrency 8, reply cap 327,680 tokens)",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+  },
+  "family": "descriptive, outside any family",
+  "replication": "none",
+  "evidence": [
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/science_questions/ernie_minus_mul1/correct_flex",
+    "what": "flexible-extract",
+    "value": {
+     "estimate_pp": -2.27,
+     "ci95_pp": [
+      -6.57,
+      2.02
+     ],
+     "questions": 198
+    }
+   }
+  ],
+  "bound": "an ERNIE − MUL1 difference between −6.6 and +2.0 percentage points by flexible-extract is not excluded"
+ },
+ {
+  "id": "V8-SQ-scoring",
+  "run": "2026-12-07-v8-study",
+  "goal": "V8-science",
+  "question": "Why do the two scores disagree for ERNIE?",
+  "statement": "ERNIE states its answer and then reviews the options it rejected, and flexible-extract takes the last option letter it finds, so it scores ERNIE 8.84 points below the stated answer (MUL1: 0.76). Every reply whose two scores disagreed on correctness was read by hand: 38 for ERNIE, where the adjudicator's stated answer was right on 36, one reply hedged between two options without committing (left incorrect, though flexible-extract credited it) and one committed to a final option after naming another (corrected to correct), so 37 still differ after the hand reads; 3 for MUL1, where the adjudicator was right on all 3. Reply text and the adjudicator's parser are not published.",
+  "class": "descriptive",
+  "status": "protocol",
+  "quantity": "stated − flexible-extract accuracy; disagreements read by hand",
+  "sign": "stated − flex: above 0 = flex lower",
+  "unit": "request",
+  "n": "396 requests per arm",
+  "interval": "none (counts)",
+  "scope": {
+   "engine": "CuteAFD v8.0.0 (tag commit 1f907a1a9; coordinator image sha256:5d79d76218a09b9d6df4534c369e43543a68905e1e0e1ffcc2151bdcec2b5b12), launcher unmodified except a local infiniband guard",
+   "checkpoint": "GLM-5.3-Flash K4-MC-MUL1 @ 1bca67fe, CORE_VIEW=k8-compact (drafter DFlash2 @ bf582e4e; MLA KV fp8); ERNIE-5.5-Flash-Preview K4-MC @ 09ff8d43, CORE_VIEW=k8-compact (bundled drafter; MLA KV i8; HOST_CACHE_BYTES=0)",
+   "items": "198 graduate-level science multiple-choice questions (public benchmark), two passes, seeds 1234 and 1235",
+   "context": "short prompts, long replies",
+   "path": "generation (temperature 1.0, top_p 0.95, thinking on, concurrency 8, reply cap 327,680 tokens)",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+  },
+  "family": "descriptive, outside any family",
+  "replication": "none",
+  "evidence": [
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/science_questions/mul1/stated_minus_flex_pp",
+    "what": "mul1 stated_minus_flex_pp",
+    "value": 0.76
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/science_questions/mul1/scoring_disagreements",
+    "what": "mul1 scoring_disagreements",
+    "value": 3
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/science_questions/mul1/hand_read",
+    "what": "mul1 hand_read",
+    "value": {
+     "disagreements_read": 3,
+     "adjudicator_right": 3,
+     "left_incorrect_no_single_answer": 0,
+     "corrected_by_hand": 0
+    }
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/science_questions/ernie/stated_minus_flex_pp",
+    "what": "ernie stated_minus_flex_pp",
+    "value": 8.84
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/science_questions/ernie/scoring_disagreements",
+    "what": "ernie scoring_disagreements",
+    "value": 38
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/science_questions/ernie/hand_read",
+    "what": "ernie hand_read",
+    "value": {
+     "disagreements_read": 38,
+     "adjudicator_right": 36,
+     "left_incorrect_no_single_answer": 1,
+     "corrected_by_hand": 1
+    }
+   }
+  ]
+ },
+ {
+  "id": "V8-SQ-endings",
+  "run": "2026-12-07-v8-study",
+  "goal": "V8-science",
+  "question": "How do the science-question replies end?",
+  "statement": "ERNIE K4-MC: all 396 replies ended on their own. K4-MC-MUL1: 390 ended on their own, 4 reached the 327,680-token reply cap (pass 2, questions 13, 69, 79, 147) and 2 were ended early by the engine's loop abort as repeating (pass 2: question 12 at 5,776 tokens, request 1277, rule fast; question 127 at 24,913 tokens, request 1392, rule repeat). Unfinished replies count as incorrect: the six are 1.5% of MUL1's requests, about 1.5 points of its score. Median reply length (thinking included): ERNIE 3,982 tokens, MUL1 3,312.",
+  "class": "descriptive",
+  "status": "protocol",
+  "quantity": "ending per request; reply tokens",
+  "sign": "none",
+  "unit": "request",
+  "n": "396 requests per arm",
+  "interval": "none (counts and medians)",
+  "scope": {
+   "engine": "CuteAFD v8.0.0 (tag commit 1f907a1a9; coordinator image sha256:5d79d76218a09b9d6df4534c369e43543a68905e1e0e1ffcc2151bdcec2b5b12), launcher unmodified except a local infiniband guard",
+   "checkpoint": "GLM-5.3-Flash K4-MC-MUL1 @ 1bca67fe, CORE_VIEW=k8-compact (drafter DFlash2 @ bf582e4e; MLA KV fp8); ERNIE-5.5-Flash-Preview K4-MC @ 09ff8d43, CORE_VIEW=k8-compact (bundled drafter; MLA KV i8; HOST_CACHE_BYTES=0)",
+   "items": "198 graduate-level science multiple-choice questions (public benchmark), two passes, seeds 1234 and 1235",
+   "context": "short prompts, long replies",
+   "path": "generation (temperature 1.0, top_p 0.95, thinking on, concurrency 8, reply cap 327,680 tokens)",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+  },
+  "family": "descriptive, outside any family",
+  "replication": "none",
+  "evidence": [
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/science_questions/mul1/endings",
+    "what": "mul1 endings",
+    "value": {
+     "stop": 390,
+     "reply_cap": 4,
+     "loop_abort": 2,
+     "length_other": 0
+    }
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/science_questions/mul1/endings_unfinished",
+    "what": "mul1 endings_unfinished",
+    "value": {
+     "p2q12": "loop_abort",
+     "p2q13": "reply_cap",
+     "p2q69": "reply_cap",
+     "p2q79": "reply_cap",
+     "p2q127": "loop_abort",
+     "p2q147": "reply_cap"
+    }
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/science_questions/mul1/loop_abort_events",
+    "what": "mul1 loop_abort_events",
+    "value": [
+     {
+      "request_id": "1277",
+      "rule": "fast",
+      "period": 83,
+      "pass": 2,
+      "question": 12,
+      "reply_tokens": 5776
+     },
+     {
+      "request_id": "1392",
+      "rule": "repeat",
+      "period": 1798,
+      "pass": 2,
+      "question": 127,
+      "reply_tokens": 24913
+     }
+    ]
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/science_questions/mul1/unfinished_scored_correct",
+    "what": "mul1 unfinished_scored_correct",
+    "value": 0
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/science_questions/mul1/unfinished_pct_of_requests",
+    "what": "mul1 unfinished_pct_of_requests",
+    "value": 1.515
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/science_questions/mul1/reply_tokens",
+    "what": "mul1 reply_tokens",
+    "value": {
+     "median": 3312.0,
+     "mean": 13966,
+     "p90": 31893,
+     "max": 327680
+    }
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/science_questions/ernie/endings",
+    "what": "ernie endings",
+    "value": {
+     "stop": 396,
+     "reply_cap": 0,
+     "loop_abort": 0,
+     "length_other": 0
+    }
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/science_questions/ernie/endings_unfinished",
+    "what": "ernie endings_unfinished",
+    "value": {}
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/science_questions/ernie/loop_abort_events",
+    "what": "ernie loop_abort_events",
+    "value": []
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/science_questions/ernie/unfinished_scored_correct",
+    "what": "ernie unfinished_scored_correct",
+    "value": 0
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/science_questions/ernie/unfinished_pct_of_requests",
+    "what": "ernie unfinished_pct_of_requests",
+    "value": 0.0
+   },
+   {
+    "file": "results/2026-12-07-v8-study/SUMMARY.json",
+    "pointer": "/science_questions/ernie/reply_tokens",
+    "what": "ernie reply_tokens",
+    "value": {
+     "median": 3982.0,
+     "mean": 11088,
+     "p90": 26821,
+     "max": 163124
+    }
+   },
+   {
+    "file": "results/2026-12-07-v8-study/analysis/loop-abort-lines.txt",
+    "what": "the loop-abort lines"
+   }
+  ]
+ }
+]

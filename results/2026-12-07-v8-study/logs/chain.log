@@ -1,0 +1,76 @@
+2026-12-07T10:05:13-08:00 frozen inputs verified
+2026-12-07T10:05:14-08:00 + cd <stacks>/cuteafd-v8 && ./run.sh --config local/glm53-flash-exl3-k4-core-k6-2rtx.config --restart > <runs>/2026-12-07-cuteafd-v8/logs/k6.start.log 2>&1
+2026-12-07T10:06:52-08:00   exit 0
+2026-12-07T10:06:53-08:00 k6 ready; 
+2026-12-07T10:06:53-08:00 smoke k6 passed: 42
+2026-12-07T10:06:53-08:00 + /usr/bin/python3 <runs>/2026-12-07-cuteafd-v8/drivers/gate_r2.py <runs>/2026-12-07-cuteafd-v8/drivers/gate-r-conversations.json <runs>/2026-12-07-cuteafd-v8/gate/k6.json
+2026-12-07T10:06:53-08:00   exit 0
+2026-12-07T10:06:53-08:00 + cd <runs>/2026-12-07-cuteafd-v8 && /usr/bin/python3 -B drivers/run_block_t_v8.py --engine v8 --arm C --label k6-full --reps 0 1 --out <runs>/2026-12-07-cuteafd-v8/t/k6-full.json >> <runs>/2026-12-07-cuteafd-v8/logs/block-t-k6.log 2>&1
+2026-12-07T10:36:56-08:00   exit 0
+2026-12-07T10:36:56-08:00 + cd <runs>/2026-12-07-cuteafd-v8 && /usr/bin/python3 -B drivers/run_block_t_v8.py --engine v8 --arm C --label k6-drift --subset drift --out <runs>/2026-12-07-cuteafd-v8/t/k6-drift.json >> <runs>/2026-12-07-cuteafd-v8/logs/block-t-k6.log 2>&1
+2026-12-07T10:46:57-08:00   exit 0
+2026-12-07T10:46:57-08:00 + timeout 3600 <tool-eval-bench>/.venv/bin/tool-eval-bench --base-url http://127.0.0.1:8001/v1 --temperature 0 --max-turns 8 --timeout 900 --parallel 8 --hardmode --reference-date 2026-09-04 --seed 1001 --backend-kwargs '{"chat_template_kwargs":{"clear_thinking":false}}' --json-file <runs>/2026-12-07-cuteafd-v8/tc/k6-r1.json --output-dir <runs>/2026-12-07-cuteafd-v8/tc/reports > <runs>/2026-12-07-cuteafd-v8/logs/tc-k6-r1.log 2>&1
+2026-12-07T10:49:38-08:00   exit 0
+2026-12-07T10:49:38-08:00 + timeout 3600 <tool-eval-bench>/.venv/bin/tool-eval-bench --base-url http://127.0.0.1:8001/v1 --temperature 0 --max-turns 8 --timeout 900 --parallel 8 --hardmode --reference-date 2026-09-04 --seed 1002 --backend-kwargs '{"chat_template_kwargs":{"clear_thinking":false}}' --json-file <runs>/2026-12-07-cuteafd-v8/tc/k6-r2.json --output-dir <runs>/2026-12-07-cuteafd-v8/tc/reports > <runs>/2026-12-07-cuteafd-v8/logs/tc-k6-r2.log 2>&1
+2026-12-07T10:52:17-08:00   exit 0
+2026-12-07T10:52:17-08:00 + timeout 3600 <tool-eval-bench>/.venv/bin/tool-eval-bench --base-url http://127.0.0.1:8001/v1 --temperature 0 --max-turns 8 --timeout 900 --parallel 8 --hardmode --reference-date 2026-09-04 --seed 1003 --backend-kwargs '{"chat_template_kwargs":{"clear_thinking":false}}' --json-file <runs>/2026-12-07-cuteafd-v8/tc/k6-r3.json --output-dir <runs>/2026-12-07-cuteafd-v8/tc/reports > <runs>/2026-12-07-cuteafd-v8/logs/tc-k6-r3.log 2>&1
+2026-12-07T10:54:55-08:00   exit 0
+2026-12-07T10:54:56-08:00 k6 server log error lines: 0
+2026-12-07T10:54:56-08:00 + cd <stacks>/cuteafd-v8 && ./stop.sh --config local/glm53-flash-exl3-k4-core-k6-2rtx.config
+2026-12-07T10:55:08-08:00   exit 0
+2026-12-07T10:55:13-08:00 wrldsuksgo2mars/GLM-5.3-Flash-EXL3-K4-MC-MUL1 downloaded
+2026-12-07T10:55:13-08:00 + cd <stacks>/cuteafd-v8 && ./run.sh --config local/glm53-flash-exl3-k4-mc-mul1-k8-2rtx.config --restart > <runs>/2026-12-07-cuteafd-v8/logs/mul1.start.log 2>&1
+2026-12-07T10:56:35-08:00   exit 0
+2026-12-07T10:56:35-08:00 mul1 ready; 
+2026-12-07T10:56:35-08:00 smoke mul1 passed: 42
+2026-12-07T10:56:35-08:00 + /usr/bin/python3 <runs>/2026-12-07-cuteafd-v8/drivers/gate_r2.py <runs>/2026-12-07-cuteafd-v8/drivers/gate-r-conversations.json <runs>/2026-12-07-cuteafd-v8/gate/mul1.json
+2026-12-07T10:56:36-08:00   exit 0
+2026-12-07T10:56:36-08:00 + cd <runs>/2026-12-07-cuteafd-v8 && /usr/bin/python3 -B drivers/run_block_t_v8.py --engine v8 --arm C --label mul1-full --reps 0 1 --out <runs>/2026-12-07-cuteafd-v8/t/mul1-full.json >> <runs>/2026-12-07-cuteafd-v8/logs/block-t-mul1.log 2>&1
+2026-12-07T11:25:12-08:00   exit 0
+2026-12-07T11:25:12-08:00 + cd <runs>/2026-12-07-cuteafd-v8 && /usr/bin/python3 -B drivers/run_block_t_v8.py --engine v8 --arm C --label mul1-drift --subset drift --out <runs>/2026-12-07-cuteafd-v8/t/mul1-drift.json >> <runs>/2026-12-07-cuteafd-v8/logs/block-t-mul1.log 2>&1
+2026-12-07T11:34:44-08:00   exit 0
+2026-12-07T11:34:44-08:00 + timeout 3600 <tool-eval-bench>/.venv/bin/tool-eval-bench --base-url http://127.0.0.1:8001/v1 --temperature 0 --max-turns 8 --timeout 900 --parallel 8 --hardmode --reference-date 2026-09-04 --seed 1001 --backend-kwargs '{"chat_template_kwargs":{"clear_thinking":false}}' --json-file <runs>/2026-12-07-cuteafd-v8/tc/mul1-r1.json --output-dir <runs>/2026-12-07-cuteafd-v8/tc/reports > <runs>/2026-12-07-cuteafd-v8/logs/tc-mul1-r1.log 2>&1
+2026-12-07T11:37:46-08:00   exit 0
+2026-12-07T11:37:46-08:00 + timeout 3600 <tool-eval-bench>/.venv/bin/tool-eval-bench --base-url http://127.0.0.1:8001/v1 --temperature 0 --max-turns 8 --timeout 900 --parallel 8 --hardmode --reference-date 2026-09-04 --seed 1002 --backend-kwargs '{"chat_template_kwargs":{"clear_thinking":false}}' --json-file <runs>/2026-12-07-cuteafd-v8/tc/mul1-r2.json --output-dir <runs>/2026-12-07-cuteafd-v8/tc/reports > <runs>/2026-12-07-cuteafd-v8/logs/tc-mul1-r2.log 2>&1
+2026-12-07T11:40:44-08:00   exit 0
+2026-12-07T11:40:44-08:00 + timeout 3600 <tool-eval-bench>/.venv/bin/tool-eval-bench --base-url http://127.0.0.1:8001/v1 --temperature 0 --max-turns 8 --timeout 900 --parallel 8 --hardmode --reference-date 2026-09-04 --seed 1003 --backend-kwargs '{"chat_template_kwargs":{"clear_thinking":false}}' --json-file <runs>/2026-12-07-cuteafd-v8/tc/mul1-r3.json --output-dir <runs>/2026-12-07-cuteafd-v8/tc/reports > <runs>/2026-12-07-cuteafd-v8/logs/tc-mul1-r3.log 2>&1
+2026-12-07T11:43:43-08:00   exit 0
+2026-12-07T11:43:43-08:00 + /usr/bin/python3 -I <runs>/2026-12-07-cuteafd-v8/drivers/sq_probe.py --base http://127.0.0.1:8001 --out <runs>/2026-12-07-cuteafd-v8/sq/mul1 --passes 1 2 --concurrency 8 --template-kwargs '{"enable_thinking": true}' > <runs>/2026-12-07-cuteafd-v8/logs/sq-mul1.log 2>&1
+2026-12-07T15:01:11-08:00   exit 0
+2026-12-07T15:01:11-08:00 mul1 server log error lines: 0
+2026-12-07T15:01:11-08:00 + cd <stacks>/cuteafd-v8 && ./stop.sh --config local/glm53-flash-exl3-k4-mc-mul1-k8-2rtx.config
+2026-12-07T15:01:22-08:00   exit 0
+2026-12-07T15:01:27-08:00 wrldsuksgo2mars/ERNIE-5.5-Flash-Preview-EXL3-K4-MC downloaded
+2026-12-07T15:01:27-08:00 + cd <stacks>/cuteafd-v8 && ./run.sh --config local/ernie55-flash-exl3-k4-mc-k8-2rtx.config --restart > <runs>/2026-12-07-cuteafd-v8/logs/ernie.start.log 2>&1
+2026-12-07T15:01:40-08:00   exit 1
+2026-12-07T15:01:40-08:00 start ernie failed
+2026-12-07T15:01:45-08:00 chain done
+2026-12-07T15:01:45-08:00 exit 0
+2026-12-07T15:02:19-08:00 ernie attempt 1 failed at init: 'device free increased during prefix pin' (staged.rs:77; device-wide free on GPU1 = display GPU moved during host pin); relaunching ernie arm
+2026-12-07T15:02:19-08:00 frozen inputs verified
+2026-12-07T15:02:19-08:00 wrldsuksgo2mars/ERNIE-5.5-Flash-Preview-EXL3-K4-MC downloaded
+2026-12-07T15:02:20-08:00 + cd <stacks>/cuteafd-v8 && ./run.sh --config local/ernie55-flash-exl3-k4-mc-k8-2rtx.config --restart > <runs>/2026-12-07-cuteafd-v8/logs/ernie.start.log 2>&1
+2026-12-07T15:02:32-08:00   exit 1
+2026-12-07T15:02:32-08:00 start ernie failed
+2026-12-07T15:02:37-08:00 chain done
+2026-12-07T15:02:37-08:00 exit 0
+2026-12-07T15:06:28-08:00 amendment 1 frozen (FROZEN-AMENDMENT-1.json): ernie with HOST_CACHE_BYTES=0 via chain-a1.sh
+2026-12-07T15:06:28-08:00 frozen inputs verified
+2026-12-07T15:06:28-08:00 wrldsuksgo2mars/ERNIE-5.5-Flash-Preview-EXL3-K4-MC downloaded
+2026-12-07T15:06:28-08:00 + cd <stacks>/cuteafd-v8 && ./run.sh --config local/ernie55-flash-exl3-k4-mc-k8-2rtx-hc0.config --restart > <runs>/2026-12-07-cuteafd-v8/logs/ernie.start.log 2>&1
+2026-12-07T15:07:25-08:00   exit 0
+2026-12-07T15:07:25-08:00 ernie ready; 
+2026-12-07T15:07:25-08:00 smoke ernie passed: 42
+2026-12-07T15:07:25-08:00 + timeout 3600 <tool-eval-bench>/.venv/bin/tool-eval-bench --base-url http://127.0.0.1:8001/v1 --temperature 0 --max-turns 8 --timeout 900 --parallel 8 --hardmode --reference-date 2026-09-04 --seed 1001  --json-file <runs>/2026-12-07-cuteafd-v8/tc/ernie-r1.json --output-dir <runs>/2026-12-07-cuteafd-v8/tc/reports > <runs>/2026-12-07-cuteafd-v8/logs/tc-ernie-r1.log 2>&1
+2026-12-07T15:11:15-08:00   exit 0
+2026-12-07T15:11:15-08:00 + timeout 3600 <tool-eval-bench>/.venv/bin/tool-eval-bench --base-url http://127.0.0.1:8001/v1 --temperature 0 --max-turns 8 --timeout 900 --parallel 8 --hardmode --reference-date 2026-09-04 --seed 1002  --json-file <runs>/2026-12-07-cuteafd-v8/tc/ernie-r2.json --output-dir <runs>/2026-12-07-cuteafd-v8/tc/reports > <runs>/2026-12-07-cuteafd-v8/logs/tc-ernie-r2.log 2>&1
+2026-12-07T15:15:00-08:00   exit 0
+2026-12-07T15:15:01-08:00 + timeout 3600 <tool-eval-bench>/.venv/bin/tool-eval-bench --base-url http://127.0.0.1:8001/v1 --temperature 0 --max-turns 8 --timeout 900 --parallel 8 --hardmode --reference-date 2026-09-04 --seed 1003  --json-file <runs>/2026-12-07-cuteafd-v8/tc/ernie-r3.json --output-dir <runs>/2026-12-07-cuteafd-v8/tc/reports > <runs>/2026-12-07-cuteafd-v8/logs/tc-ernie-r3.log 2>&1
+2026-12-07T15:18:46-08:00   exit 0
+2026-12-07T15:18:46-08:00 + /usr/bin/python3 -I <runs>/2026-12-07-cuteafd-v8/drivers/sq_probe.py --base http://127.0.0.1:8001 --out <runs>/2026-12-07-cuteafd-v8/sq/ernie --passes 1 2 --concurrency 8  > <runs>/2026-12-07-cuteafd-v8/logs/sq-ernie.log 2>&1
+2026-12-07T18:05:13-08:00   exit 0
+2026-12-07T18:05:13-08:00 ernie server log error lines: 0
+2026-12-07T18:05:13-08:00 + cd <stacks>/cuteafd-v8 && ./stop.sh --config local/ernie55-flash-exl3-k4-mc-k8-2rtx-hc0.config
+2026-12-07T18:05:15-08:00   exit 0
+2026-12-07T18:05:20-08:00 chain done
+2026-12-07T18:05:20-08:00 exit 0

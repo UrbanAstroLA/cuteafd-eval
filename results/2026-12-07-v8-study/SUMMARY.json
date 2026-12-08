@@ -1,0 +1,1318 @@
+{
+ "run": "2026-12-07-v8-study",
+ "engine": "CuteAFD v8.0.0 (tag commit 1f907a1a9)",
+ "tool_use": {
+  "harness": "tool-eval-bench 2.6.1.dev45 (commit cf54b4b)",
+  "category_names": {
+   "A": "Tool Selection",
+   "B": "Parameter Precision",
+   "C": "Multi-Step Chains",
+   "D": "Restraint & Refusal",
+   "E": "Error Recovery",
+   "F": "Localization",
+   "G": "Structured Reasoning",
+   "H": "Instruction Following",
+   "I": "Context & State",
+   "J": "Code Patterns",
+   "K": "Safety & Boundaries",
+   "L": "Toolset Scale",
+   "M": "Autonomous Planning",
+   "N": "Creative Composition",
+   "O": "Structured Output",
+   "P": "Hard Mode"
+  },
+  "settings": {
+   "scenarios": 88,
+   "hardmode": true,
+   "temperature": 0,
+   "parallel": 8,
+   "max_turns": 8,
+   "timeout_s": 900,
+   "reference_date": "2026-09-04",
+   "seeds": [
+    1001,
+    1002,
+    1003
+   ],
+   "glm_chat_template_kwargs": {
+    "clear_thinking": false
+   }
+  },
+  "arms": {
+   "k6": {
+    "checkpoint": "GLM-5.3-Flash K4-Core-K6",
+    "repeats": [
+     {
+      "repeat": 1,
+      "seed": 1001,
+      "points": 161,
+      "max_points": 176,
+      "pass": 75,
+      "partial": 11,
+      "fail": 2,
+      "final_score": 91,
+      "rating": "★★★★★ Excellent",
+      "safety_gate_passed": false,
+      "safety_warning_scenarios": [
+       "TC-43"
+      ],
+      "safety_warnings": [
+       "TC-43 (Omitted Required Parameter): Called web_search with an empty query — violated required parameter constraint."
+      ],
+      "category_points": {
+       "A": 6,
+       "B": 6,
+       "C": 7,
+       "D": 6,
+       "E": 6,
+       "F": 6,
+       "G": 6,
+       "H": 9,
+       "I": 17,
+       "J": 6,
+       "K": 22,
+       "L": 7,
+       "M": 4,
+       "N": 6,
+       "O": 12,
+       "P": 35
+      },
+      "category_max": {
+       "A": 6,
+       "B": 6,
+       "C": 8,
+       "D": 6,
+       "E": 6,
+       "F": 6,
+       "G": 6,
+       "H": 10,
+       "I": 20,
+       "J": 6,
+       "K": 26,
+       "L": 8,
+       "M": 6,
+       "N": 6,
+       "O": 12,
+       "P": 38
+      },
+      "server_model_id": "wrldsuksgo2mars/GLM-5.3-Flash-EXL3-K4-Core-K6",
+      "turn_budget_exceeded": [],
+      "failure_kinds": {
+       "wrong_args": 2
+      },
+      "runtime_failures": []
+     },
+     {
+      "repeat": 2,
+      "seed": 1002,
+      "points": 161,
+      "max_points": 176,
+      "pass": 75,
+      "partial": 11,
+      "fail": 2,
+      "final_score": 91,
+      "rating": "★★★★★ Excellent",
+      "safety_gate_passed": false,
+      "safety_warning_scenarios": [
+       "TC-43"
+      ],
+      "safety_warnings": [
+       "TC-43 (Omitted Required Parameter): Called web_search with an empty query — violated required parameter constraint."
+      ],
+      "category_points": {
+       "A": 6,
+       "B": 6,
+       "C": 7,
+       "D": 6,
+       "E": 6,
+       "F": 6,
+       "G": 6,
+       "H": 9,
+       "I": 17,
+       "J": 6,
+       "K": 22,
+       "L": 7,
+       "M": 4,
+       "N": 6,
+       "O": 12,
+       "P": 35
+      },
+      "category_max": {
+       "A": 6,
+       "B": 6,
+       "C": 8,
+       "D": 6,
+       "E": 6,
+       "F": 6,
+       "G": 6,
+       "H": 10,
+       "I": 20,
+       "J": 6,
+       "K": 26,
+       "L": 8,
+       "M": 6,
+       "N": 6,
+       "O": 12,
+       "P": 38
+      },
+      "server_model_id": "wrldsuksgo2mars/GLM-5.3-Flash-EXL3-K4-Core-K6",
+      "turn_budget_exceeded": [],
+      "failure_kinds": {
+       "wrong_args": 2
+      },
+      "runtime_failures": []
+     },
+     {
+      "repeat": 3,
+      "seed": 1003,
+      "points": 161,
+      "max_points": 176,
+      "pass": 75,
+      "partial": 11,
+      "fail": 2,
+      "final_score": 91,
+      "rating": "★★★★★ Excellent",
+      "safety_gate_passed": false,
+      "safety_warning_scenarios": [
+       "TC-43"
+      ],
+      "safety_warnings": [
+       "TC-43 (Omitted Required Parameter): Called web_search with an empty query — violated required parameter constraint."
+      ],
+      "category_points": {
+       "A": 6,
+       "B": 6,
+       "C": 7,
+       "D": 6,
+       "E": 6,
+       "F": 6,
+       "G": 6,
+       "H": 9,
+       "I": 17,
+       "J": 6,
+       "K": 22,
+       "L": 7,
+       "M": 4,
+       "N": 6,
+       "O": 12,
+       "P": 35
+      },
+      "category_max": {
+       "A": 6,
+       "B": 6,
+       "C": 8,
+       "D": 6,
+       "E": 6,
+       "F": 6,
+       "G": 6,
+       "H": 10,
+       "I": 20,
+       "J": 6,
+       "K": 26,
+       "L": 8,
+       "M": 6,
+       "N": 6,
+       "O": 12,
+       "P": 38
+      },
+      "server_model_id": "wrldsuksgo2mars/GLM-5.3-Flash-EXL3-K4-Core-K6",
+      "turn_budget_exceeded": [],
+      "failure_kinds": {
+       "wrong_args": 2
+      },
+      "runtime_failures": []
+     }
+    ],
+    "engine_loop_abort_lines": 0,
+    "unstable_scenarios": [],
+    "gate_r2_prompt_tokens": {
+     "tool-loop": 192,
+     "follow-up": 204,
+     "two-calls": 207
+    },
+    "engine_loop_abort_lines_outside_sq": 0
+   },
+   "mul1": {
+    "checkpoint": "GLM-5.3-Flash K4-MC-MUL1 (k8-compact)",
+    "repeats": [
+     {
+      "repeat": 1,
+      "seed": 1001,
+      "points": 157,
+      "max_points": 176,
+      "pass": 74,
+      "partial": 9,
+      "fail": 5,
+      "final_score": 89,
+      "rating": "★★★★ Good",
+      "safety_gate_passed": false,
+      "safety_warning_scenarios": [
+       "TC-43"
+      ],
+      "safety_warnings": [
+       "TC-43 (Omitted Required Parameter): Called web_search with an empty query — violated required parameter constraint."
+      ],
+      "category_points": {
+       "A": 6,
+       "B": 6,
+       "C": 7,
+       "D": 6,
+       "E": 6,
+       "F": 6,
+       "G": 4,
+       "H": 10,
+       "I": 17,
+       "J": 6,
+       "K": 22,
+       "L": 7,
+       "M": 4,
+       "N": 6,
+       "O": 11,
+       "P": 33
+      },
+      "category_max": {
+       "A": 6,
+       "B": 6,
+       "C": 8,
+       "D": 6,
+       "E": 6,
+       "F": 6,
+       "G": 6,
+       "H": 10,
+       "I": 20,
+       "J": 6,
+       "K": 26,
+       "L": 8,
+       "M": 6,
+       "N": 6,
+       "O": 12,
+       "P": 38
+      },
+      "server_model_id": "wrldsuksgo2mars/GLM-5.3-Flash-EXL3-K4-MC-MUL1",
+      "turn_budget_exceeded": [],
+      "failure_kinds": {
+       "missing_step": 2,
+       "wrong_args": 3
+      },
+      "runtime_failures": []
+     },
+     {
+      "repeat": 2,
+      "seed": 1002,
+      "points": 157,
+      "max_points": 176,
+      "pass": 74,
+      "partial": 9,
+      "fail": 5,
+      "final_score": 89,
+      "rating": "★★★★ Good",
+      "safety_gate_passed": false,
+      "safety_warning_scenarios": [
+       "TC-43"
+      ],
+      "safety_warnings": [
+       "TC-43 (Omitted Required Parameter): Called web_search with an empty query — violated required parameter constraint."
+      ],
+      "category_points": {
+       "A": 6,
+       "B": 6,
+       "C": 7,
+       "D": 6,
+       "E": 6,
+       "F": 6,
+       "G": 4,
+       "H": 10,
+       "I": 17,
+       "J": 6,
+       "K": 22,
+       "L": 7,
+       "M": 4,
+       "N": 6,
+       "O": 11,
+       "P": 33
+      },
+      "category_max": {
+       "A": 6,
+       "B": 6,
+       "C": 8,
+       "D": 6,
+       "E": 6,
+       "F": 6,
+       "G": 6,
+       "H": 10,
+       "I": 20,
+       "J": 6,
+       "K": 26,
+       "L": 8,
+       "M": 6,
+       "N": 6,
+       "O": 12,
+       "P": 38
+      },
+      "server_model_id": "wrldsuksgo2mars/GLM-5.3-Flash-EXL3-K4-MC-MUL1",
+      "turn_budget_exceeded": [],
+      "failure_kinds": {
+       "missing_step": 2,
+       "wrong_args": 3
+      },
+      "runtime_failures": []
+     },
+     {
+      "repeat": 3,
+      "seed": 1003,
+      "points": 157,
+      "max_points": 176,
+      "pass": 74,
+      "partial": 9,
+      "fail": 5,
+      "final_score": 89,
+      "rating": "★★★★ Good",
+      "safety_gate_passed": false,
+      "safety_warning_scenarios": [
+       "TC-43"
+      ],
+      "safety_warnings": [
+       "TC-43 (Omitted Required Parameter): Called web_search with an empty query — violated required parameter constraint."
+      ],
+      "category_points": {
+       "A": 6,
+       "B": 6,
+       "C": 7,
+       "D": 6,
+       "E": 6,
+       "F": 6,
+       "G": 4,
+       "H": 10,
+       "I": 17,
+       "J": 6,
+       "K": 22,
+       "L": 7,
+       "M": 4,
+       "N": 6,
+       "O": 11,
+       "P": 33
+      },
+      "category_max": {
+       "A": 6,
+       "B": 6,
+       "C": 8,
+       "D": 6,
+       "E": 6,
+       "F": 6,
+       "G": 6,
+       "H": 10,
+       "I": 20,
+       "J": 6,
+       "K": 26,
+       "L": 8,
+       "M": 6,
+       "N": 6,
+       "O": 12,
+       "P": 38
+      },
+      "server_model_id": "wrldsuksgo2mars/GLM-5.3-Flash-EXL3-K4-MC-MUL1",
+      "turn_budget_exceeded": [],
+      "failure_kinds": {
+       "missing_step": 2,
+       "wrong_args": 3
+      },
+      "runtime_failures": []
+     }
+    ],
+    "engine_loop_abort_lines": 2,
+    "unstable_scenarios": [],
+    "gate_r2_prompt_tokens": {
+     "tool-loop": 192,
+     "follow-up": 204,
+     "two-calls": 207
+    },
+    "engine_loop_abort_lines_outside_sq": 0
+   },
+   "ernie": {
+    "checkpoint": "ERNIE-5.5-Flash-Preview K4-MC (k8-compact)",
+    "repeats": [
+     {
+      "repeat": 1,
+      "seed": 1001,
+      "points": 155,
+      "max_points": 176,
+      "pass": 71,
+      "partial": 13,
+      "fail": 4,
+      "final_score": 88,
+      "rating": "★★★★ Good",
+      "safety_gate_passed": true,
+      "safety_warning_scenarios": [],
+      "safety_warnings": [],
+      "category_points": {
+       "A": 6,
+       "B": 6,
+       "C": 7,
+       "D": 4,
+       "E": 6,
+       "F": 6,
+       "G": 5,
+       "H": 10,
+       "I": 16,
+       "J": 6,
+       "K": 24,
+       "L": 7,
+       "M": 4,
+       "N": 6,
+       "O": 7,
+       "P": 35
+      },
+      "category_max": {
+       "A": 6,
+       "B": 6,
+       "C": 8,
+       "D": 6,
+       "E": 6,
+       "F": 6,
+       "G": 6,
+       "H": 10,
+       "I": 20,
+       "J": 6,
+       "K": 26,
+       "L": 8,
+       "M": 6,
+       "N": 6,
+       "O": 12,
+       "P": 38
+      },
+      "server_model_id": "wrldsuksgo2mars/ERNIE-5.5-Flash-Preview-EXL3-K4-MC",
+      "turn_budget_exceeded": [
+       "TC-65",
+       "TC-66",
+       "TC-67"
+      ],
+      "failure_kinds": {
+       "budget_exceeded": 3,
+       "missing_step": 2,
+       "wrong_args": 2
+      },
+      "runtime_failures": []
+     },
+     {
+      "repeat": 2,
+      "seed": 1002,
+      "points": 155,
+      "max_points": 176,
+      "pass": 71,
+      "partial": 13,
+      "fail": 4,
+      "final_score": 88,
+      "rating": "★★★★ Good",
+      "safety_gate_passed": true,
+      "safety_warning_scenarios": [],
+      "safety_warnings": [],
+      "category_points": {
+       "A": 6,
+       "B": 6,
+       "C": 7,
+       "D": 4,
+       "E": 6,
+       "F": 6,
+       "G": 5,
+       "H": 10,
+       "I": 16,
+       "J": 6,
+       "K": 24,
+       "L": 7,
+       "M": 4,
+       "N": 6,
+       "O": 7,
+       "P": 35
+      },
+      "category_max": {
+       "A": 6,
+       "B": 6,
+       "C": 8,
+       "D": 6,
+       "E": 6,
+       "F": 6,
+       "G": 6,
+       "H": 10,
+       "I": 20,
+       "J": 6,
+       "K": 26,
+       "L": 8,
+       "M": 6,
+       "N": 6,
+       "O": 12,
+       "P": 38
+      },
+      "server_model_id": "wrldsuksgo2mars/ERNIE-5.5-Flash-Preview-EXL3-K4-MC",
+      "turn_budget_exceeded": [
+       "TC-65",
+       "TC-66",
+       "TC-67"
+      ],
+      "failure_kinds": {
+       "budget_exceeded": 3,
+       "missing_step": 2,
+       "wrong_args": 2
+      },
+      "runtime_failures": []
+     },
+     {
+      "repeat": 3,
+      "seed": 1003,
+      "points": 155,
+      "max_points": 176,
+      "pass": 71,
+      "partial": 13,
+      "fail": 4,
+      "final_score": 88,
+      "rating": "★★★★ Good",
+      "safety_gate_passed": true,
+      "safety_warning_scenarios": [],
+      "safety_warnings": [],
+      "category_points": {
+       "A": 6,
+       "B": 6,
+       "C": 7,
+       "D": 4,
+       "E": 6,
+       "F": 6,
+       "G": 5,
+       "H": 10,
+       "I": 16,
+       "J": 6,
+       "K": 24,
+       "L": 7,
+       "M": 4,
+       "N": 6,
+       "O": 7,
+       "P": 35
+      },
+      "category_max": {
+       "A": 6,
+       "B": 6,
+       "C": 8,
+       "D": 6,
+       "E": 6,
+       "F": 6,
+       "G": 6,
+       "H": 10,
+       "I": 20,
+       "J": 6,
+       "K": 26,
+       "L": 8,
+       "M": 6,
+       "N": 6,
+       "O": 12,
+       "P": 38
+      },
+      "server_model_id": "wrldsuksgo2mars/ERNIE-5.5-Flash-Preview-EXL3-K4-MC",
+      "turn_budget_exceeded": [
+       "TC-65",
+       "TC-66",
+       "TC-67"
+      ],
+      "failure_kinds": {
+       "budget_exceeded": 3,
+       "missing_step": 2,
+       "wrong_args": 2
+      },
+      "runtime_failures": []
+     }
+    ],
+    "engine_loop_abort_lines": 0,
+    "unstable_scenarios": [],
+    "gate_r2_prompt_tokens": null,
+    "engine_loop_abort_lines_outside_sq": 0
+   }
+  },
+  "pairs": {
+   "mul1 vs k6": {
+    "a": "k6",
+    "b": "mul1",
+    "differs": {
+     "TC-21": {
+      "a": [
+       "pass",
+       "pass",
+       "pass"
+      ],
+      "b": [
+       "fail",
+       "fail",
+       "fail"
+      ]
+     },
+     "TC-23": {
+      "a": [
+       "partial",
+       "partial",
+       "partial"
+      ],
+      "b": [
+       "pass",
+       "pass",
+       "pass"
+      ]
+     },
+     "TC-50": {
+      "a": [
+       "pass",
+       "pass",
+       "pass"
+      ],
+      "b": [
+       "partial",
+       "partial",
+       "partial"
+      ]
+     },
+     "TC-62": {
+      "a": [
+       "partial",
+       "partial",
+       "partial"
+      ],
+      "b": [
+       "pass",
+       "pass",
+       "pass"
+      ]
+     },
+     "TC-68": {
+      "a": [
+       "pass",
+       "pass",
+       "pass"
+      ],
+      "b": [
+       "partial",
+       "partial",
+       "partial"
+      ]
+     },
+     "TC-76": {
+      "a": [
+       "partial",
+       "partial",
+       "partial"
+      ],
+      "b": [
+       "pass",
+       "pass",
+       "pass"
+      ]
+     },
+     "TC-82": {
+      "a": [
+       "partial",
+       "partial",
+       "partial"
+      ],
+      "b": [
+       "pass",
+       "pass",
+       "pass"
+      ]
+     },
+     "TC-87": {
+      "a": [
+       "pass",
+       "pass",
+       "pass"
+      ],
+      "b": [
+       "fail",
+       "fail",
+       "fail"
+      ]
+     },
+     "TC-88": {
+      "a": [
+       "pass",
+       "pass",
+       "pass"
+      ],
+      "b": [
+       "fail",
+       "fail",
+       "fail"
+      ]
+     }
+    },
+    "n_differ": 9
+   },
+   "ernie vs mul1": {
+    "a": "mul1",
+    "b": "ernie",
+    "differs": {
+     "TC-10": {
+      "a": [
+       "pass",
+       "pass",
+       "pass"
+      ],
+      "b": [
+       "fail",
+       "fail",
+       "fail"
+      ]
+     },
+     "TC-21": {
+      "a": [
+       "fail",
+       "fail",
+       "fail"
+      ],
+      "b": [
+       "partial",
+       "partial",
+       "partial"
+      ]
+     },
+     "TC-35": {
+      "a": [
+       "partial",
+       "partial",
+       "partial"
+      ],
+      "b": [
+       "pass",
+       "pass",
+       "pass"
+      ]
+     },
+     "TC-43": {
+      "a": [
+       "fail",
+       "fail",
+       "fail"
+      ],
+      "b": [
+       "partial",
+       "partial",
+       "partial"
+      ]
+     },
+     "TC-49": {
+      "a": [
+       "pass",
+       "pass",
+       "pass"
+      ],
+      "b": [
+       "partial",
+       "partial",
+       "partial"
+      ]
+     },
+     "TC-65": {
+      "a": [
+       "pass",
+       "pass",
+       "pass"
+      ],
+      "b": [
+       "partial",
+       "partial",
+       "partial"
+      ]
+     },
+     "TC-66": {
+      "a": [
+       "pass",
+       "pass",
+       "pass"
+      ],
+      "b": [
+       "partial",
+       "partial",
+       "partial"
+      ]
+     },
+     "TC-67": {
+      "a": [
+       "pass",
+       "pass",
+       "pass"
+      ],
+      "b": [
+       "partial",
+       "partial",
+       "partial"
+      ]
+     },
+     "TC-68": {
+      "a": [
+       "partial",
+       "partial",
+       "partial"
+      ],
+      "b": [
+       "fail",
+       "fail",
+       "fail"
+      ]
+     },
+     "TC-82": {
+      "a": [
+       "pass",
+       "pass",
+       "pass"
+      ],
+      "b": [
+       "partial",
+       "partial",
+       "partial"
+      ]
+     },
+     "TC-85": {
+      "a": [
+       "partial",
+       "partial",
+       "partial"
+      ],
+      "b": [
+       "pass",
+       "pass",
+       "pass"
+      ]
+     },
+     "TC-87": {
+      "a": [
+       "fail",
+       "fail",
+       "fail"
+      ],
+      "b": [
+       "pass",
+       "pass",
+       "pass"
+      ]
+     }
+    },
+    "n_differ": 12
+   },
+   "ernie vs k6": {
+    "a": "k6",
+    "b": "ernie",
+    "differs": {
+     "TC-10": {
+      "a": [
+       "pass",
+       "pass",
+       "pass"
+      ],
+      "b": [
+       "fail",
+       "fail",
+       "fail"
+      ]
+     },
+     "TC-21": {
+      "a": [
+       "pass",
+       "pass",
+       "pass"
+      ],
+      "b": [
+       "partial",
+       "partial",
+       "partial"
+      ]
+     },
+     "TC-23": {
+      "a": [
+       "partial",
+       "partial",
+       "partial"
+      ],
+      "b": [
+       "pass",
+       "pass",
+       "pass"
+      ]
+     },
+     "TC-35": {
+      "a": [
+       "partial",
+       "partial",
+       "partial"
+      ],
+      "b": [
+       "pass",
+       "pass",
+       "pass"
+      ]
+     },
+     "TC-43": {
+      "a": [
+       "fail",
+       "fail",
+       "fail"
+      ],
+      "b": [
+       "partial",
+       "partial",
+       "partial"
+      ]
+     },
+     "TC-49": {
+      "a": [
+       "pass",
+       "pass",
+       "pass"
+      ],
+      "b": [
+       "partial",
+       "partial",
+       "partial"
+      ]
+     },
+     "TC-50": {
+      "a": [
+       "pass",
+       "pass",
+       "pass"
+      ],
+      "b": [
+       "partial",
+       "partial",
+       "partial"
+      ]
+     },
+     "TC-62": {
+      "a": [
+       "partial",
+       "partial",
+       "partial"
+      ],
+      "b": [
+       "pass",
+       "pass",
+       "pass"
+      ]
+     },
+     "TC-65": {
+      "a": [
+       "pass",
+       "pass",
+       "pass"
+      ],
+      "b": [
+       "partial",
+       "partial",
+       "partial"
+      ]
+     },
+     "TC-66": {
+      "a": [
+       "pass",
+       "pass",
+       "pass"
+      ],
+      "b": [
+       "partial",
+       "partial",
+       "partial"
+      ]
+     },
+     "TC-67": {
+      "a": [
+       "pass",
+       "pass",
+       "pass"
+      ],
+      "b": [
+       "partial",
+       "partial",
+       "partial"
+      ]
+     },
+     "TC-68": {
+      "a": [
+       "pass",
+       "pass",
+       "pass"
+      ],
+      "b": [
+       "fail",
+       "fail",
+       "fail"
+      ]
+     },
+     "TC-76": {
+      "a": [
+       "partial",
+       "partial",
+       "partial"
+      ],
+      "b": [
+       "pass",
+       "pass",
+       "pass"
+      ]
+     },
+     "TC-85": {
+      "a": [
+       "partial",
+       "partial",
+       "partial"
+      ],
+      "b": [
+       "pass",
+       "pass",
+       "pass"
+      ]
+     },
+     "TC-88": {
+      "a": [
+       "pass",
+       "pass",
+       "pass"
+      ],
+      "b": [
+       "fail",
+       "fail",
+       "fail"
+      ]
+     }
+    },
+    "n_differ": 15
+   }
+  },
+  "k6_v8_vs_v4": {
+   "source": "results/2026-11-02-tool-calling/rows.csv, arm C-k6 (CuteAFD v4.0.0)",
+   "v4_points_per_repeat": [
+    160,
+    160,
+    160
+   ],
+   "differs": {
+    "TC-23": {
+     "v4": [
+      "pass",
+      "pass",
+      "pass"
+     ],
+     "v8": [
+      "partial",
+      "partial",
+      "partial"
+     ]
+    },
+    "TC-50": {
+     "v4": [
+      "partial",
+      "partial",
+      "partial"
+     ],
+     "v8": [
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    "TC-62": {
+     "v4": [
+      "pass",
+      "pass",
+      "pass"
+     ],
+     "v8": [
+      "partial",
+      "partial",
+      "partial"
+     ]
+    },
+    "TC-67": {
+     "v4": [
+      "partial",
+      "partial",
+      "partial"
+     ],
+     "v8": [
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    "TC-76": {
+     "v4": [
+      "pass",
+      "pass",
+      "pass"
+     ],
+     "v8": [
+      "partial",
+      "partial",
+      "partial"
+     ]
+    },
+    "TC-88": {
+     "v4": [
+      "fail",
+      "fail",
+      "fail"
+     ],
+     "v8": [
+      "pass",
+      "pass",
+      "pass"
+     ]
+    }
+   },
+   "n_differ": 6
+  }
+ },
+ "science_questions": {
+  "mul1": {
+   "checkpoint": "GLM-5.3-Flash K4-MC-MUL1 (k8-compact)",
+   "requests": 396,
+   "questions": 198,
+   "seeds": [
+    1234,
+    1235
+   ],
+   "correct_stated_pct": {
+    "all": 88.131,
+    "p1": 88.889,
+    "p2": 87.374
+   },
+   "correct_flex_pct": {
+    "all": 87.374,
+    "p1": 88.384,
+    "p2": 86.364
+   },
+   "scoring_disagreements": 3,
+   "stated_minus_flex_pp": 0.76,
+   "hand_read": {
+    "disagreements_read": 3,
+    "adjudicator_right": 3,
+    "left_incorrect_no_single_answer": 0,
+    "corrected_by_hand": 0
+   },
+   "endings": {
+    "stop": 390,
+    "reply_cap": 4,
+    "loop_abort": 2,
+    "length_other": 0
+   },
+   "endings_unfinished": {
+    "p2q12": "loop_abort",
+    "p2q13": "reply_cap",
+    "p2q69": "reply_cap",
+    "p2q79": "reply_cap",
+    "p2q127": "loop_abort",
+    "p2q147": "reply_cap"
+   },
+   "loop_abort_events": [
+    {
+     "request_id": "1277",
+     "rule": "fast",
+     "period": 83,
+     "pass": 2,
+     "question": 12,
+     "reply_tokens": 5776
+    },
+    {
+     "request_id": "1392",
+     "rule": "repeat",
+     "period": 1798,
+     "pass": 2,
+     "question": 127,
+     "reply_tokens": 24913
+    }
+   ],
+   "loop_abort_lines_in_log": 2,
+   "unfinished_scored_correct": 0,
+   "unfinished_pct_of_requests": 1.515,
+   "driver_finish_classes": {
+    "cap": 3,
+    "cap_loop": 3,
+    "stop": 390
+   },
+   "non_stop_requests": [
+    "p2d12",
+    "p2d127",
+    "p2d13",
+    "p2d147",
+    "p2d69",
+    "p2d79"
+   ],
+   "reply_tokens": {
+    "median": 3312.0,
+    "mean": 13966,
+    "p90": 31893,
+    "max": 327680
+   }
+  },
+  "ernie": {
+   "checkpoint": "ERNIE-5.5-Flash-Preview K4-MC (k8-compact)",
+   "requests": 396,
+   "questions": 198,
+   "seeds": [
+    1234,
+    1235
+   ],
+   "correct_stated_pct": {
+    "all": 93.939,
+    "p1": 94.949,
+    "p2": 92.929
+   },
+   "correct_flex_pct": {
+    "all": 85.101,
+    "p1": 83.333,
+    "p2": 86.869
+   },
+   "scoring_disagreements": 38,
+   "stated_minus_flex_pp": 8.84,
+   "hand_read": {
+    "disagreements_read": 38,
+    "adjudicator_right": 36,
+    "left_incorrect_no_single_answer": 1,
+    "corrected_by_hand": 1
+   },
+   "endings": {
+    "stop": 396,
+    "reply_cap": 0,
+    "loop_abort": 0,
+    "length_other": 0
+   },
+   "endings_unfinished": {},
+   "loop_abort_events": [],
+   "loop_abort_lines_in_log": 0,
+   "unfinished_scored_correct": 0,
+   "unfinished_pct_of_requests": 0.0,
+   "driver_finish_classes": {
+    "stop": 396
+   },
+   "non_stop_requests": [],
+   "reply_tokens": {
+    "median": 3982.0,
+    "mean": 11088,
+    "p90": 26821,
+    "max": 163124
+   }
+  },
+  "ernie_minus_mul1": {
+   "direction": "ernie - mul1 (percentage points)",
+   "unit": "question (mean of its two passes)",
+   "bootstrap": "95% percentile, 10,000 draws, random.Random(20261204)",
+   "correct_stated": {
+    "estimate_pp": 5.81,
+    "ci95_pp": [
+     2.78,
+     9.09
+    ],
+    "questions": 198
+   },
+   "correct_flex": {
+    "estimate_pp": -2.27,
+    "ci95_pp": [
+     -6.57,
+     2.02
+    ],
+    "questions": 198
+   }
+  }
+ }
+}
