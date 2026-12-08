@@ -1,0 +1,65 @@
+== v6.0.0 (15148d339) rust/crates/cuteafd-loader/src/formats/exl3_contract.rs:219-227 (blob d942c350): EXL3 manifest keys outside this list are refused
+  219      let object = manifest.as_object().context("EXL3 manifest must be an object")?;
+  220      for key in object.keys() {
+  221          ensure!(matches!(key.as_str(),
+  222              "bits" | "checkpoint_format" | "codebook" | "core_bits" | "head_bits" | "mtp_bits"
+  223              | "desc_act" | "format" | "group_size" | "lm_head" | "meta" | "method" | "module_include"
+  224              | "out_scales" | "pack_dtype" | "quant_method" | "tensor_storage" | "per_module_metadata"
+  225              | "sym" | "calibration" | "native_quantization_config" | "mcg_multiplier" | "expert_bits" | "expert_bits_by_layer"
+  226              | "kept_tensors" | "fused_expert_layout" | "retained_native_tensors"), "EXL3 manifest has unexpected key {key}");
+  227      }
+
+== v6.0.0 (15148d339) rust/crates/cuteafd-loader/src/families/glm5/core.rs:866-897 (blob 27edf06c): test: BF16 q_b_proj/o_proj on a native core, attention_view removed, validate_native_attention
+  866      fn declared_native_attention_checks_mtp_without_making_it_a_runtime_owner() -> Result<()> {
+  867          use crate::plan::checkpoint::CheckpointTensor;
+  868          use cuteafd_core::DType;
+  869          let mut cfg = GlmDsaConfig::from_hf(&crate::plan::testing::glm5_config())?;
+  870          cfg.mtp_layers = 1;
+  871          let mut checkpoint = checkpoint(&cfg);
+  872          for layer in 0..cfg.layers + cfg.mtp_layers {
+  873              for (leaf, shape) in [
+  874                  ("q_b_proj", vec![cfg.heads * (cfg.qk_nope_head_dim + cfg.qk_rope_head_dim), cfg.q_lora_rank]),
+  875                  ("o_proj", vec![cfg.hidden, cfg.heads * cfg.v_head_dim]),
+  876              ] {
+  877                  let stem = format!("model.layers.{layer}.self_attn.{leaf}");
+  878                  checkpoint.tensors.retain(|tensor| !tensor.meta.name.starts_with(&format!("{stem}.")));
+  879                  checkpoint.weight_map.retain(|name, _| !name.starts_with(&format!("{stem}.")));
+  880                  let name = format!("{stem}.weight");
+  881                  checkpoint.weight_map.insert(name.clone(), "native.safetensors".into());
+  882                  checkpoint.tensors.push(CheckpointTensor { shard: "native.safetensors".into(),
+  883                      meta: crate::SafetensorsTensorMetadata { name, dtype: DType::Bf16,
+  884                          byte_offset: 0, byte_length: shape.iter().product::<usize>() as u64 * 2, shape } });
+  885              }
+  886          }
+  887          checkpoint.tensors.sort_by(|a, b| a.meta.name.cmp(&b.meta.name));
+  888          let dir = tempfile::tempdir()?;
+  889          let config = dir.path().join("config.json");
+  890          let mut view_config = checkpoint.config.clone();
+  891          view_config["quantization_config"].as_object_mut().unwrap().remove("attention_view");
+  892          std::fs::write(&config, serde_json::to_vec(&view_config)?)?;
+  893          checkpoint.view = Some(crate::plan::checkpoint::CheckpointView::select(dir.path(),
+  894              crate::plan::checkpoint::CoreView::Original)?);
+  895          // Publication validation consumes retained headers, never the snapshot again.
+  896          std::fs::remove_file(config)?;
+  897          validate_native_attention(&cfg, &checkpoint)?;
+
+== v6.0.0 (15148d339) rust/crates/cuteafd-daemon/src/shared/repeat_guard.rs:42-44 (blob d65d07d9): rule R's map bound
+   42  /// The most distinct shingles rule R remembers; beyond this it stops inserting
+   43  /// and never fires on a new shingle (design §3, memory bound).
+   44  pub(crate) const MAX_ENTRIES: usize = 65_536;
+
+== v6.0.0 (15148d339) rust/crates/cuteafd-daemon/src/shared/repeat_guard.rs:128-138 (blob d65d07d9): a new shingle is inserted only below the bound
+  128                  Some(shingle) => {
+  129                      if shingle.count < self.copies {
+  130                          shingle.count += 1;
+  131                      }
+  132                      shingle.last = pushed;
+  133                  }
+  134                  None => {
+  135                      if self.counts.len() < MAX_ENTRIES {
+  136                          self.counts.insert(hash, Shingle { count: 1, first: pushed, last: pushed });
+  137                      }
+  138                  }
+
+repeat_guard.rs blob at v5.0.0: d65d07d90f44744f8e72b7e3431be4e375b6b105
+repeat_guard.rs blob at v6.0.0: d65d07d90f44744f8e72b7e3431be4e375b6b105

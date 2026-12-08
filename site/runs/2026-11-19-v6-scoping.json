@@ -1,0 +1,174 @@
+{
+ "id": "2026-11-19-v6-scoping",
+ "date": "2026-11-19",
+ "title": "CuteAFD v6.0.0 before any measurement: launch, planner and metadata checks, and its loop abort replayed on v5.0.0 replies",
+ "kind": "check",
+ "question": "Which of the earlier studies' checkpoints does CuteAFD v6.0.0 serve and how, which checkpoints hold the same tensors, and does CuteAFD's loop abort (the same file in v5.0.0 and v6.0.0) behave on the v5.0.0 replies as the engine did?",
+ "engines": [
+  "tpurtell/cuteafd v6.0.0 (tag 15148d339; coordinator image sha256:f2bd29c7...): dry launches and the CPU planner, no request",
+  "repeat_guard.rs (blob d65d07d9, the same at v5.0.0 and v6.0.0), compiled offline; replies from CuteAFD v5.0.0 runs"
+ ],
+ "engine_scope": {
+  "cuteafd": "v6.0.0 (planner, source, release image; no request); v5.0.0 replies replayed",
+  "vllm_fork": null,
+  "applies_to_later_versions": false,
+  "note": "CPU checks on CuteAFD v6.0.0 (release image, planner, source) and an offline replay of the v5.0.0 = v6.0.0 loop abort over v5.0.0 replies. Nothing was measured on a GPU. Not claimed for later versions."
+ },
+ "checkpoints": [
+  "HQA: wrldsuksgo2mars/GLM-5.3-Flash-EXL3-K4-Core-K6-HQA @ e0ecc3d55d117e656a03d5790521cad0c4fcb624 (no longer on the hub; local copy)",
+  "HQA overlay: derived/GLM-5.3-Flash-EXL3-K4-Core-K6-HQA-noview @ 1080e0af (local overlay: the weight files of wrldsuksgo2mars/GLM-5.3-Flash-EXL3-K4-Core-K6-HQA @ e0ecc3d5, two manifest keys removed; not a producer release)",
+  "K4-Core-K6: wrldsuksgo2mars/GLM-5.3-Flash-EXL3-K4-Core-K6 @ 5d3fffe1df9c4a109bbbdafb60dc19df9fac019d",
+  "K4-MC: wrldsuksgo2mars/GLM-5.3-Flash-EXL3-K4-MC @ 558931fe (two metadata files only)",
+  "BF16core: derived/GLM-5.3-Flash-EXL3-K4-Core-K6-BF16core @ 049c0180c693ebbad90190dca8d5f0a7ca4d3753 (local derived checkpoint, not a producer release)",
+  "K3.25-Core-FP8, EXLR8 K4: planner only"
+ ],
+ "hardware": "CPU only",
+ "protocol": {
+  "file": "stage0/CHECKS.md",
+  "frozen": "none: CPU checks and an offline replay",
+  "amendments": []
+ },
+ "goals": [
+  {
+   "id": "V6S-launch",
+   "question": "Does v6.0.0 serve the published HQA checkpoint, and can it serve the same weights otherwise?",
+   "added": "check",
+   "design": {
+    "instrument": "dry launch, CPU planner, source at v6.0.0",
+    "arms": [
+     "HQA",
+     "HQA overlay"
+    ],
+    "items": "checkpoint metadata",
+    "unit": "checkpoint",
+    "n": "2",
+    "repeats": "one",
+    "interval": "none"
+   },
+   "files": [
+    "stage0/logs/dryrun-hqa.log",
+    "stage0/logs/plan-hqa.txt",
+    "stage0/logs/plan-hqa-noview.txt",
+    "stage0/hqa-noview.manifest.txt",
+    "stage0/source-lines.txt",
+    "stage0/drivers/source_lines.py",
+    "stage0/IMAGE.txt"
+   ],
+   "result_docs": [
+    "stage0/CHECKS.md"
+   ],
+   "status": "done",
+   "headline": "Refused (two manifest keys); a local overlay of the same weights is ready.",
+   "findings": [
+    "V6S-hqa-refused",
+    "V6S-overlay"
+   ]
+  },
+  {
+   "id": "V6S-index",
+   "question": "Which checkpoints hold the same tensors?",
+   "added": "accounting",
+   "design": {
+    "instrument": "index and snapshot-link comparison",
+    "arms": [
+     "K4-MC k6",
+     "K4-Core-K6",
+     "HQA compact view"
+    ],
+    "items": "index metadata",
+    "unit": "tensor",
+    "n": "151,198",
+    "repeats": "one",
+    "interval": "none (exact)"
+   },
+   "files": [
+    "stage0/index_check.json",
+    "stage0/drivers/index_check.py"
+   ],
+   "result_docs": [
+    "stage0/CHECKS.md"
+   ],
+   "status": "done",
+   "headline": "K4-MC's k6 index is K4-Core-K6's; v5.0.0's compact view holds K4-Core-K6's tensors.",
+   "findings": [
+    "V6S-k4mc-index",
+    "V6S-compact-identity"
+   ]
+  },
+  {
+   "id": "V6S-planner",
+   "question": "What precision and KV pool does v6.0.0 plan for each checkpoint at defaults?",
+   "added": "check",
+   "design": {
+    "instrument": "CPU planner",
+    "arms": [
+     "BF16core",
+     "BF16core row128",
+     "K4-Core-K6",
+     "HQA overlay",
+     "K3.25-Core-FP8",
+     "EXLR8 K4"
+    ],
+    "items": "checkpoint metadata",
+    "unit": "configuration",
+    "n": "6",
+    "repeats": "one",
+    "interval": "none"
+   },
+   "files": [
+    "stage0/logs/plan-k4k6.txt",
+    "stage0/logs/plan-bf16core.txt",
+    "stage0/logs/plan-bf16core-row128.txt",
+    "stage0/logs/plan-exlr8.txt",
+    "stage0/logs/plan-k325fp8.txt"
+   ],
+   "result_docs": [
+    "stage0/CHECKS.md"
+   ],
+   "status": "done",
+   "headline": "A BF16 core stays BF16 (no FP8 MLA/FFN copies planned); BF16core gets 1,636,352 KV tokens at defaults.",
+   "findings": [
+    "V6S-bf16-precision",
+    "V6S-pools"
+   ]
+  },
+  {
+   "id": "V6S-replay",
+   "question": "Does the loop abort, replayed offline, behave on v5.0.0 replies as the engine did, and where are its limits?",
+   "added": "check",
+   "design": {
+    "instrument": "offline replay of the shipped repeat guard",
+    "arms": [
+     "17,070 v5.0.0 task replies"
+    ],
+    "items": "task replies of five v5.0.0 runs",
+    "unit": "reply",
+    "n": "17,070",
+    "repeats": "one",
+    "interval": "none (exact comparison)"
+   },
+   "files": [
+    "stage0b/out/*",
+    "stage0b/drivers/*",
+    "stage0b/harness/*"
+   ],
+   "result_docs": [
+    "stage0b/REPLAY-V5.md"
+   ],
+   "status": "done",
+   "headline": "Reproduces all 16 engine aborts exactly and fires on nothing else; misses repetition that is not verbatim; rule R is bounded at 65,536 shingles.",
+   "findings": [
+    "V6S-replay-repro",
+    "V6S-replay-nonverbatim",
+    "V6S-map-bound"
+   ]
+  }
+ ],
+ "run_files": [
+  "README.md",
+  "RUN.json",
+  "MANIFEST.json",
+  "stage0/CHECKS.md",
+  "stage0b/REPLAY-V5.md"
+ ]
+}

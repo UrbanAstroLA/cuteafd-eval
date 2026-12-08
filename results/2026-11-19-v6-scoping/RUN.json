@@ -1,0 +1,47 @@
+{
+ "id": "2026-11-19-v6-scoping",
+ "kind": "check",
+ "title": "CuteAFD v6.0.0 before any measurement: launch, planner and metadata checks, and its loop abort replayed on v5.0.0 replies",
+ "protocol": "none: CPU-only checks (release image, CPU planner, source at tag v6.0.0, checkpoint metadata) and an offline replay",
+ "hardware": "CPU only (dry launches stop before any GPU allocation)",
+ "engine": "tpurtell/cuteafd v6.0.0 (tag 15148d339; cuteafd-coordinator:v6.0.0@sha256:f2bd29c76f8810e078eff0e1aed390427908fae944932cc6ca7dfb98071fa415); repeat_guard.rs blob d65d07d9, the same at v5.0.0",
+ "checkpoints": {
+  "HQA": "wrldsuksgo2mars/GLM-5.3-Flash-EXL3-K4-Core-K6-HQA @ e0ecc3d55d117e656a03d5790521cad0c4fcb624",
+  "HQA overlay": "derived/GLM-5.3-Flash-EXL3-K4-Core-K6-HQA-noview @ 1080e0af (local overlay of HQA @ e0ecc3d5: the same weight files, two manifest keys removed; not a producer release)",
+  "K4-Core-K6": "wrldsuksgo2mars/GLM-5.3-Flash-EXL3-K4-Core-K6 @ 5d3fffe1df9c4a109bbbdafb60dc19df9fac019d",
+  "K4-MC (metadata only)": "wrldsuksgo2mars/GLM-5.3-Flash-EXL3-K4-MC @ 558931fe"
+ },
+ "slots": {
+  "v6s": {
+   "title": "launch, planner and metadata checks; loop-abort replay",
+   "status": "done",
+   "files": [
+    "stage0/CHECKS.md",
+    "stage0/IMAGE.txt",
+    "stage0/hqa-noview.manifest.txt",
+    "stage0/index_check.json",
+    "stage0/source-lines.txt",
+    "stage0/drivers/index_check.py",
+    "stage0/drivers/source_lines.py",
+    "stage0/logs/dryrun-hqa.log",
+    "stage0/logs/plan-hqa.txt",
+    "stage0/logs/plan-hqa-noview.txt",
+    "stage0/logs/plan-k4k6.txt",
+    "stage0/logs/plan-bf16core.txt",
+    "stage0/logs/plan-bf16core-row128.txt",
+    "stage0/logs/plan-exlr8.txt",
+    "stage0/logs/plan-k325fp8.txt",
+    "stage0b/REPLAY-V5.md",
+    "stage0b/out/v5-summary.json",
+    "stage0b/out/v5-replay.csv",
+    "stage0b/drivers/v5_receipt.py",
+    "stage0b/harness/Cargo.toml",
+    "stage0b/harness/Cargo.lock",
+    "stage0b/harness/run.sh",
+    "stage0b/harness/UPSTREAM-DIFF.txt",
+    "stage0b/harness/UPSTREAM-SHA256.txt",
+    "stage0b/harness/src/main.rs"
+   ]
+  }
+ }
+}

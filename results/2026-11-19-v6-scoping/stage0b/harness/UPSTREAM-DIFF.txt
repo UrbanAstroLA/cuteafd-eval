@@ -1,0 +1,40 @@
+35c35
+< pub(crate) const WINDOW: usize = 32;
+---
+> pub const WINDOW: usize = 32;
+37c37
+< pub(crate) const FAST_WINDOW: usize = 256;
+---
+> pub const FAST_WINDOW: usize = 256;
+41c41
+< pub(crate) const MIN_REPEAT_PERIOD: usize = FAST_WINDOW + 1;
+---
+> pub const MIN_REPEAT_PERIOD: usize = FAST_WINDOW + 1;
+44c44
+< pub(crate) const MAX_ENTRIES: usize = 65_536;
+---
+> pub const MAX_ENTRIES: usize = 65_536;
+48c48
+< pub(crate) enum LoopHit {
+---
+> pub enum LoopHit {
+71c71
+< pub(crate) struct RepeatGuard {
+---
+> pub struct RepeatGuard {
+92c92
+<     pub(crate) fn new(run: u32, copies: u32, fast_span: u32, fast_copies: u32) -> Self {
+---
+>     pub fn new(run: u32, copies: u32, fast_span: u32, fast_copies: u32) -> Self {
+112c112
+<     pub(crate) fn push(&mut self, token: u32) -> Option<LoopHit> {
+---
+>     pub fn push(&mut self, token: u32) -> Option<LoopHit> {
+195c195
+<     pub(crate) fn consecutive(&self) -> u32 {
+---
+>     pub fn consecutive(&self) -> u32 {
+200c200
+<     pub(crate) fn fast_span(&self, period: u32) -> u32 {
+---
+>     pub fn fast_span(&self, period: u32) -> u32 {

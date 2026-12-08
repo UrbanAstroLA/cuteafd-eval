@@ -1,0 +1,61 @@
+{
+ "about": "CuteAFD v5.0.0 task replies replayed through the shipped RepeatGuard (repeat_guard.rs blob d65d07d9, the same in v5.0.0 and v6.0.0), default knobs: rule R run 512 / 8 copies, rule F span 1024 / 8 copies. Duplicate texts were replayed once.",
+ "replies": 17070,
+ "unique_texts": 14681,
+ "runs": [
+  "2026-11-10-context-probe",
+  "2026-11-15-fp8-core-contrasts",
+  "2026-11-18-decision-closure",
+  "2026-11-19-head-prefill-ablation",
+  "2026-11-19-phase3-replication"
+ ],
+ "max_tokens": [
+  4096,
+  32768
+ ],
+ "longest_stream_tokens": 32770,
+ "engine_aborts": 16,
+ "engine_aborts_replay_fired": 16,
+ "engine_aborts_replay_fired_at_engine_completion_tokens": 16,
+ "engine_aborts_by_rule": {
+  "F": 11,
+  "R": 5
+ },
+ "not_aborted": 17054,
+ "not_aborted_replay_fired": 0,
+ "cap_hits": 172,
+ "cap_hits_replay_fired": 0,
+ "cap_hits_replay_fired_with_4_copies": 0,
+ "cap_hits_terminal_by_r50": [
+  {
+   "run": "2026-11-10-context-probe",
+   "arm": "k325-fp8",
+   "unit": "join-104-128k",
+   "rep": 1,
+   "r50_onset": 26100,
+   "r50_final": 1.0,
+   "exact_period_m08": null,
+   "top_lag_match": 0.0924
+  },
+  {
+   "run": "2026-11-10-context-probe",
+   "arm": "k325-fp8",
+   "unit": "join-116-64k",
+   "rep": 2,
+   "r50_onset": 20456,
+   "r50_final": 1.0,
+   "exact_period_m08": null,
+   "top_lag_match": 0.2239
+  },
+  {
+   "run": "2026-11-15-fp8-core-contrasts",
+   "arm": "fp8c",
+   "unit": "ledger-113-64k",
+   "rep": 1,
+   "r50_onset": 17009,
+   "r50_final": 0.9736,
+   "exact_period_m08": null,
+   "top_lag_match": 0.4716
+  }
+ ]
+}

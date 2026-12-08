@@ -1,0 +1,651 @@
+[
+ {
+  "id": "V6S-hqa-refused",
+  "run": "2026-11-19-v6-scoping",
+  "goal": "V6S-launch",
+  "question": "Does CuteAFD v6.0.0 serve the published K4-Core-K6-HQA checkpoint?",
+  "statement": "No: v6.0.0 accepts only a closed list of EXL3 manifest keys, and the HQA checkpoint's quantize_config.json carries two keys outside it, attention_view and native_attention. A dry launch stops with \"EXL3 manifest has unexpected key attention_view\", and the CPU planner returns \"NOT servable by this build\".",
+  "class": "source reading",
+  "status": "check",
+  "quantity": "whether the release serves the checkpoint",
+  "sign": "none",
+  "unit": "checkpoint",
+  "n": "1 checkpoint",
+  "interval": "none",
+  "scope": {
+   "engine": "CuteAFD v6.0.0 source (tag 15148d339) and release image",
+   "checkpoint": "wrldsuksgo2mars K4-Core-K6-HQA @ e0ecc3d5",
+   "items": "checkpoint metadata",
+   "context": "none (launch checks)",
+   "path": "dry launch and CPU planner (no request)",
+   "hardware": "CPU only (no GPU allocation)"
+  },
+  "family": null,
+  "replication": "none",
+  "evidence": [
+   {
+    "file": "results/2026-11-19-v6-scoping/stage0/source-lines.txt",
+    "lines": [
+     9,
+     9
+    ],
+    "what": "the closed key list ends here",
+    "text": "  226              | \"kept_tensors\" | \"fused_expert_layout\" | \"retained_native_tensors\"), \"EXL3 manifest has unexpected key {key}\");"
+   },
+   {
+    "file": "results/2026-11-19-v6-scoping/stage0/logs/plan-hqa.txt",
+    "lines": [
+     875,
+     875
+    ],
+    "what": "planner verdict",
+    "text": "verdict    NOT servable by this build"
+   },
+   {
+    "file": "results/2026-11-19-v6-scoping/stage0/index_check.json",
+    "pointer": "/hqa_overlay_metadata_diff/quantize_config.json",
+    "what": "the two manifest keys",
+    "value": [
+     {
+      "key": "/attention_view",
+      "change": "removed"
+     },
+     {
+      "key": "/native_attention",
+      "change": "removed"
+     }
+    ]
+   },
+   {
+    "file": "results/2026-11-19-v6-scoping/stage0/logs/dryrun-hqa.log",
+    "what": "dry launch log"
+   }
+  ]
+ },
+ {
+  "id": "V6S-overlay",
+  "run": "2026-11-19-v6-scoping",
+  "goal": "V6S-launch",
+  "question": "Can v6.0.0 serve the same weights with those two keys removed?",
+  "statement": "In the planner, yes: an overlay with the same weight files, the two manifest keys removed and attention_view removed from config.json returns \"READY to serve\", with attention tensors bf16 x395, exl3-k6 x124, against bf16 x339, exl3-k6 x180 for K4-Core-K6. v6.0.0's own test builds this shape (BF16 q_b_proj and o_proj on a native core, attention_view removed). The overlay is a local derivation, not a producer release.",
+  "class": "descriptive",
+  "status": "check",
+  "quantity": "planner verdict and attention tensor formats",
+  "sign": "none",
+  "unit": "checkpoint",
+  "n": "2 checkpoints",
+  "interval": "none",
+  "scope": {
+   "engine": "CuteAFD v6.0.0 release image (CPU planner)",
+   "checkpoint": "HQA overlay (derived HQA-noview @ 1080e0af) and wrldsuksgo2mars K4-Core-K6 @ 5d3fffe1",
+   "items": "checkpoint metadata",
+   "context": "none (planner)",
+   "path": "CPU planner (no request)",
+   "hardware": "CPU only (no GPU allocation)"
+  },
+  "family": null,
+  "replication": "none",
+  "evidence": [
+   {
+    "file": "results/2026-11-19-v6-scoping/stage0/logs/plan-hqa-noview.txt",
+    "lines": [
+     883,
+     883
+    ],
+    "what": "overlay: planner verdict",
+    "text": "verdict    READY to serve"
+   },
+   {
+    "file": "results/2026-11-19-v6-scoping/stage0/logs/plan-hqa-noview.txt",
+    "lines": [
+     859,
+     859
+    ],
+    "what": "overlay: attention tensors",
+    "text": "attention               959      7.04  rtx           ready     bf16 x395, exl3-k6 x124, f32 x68"
+   },
+   {
+    "file": "results/2026-11-19-v6-scoping/stage0/logs/plan-k4k6.txt",
+    "lines": [
+     801,
+     801
+    ],
+    "what": "K4-Core-K6: attention tensors",
+    "text": "attention              1127      4.53  rtx           ready     bf16 x339, exl3-k6 x180, f32 x68"
+   },
+   {
+    "file": "results/2026-11-19-v6-scoping/stage0/index_check.json",
+    "pointer": "/hqa_overlay_metadata_diff",
+    "what": "metadata differences from HQA",
+    "value": {
+     "quantize_config.json": [
+      {
+       "key": "/attention_view",
+       "change": "removed"
+      },
+      {
+       "key": "/native_attention",
+       "change": "removed"
+      }
+     ],
+     "config.json": [
+      {
+       "key": "/quantization_config/attention_view",
+       "change": "removed"
+      }
+     ]
+    }
+   },
+   {
+    "file": "results/2026-11-19-v6-scoping/stage0/source-lines.txt",
+    "lines": [
+     38,
+     38
+    ],
+    "what": "v6.0.0 test removes attention_view",
+    "text": "  891          view_config[\"quantization_config\"].as_object_mut().unwrap().remove(\"attention_view\");"
+   }
+  ]
+ },
+ {
+  "id": "V6S-k4mc-index",
+  "run": "2026-11-19-v6-scoping",
+  "goal": "V6S-index",
+  "question": "Is K4-MC's k6-compact view the same checkpoint as K4-Core-K6?",
+  "statement": "At the index level, yes: K4-MC's model.k6.safetensors.index.json (@558931fe) and K4-Core-K6's model.safetensors.index.json (@5d3fffe1) are the same file (same sha256), 151,198 tensors with the same shard map.",
+  "class": "accounting",
+  "status": "check",
+  "quantity": "index files compared",
+  "sign": "none",
+  "unit": "file",
+  "n": "2 index files",
+  "interval": "none (exact comparison)",
+  "scope": {
+   "engine": "none (checkpoint metadata)",
+   "checkpoint": "wrldsuksgo2mars K4-MC @ 558931fe (metadata) and K4-Core-K6 @ 5d3fffe1",
+   "items": "index metadata",
+   "context": "none (metadata)",
+   "path": "metadata comparison",
+   "hardware": "CPU"
+  },
+  "family": null,
+  "replication": "none",
+  "evidence": [
+   {
+    "file": "results/2026-11-19-v6-scoping/stage0/index_check.json",
+    "pointer": "/k4mc_k6_vs_k4corek6/index_files_identical",
+    "what": "same file",
+    "value": true
+   },
+   {
+    "file": "results/2026-11-19-v6-scoping/stage0/index_check.json",
+    "pointer": "/k4mc_k6_vs_k4corek6/tensors_k4mc",
+    "what": "tensors",
+    "value": 151198
+   },
+   {
+    "file": "results/2026-11-19-v6-scoping/stage0/index_check.json",
+    "pointer": "/k4mc_k6_vs_k4corek6/same_shard_map",
+    "what": "same shard map",
+    "value": true
+   }
+  ]
+ },
+ {
+  "id": "V6S-compact-identity",
+  "run": "2026-11-19-v6-scoping",
+  "goal": "V6S-index",
+  "question": "Does v6.0.0's K4-Core-K6 hold the same tensors that v5.0.0's ATTENTION_MODE=compact served?",
+  "statement": "Yes: HQA's model.compact-attention.safetensors.index.json, the view v5.0.0's compact mode served, resolves all 151,198 tensors to the same content blobs (LFS sha256) as K4-Core-K6's index, 47 blobs in each. The two differ in metadata, not in tensors.",
+  "class": "accounting",
+  "status": "check",
+  "quantity": "tensor-to-content-blob map compared",
+  "sign": "none",
+  "unit": "tensor",
+  "n": "151,198 tensors",
+  "interval": "none (exact comparison)",
+  "scope": {
+   "engine": "none (checkpoint metadata)",
+   "checkpoint": "wrldsuksgo2mars K4-Core-K6-HQA @ e0ecc3d5 (compact-attention view) and K4-Core-K6 @ 5d3fffe1",
+   "items": "index metadata and snapshot links",
+   "context": "none (metadata)",
+   "path": "metadata comparison",
+   "hardware": "CPU"
+  },
+  "family": null,
+  "replication": "none",
+  "evidence": [
+   {
+    "file": "results/2026-11-19-v6-scoping/stage0/index_check.json",
+    "pointer": "/hqa_compact_view_vs_k4corek6/tensors_on_the_same_blob",
+    "what": "tensors on the same blob",
+    "value": 151198
+   },
+   {
+    "file": "results/2026-11-19-v6-scoping/stage0/index_check.json",
+    "pointer": "/hqa_compact_view_vs_k4corek6/tensors_k4corek6",
+    "what": "tensors",
+    "value": 151198
+   },
+   {
+    "file": "results/2026-11-19-v6-scoping/stage0/index_check.json",
+    "pointer": "/hqa_compact_view_vs_k4corek6/distinct_blobs_k4corek6",
+    "what": "blobs",
+    "value": 47
+   }
+  ]
+ },
+ {
+  "id": "V6S-bf16-precision",
+  "run": "2026-11-19-v6-scoping",
+  "goal": "V6S-planner",
+  "question": "In what precision does v6.0.0 plan to run a BF16 core's MLA and FFN weights?",
+  "statement": "At checkpoint precision: for the BF16-core checkpoint the planner lists the core tensors as CheckpointPrecision and reports \"fp8-prefill mla: Unchanged\" and \"fp8-prefill ffn: Unchanged\", so no FP8 copies of the BF16 MLA and FFN weights are planned. At runtime, in both v6-bf16core serve launches, the loader logged one copy per weight (\"one copy each\"; kda_fp8=Off, kda_fp8_mib=0.0, head BF16), and every memory-ledger report lists no dual formats.",
+  "class": "descriptive",
+  "status": "check",
+  "quantity": "planned numerics per tensor; the loader's weight-validation line and dual-format entries",
+  "sign": "none",
+  "unit": "tensor",
+  "n": "the BF16-core checkpoint's core tensors; 2 serve launches, 7 memory-ledger reports each",
+  "interval": "none",
+  "scope": {
+   "engine": "CuteAFD v6.0.0 release image (CPU planner and two serve launches)",
+   "checkpoint": "derived K4-Core-K6-BF16core @ 049c0180",
+   "items": "checkpoint metadata; loader log lines",
+   "context": "none (planner and launch)",
+   "path": "CPU planner; serve launch (loader log)",
+   "hardware": "CPU (planner); 2x RTX PRO 6000 Blackwell Max-Q, 300 W (launches)"
+  },
+  "family": null,
+  "replication": "none",
+  "evidence": [
+   {
+    "file": "results/2026-11-19-v6-scoping/stage0/logs/plan-bf16core.txt",
+    "lines": [
+     1097,
+     1098
+    ],
+    "what": "FP8 prefill MLA and FFN",
+    "text": "fp8-prefill mla: Unchanged\nfp8-prefill ffn: Unchanged"
+   },
+   {
+    "file": "results/2026-11-19-v6-scoping/stage0/logs/plan-bf16core.txt",
+    "lines": [
+     30,
+     30
+    ],
+    "what": "a dense FFN tensor",
+    "text": "numerics   model.language_model.layers.0.mlp.down_proj: CheckpointPrecision (checkpoint declaration)"
+   },
+   {
+    "file": "results/2026-11-19-v6-bridge/logs/launch/v6-bf16core-serve-012553.weights.txt",
+    "lines": [
+     3,
+     3
+    ],
+    "what": "bridge launch: weight validation",
+    "text": "2026-11-20T09:26:56.126644Z  INFO cuteafd::families::glm5_flash: GLM 5.3 Flash coordinator weights validated after Spark admission (one copy each; elapsed includes wait) layers=45 gib=7.4712159633636475 split_gib=7.4712159633636475 kda_fp8=Off fp8_prefill=auto kda_bf16_mib=4428.5 kda_fp8_mib=0.0 head=\"BF16\" head_mib=1210.0 elapsed_ms=50280"
+   },
+   {
+    "file": "results/2026-11-19-v6-bridge/logs/launch/v6-bf16core-serve-012553.weights.txt",
+    "lines": [
+     1,
+     8
+    ],
+    "what": "bridge launch: memory-ledger reports and weight line",
+    "text": "2026-11-20T09:26:12.961847Z memory ledger stage=coordinator sequence=0 dual_formats=[]\n2026-11-20T09:26:22.963432Z memory ledger stage=coordinator sequence=1 dual_formats=[]\n2026-11-20T09:26:56.126644Z  INFO cuteafd::families::glm5_flash: GLM 5.3 Flash coordinator weights validated after Spark admission (one copy each; elapsed includes wait) layers=45 gib=7.4712159633636475 split_gib=7.4712159633636475 kda_fp8=Off fp8_prefill=auto kda_bf16_mib=4428.5 kda_fp8_mib=0.0 head=\"BF16\" head_mib=1210.0 elapsed_ms=50280\n2026-11-20T09:27:03.313285Z memory ledger stage=coordinator sequence=2 dual_formats=[]\n2026-11-20T09:27:13.567758Z memory ledger stage=coordinator sequence=3 dual_formats=[]\n2026-11-20T09:27:21.431532Z memory ledger stage=glm5_flash ready dual_formats=[]\n2026-11-20T09:27:21.442575Z memory ledger stage=ready dual_formats=[]\n2026-11-20T09:27:23.569105Z memory ledger stage=coordinator sequence=4 dual_formats=[]"
+   },
+   {
+    "file": "results/2026-11-20-v6-context/logs/launch/v6-bf16core-serve-152551.weights.txt",
+    "lines": [
+     3,
+     3
+    ],
+    "what": "context launch: weight validation",
+    "text": "2026-11-20T23:27:01.138275Z  INFO cuteafd::families::glm5_flash: GLM 5.3 Flash coordinator weights validated after Spark admission (one copy each; elapsed includes wait) layers=45 gib=7.4712159633636475 split_gib=7.4712159633636475 kda_fp8=Off fp8_prefill=auto kda_bf16_mib=4428.5 kda_fp8_mib=0.0 head=\"BF16\" head_mib=1210.0 elapsed_ms=50611"
+   },
+   {
+    "file": "results/2026-11-20-v6-context/logs/launch/v6-bf16core-serve-152551.weights.txt",
+    "lines": [
+     1,
+     8
+    ],
+    "what": "context launch: memory-ledger reports and weight line",
+    "text": "2026-11-20T23:26:17.876991Z memory ledger stage=coordinator sequence=0 dual_formats=[]\n2026-11-20T23:26:27.883724Z memory ledger stage=coordinator sequence=1 dual_formats=[]\n2026-11-20T23:27:01.138275Z  INFO cuteafd::families::glm5_flash: GLM 5.3 Flash coordinator weights validated after Spark admission (one copy each; elapsed includes wait) layers=45 gib=7.4712159633636475 split_gib=7.4712159633636475 kda_fp8=Off fp8_prefill=auto kda_bf16_mib=4428.5 kda_fp8_mib=0.0 head=\"BF16\" head_mib=1210.0 elapsed_ms=50611\n2026-11-20T23:27:08.127519Z memory ledger stage=coordinator sequence=2 dual_formats=[]\n2026-11-20T23:27:18.340949Z memory ledger stage=coordinator sequence=3 dual_formats=[]\n2026-11-20T23:27:26.303013Z memory ledger stage=glm5_flash ready dual_formats=[]\n2026-11-20T23:27:26.308132Z memory ledger stage=ready dual_formats=[]\n2026-11-20T23:27:28.342561Z memory ledger stage=coordinator sequence=4 dual_formats=[]"
+   }
+  ],
+  "engine_scope": {
+   "cuteafd": "v6.0.0 (planner; loader log lines of two serve launches)",
+   "vllm_fork": null,
+   "applies_to_later_versions": false,
+   "note": "CuteAFD v6.0.0 planner output and loader log lines of the two v6-bf16core serve launches. Not claimed for later versions."
+  }
+ },
+ {
+  "id": "V6S-pools",
+  "run": "2026-11-19-v6-scoping",
+  "goal": "V6S-planner",
+  "question": "How many KV tokens does each checkpoint get at v6.0.0 defaults on two RTX PRO 6000?",
+  "statement": "By the planner, with KV maximum unbounded: BF16core 1,636,352, BF16core with --kda-fp8 row128 2,366,976, K4-Core-K6 3,320,320, HQA overlay 2,907,136, K3.25-Core-FP8 6,990,336, EXLR8 K4 2,970,624. The planner's KV target is 2,097,152 tokens; the BF16-core checkpoint does not reach it at v6.0.0 defaults. Planner estimates, not runtime admission.",
+  "class": "descriptive",
+  "status": "check",
+  "quantity": "planned KV pool",
+  "sign": "none",
+  "unit": "tokens",
+  "n": "6 configurations",
+  "interval": "none (planner estimates)",
+  "scope": {
+   "engine": "CuteAFD v6.0.0 release image (CPU planner)",
+   "checkpoint": "BF16core, K4-Core-K6, HQA overlay, K3.25-Core-FP8, EXLR8 K4",
+   "items": "checkpoint metadata",
+   "context": "none (planner)",
+   "path": "CPU planner (no request)",
+   "hardware": "CPU only (no GPU allocation)"
+  },
+  "family": null,
+  "replication": "none",
+  "evidence": [
+   {
+    "file": "results/2026-11-19-v6-scoping/stage0/logs/plan-bf16core.txt",
+    "lines": [
+     20,
+     20
+    ],
+    "what": "BF16core",
+    "text": "pool       1636352 tokens admitted with 42 RTX expert layers"
+   },
+   {
+    "file": "results/2026-11-19-v6-scoping/stage0/logs/plan-bf16core-row128.txt",
+    "lines": [
+     20,
+     20
+    ],
+    "what": "BF16core, row128 KDA",
+    "text": "pool       2366976 tokens admitted with 42 RTX expert layers"
+   },
+   {
+    "file": "results/2026-11-19-v6-scoping/stage0/logs/plan-k4k6.txt",
+    "lines": [
+     20,
+     20
+    ],
+    "what": "K4-Core-K6",
+    "text": "pool       3320320 tokens admitted with 42 RTX expert layers"
+   },
+   {
+    "file": "results/2026-11-19-v6-scoping/stage0/logs/plan-hqa-noview.txt",
+    "lines": [
+     20,
+     20
+    ],
+    "what": "HQA overlay",
+    "text": "pool       2907136 tokens admitted with 42 RTX expert layers"
+   },
+   {
+    "file": "results/2026-11-19-v6-scoping/stage0/logs/plan-k325fp8.txt",
+    "lines": [
+     20,
+     20
+    ],
+    "what": "K3.25-Core-FP8",
+    "text": "pool       6990336 tokens admitted with 42 RTX expert layers"
+   },
+   {
+    "file": "results/2026-11-19-v6-scoping/stage0/logs/plan-exlr8.txt",
+    "lines": [
+     573,
+     573
+    ],
+    "what": "EXLR8 K4",
+    "text": "KV pool     2970624 tokens"
+   },
+   {
+    "file": "results/2026-11-19-v6-scoping/stage0/logs/plan-hqa.txt",
+    "lines": [
+     12,
+     12
+    ],
+    "what": "the 2,097,152 target",
+    "text": "memory     rtx0: cap 97250MiB; weights 0MiB; workspaces 0MiB; reserve 100MiB [family reserve 0MiB, release padding 100MiB]; other 0MiB; KV target 2097152 min 262144 max unbounded, pool 0 tokens / 0MiB"
+   }
+  ]
+ },
+ {
+  "id": "V6S-replay-repro",
+  "run": "2026-11-19-v6-scoping",
+  "goal": "V6S-replay",
+  "question": "Does an offline replay of CuteAFD's repeat guard reproduce the engine's loop aborts?",
+  "statement": "Yes, on 17,070 CuteAFD v5.0.0 task replies (14,681 distinct texts): all 16 replies the engine aborted fire in the replay at exactly the engine's completion_tokens (11 by rule F, 5 by rule R), and none of the 17,054 others fires. The guard file is the same at v5.0.0 and v6.0.0.",
+  "class": "descriptive",
+  "status": "check",
+  "quantity": "replay fires against engine endings",
+  "sign": "none",
+  "unit": "reply",
+  "n": "17,070 replies",
+  "interval": "none (exact comparison)",
+  "scope": {
+   "engine": "CuteAFD repeat_guard.rs blob d65d07d9 (v5.0.0 = v6.0.0), compiled offline; replies from CuteAFD v5.0.0",
+   "checkpoint": "the checkpoints of five CuteAFD v5.0.0 task runs",
+   "items": "task replies of 2026-11-10 to 2026-11-19 (v5.0.0 runs)",
+   "context": "replies to 32,770 tokens",
+   "path": "offline replay of generated token streams",
+   "hardware": "CPU"
+  },
+  "family": null,
+  "replication": "none",
+  "evidence": [
+   {
+    "file": "results/2026-11-19-v6-scoping/stage0b/out/v5-summary.json",
+    "pointer": "/replies",
+    "what": "replies",
+    "value": 17070
+   },
+   {
+    "file": "results/2026-11-19-v6-scoping/stage0b/out/v5-summary.json",
+    "pointer": "/unique_texts",
+    "what": "distinct texts",
+    "value": 14681
+   },
+   {
+    "file": "results/2026-11-19-v6-scoping/stage0b/out/v5-summary.json",
+    "pointer": "/engine_aborts",
+    "what": "engine aborts",
+    "value": 16
+   },
+   {
+    "file": "results/2026-11-19-v6-scoping/stage0b/out/v5-summary.json",
+    "pointer": "/engine_aborts_replay_fired_at_engine_completion_tokens",
+    "what": "fired at the engine's position",
+    "value": 16
+   },
+   {
+    "file": "results/2026-11-19-v6-scoping/stage0b/out/v5-summary.json",
+    "pointer": "/engine_aborts_by_rule",
+    "what": "by rule",
+    "value": {
+     "F": 11,
+     "R": 5
+    }
+   },
+   {
+    "file": "results/2026-11-19-v6-scoping/stage0b/out/v5-summary.json",
+    "pointer": "/not_aborted",
+    "what": "not aborted",
+    "value": 17054
+   },
+   {
+    "file": "results/2026-11-19-v6-scoping/stage0b/out/v5-summary.json",
+    "pointer": "/not_aborted_replay_fired",
+    "what": "not aborted, fired in the replay",
+    "value": 0
+   },
+   {
+    "file": "results/2026-11-19-v6-scoping/stage0/source-lines.txt",
+    "lines": [
+     64,
+     65
+    ],
+    "what": "blob at both tags",
+    "text": "repeat_guard.rs blob at v5.0.0: d65d07d90f44744f8e72b7e3431be4e375b6b105\nrepeat_guard.rs blob at v6.0.0: d65d07d90f44744f8e72b7e3431be4e375b6b105"
+   }
+  ],
+  "engine_scope": {
+   "cuteafd": "v5.0.0 replies; detector file identical in the v6.0.0 source (source reading)",
+   "vllm_fork": null,
+   "applies_to_later_versions": false,
+   "note": "Offline replay of the repeat guard as shipped in v5.0.0 and v6.0.0 (same file) over CuteAFD v5.0.0 replies; no v6.0.0 reply was replayed. Not claimed for later versions."
+  }
+ },
+ {
+  "id": "V6S-replay-nonverbatim",
+  "run": "2026-11-19-v6-scoping",
+  "goal": "V6S-replay",
+  "question": "Does the guard catch replies that ran to the cap while repeating themselves?",
+  "statement": "Not when the repetition is not verbatim: of 172 replies that ran to the 32,768-token cap, the guard fires on none, also with 4 copies instead of 8. Three of them end in a repeating region by an n-gram rule applied after the fact, with no exact period (repeated share 1.0, 1.0 and 0.9736; best lag match 0.0924, 0.2239 and 0.4716). Whether the guard would fire later on them is not known.",
+  "class": "descriptive",
+  "status": "check",
+  "quantity": "replay fires on replies that ran to the cap",
+  "sign": "none",
+  "unit": "reply",
+  "n": "172 replies",
+  "interval": "none",
+  "scope": {
+   "engine": "CuteAFD repeat_guard.rs blob d65d07d9 (v5.0.0 = v6.0.0), compiled offline; replies from CuteAFD v5.0.0",
+   "checkpoint": "k325-fp8, fp8c and the other CuteAFD v5.0.0 arms",
+   "items": "task replies that ran to the cap",
+   "context": "replies of 32,768 tokens",
+   "path": "offline replay of generated token streams",
+   "hardware": "CPU"
+  },
+  "family": null,
+  "replication": "none",
+  "evidence": [
+   {
+    "file": "results/2026-11-19-v6-scoping/stage0b/out/v5-summary.json",
+    "pointer": "/cap_hits",
+    "what": "replies at the cap",
+    "value": 172
+   },
+   {
+    "file": "results/2026-11-19-v6-scoping/stage0b/out/v5-summary.json",
+    "pointer": "/cap_hits_replay_fired",
+    "what": "fired",
+    "value": 0
+   },
+   {
+    "file": "results/2026-11-19-v6-scoping/stage0b/out/v5-summary.json",
+    "pointer": "/cap_hits_replay_fired_with_4_copies",
+    "what": "fired with 4 copies",
+    "value": 0
+   },
+   {
+    "file": "results/2026-11-19-v6-scoping/stage0b/out/v5-summary.json",
+    "pointer": "/cap_hits_terminal_by_r50",
+    "what": "the three repeating replies",
+    "value": [
+     {
+      "run": "2026-11-10-context-probe",
+      "arm": "k325-fp8",
+      "unit": "join-104-128k",
+      "rep": 1,
+      "r50_onset": 26100,
+      "r50_final": 1.0,
+      "exact_period_m08": null,
+      "top_lag_match": 0.0924
+     },
+     {
+      "run": "2026-11-10-context-probe",
+      "arm": "k325-fp8",
+      "unit": "join-116-64k",
+      "rep": 2,
+      "r50_onset": 20456,
+      "r50_final": 1.0,
+      "exact_period_m08": null,
+      "top_lag_match": 0.2239
+     },
+     {
+      "run": "2026-11-15-fp8-core-contrasts",
+      "arm": "fp8c",
+      "unit": "ledger-113-64k",
+      "rep": 1,
+      "r50_onset": 17009,
+      "r50_final": 0.9736,
+      "exact_period_m08": null,
+      "top_lag_match": 0.4716
+     }
+    ]
+   }
+  ],
+  "engine_scope": {
+   "cuteafd": "v5.0.0 replies; detector file identical in the v6.0.0 source (source reading)",
+   "vllm_fork": null,
+   "applies_to_later_versions": false,
+   "note": "Offline replay over CuteAFD v5.0.0 replies; no v6.0.0 reply was replayed. Not claimed for later versions."
+  }
+ },
+ {
+  "id": "V6S-map-bound",
+  "run": "2026-11-19-v6-scoping",
+  "goal": "V6S-replay",
+  "question": "Is rule R of the repeat guard bounded in how long a reply it can watch?",
+  "statement": "Yes: rule R remembers at most 65,536 distinct 32-token shingles and inserts no new shingle beyond that, and its source comment states that it then never fires on a new shingle. A block first seen after the map is full cannot reach eight copies under rule R; rule F is unaffected. The bound binds only on replies longer than 65,536 generated tokens, so it could not affect the replies above (longest 32,770 tokens, the re-tokenized stream including the inserted </think> token).",
+  "class": "source reading",
+  "status": "check",
+  "quantity": "rule R's map bound",
+  "sign": "none",
+  "unit": "source line",
+  "n": "2 locations, the same blob at v5.0.0 and v6.0.0",
+  "interval": "none",
+  "scope": {
+   "engine": "CuteAFD v5.0.0 and v6.0.0 source (repeat_guard.rs blob d65d07d9)",
+   "checkpoint": "any",
+   "items": "engine source",
+   "context": "replies past 65,536 generated tokens",
+   "path": "loop abort (decode)",
+   "hardware": "none (source reading)"
+  },
+  "family": null,
+  "replication": "none",
+  "evidence": [
+   {
+    "file": "results/2026-11-19-v6-scoping/stage0/source-lines.txt",
+    "lines": [
+     49,
+     49
+    ],
+    "what": "the bound",
+    "text": "   44  pub(crate) const MAX_ENTRIES: usize = 65_536;"
+   },
+   {
+    "file": "results/2026-11-19-v6-scoping/stage0/source-lines.txt",
+    "lines": [
+     47,
+     48
+    ],
+    "what": "the comment",
+    "text": "   42  /// The most distinct shingles rule R remembers; beyond this it stops inserting\n   43  /// and never fires on a new shingle (design §3, memory bound)."
+   },
+   {
+    "file": "results/2026-11-19-v6-scoping/stage0/source-lines.txt",
+    "lines": [
+     59,
+     59
+    ],
+    "what": "insert only below the bound",
+    "text": "  135                      if self.counts.len() < MAX_ENTRIES {"
+   },
+   {
+    "file": "results/2026-11-19-v6-scoping/stage0b/out/v5-summary.json",
+    "pointer": "/longest_stream_tokens",
+    "what": "longest replayed stream",
+    "value": 32770
+   }
+  ],
+  "engine_scope": {
+   "cuteafd": "v5.0.0 and v6.0.0 (source reading only)",
+   "vllm_fork": null,
+   "applies_to_later_versions": false,
+   "note": "Source reading at v5.0.0 and v6.0.0 (same file); nothing run. Not claimed for later versions."
+  }
+ }
+]
