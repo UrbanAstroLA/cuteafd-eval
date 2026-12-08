@@ -1,0 +1,214 @@
+{
+ "id": "2026-11-19-v6-bridge",
+ "date": "2026-11-19",
+ "title": "CuteAFD v5.0.0 to v6.0.0 on the HQA weights: does a v5.0.0 measurement carry over?",
+ "kind": "measurement",
+ "question": "On the same HQA weights, do CuteAFD v5.0.0's task scores at 4K and 127K and its distance from BF16 carry over to v6.0.0, and how much do v6.0.0's decode attention tier and its BF16-core anchor change?",
+ "engines": [
+  "tpurtell/cuteafd v6.0.0 (tag 15148d339; coordinator image sha256:f2bd29c7...), launcher unmodified except a local infiniband guard; settings per launch with --set; serve form for tasks, score form for distance from BF16",
+  "CuteAFD v5.0.0 comparators read from results/2026-11-10-context-probe (hqa and anchor, passes 0-3; BF16 scores)"
+ ],
+ "engine_scope": {
+  "cuteafd": "v6.0.0 (paired against v5.0.0 receipts)",
+  "vllm_fork": null,
+  "applies_to_later_versions": false,
+  "note": "Measured on CuteAFD v6.0.0, paired against CuteAFD v5.0.0 receipts of results/2026-11-10-context-probe. Scoped to those two versions; not claimed for later versions."
+ },
+ "checkpoints": [
+  "v6-hqa, v6-hqa-fp8att: derived/GLM-5.3-Flash-EXL3-K4-Core-K6-HQA-noview @ 1080e0af (local overlay: the weight files of wrldsuksgo2mars/GLM-5.3-Flash-EXL3-K4-Core-K6-HQA @ e0ecc3d5, two manifest keys removed; not a producer release)",
+  "v6-bf16core: derived/GLM-5.3-Flash-EXL3-K4-Core-K6-BF16core @ 049c0180c693ebbad90190dca8d5f0a7ca4d3753 (local derived checkpoint, not a producer release)",
+  "v5 comparators: hqa (HQA @ e0ecc3d5) and anchor (BF16core @ 049c0180), read unchanged",
+  "drafter in every arm: incoai/GLM-5.3-Flash-DFlash2 @ bf582e4e"
+ ],
+ "hardware": "2x NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition (300 W); GPU only, experts local; about 3 GiB of desktop graphics on GPU 1",
+ "protocol": {
+  "file": "protocol/PROTOCOL.md",
+  "frozen": "2026-11-19T20:05:17-0800",
+  "amendments": []
+ },
+ "goals": [
+  {
+   "id": "V6B-gates",
+   "question": "Are the comparisons clean (prompt parity, P-B repeatability, ATTENTION_PRECISION separation on score-mode prefill)?",
+   "added": "protocol",
+   "design": {
+    "instrument": "prompt tokens per item pair; P-B row hashes",
+    "arms": [
+     "v6-hqa",
+     "v6-hqa-fp8att",
+     "v5-hqa"
+    ],
+    "items": "60 synthetic graded items (20 each of join, ledger, trace) at 4K and 127K, the context probe's items and seeds",
+    "unit": "item pair / row",
+    "n": "240 pairs per length; 32,768 rows",
+    "repeats": "two v6-hqa score launches",
+    "interval": "none (exact)"
+   },
+   "files": [
+    "bf16ref/scores/pb/rows-equal-*",
+    "bf16ref/scores/pb/pb-pair-v6hqa-r0-r1.json",
+    "bf16ref/scores/pb/pb-pair-v6hqa-vs-v6hqafp8att.json",
+    "bf16ref/scores/pb/pb-pair-v5hqa-vs-v6hqa-r1.json"
+   ],
+   "result_docs": [
+    "RESULTS.md",
+    "SUMMARY.json"
+   ],
+   "status": "done",
+   "headline": "All three gates passed.",
+   "findings": [
+    "V6B-gates"
+   ]
+  },
+  {
+   "id": "V6B-read",
+   "question": "Do v5.0.0's HQA numbers carry over to v6.0.0 (the pre-stated bridge read)?",
+   "added": "protocol",
+   "design": {
+    "instrument": "graded tasks (field score) and KL from BF16 on both instruments",
+    "arms": [
+     "v6-hqa",
+     "v5-hqa"
+    ],
+    "items": "60 synthetic graded items (20 each of join, ledger, trace) at 4K and 127K, the context probe's items and seeds; fidelity set; teacher panel",
+    "unit": "item / row",
+    "n": "60 items; 15,104 and 51,175 positions",
+    "repeats": "four passes per arm",
+    "interval": "95% percentile bootstrap over items, 10,000 draws, random.Random(5); Bonferroni m = 2; paired row bootstrap"
+   },
+   "files": [
+    "bf16ref/scores/pb/pb-v6-hqa-r?.json",
+    "bf16ref/scores/pb/validate-v6-hqa-r?.json",
+    "bf16ref/scores/pb/pb-pair-v5hqa-vs-v6hqa.json",
+    "bf16ref/scores/pa/pa-v6-hqa.json",
+    "bf16ref/scores/pa/pa-pair-v5hqa-vs-v6hqa.json",
+    "analysis/samples.csv"
+   ],
+   "result_docs": [
+    "RESULTS.md",
+    "SUMMARY.json"
+   ],
+   "status": "done",
+   "headline": "Borderline by the frozen rule (the 4K interval sits within 0.005 of 0); nothing detected.",
+   "findings": [
+    "V6B-static-S",
+    "V6B-T128",
+    "V6B-T4",
+    "V6B-read",
+    "V6B-pa-hqa"
+   ]
+  },
+  {
+   "id": "V6B-decomp",
+   "question": "How much do ATTENTION_PRECISION (bf16 against fp8) and the rest of the engine change contribute?",
+   "added": "protocol",
+   "design": {
+    "instrument": "graded tasks",
+    "arms": [
+     "v6-hqa",
+     "v6-hqa-fp8att",
+     "v5-hqa"
+    ],
+    "items": "60 synthetic graded items (20 each of join, ledger, trace) at 4K and 127K, the context probe's items and seeds",
+    "unit": "item",
+    "n": "60 items",
+    "repeats": "two passes of v6-hqa-fp8att",
+    "interval": "95% percentile bootstrap over items, 10,000 draws, random.Random(5); unadjusted"
+   },
+   "files": [
+    "bf16ref/scores/pb/pb-v6-hqa-fp8att-*",
+    "bf16ref/scores/pb/validate-v6-hqa-fp8att-*"
+   ],
+   "result_docs": [
+    "RESULTS.md",
+    "SUMMARY.json"
+   ],
+   "status": "done",
+   "headline": "Neither detected.",
+   "findings": [
+    "V6B-decode-tier",
+    "V6B-engine-rest"
+   ]
+  },
+  {
+   "id": "V6B-anchor",
+   "question": "How does v6.0.0's BF16-core anchor compare with v5.0.0's anchor and with v6-hqa?",
+   "added": "protocol",
+   "design": {
+    "instrument": "graded tasks and KL from BF16",
+    "arms": [
+     "v6-bf16core",
+     "v5-anchor",
+     "v6-hqa"
+    ],
+    "items": "60 synthetic graded items (20 each of join, ledger, trace) at 4K and 127K, the context probe's items and seeds",
+    "unit": "item / row",
+    "n": "60 items; 15,104 and 51,175 positions",
+    "repeats": "two passes of v6-bf16core",
+    "interval": "95% percentile bootstrap over items, 10,000 draws, random.Random(5); unadjusted; paired row bootstrap"
+   },
+   "files": [
+    "bf16ref/scores/pb/pb-v6-bf16core-*",
+    "bf16ref/scores/pb/validate-v6-bf16core-*",
+    "bf16ref/scores/pb/pb-pair-v5anchor-vs-v6bf16core.json",
+    "bf16ref/scores/pb/pb-pair-v6hqa-vs-v6bf16core.json",
+    "bf16ref/scores/pa/pa-v6-bf16core.json",
+    "bf16ref/scores/pa/pa-pair-v5anchor-vs-v6bf16core.json",
+    "bf16ref/scores/pa/pa-pair-v6hqa-vs-v6bf16core.json"
+   ],
+   "result_docs": [
+    "RESULTS.md",
+    "SUMMARY.json"
+   ],
+   "status": "done",
+   "headline": "No task difference detected; the v6 anchor is slightly closer to BF16 on the teacher panel.",
+   "findings": [
+    "V6B-anchor-tasks",
+    "V6B-bf16core-vs-hqa",
+    "V6B-anchor-pa"
+   ]
+  },
+  {
+   "id": "V6B-desc",
+   "question": "How did each arm score and end?",
+   "added": "protocol",
+   "design": {
+    "instrument": "descriptives",
+    "arms": [
+     "v6-hqa",
+     "v6-hqa-fp8att",
+     "v6-bf16core"
+    ],
+    "items": "60 synthetic graded items (20 each of join, ledger, trace) at 4K and 127K, the context probe's items and seeds",
+    "unit": "request",
+    "n": "120-240 requests per length",
+    "repeats": "all passes",
+    "interval": "none"
+   },
+   "files": [
+    "bf16ref/logs/*"
+   ],
+   "result_docs": [
+    "RESULTS.md",
+    "SUMMARY.json"
+   ],
+   "status": "done",
+   "headline": "127K: 0.904 to 0.922; 4K: every reply finished.",
+   "findings": [
+    "V6B-descriptives",
+    "V6B-speed"
+   ]
+  }
+ ],
+ "run_files": [
+  "README.md",
+  "RUN.json",
+  "MANIFEST.json",
+  "RESULTS.md",
+  "SUMMARY.json",
+  "protocol/*",
+  "code/*",
+  "configs/*",
+  "logs/*"
+ ]
+}
