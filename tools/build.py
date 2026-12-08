@@ -54,7 +54,8 @@ NAV = [("index.html", "Answers"), ("precision.html", "Precision"), ("long-tasks.
        ("thinking.html", "Thinking length"), ("settings.html", "Settings"), ("checkpoints.html", "Checkpoints"),
        ("speed.html", "Speed"), ("running.html", "Running it"), ("tools.html", "Tool calling"),
        ("studies.html", "Studies"), ("method.html", "Method"), ("terms.html", "Terms")]
-STUDY_PAGE = {"2026-11-10-context-probe": "v5.html", "2026-10-30-cuteafd-v4": "v4.html"}      # runs with a record page of their own; others: studies.html
+STUDY_PAGE = {"2026-11-10-context-probe": "v5.html", "2026-10-30-cuteafd-v4": "v4.html", "2026-11-19-v6-scoping": "v6.html",
+              "2026-11-19-v6-bridge": "v6.html", "2026-11-20-v6-context": "v6.html"}      # runs with a record page of their own; others: studies.html
 FINDING_KEYS = ("id", "run", "goal", "question", "statement", "class", "status", "quantity", "sign", "unit", "n",
                 "interval", "scope", "family", "replication", "evidence")
 CLASSES = {"difference", "not detected", "descriptive", "source reading", "accounting"}
@@ -593,10 +594,14 @@ def page(name, text, ctx):
 
 
 SITE_URL = "https://urbanastrola.github.io/cuteafd-eval/"
-VERSION_SCOPE = ("All measurements: CuteAFD ≤ v5.0.0 and the vLLM fork ≤ v0.9.2 (per run). CuteAFD v6.0.0 (released "
-                 "2026-11-19) changes defaults, settings and numerics on the measured paths; no result here is claimed for "
-                 "v6.0.0 or later, except source readings explicitly marked as v6.0.0 source.")
-SCOPE_BANNER = ("Measured on CuteAFD ≤ v5.0.0 and the vLLM fork ≤ v0.9.2; not measured on CuteAFD v6.0.0 or later "
+VERSION_SCOPE = ("Measurements per run: the runs up to 2026-11-19-fp8c-scale-rule-validation are CuteAFD ≤ v5.0.0 and the "
+                 "vLLM fork ≤ v0.9.2; three later runs (2026-11-19-v6-scoping, 2026-11-19-v6-bridge, 2026-11-20-v6-context) "
+                 "are a preliminary set on CuteAFD v6.0.0, some of whose contrasts pair v6.0.0 against v5.0.0 receipts. "
+                 "CuteAFD v6.0.0 (released 2026-11-19) changes defaults, settings and numerics on the measured paths: no "
+                 "v5.0.0-or-earlier result is claimed for v6.0.0, and no result is claimed for any version after v6.0.0. "
+                 "Each finding's engine_scope names its versions.")
+SCOPE_BANNER = ("Measured on CuteAFD ≤ v5.0.0 and the vLLM fork ≤ v0.9.2, except a preliminary set on CuteAFD v6.0.0 "
+                "([v6.0.0 record](v6.html)); nothing is claimed for a later version than the one measured "
                 "(engine version per run on [Studies](studies.html); [what v6.0.0 changes](method.html#versions)).")
 
 
@@ -619,10 +624,13 @@ def scoped(F, S, R):
     for s in S.values():
         runs = sorted({F[b["finding"]]["run"] for b in s["basis"]})
         pick = lambda k: sorted({sc[b["finding"]][k] for b in s["basis"] if sc[b["finding"]][k]})
+        v6 = any("v6.0.0" in v and "source reading" not in v and "no engine run" not in v   # engine runs only
+                 for v in pick("cuteafd"))
         ss.append(dict(s, engine_scope={"runs": runs, "cuteafd": pick("cuteafd"), "vllm_fork": pick("vllm_fork"),
                                         "applies_to_later_versions": False,
-                                        "note": "Union of the engine versions of its basis findings; "
-                                                "not measured on CuteAFD v6.0.0 or later."}))
+                                        "note": "Union of the engine versions of its basis findings; " +
+                                                ("not measured on any CuteAFD version after v6.0.0." if v6 else
+                                                 "not measured on CuteAFD v6.0.0 or later.")}))
     return fs, ss
 
 
@@ -641,7 +649,7 @@ def write_readme(F, S, R, home):
         for rid, r in sorted(R.items())] + ["<!-- results:end -->"]
     text = (SITE / "README.template.md").read_text()
     text = text.replace("{{scope}}", "> " + SCOPE_BANNER.replace("](studies.html", f"]({SITE_URL}studies.html")
-                        .replace("](method.html", f"]({SITE_URL}method.html"))
+                        .replace("](method.html", f"]({SITE_URL}method.html").replace("](v6.html", f"]({SITE_URL}v6.html"))
     text = text.replace("{{answers-md}}", "\n".join(ans)).replace("{{runs-md}}", "\n".join(runs)).replace("{{site}}", SITE_URL)
     if "{{" in text:
         raise SystemExit("README template: unknown directive")
@@ -657,7 +665,8 @@ def write_llms(F, S, R, home):
            "## Version scope",
            f"- {VERSION_SCOPE}",
            "- Rule for agents: cite the engine version (each finding's and judgement's `engine_scope`) with any number taken",
-           "  from here, and do not apply these results to CuteAFD v6.0.0 or later.", "",
+           "  from here; do not apply a v5.0.0-or-earlier result to CuteAFD v6.0.0, nor any result to a version after the one",
+           "  it was measured on.", "",
            "## Read these first",
            f"- {SITE_URL}findings.json: every finding (one measured quantity: statement, class, status, sign, unit, n, interval,",
            "  scope, family, replication, engine_scope, evidence pointers into results/) and every judgement (strength, basis,",
@@ -677,7 +686,7 @@ def write_llms(F, S, R, home):
         if sid in home:
             out.append(f"- {s['question']} {s.get('short', s['judgement'])} [{s['strength']}] {SITE_URL}{home[sid]}#s-{sid}")
     out += ["", "## Pages"] + [f"- {SITE_URL}{p}: {t}" for p, t in NAV] + [
-        f"- {SITE_URL}v5.html: CuteAFD v5.0.0 study record", f"- {SITE_URL}v4.html: CuteAFD v4.0.0 study record",
+        f"- {SITE_URL}v6.html: CuteAFD v6.0.0 study record (preliminary)", f"- {SITE_URL}v5.html: CuteAFD v5.0.0 study record", f"- {SITE_URL}v4.html: CuteAFD v4.0.0 study record",
         f"- {SITE_URL}audit.html: corrections made in the rebuild, and the 2026-10-27 review", f"- {SITE_URL}reproduce.html: reproduction",
         "", "## Runs"] + [f"- {r['date']} {rid}: {r['question']}" for rid, r in sorted(R.items())]
     (OUT / "llms.txt").write_text("\n".join(out) + "\n")

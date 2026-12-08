@@ -1,5 +1,5 @@
 {
- "version_scope": "All measurements: CuteAFD ≤ v5.0.0 and the vLLM fork ≤ v0.9.2 (per run). CuteAFD v6.0.0 (released 2026-11-19) changes defaults, settings and numerics on the measured paths; no result here is claimed for v6.0.0 or later, except source readings explicitly marked as v6.0.0 source.",
+ "version_scope": "Measurements per run: the runs up to 2026-11-19-fp8c-scale-rule-validation are CuteAFD ≤ v5.0.0 and the vLLM fork ≤ v0.9.2; three later runs (2026-11-19-v6-scoping, 2026-11-19-v6-bridge, 2026-11-20-v6-context) are a preliminary set on CuteAFD v6.0.0, some of whose contrasts pair v6.0.0 against v5.0.0 receipts. CuteAFD v6.0.0 (released 2026-11-19) changes defaults, settings and numerics on the measured paths: no v5.0.0-or-earlier result is claimed for v6.0.0, and no result is claimed for any version after v6.0.0. Each finding's engine_scope names its versions.",
  "findings": [
   {
    "id": "SC-bytes",
@@ -35540,6 +35540,3735 @@
     "applies_to_later_versions": false,
     "note": "Measured on CuteAFD v5.0.0. Not measured on CuteAFD v6.0.0 or later; its results are not claimed for later versions."
    }
+  },
+  {
+   "id": "V6B-gates",
+   "run": "2026-11-19-v6-bridge",
+   "goal": "V6B-gates",
+   "question": "Are the bridge's comparisons clean: same prompts, a repeatable static score, and a static score unaffected by ATTENTION_PRECISION?",
+   "statement": "Yes: prompt tokens were equal on every v6/v5 item pair (240 of 240 at 4K and at 127K); the fidelity-set rows of two v6-hqa launches were bit-equal (17 arrays, 32,768 rows); and v6-hqa-fp8att's rows equal v6-hqa's, so score-mode prefill rows do not change with ATTENTION_PRECISION.",
+   "class": "descriptive",
+   "status": "protocol",
+   "quantity": "gates 4-6",
+   "sign": "none",
+   "unit": "item pair / row",
+   "n": "240 pairs per length; 32,768 rows",
+   "interval": "none (exact comparison)",
+   "scope": {
+    "engine": "CuteAFD v6.0.0 (coordinator image sha256:f2bd29c7...), launcher unmodified except a local infiniband guard; paired against CuteAFD v5.0.0 receipts of results/2026-11-10-context-probe",
+    "checkpoint": "HQA weights through a local overlay (derived HQA-noview @ 1080e0af = HQA @ e0ecc3d5 with two manifest keys removed); v5.0.0 hqa (HQA @ e0ecc3d5)",
+    "items": "60 synthetic graded items (20 each of join, ledger, trace) at 4K and 127K, the context probe's items and seeds; fidelity set (P-B): KL is the mean over the 15,104 generated-token (role gen) positions of its 32,768 rows, in 53 windows; contexts to 14.4K",
+    "context": "4K and 127K",
+    "path": "generation and prefill (score mode)",
+    "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+   },
+   "family": null,
+   "replication": "none",
+   "evidence": [
+    {
+     "file": "results/2026-11-19-v6-bridge/SUMMARY.json",
+     "pointer": "/primary/prompt_tokens_parity",
+     "what": "prompt-token parity",
+     "value": {
+      "4k": {
+       "pairs": 240,
+       "exact": 240,
+       "min": 0,
+       "max": 0
+      },
+      "128k": {
+       "pairs": 240,
+       "exact": 240,
+       "min": 0,
+       "max": 0
+      }
+     }
+    },
+    {
+     "file": "results/2026-11-19-v6-bridge/SUMMARY.json",
+     "pointer": "/rows_equal/gate5_v6hqa_r0_r1/equal",
+     "what": "gate 5",
+     "value": true
+    },
+    {
+     "file": "results/2026-11-19-v6-bridge/SUMMARY.json",
+     "pointer": "/rows_equal/gate5_v6hqa_r0_r1/arrays",
+     "what": "arrays",
+     "value": 17
+    },
+    {
+     "file": "results/2026-11-19-v6-bridge/SUMMARY.json",
+     "pointer": "/rows_equal/gate5_v6hqa_r0_r1/rows",
+     "what": "rows",
+     "value": 32768
+    },
+    {
+     "file": "results/2026-11-19-v6-bridge/SUMMARY.json",
+     "pointer": "/rows_equal/gate6_v6hqa_vs_fp8att/equal",
+     "what": "gate 6",
+     "value": true
+    }
+   ],
+   "engine_scope": {
+    "cuteafd": "v6.0.0 against v5.0.0 receipts",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "A cross-version contrast: CuteAFD v6.0.0 measured here, CuteAFD v5.0.0 read from its published receipts (results/2026-11-10-context-probe). Scoped to exactly those two versions; not claimed for later versions."
+   }
+  },
+  {
+   "id": "V6B-static-S",
+   "run": "2026-11-19-v6-bridge",
+   "goal": "V6B-read",
+   "question": "On the same HQA weights, does v6.0.0 move the fidelity-set distance from BF16 against v5.0.0?",
+   "statement": "Not detected: v6-hqa − v5-hqa KL from BF16 on the fidelity set +0.00083 [−0.00043, +0.00231] (0.03106 against 0.03023). v6.0.0 scores prefill in streamed mode only and v5.0.0 scored it in full; that difference is not separable from v6.0.0's prefill-kernel change.",
+   "class": "not detected",
+   "status": "protocol",
+   "quantity": "fidelity-set KL from BF16, v6-hqa − v5-hqa",
+   "sign": "v6-hqa − v5-hqa: above 0 = v6 farther from BF16",
+   "unit": "row",
+   "n": "15,104 generated positions",
+   "interval": "95% paired row bootstrap",
+   "scope": {
+    "engine": "CuteAFD v6.0.0 (coordinator image sha256:f2bd29c7...), launcher unmodified except a local infiniband guard; paired against CuteAFD v5.0.0 receipts of results/2026-11-10-context-probe",
+    "checkpoint": "HQA weights through a local overlay (derived HQA-noview @ 1080e0af = HQA @ e0ecc3d5 with two manifest keys removed) (v6); HQA @ e0ecc3d5 (v5)",
+    "items": "fidelity set (P-B): KL is the mean over the 15,104 generated-token (role gen) positions of its 32,768 rows, in 53 windows; contexts to 14.4K",
+    "context": "to 14.4K",
+    "path": "prefill (score mode)",
+    "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+   },
+   "family": null,
+   "replication": "none",
+   "evidence": [
+    {
+     "file": "results/2026-11-19-v6-bridge/SUMMARY.json",
+     "pointer": "/static/pb_v5hqa_vs_v6hqa_r0/dkl",
+     "what": "dKL",
+     "value": 0.0008317378305323155
+    },
+    {
+     "file": "results/2026-11-19-v6-bridge/SUMMARY.json",
+     "pointer": "/static/pb_v5hqa_vs_v6hqa_r0/ci95",
+     "what": "interval",
+     "value": [
+      -0.0004334136011131468,
+      0.002308002871563381
+     ]
+    },
+    {
+     "file": "results/2026-11-19-v6-bridge/SUMMARY.json",
+     "pointer": "/static/pb_v5hqa_vs_v6hqa_r0/kl_B",
+     "what": "v6-hqa KL",
+     "value": 0.031057919188924563
+    },
+    {
+     "file": "results/2026-11-19-v6-bridge/SUMMARY.json",
+     "pointer": "/static/pb_v5hqa_vs_v6hqa_r0/kl_A",
+     "what": "v5-hqa KL",
+     "value": 0.03022618135839225
+    }
+   ],
+   "bound": "a shift outside [−0.00043, +0.00231] is excluded",
+   "engine_scope": {
+    "cuteafd": "v6.0.0 against v5.0.0 receipts",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "A cross-version contrast: CuteAFD v6.0.0 measured here, CuteAFD v5.0.0 read from its published receipts (results/2026-11-10-context-probe). Scoped to exactly those two versions; not claimed for later versions."
+   }
+  },
+  {
+   "id": "V6B-T128",
+   "run": "2026-11-19-v6-bridge",
+   "goal": "V6B-read",
+   "question": "On the same HQA weights, does v6.0.0 change field score at 127K against v5.0.0?",
+   "statement": "Not detected: v6-hqa − v5-hqa −0.0052, Bonferroni interval [−0.034, +0.023] (m = 2), four passes each. The v5.0.0 passes ran on 2026-11-10 with four lengths per pass, so the co-running batch differs.",
+   "class": "not detected",
+   "status": "protocol",
+   "quantity": "field score at 127K, item-paired, all passes",
+   "sign": "v6-hqa − v5-hqa",
+   "unit": "item",
+   "n": "60 items; 240 requests per arm",
+   "interval": "95% percentile bootstrap over items, 10,000 draws, random.Random(5); Bonferroni m = 2",
+   "scope": {
+    "engine": "CuteAFD v6.0.0 (coordinator image sha256:f2bd29c7...), launcher unmodified except a local infiniband guard; paired against CuteAFD v5.0.0 receipts of results/2026-11-10-context-probe",
+    "checkpoint": "HQA weights through a local overlay (derived HQA-noview @ 1080e0af = HQA @ e0ecc3d5 with two manifest keys removed) (v6); HQA @ e0ecc3d5 (v5)",
+    "items": "60 synthetic graded items (20 each of join, ledger, trace) at 4K and 127K, the context probe's items and seeds",
+    "context": "127K",
+    "path": "generation (sampled replies, thinking on, concurrency 8, reply cap 32,768 tokens)",
+    "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+   },
+   "family": "m = 2 (Bonferroni, 97.5% intervals): 127K and 4K; 0 of 2 exclude 0",
+   "replication": "none",
+   "evidence": [
+    {
+     "file": "results/2026-11-19-v6-bridge/SUMMARY.json",
+     "pointer": "/primary/all_rep_item_paired/at_128k/estimate",
+     "what": "estimate",
+     "value": -0.005208
+    },
+    {
+     "file": "results/2026-11-19-v6-bridge/SUMMARY.json",
+     "pointer": "/primary/all_rep_item_paired/at_128k/ci95_bonferroni_m2",
+     "what": "97.5% interval",
+     "value": [
+      -0.033854,
+      0.023438
+     ]
+    }
+   ],
+   "bound": "a change outside [−0.034, +0.023] is excluded at m = 2",
+   "engine_scope": {
+    "cuteafd": "v6.0.0 against v5.0.0 receipts",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "A cross-version contrast: CuteAFD v6.0.0 measured here, CuteAFD v5.0.0 read from its published receipts (results/2026-11-10-context-probe). Scoped to exactly those two versions; not claimed for later versions."
+   }
+  },
+  {
+   "id": "V6B-T4",
+   "run": "2026-11-19-v6-bridge",
+   "goal": "V6B-read",
+   "question": "On the same HQA weights, does v6.0.0 change field score at 4K against v5.0.0?",
+   "statement": "Not detected: v6-hqa − v5-hqa +0.0026, Bonferroni interval [−0.0042, +0.010] (m = 2), four passes each. The v5.0.0 passes ran on 2026-11-10 with four lengths per pass, so the co-running batch differs.",
+   "class": "not detected",
+   "status": "protocol",
+   "quantity": "field score at 4K, item-paired, all passes",
+   "sign": "v6-hqa − v5-hqa",
+   "unit": "item",
+   "n": "60 items; 240 requests per arm",
+   "interval": "95% percentile bootstrap over items, 10,000 draws, random.Random(5); Bonferroni m = 2",
+   "scope": {
+    "engine": "CuteAFD v6.0.0 (coordinator image sha256:f2bd29c7...), launcher unmodified except a local infiniband guard; paired against CuteAFD v5.0.0 receipts of results/2026-11-10-context-probe",
+    "checkpoint": "HQA weights through a local overlay (derived HQA-noview @ 1080e0af = HQA @ e0ecc3d5 with two manifest keys removed) (v6); HQA @ e0ecc3d5 (v5)",
+    "items": "60 synthetic graded items (20 each of join, ledger, trace) at 4K and 127K, the context probe's items and seeds",
+    "context": "4K",
+    "path": "generation (sampled replies, thinking on, concurrency 8, reply cap 32,768 tokens)",
+    "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+   },
+   "family": "m = 2 (Bonferroni, 97.5% intervals): 127K and 4K; 0 of 2 exclude 0",
+   "replication": "none",
+   "evidence": [
+    {
+     "file": "results/2026-11-19-v6-bridge/SUMMARY.json",
+     "pointer": "/primary/all_rep_item_paired/at_4k/estimate",
+     "what": "estimate",
+     "value": 0.002604
+    },
+    {
+     "file": "results/2026-11-19-v6-bridge/SUMMARY.json",
+     "pointer": "/primary/all_rep_item_paired/at_4k/ci95_bonferroni_m2",
+     "what": "97.5% interval",
+     "value": [
+      -0.004167,
+      0.010417
+     ]
+    }
+   ],
+   "bound": "a change outside [−0.0042, +0.010] is excluded at m = 2",
+   "engine_scope": {
+    "cuteafd": "v6.0.0 against v5.0.0 receipts",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "A cross-version contrast: CuteAFD v6.0.0 measured here, CuteAFD v5.0.0 read from its published receipts (results/2026-11-10-context-probe). Scoped to exactly those two versions; not claimed for later versions."
+   }
+  },
+  {
+   "id": "V6B-read",
+   "run": "2026-11-19-v6-bridge",
+   "goal": "V6B-read",
+   "question": "What did the bridge's pre-stated read give?",
+   "statement": "\"Borderline\", as the frozen rule produced it: its row \"a T bound within 0.005 of 0\" fired, because the 4K interval's lower bound (−0.0042) lies within 0.005 of 0 (the rule takes the bound nearer 0). The rule's consequence: the follow-up measures its comparators again on v6.0.0 instead of pairing against v5.0.0 receipts.",
+   "class": "descriptive",
+   "status": "protocol",
+   "quantity": "pre-stated read (protocol §5.1)",
+   "sign": "none",
+   "unit": "read",
+   "n": "1 read",
+   "interval": "none",
+   "scope": {
+    "engine": "CuteAFD v6.0.0 (coordinator image sha256:f2bd29c7...), launcher unmodified except a local infiniband guard; paired against CuteAFD v5.0.0 receipts of results/2026-11-10-context-probe",
+    "checkpoint": "HQA weights through a local overlay (derived HQA-noview @ 1080e0af = HQA @ e0ecc3d5 with two manifest keys removed) (v6); HQA @ e0ecc3d5 (v5)",
+    "items": "60 synthetic graded items (20 each of join, ledger, trace) at 4K and 127K, the context probe's items and seeds; fidelity set (P-B): KL is the mean over the 15,104 generated-token (role gen) positions of its 32,768 rows, in 53 windows; contexts to 14.4K",
+    "context": "4K and 127K",
+    "path": "generation and prefill (score mode)",
+    "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+   },
+   "family": null,
+   "replication": "none",
+   "evidence": [
+    {
+     "file": "results/2026-11-19-v6-bridge/SUMMARY.json",
+     "pointer": "/pre_stated_read/verdict",
+     "what": "verdict",
+     "value": "borderline: reported as such; Stage 2 re-measures its comparators on v6"
+    },
+    {
+     "file": "results/2026-11-19-v6-bridge/SUMMARY.json",
+     "pointer": "/primary/all_rep_item_paired/at_4k/ci95_bonferroni_m2",
+     "what": "T4 interval",
+     "value": [
+      -0.004167,
+      0.010417
+     ]
+    },
+    {
+     "file": "results/2026-11-19-v6-bridge/SUMMARY.json",
+     "pointer": "/pre_stated_read/S/point",
+     "what": "S",
+     "value": 0.0008317378305323155
+    },
+    {
+     "file": "results/2026-11-19-v6-bridge/protocol/PROTOCOL.md",
+     "lines": [
+      136,
+      136
+     ],
+     "what": "the rule's first row",
+     "text": "| a T bound within 0.005 of 0, or \\|S\\| ≤ 0.002 with S's interval excluding 0 | **borderline**, reported as such; Stage 2 re-measures its comparators on v6 |"
+    },
+    {
+     "file": "results/2026-11-19-v6-bridge/protocol/PROTOCOL.md",
+     "lines": [
+      137,
+      137
+     ],
+     "what": "the carries-over row",
+     "text": "| \\|S\\| ≤ 0.002 (S's interval includes 0), and T128 and T4 both include 0 | **carries over at this power**: Stage 2 may pair v6 arms against v5 receipts, with the T bounds stated as the limit |"
+    }
+   ],
+   "engine_scope": {
+    "cuteafd": "v6.0.0 against v5.0.0 receipts",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "A cross-version contrast: CuteAFD v6.0.0 measured here, CuteAFD v5.0.0 read from its published receipts (results/2026-11-10-context-probe). Scoped to exactly those two versions; not claimed for later versions."
+   }
+  },
+  {
+   "id": "V6B-decode-tier",
+   "run": "2026-11-19-v6-bridge",
+   "goal": "V6B-decomp",
+   "question": "On v6.0.0, does ATTENTION_PRECISION=bf16 (the default) change field score against ATTENTION_PRECISION=fp8?",
+   "statement": "Not detected at either length: v6-hqa − v6-hqa-fp8att +0.006 [−0.002, +0.015] at 4K and +0.015 [−0.027, +0.061] at 127K, unadjusted; four passes of v6-hqa, two of v6-hqa-fp8att; gate 6 shows that score-mode prefill rows do not change with the setting, and in serve mode its effect on prefill, decode and verification is not separated.",
+   "class": "not detected",
+   "status": "protocol",
+   "quantity": "field score, item-paired, all passes",
+   "sign": "v6-hqa − v6-hqa-fp8att",
+   "unit": "item",
+   "n": "60 items",
+   "interval": "95% percentile bootstrap over items, 10,000 draws, random.Random(5); unadjusted (secondary)",
+   "scope": {
+    "engine": "CuteAFD v6.0.0 (coordinator image sha256:f2bd29c7...), launcher unmodified except a local infiniband guard",
+    "checkpoint": "HQA weights through a local overlay (derived HQA-noview @ 1080e0af = HQA @ e0ecc3d5 with two manifest keys removed)",
+    "items": "60 synthetic graded items (20 each of join, ledger, trace) at 4K and 127K, the context probe's items and seeds",
+    "context": "4K and 127K",
+    "path": "generation (sampled replies, thinking on, concurrency 8, reply cap 32,768 tokens)",
+    "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+   },
+   "family": "secondary, unadjusted; 0 of the bridge's secondary task intervals exclude 0",
+   "replication": "none",
+   "evidence": [
+    {
+     "file": "results/2026-11-19-v6-bridge/SUMMARY.json",
+     "pointer": "/secondary/v6-hqa - v6-hqa-fp8att (decode tier)/all_rep_item_paired/at_4k/estimate",
+     "what": "4K estimate",
+     "value": 0.00625
+    },
+    {
+     "file": "results/2026-11-19-v6-bridge/SUMMARY.json",
+     "pointer": "/secondary/v6-hqa - v6-hqa-fp8att (decode tier)/all_rep_item_paired/at_4k/ci95_unadjusted",
+     "what": "4K interval",
+     "value": [
+      -0.001563,
+      0.014583
+     ]
+    },
+    {
+     "file": "results/2026-11-19-v6-bridge/SUMMARY.json",
+     "pointer": "/secondary/v6-hqa - v6-hqa-fp8att (decode tier)/all_rep_item_paired/at_128k/estimate",
+     "what": "127K estimate",
+     "value": 0.015104
+    },
+    {
+     "file": "results/2026-11-19-v6-bridge/SUMMARY.json",
+     "pointer": "/secondary/v6-hqa - v6-hqa-fp8att (decode tier)/all_rep_item_paired/at_128k/ci95_unadjusted",
+     "what": "127K interval",
+     "value": [
+      -0.027083,
+      0.061458
+     ]
+    }
+   ],
+   "bound": "outside [−0.002, +0.015] at 4K and [−0.027, +0.061] at 127K excluded",
+   "engine_scope": {
+    "cuteafd": "v6.0.0",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "Measured on CuteAFD v6.0.0, v6 arms against each other. Not claimed for later versions."
+   }
+  },
+  {
+   "id": "V6B-engine-rest",
+   "run": "2026-11-19-v6-bridge",
+   "goal": "V6B-decomp",
+   "question": "With ATTENTION_PRECISION at fp8 on both, does v6.0.0 change field score on the HQA weights against v5.0.0?",
+   "statement": "Not detected at either length: v6-hqa-fp8att − v5-hqa −0.004 [−0.015, +0.007] at 4K and −0.020 [−0.065, +0.020] at 127K, unadjusted; two passes of v6-hqa-fp8att, four of v5-hqa; the prefill kernel, KDA beta rounding and speculation policy change together and are not separated. The v5.0.0 passes ran on 2026-11-10 with four lengths per pass, so the co-running batch differs.",
+   "class": "not detected",
+   "status": "protocol",
+   "quantity": "field score, item-paired, all passes",
+   "sign": "v6-hqa-fp8att − v5-hqa",
+   "unit": "item",
+   "n": "60 items",
+   "interval": "95% percentile bootstrap over items, 10,000 draws, random.Random(5); unadjusted (secondary)",
+   "scope": {
+    "engine": "CuteAFD v6.0.0 (coordinator image sha256:f2bd29c7...), launcher unmodified except a local infiniband guard; paired against CuteAFD v5.0.0 receipts of results/2026-11-10-context-probe",
+    "checkpoint": "HQA weights through a local overlay (derived HQA-noview @ 1080e0af = HQA @ e0ecc3d5 with two manifest keys removed), ATTENTION_PRECISION=fp8 (v6); HQA @ e0ecc3d5 (v5)",
+    "items": "60 synthetic graded items (20 each of join, ledger, trace) at 4K and 127K, the context probe's items and seeds",
+    "context": "4K and 127K",
+    "path": "generation (sampled replies, thinking on, concurrency 8, reply cap 32,768 tokens)",
+    "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+   },
+   "family": "secondary, unadjusted; 0 of the bridge's secondary task intervals exclude 0",
+   "replication": "none",
+   "evidence": [
+    {
+     "file": "results/2026-11-19-v6-bridge/SUMMARY.json",
+     "pointer": "/secondary/v6-hqa-fp8att - v5-hqa (engine change without the decode tier)/all_rep_item_paired/at_4k/estimate",
+     "what": "4K estimate",
+     "value": -0.003646
+    },
+    {
+     "file": "results/2026-11-19-v6-bridge/SUMMARY.json",
+     "pointer": "/secondary/v6-hqa-fp8att - v5-hqa (engine change without the decode tier)/all_rep_item_paired/at_4k/ci95_unadjusted",
+     "what": "4K interval",
+     "value": [
+      -0.014583,
+      0.007292
+     ]
+    },
+    {
+     "file": "results/2026-11-19-v6-bridge/SUMMARY.json",
+     "pointer": "/secondary/v6-hqa-fp8att - v5-hqa (engine change without the decode tier)/all_rep_item_paired/at_128k/estimate",
+     "what": "127K estimate",
+     "value": -0.020313
+    },
+    {
+     "file": "results/2026-11-19-v6-bridge/SUMMARY.json",
+     "pointer": "/secondary/v6-hqa-fp8att - v5-hqa (engine change without the decode tier)/all_rep_item_paired/at_128k/ci95_unadjusted",
+     "what": "127K interval",
+     "value": [
+      -0.064583,
+      0.019792
+     ]
+    }
+   ],
+   "bound": "outside [−0.015, +0.007] at 4K and [−0.065, +0.020] at 127K excluded",
+   "engine_scope": {
+    "cuteafd": "v6.0.0 against v5.0.0 receipts",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "A cross-version contrast: CuteAFD v6.0.0 measured here, CuteAFD v5.0.0 read from its published receipts (results/2026-11-10-context-probe). Scoped to exactly those two versions; not claimed for later versions."
+   }
+  },
+  {
+   "id": "V6B-anchor-tasks",
+   "run": "2026-11-19-v6-bridge",
+   "goal": "V6B-anchor",
+   "question": "Does v6.0.0's BF16-core anchor score differently from v5.0.0's anchor?",
+   "statement": "Not detected at either length: v6-bf16core − v5-anchor +0.003 [−0.005, +0.010] at 4K and +0.004 [−0.033, +0.038] at 127K, unadjusted; two passes of v6-bf16core, four of v5-anchor; v5.0.0's anchor ran MLA and FFN as FP8 copies made at load (W8A16) and v6.0.0's runs them in BF16, so this is not an engine-only contrast. The v5.0.0 passes ran on 2026-11-10 with four lengths per pass, so the co-running batch differs.",
+   "class": "not detected",
+   "status": "protocol",
+   "quantity": "field score, item-paired, all passes",
+   "sign": "v6-bf16core − v5-anchor",
+   "unit": "item",
+   "n": "60 items",
+   "interval": "95% percentile bootstrap over items, 10,000 draws, random.Random(5); unadjusted (secondary)",
+   "scope": {
+    "engine": "CuteAFD v6.0.0 (coordinator image sha256:f2bd29c7...), launcher unmodified except a local infiniband guard; paired against CuteAFD v5.0.0 receipts of results/2026-11-10-context-probe",
+    "checkpoint": "derived K4-Core-K6-BF16core @ 049c0180 on both",
+    "items": "60 synthetic graded items (20 each of join, ledger, trace) at 4K and 127K, the context probe's items and seeds",
+    "context": "4K and 127K",
+    "path": "generation (sampled replies, thinking on, concurrency 8, reply cap 32,768 tokens)",
+    "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+   },
+   "family": "secondary, unadjusted; 0 of the bridge's secondary task intervals exclude 0",
+   "replication": "none",
+   "evidence": [
+    {
+     "file": "results/2026-11-19-v6-bridge/SUMMARY.json",
+     "pointer": "/secondary/v6-bf16core - v5-anchor (anchor redefinition)/all_rep_item_paired/at_4k/estimate",
+     "what": "4K estimate",
+     "value": 0.003125
+    },
+    {
+     "file": "results/2026-11-19-v6-bridge/SUMMARY.json",
+     "pointer": "/secondary/v6-bf16core - v5-anchor (anchor redefinition)/all_rep_item_paired/at_4k/ci95_unadjusted",
+     "what": "4K interval",
+     "value": [
+      -0.004687,
+      0.010417
+     ]
+    },
+    {
+     "file": "results/2026-11-19-v6-bridge/SUMMARY.json",
+     "pointer": "/secondary/v6-bf16core - v5-anchor (anchor redefinition)/all_rep_item_paired/at_128k/estimate",
+     "what": "127K estimate",
+     "value": 0.004167
+    },
+    {
+     "file": "results/2026-11-19-v6-bridge/SUMMARY.json",
+     "pointer": "/secondary/v6-bf16core - v5-anchor (anchor redefinition)/all_rep_item_paired/at_128k/ci95_unadjusted",
+     "what": "127K interval",
+     "value": [
+      -0.033333,
+      0.038021
+     ]
+    }
+   ],
+   "bound": "outside [−0.005, +0.010] at 4K and [−0.033, +0.038] at 127K excluded",
+   "engine_scope": {
+    "cuteafd": "v6.0.0 against v5.0.0 receipts",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "A cross-version contrast: CuteAFD v6.0.0 measured here, CuteAFD v5.0.0 read from its published receipts (results/2026-11-10-context-probe). Scoped to exactly those two versions; not claimed for later versions."
+   }
+  },
+  {
+   "id": "V6B-bf16core-vs-hqa",
+   "run": "2026-11-19-v6-bridge",
+   "goal": "V6B-anchor",
+   "question": "On v6.0.0, does the BF16-core checkpoint score differently from the HQA weights?",
+   "statement": "Not detected at either length: v6-bf16core − v6-hqa +0.002 [−0.004, +0.008] at 4K and +0.003 [−0.038, +0.039] at 127K, unadjusted; two passes of v6-bf16core, four of v6-hqa.",
+   "class": "not detected",
+   "status": "protocol",
+   "quantity": "field score, item-paired, all passes",
+   "sign": "v6-bf16core − v6-hqa",
+   "unit": "item",
+   "n": "60 items",
+   "interval": "95% percentile bootstrap over items, 10,000 draws, random.Random(5); unadjusted (secondary)",
+   "scope": {
+    "engine": "CuteAFD v6.0.0 (coordinator image sha256:f2bd29c7...), launcher unmodified except a local infiniband guard",
+    "checkpoint": "derived K4-Core-K6-BF16core @ 049c0180; HQA weights through a local overlay (derived HQA-noview @ 1080e0af = HQA @ e0ecc3d5 with two manifest keys removed)",
+    "items": "60 synthetic graded items (20 each of join, ledger, trace) at 4K and 127K, the context probe's items and seeds",
+    "context": "4K and 127K",
+    "path": "generation (sampled replies, thinking on, concurrency 8, reply cap 32,768 tokens)",
+    "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+   },
+   "family": "secondary, unadjusted; 0 of the bridge's secondary task intervals exclude 0",
+   "replication": "none",
+   "evidence": [
+    {
+     "file": "results/2026-11-19-v6-bridge/SUMMARY.json",
+     "pointer": "/secondary/v6-bf16core - v6-hqa (v6 counterpart of v5 anchor - hqa)/all_rep_item_paired/at_4k/estimate",
+     "what": "4K estimate",
+     "value": 0.002083
+    },
+    {
+     "file": "results/2026-11-19-v6-bridge/SUMMARY.json",
+     "pointer": "/secondary/v6-bf16core - v6-hqa (v6 counterpart of v5 anchor - hqa)/all_rep_item_paired/at_4k/ci95_unadjusted",
+     "what": "4K interval",
+     "value": [
+      -0.003646,
+      0.007812
+     ]
+    },
+    {
+     "file": "results/2026-11-19-v6-bridge/SUMMARY.json",
+     "pointer": "/secondary/v6-bf16core - v6-hqa (v6 counterpart of v5 anchor - hqa)/all_rep_item_paired/at_128k/estimate",
+     "what": "127K estimate",
+     "value": 0.002604
+    },
+    {
+     "file": "results/2026-11-19-v6-bridge/SUMMARY.json",
+     "pointer": "/secondary/v6-bf16core - v6-hqa (v6 counterpart of v5 anchor - hqa)/all_rep_item_paired/at_128k/ci95_unadjusted",
+     "what": "127K interval",
+     "value": [
+      -0.038021,
+      0.039062
+     ]
+    }
+   ],
+   "bound": "outside [−0.004, +0.008] at 4K and [−0.038, +0.039] at 127K excluded",
+   "engine_scope": {
+    "cuteafd": "v6.0.0",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "Measured on CuteAFD v6.0.0, v6 arms against each other. Not claimed for later versions."
+   }
+  },
+  {
+   "id": "V6B-anchor-pa",
+   "run": "2026-11-19-v6-bridge",
+   "goal": "V6B-anchor",
+   "question": "Is v6.0.0's BF16-core anchor closer to BF16 than v5.0.0's anchor?",
+   "statement": "On the teacher panel, slightly: v6-bf16core − v5-anchor KL −0.0016 [−0.0030, −0.0002] (0.0304 against 0.0320). On the fidelity set, not detected: −0.0014 [−0.0032, +0.0004]. v5.0.0's anchor ran MLA and FFN as FP8 copies made at load; v6.0.0's runs them in BF16. v6.0.0 scores prefill in streamed mode only and v5.0.0 scored it in full; that difference is not separable from v6.0.0's prefill-kernel change.",
+   "class": "difference",
+   "status": "protocol",
+   "quantity": "KL from BF16, v6-bf16core − v5-anchor",
+   "sign": "below 0 = v6 anchor closer to BF16",
+   "unit": "row",
+   "n": "51,175 teacher-panel positions; 15,104 fidelity-set positions",
+   "interval": "95% paired row bootstrap",
+   "scope": {
+    "engine": "CuteAFD v6.0.0 (coordinator image sha256:f2bd29c7...), launcher unmodified except a local infiniband guard; paired against CuteAFD v5.0.0 receipts of results/2026-11-10-context-probe",
+    "checkpoint": "derived K4-Core-K6-BF16core @ 049c0180 on both engines",
+    "items": "teacher panel (P-A): 25 windows, 51,175 positions; fidelity set (P-B): KL is the mean over the 15,104 generated-token (role gen) positions of its 32,768 rows, in 53 windows; contexts to 14.4K",
+    "context": "to 14.4K",
+    "path": "prefill (score mode)",
+    "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+   },
+   "family": null,
+   "replication": "none",
+   "evidence": [
+    {
+     "file": "results/2026-11-19-v6-bridge/SUMMARY.json",
+     "pointer": "/static/pa_v5anchor_vs_v6bf16core/dkl",
+     "what": "P-A dKL",
+     "value": -0.001642093271809041
+    },
+    {
+     "file": "results/2026-11-19-v6-bridge/SUMMARY.json",
+     "pointer": "/static/pa_v5anchor_vs_v6bf16core/ci95",
+     "what": "P-A interval",
+     "value": [
+      -0.0029686972954614025,
+      -0.0002296409021945984
+     ]
+    },
+    {
+     "file": "results/2026-11-19-v6-bridge/SUMMARY.json",
+     "pointer": "/static/pa_v5anchor_vs_v6bf16core/kl_B",
+     "what": "v6 KL",
+     "value": 0.03040584036734488
+    },
+    {
+     "file": "results/2026-11-19-v6-bridge/SUMMARY.json",
+     "pointer": "/static/pa_v5anchor_vs_v6bf16core/kl_A",
+     "what": "v5 KL",
+     "value": 0.03204793363915392
+    },
+    {
+     "file": "results/2026-11-19-v6-bridge/SUMMARY.json",
+     "pointer": "/static/pb_v5anchor_vs_v6bf16core/dkl",
+     "what": "P-B dKL",
+     "value": -0.00144369592087029
+    },
+    {
+     "file": "results/2026-11-19-v6-bridge/SUMMARY.json",
+     "pointer": "/static/pb_v5anchor_vs_v6bf16core/ci95",
+     "what": "P-B interval",
+     "value": [
+      -0.003197425978707106,
+      0.0004094088597971948
+     ]
+    }
+   ],
+   "engine_scope": {
+    "cuteafd": "v6.0.0 against v5.0.0 receipts",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "A cross-version contrast: CuteAFD v6.0.0 measured here, CuteAFD v5.0.0 read from its published receipts (results/2026-11-10-context-probe). Scoped to exactly those two versions; not claimed for later versions."
+   }
+  },
+  {
+   "id": "V6B-pa-hqa",
+   "run": "2026-11-19-v6-bridge",
+   "goal": "V6B-read",
+   "question": "On the same HQA weights, does v6.0.0 move the teacher-panel distance from BF16 against v5.0.0?",
+   "statement": "Not detected: v6-hqa − v5-hqa KL −0.0003 [−0.0015, +0.0012]. v6.0.0 scores prefill in streamed mode only and v5.0.0 scored it in full; that difference is not separable from v6.0.0's prefill-kernel change.",
+   "class": "not detected",
+   "status": "protocol",
+   "quantity": "teacher-panel KL from BF16, v6-hqa − v5-hqa",
+   "sign": "above 0 = v6 farther from BF16",
+   "unit": "row",
+   "n": "51,175 positions",
+   "interval": "95% paired row bootstrap",
+   "scope": {
+    "engine": "CuteAFD v6.0.0 (coordinator image sha256:f2bd29c7...), launcher unmodified except a local infiniband guard; paired against CuteAFD v5.0.0 receipts of results/2026-11-10-context-probe",
+    "checkpoint": "HQA weights through a local overlay (derived HQA-noview @ 1080e0af = HQA @ e0ecc3d5 with two manifest keys removed) (v6); HQA @ e0ecc3d5 (v5)",
+    "items": "teacher panel (P-A): 25 windows, 51,175 positions",
+    "context": "to 14.4K",
+    "path": "prefill (score mode)",
+    "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+   },
+   "family": null,
+   "replication": "none",
+   "evidence": [
+    {
+     "file": "results/2026-11-19-v6-bridge/SUMMARY.json",
+     "pointer": "/static/pa_v5hqa_vs_v6hqa/dkl",
+     "what": "dKL",
+     "value": -0.00028025188445112554
+    },
+    {
+     "file": "results/2026-11-19-v6-bridge/SUMMARY.json",
+     "pointer": "/static/pa_v5hqa_vs_v6hqa/ci95",
+     "what": "interval",
+     "value": [
+      -0.001480570983645623,
+      0.001161184240535694
+     ]
+    }
+   ],
+   "bound": "a shift outside [−0.0015, +0.0012] is excluded",
+   "engine_scope": {
+    "cuteafd": "v6.0.0 against v5.0.0 receipts",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "A cross-version contrast: CuteAFD v6.0.0 measured here, CuteAFD v5.0.0 read from its published receipts (results/2026-11-10-context-probe). Scoped to exactly those two versions; not claimed for later versions."
+   }
+  },
+  {
+   "id": "V6B-descriptives",
+   "run": "2026-11-19-v6-bridge",
+   "goal": "V6B-desc",
+   "question": "How did each v6 arm of the bridge score at 127K, and how many replies did not finish?",
+   "statement": "At 127K, all passes: v6-hqa 0.919 (4 replies at the cap, 1 loop abort), v6-hqa-fp8att 0.904 (4, 2), v6-bf16core 0.922 (2, 1); at 4K every reply finished. Unfinished replies score 0.",
+   "class": "descriptive",
+   "status": "protocol",
+   "quantity": "field score and unfinished replies by arm",
+   "sign": "none",
+   "unit": "request",
+   "n": "240 (v6-hqa) or 120 requests per length",
+   "interval": "none (levels)",
+   "scope": {
+    "engine": "CuteAFD v6.0.0 (coordinator image sha256:f2bd29c7...), launcher unmodified except a local infiniband guard",
+    "checkpoint": "HQA weights through a local overlay (derived HQA-noview @ 1080e0af = HQA @ e0ecc3d5 with two manifest keys removed); derived K4-Core-K6-BF16core @ 049c0180",
+    "items": "60 synthetic graded items (20 each of join, ledger, trace) at 4K and 127K, the context probe's items and seeds",
+    "context": "4K and 127K",
+    "path": "generation (sampled replies, thinking on, concurrency 8, reply cap 32,768 tokens)",
+    "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+   },
+   "family": null,
+   "replication": "none",
+   "evidence": [
+    {
+     "file": "results/2026-11-19-v6-bridge/SUMMARY.json",
+     "pointer": "/descriptives/v6-hqa/128k/field_score_all_reps/estimate",
+     "what": "v6-hqa 127K",
+     "value": 0.919271
+    },
+    {
+     "file": "results/2026-11-19-v6-bridge/SUMMARY.json",
+     "pointer": "/descriptives/v6-hqa/128k/unfinished_total",
+     "what": "v6-hqa unfinished",
+     "value": {
+      "cap": 4,
+      "repetition": 1
+     }
+    },
+    {
+     "file": "results/2026-11-19-v6-bridge/SUMMARY.json",
+     "pointer": "/descriptives/v6-hqa-fp8att/128k/field_score_all_reps/estimate",
+     "what": "v6-hqa-fp8att 127K",
+     "value": 0.904167
+    },
+    {
+     "file": "results/2026-11-19-v6-bridge/SUMMARY.json",
+     "pointer": "/descriptives/v6-hqa-fp8att/128k/unfinished_total",
+     "what": "v6-hqa-fp8att unfinished",
+     "value": {
+      "cap": 4,
+      "repetition": 2
+     }
+    },
+    {
+     "file": "results/2026-11-19-v6-bridge/SUMMARY.json",
+     "pointer": "/descriptives/v6-bf16core/128k/field_score_all_reps/estimate",
+     "what": "v6-bf16core 127K",
+     "value": 0.921875
+    },
+    {
+     "file": "results/2026-11-19-v6-bridge/SUMMARY.json",
+     "pointer": "/descriptives/v6-bf16core/128k/unfinished_total",
+     "what": "v6-bf16core unfinished",
+     "value": {
+      "cap": 2,
+      "repetition": 1
+     }
+    },
+    {
+     "file": "results/2026-11-19-v6-bridge/SUMMARY.json",
+     "pointer": "/descriptives/v6-hqa/4k/unfinished_total",
+     "what": "v6-hqa 4K unfinished",
+     "value": {
+      "cap": 0,
+      "repetition": 0
+     }
+    },
+    {
+     "file": "results/2026-11-19-v6-bridge/SUMMARY.json",
+     "pointer": "/descriptives/v6-hqa-fp8att/4k/unfinished_total",
+     "what": "v6-hqa-fp8att 4K unfinished",
+     "value": {
+      "cap": 0,
+      "repetition": 0
+     }
+    },
+    {
+     "file": "results/2026-11-19-v6-bridge/SUMMARY.json",
+     "pointer": "/descriptives/v6-bf16core/4k/unfinished_total",
+     "what": "v6-bf16core 4K unfinished",
+     "value": {
+      "cap": 0,
+      "repetition": 0
+     }
+    }
+   ],
+   "engine_scope": {
+    "cuteafd": "v6.0.0",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "Measured on CuteAFD v6.0.0, v6 arms against each other. Not claimed for later versions."
+   }
+  },
+  {
+   "id": "V6B-speed",
+   "run": "2026-11-19-v6-bridge",
+   "goal": "V6B-desc",
+   "question": "How fast did each v6 arm of the bridge decode per request, and how long to the first token?",
+   "statement": "Per-pass medians at concurrency 8, range over passes: v6-hqa 25.29–28.6 at 4K and 26.82–29.99 at 127K tokens/s (first token 0.86–0.9 s and 26.04–26.11 s); v6-hqa-fp8att 26.87–29.34 at 4K and 26.72–31.41 at 127K tokens/s (first token 0.85–0.86 s and 25.99–26.1 s); v6-bf16core 29.93–30.22 at 4K and 30.91–32.26 at 127K tokens/s (first token 0.8–0.81 s and 24.53–24.57 s) (passes 0-1). Decode rate per request = (completion tokens − 1) / time between the first and the last non-empty streamed delta, on the client clock, where completion tokens is the engine's usage count of generated output tokens (the driver sees no drafts); time to first token = time from sending the request to the first non-empty delta, which includes prefill and any queueing behind the other requests at concurrency 8. Descriptive; the arms ran on separate launches and are not a controlled speed comparison.",
+   "class": "descriptive",
+   "status": "post hoc",
+   "quantity": "median decode rate and median time to first token per pass",
+   "sign": "none",
+   "unit": "request",
+   "n": "120 requests per arm, length and pass",
+   "interval": "none (medians)",
+   "scope": {
+    "engine": "CuteAFD v6.0.0 (coordinator image sha256:f2bd29c7...), launcher unmodified except a local infiniband guard",
+    "checkpoint": "HQA weights through a local overlay (derived HQA-noview @ 1080e0af = HQA @ e0ecc3d5 with two manifest keys removed); derived K4-Core-K6-BF16core @ 049c0180",
+    "items": "60 synthetic graded items (20 each of join, ledger, trace) at 4K and 127K, the context probe's items and seeds",
+    "context": "4K and 127K",
+    "path": "generation (sampled replies, thinking on, concurrency 8): per-request client timing",
+    "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+   },
+   "family": null,
+   "replication": "none",
+   "evidence": [
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v6/v6-hqa/by_length/4k/decode_tok_s_median_range",
+     "what": "v6-hqa 4k: decode medians, range over passes",
+     "value": [
+      25.29,
+      28.6
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v6/v6-hqa/by_length/4k/ttft_s_median_range",
+     "what": "v6-hqa 4k: first-token medians, range over passes",
+     "value": [
+      0.86,
+      0.9
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v6/v6-hqa/by_length/128k/decode_tok_s_median_range",
+     "what": "v6-hqa 128k: decode medians, range over passes",
+     "value": [
+      26.82,
+      29.99
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v6/v6-hqa/by_length/128k/ttft_s_median_range",
+     "what": "v6-hqa 128k: first-token medians, range over passes",
+     "value": [
+      26.04,
+      26.11
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v6/v6-hqa-fp8att/by_length/4k/decode_tok_s_median_range",
+     "what": "v6-hqa-fp8att 4k: decode medians, range over passes",
+     "value": [
+      26.87,
+      29.34
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v6/v6-hqa-fp8att/by_length/4k/ttft_s_median_range",
+     "what": "v6-hqa-fp8att 4k: first-token medians, range over passes",
+     "value": [
+      0.85,
+      0.86
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v6/v6-hqa-fp8att/by_length/128k/decode_tok_s_median_range",
+     "what": "v6-hqa-fp8att 128k: decode medians, range over passes",
+     "value": [
+      26.72,
+      31.41
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v6/v6-hqa-fp8att/by_length/128k/ttft_s_median_range",
+     "what": "v6-hqa-fp8att 128k: first-token medians, range over passes",
+     "value": [
+      25.99,
+      26.1
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v6/v6-bf16core/by_length/4k/per_pass/rep0",
+     "what": "v6-bf16core 4k pass 0",
+     "value": {
+      "n": 60,
+      "decode_tok_s_median": 29.93,
+      "ttft_s_median": 0.8
+     }
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v6/v6-bf16core/by_length/4k/per_pass/rep1",
+     "what": "v6-bf16core 4k pass 1",
+     "value": {
+      "n": 60,
+      "decode_tok_s_median": 30.22,
+      "ttft_s_median": 0.81
+     }
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v6/v6-bf16core/by_length/128k/per_pass/rep0",
+     "what": "v6-bf16core 128k pass 0",
+     "value": {
+      "n": 60,
+      "decode_tok_s_median": 30.91,
+      "ttft_s_median": 24.53
+     }
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v6/v6-bf16core/by_length/128k/per_pass/rep1",
+     "what": "v6-bf16core 128k pass 1",
+     "value": {
+      "n": 60,
+      "decode_tok_s_median": 32.26,
+      "ttft_s_median": 24.57
+     }
+    }
+   ],
+   "engine_scope": {
+    "cuteafd": "v6.0.0",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "Measured on CuteAFD v6.0.0, v6 arms against each other. Not claimed for later versions."
+   }
+  },
+  {
+   "id": "V6S-hqa-refused",
+   "run": "2026-11-19-v6-scoping",
+   "goal": "V6S-launch",
+   "question": "Does CuteAFD v6.0.0 serve the published K4-Core-K6-HQA checkpoint?",
+   "statement": "No: v6.0.0 accepts only a closed list of EXL3 manifest keys, and the HQA checkpoint's quantize_config.json carries two keys outside it, attention_view and native_attention. A dry launch stops with \"EXL3 manifest has unexpected key attention_view\", and the CPU planner returns \"NOT servable by this build\".",
+   "class": "source reading",
+   "status": "check",
+   "quantity": "whether the release serves the checkpoint",
+   "sign": "none",
+   "unit": "checkpoint",
+   "n": "1 checkpoint",
+   "interval": "none",
+   "scope": {
+    "engine": "CuteAFD v6.0.0 source (tag 15148d339) and release image",
+    "checkpoint": "wrldsuksgo2mars K4-Core-K6-HQA @ e0ecc3d5",
+    "items": "checkpoint metadata",
+    "context": "none (launch checks)",
+    "path": "dry launch and CPU planner (no request)",
+    "hardware": "CPU only (no GPU allocation)"
+   },
+   "family": null,
+   "replication": "none",
+   "evidence": [
+    {
+     "file": "results/2026-11-19-v6-scoping/stage0/source-lines.txt",
+     "lines": [
+      9,
+      9
+     ],
+     "what": "the closed key list ends here",
+     "text": "  226              | \"kept_tensors\" | \"fused_expert_layout\" | \"retained_native_tensors\"), \"EXL3 manifest has unexpected key {key}\");"
+    },
+    {
+     "file": "results/2026-11-19-v6-scoping/stage0/logs/plan-hqa.txt",
+     "lines": [
+      875,
+      875
+     ],
+     "what": "planner verdict",
+     "text": "verdict    NOT servable by this build"
+    },
+    {
+     "file": "results/2026-11-19-v6-scoping/stage0/index_check.json",
+     "pointer": "/hqa_overlay_metadata_diff/quantize_config.json",
+     "what": "the two manifest keys",
+     "value": [
+      {
+       "key": "/attention_view",
+       "change": "removed"
+      },
+      {
+       "key": "/native_attention",
+       "change": "removed"
+      }
+     ]
+    },
+    {
+     "file": "results/2026-11-19-v6-scoping/stage0/logs/dryrun-hqa.log",
+     "what": "dry launch log"
+    }
+   ],
+   "engine_scope": {
+    "cuteafd": "v6.0.0 (planner, source, release image; no request); v5.0.0 replies replayed",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "CPU checks on CuteAFD v6.0.0 (release image, planner, source) and an offline replay of the v5.0.0 = v6.0.0 loop abort over v5.0.0 replies. Nothing was measured on a GPU. Not claimed for later versions."
+   }
+  },
+  {
+   "id": "V6S-overlay",
+   "run": "2026-11-19-v6-scoping",
+   "goal": "V6S-launch",
+   "question": "Can v6.0.0 serve the same weights with those two keys removed?",
+   "statement": "In the planner, yes: an overlay with the same weight files, the two manifest keys removed and attention_view removed from config.json returns \"READY to serve\", with attention tensors bf16 x395, exl3-k6 x124, against bf16 x339, exl3-k6 x180 for K4-Core-K6. v6.0.0's own test builds this shape (BF16 q_b_proj and o_proj on a native core, attention_view removed). The overlay is a local derivation, not a producer release.",
+   "class": "descriptive",
+   "status": "check",
+   "quantity": "planner verdict and attention tensor formats",
+   "sign": "none",
+   "unit": "checkpoint",
+   "n": "2 checkpoints",
+   "interval": "none",
+   "scope": {
+    "engine": "CuteAFD v6.0.0 release image (CPU planner)",
+    "checkpoint": "HQA overlay (derived HQA-noview @ 1080e0af) and wrldsuksgo2mars K4-Core-K6 @ 5d3fffe1",
+    "items": "checkpoint metadata",
+    "context": "none (planner)",
+    "path": "CPU planner (no request)",
+    "hardware": "CPU only (no GPU allocation)"
+   },
+   "family": null,
+   "replication": "none",
+   "evidence": [
+    {
+     "file": "results/2026-11-19-v6-scoping/stage0/logs/plan-hqa-noview.txt",
+     "lines": [
+      883,
+      883
+     ],
+     "what": "overlay: planner verdict",
+     "text": "verdict    READY to serve"
+    },
+    {
+     "file": "results/2026-11-19-v6-scoping/stage0/logs/plan-hqa-noview.txt",
+     "lines": [
+      859,
+      859
+     ],
+     "what": "overlay: attention tensors",
+     "text": "attention               959      7.04  rtx           ready     bf16 x395, exl3-k6 x124, f32 x68"
+    },
+    {
+     "file": "results/2026-11-19-v6-scoping/stage0/logs/plan-k4k6.txt",
+     "lines": [
+      801,
+      801
+     ],
+     "what": "K4-Core-K6: attention tensors",
+     "text": "attention              1127      4.53  rtx           ready     bf16 x339, exl3-k6 x180, f32 x68"
+    },
+    {
+     "file": "results/2026-11-19-v6-scoping/stage0/index_check.json",
+     "pointer": "/hqa_overlay_metadata_diff",
+     "what": "metadata differences from HQA",
+     "value": {
+      "quantize_config.json": [
+       {
+        "key": "/attention_view",
+        "change": "removed"
+       },
+       {
+        "key": "/native_attention",
+        "change": "removed"
+       }
+      ],
+      "config.json": [
+       {
+        "key": "/quantization_config/attention_view",
+        "change": "removed"
+       }
+      ]
+     }
+    },
+    {
+     "file": "results/2026-11-19-v6-scoping/stage0/source-lines.txt",
+     "lines": [
+      38,
+      38
+     ],
+     "what": "v6.0.0 test removes attention_view",
+     "text": "  891          view_config[\"quantization_config\"].as_object_mut().unwrap().remove(\"attention_view\");"
+    }
+   ],
+   "engine_scope": {
+    "cuteafd": "v6.0.0 (planner, source, release image; no request); v5.0.0 replies replayed",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "CPU checks on CuteAFD v6.0.0 (release image, planner, source) and an offline replay of the v5.0.0 = v6.0.0 loop abort over v5.0.0 replies. Nothing was measured on a GPU. Not claimed for later versions."
+   }
+  },
+  {
+   "id": "V6S-k4mc-index",
+   "run": "2026-11-19-v6-scoping",
+   "goal": "V6S-index",
+   "question": "Is K4-MC's k6-compact view the same checkpoint as K4-Core-K6?",
+   "statement": "At the index level, yes: K4-MC's model.k6.safetensors.index.json (@558931fe) and K4-Core-K6's model.safetensors.index.json (@5d3fffe1) are the same file (same sha256), 151,198 tensors with the same shard map.",
+   "class": "accounting",
+   "status": "check",
+   "quantity": "index files compared",
+   "sign": "none",
+   "unit": "file",
+   "n": "2 index files",
+   "interval": "none (exact comparison)",
+   "scope": {
+    "engine": "none (checkpoint metadata)",
+    "checkpoint": "wrldsuksgo2mars K4-MC @ 558931fe (metadata) and K4-Core-K6 @ 5d3fffe1",
+    "items": "index metadata",
+    "context": "none (metadata)",
+    "path": "metadata comparison",
+    "hardware": "CPU"
+   },
+   "family": null,
+   "replication": "none",
+   "evidence": [
+    {
+     "file": "results/2026-11-19-v6-scoping/stage0/index_check.json",
+     "pointer": "/k4mc_k6_vs_k4corek6/index_files_identical",
+     "what": "same file",
+     "value": true
+    },
+    {
+     "file": "results/2026-11-19-v6-scoping/stage0/index_check.json",
+     "pointer": "/k4mc_k6_vs_k4corek6/tensors_k4mc",
+     "what": "tensors",
+     "value": 151198
+    },
+    {
+     "file": "results/2026-11-19-v6-scoping/stage0/index_check.json",
+     "pointer": "/k4mc_k6_vs_k4corek6/same_shard_map",
+     "what": "same shard map",
+     "value": true
+    }
+   ],
+   "engine_scope": {
+    "cuteafd": "v6.0.0 (planner, source, release image; no request); v5.0.0 replies replayed",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "CPU checks on CuteAFD v6.0.0 (release image, planner, source) and an offline replay of the v5.0.0 = v6.0.0 loop abort over v5.0.0 replies. Nothing was measured on a GPU. Not claimed for later versions."
+   }
+  },
+  {
+   "id": "V6S-compact-identity",
+   "run": "2026-11-19-v6-scoping",
+   "goal": "V6S-index",
+   "question": "Does v6.0.0's K4-Core-K6 hold the same tensors that v5.0.0's ATTENTION_MODE=compact served?",
+   "statement": "Yes: HQA's model.compact-attention.safetensors.index.json, the view v5.0.0's compact mode served, resolves all 151,198 tensors to the same content blobs (LFS sha256) as K4-Core-K6's index, 47 blobs in each. The two differ in metadata, not in tensors.",
+   "class": "accounting",
+   "status": "check",
+   "quantity": "tensor-to-content-blob map compared",
+   "sign": "none",
+   "unit": "tensor",
+   "n": "151,198 tensors",
+   "interval": "none (exact comparison)",
+   "scope": {
+    "engine": "none (checkpoint metadata)",
+    "checkpoint": "wrldsuksgo2mars K4-Core-K6-HQA @ e0ecc3d5 (compact-attention view) and K4-Core-K6 @ 5d3fffe1",
+    "items": "index metadata and snapshot links",
+    "context": "none (metadata)",
+    "path": "metadata comparison",
+    "hardware": "CPU"
+   },
+   "family": null,
+   "replication": "none",
+   "evidence": [
+    {
+     "file": "results/2026-11-19-v6-scoping/stage0/index_check.json",
+     "pointer": "/hqa_compact_view_vs_k4corek6/tensors_on_the_same_blob",
+     "what": "tensors on the same blob",
+     "value": 151198
+    },
+    {
+     "file": "results/2026-11-19-v6-scoping/stage0/index_check.json",
+     "pointer": "/hqa_compact_view_vs_k4corek6/tensors_k4corek6",
+     "what": "tensors",
+     "value": 151198
+    },
+    {
+     "file": "results/2026-11-19-v6-scoping/stage0/index_check.json",
+     "pointer": "/hqa_compact_view_vs_k4corek6/distinct_blobs_k4corek6",
+     "what": "blobs",
+     "value": 47
+    }
+   ],
+   "engine_scope": {
+    "cuteafd": "v6.0.0 (planner, source, release image; no request); v5.0.0 replies replayed",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "CPU checks on CuteAFD v6.0.0 (release image, planner, source) and an offline replay of the v5.0.0 = v6.0.0 loop abort over v5.0.0 replies. Nothing was measured on a GPU. Not claimed for later versions."
+   }
+  },
+  {
+   "id": "V6S-bf16-precision",
+   "run": "2026-11-19-v6-scoping",
+   "goal": "V6S-planner",
+   "question": "In what precision does v6.0.0 plan to run a BF16 core's MLA and FFN weights?",
+   "statement": "At checkpoint precision: for the BF16-core checkpoint the planner lists the core tensors as CheckpointPrecision and reports \"fp8-prefill mla: Unchanged\" and \"fp8-prefill ffn: Unchanged\", so no FP8 copies of the BF16 MLA and FFN weights are planned. At runtime, in both v6-bf16core serve launches, the loader logged one copy per weight (\"one copy each\"; kda_fp8=Off, kda_fp8_mib=0.0, head BF16), and every memory-ledger report lists no dual formats.",
+   "class": "descriptive",
+   "status": "check",
+   "quantity": "planned numerics per tensor; the loader's weight-validation line and dual-format entries",
+   "sign": "none",
+   "unit": "tensor",
+   "n": "the BF16-core checkpoint's core tensors; 2 serve launches, 7 memory-ledger reports each",
+   "interval": "none",
+   "scope": {
+    "engine": "CuteAFD v6.0.0 release image (CPU planner and two serve launches)",
+    "checkpoint": "derived K4-Core-K6-BF16core @ 049c0180",
+    "items": "checkpoint metadata; loader log lines",
+    "context": "none (planner and launch)",
+    "path": "CPU planner; serve launch (loader log)",
+    "hardware": "CPU (planner); 2x RTX PRO 6000 Blackwell Max-Q, 300 W (launches)"
+   },
+   "family": null,
+   "replication": "none",
+   "evidence": [
+    {
+     "file": "results/2026-11-19-v6-scoping/stage0/logs/plan-bf16core.txt",
+     "lines": [
+      1097,
+      1098
+     ],
+     "what": "FP8 prefill MLA and FFN",
+     "text": "fp8-prefill mla: Unchanged\nfp8-prefill ffn: Unchanged"
+    },
+    {
+     "file": "results/2026-11-19-v6-scoping/stage0/logs/plan-bf16core.txt",
+     "lines": [
+      30,
+      30
+     ],
+     "what": "a dense FFN tensor",
+     "text": "numerics   model.language_model.layers.0.mlp.down_proj: CheckpointPrecision (checkpoint declaration)"
+    },
+    {
+     "file": "results/2026-11-19-v6-bridge/logs/launch/v6-bf16core-serve-012553.weights.txt",
+     "lines": [
+      3,
+      3
+     ],
+     "what": "bridge launch: weight validation",
+     "text": "2026-11-20T09:26:56.126644Z  INFO cuteafd::families::glm5_flash: GLM 5.3 Flash coordinator weights validated after Spark admission (one copy each; elapsed includes wait) layers=45 gib=7.4712159633636475 split_gib=7.4712159633636475 kda_fp8=Off fp8_prefill=auto kda_bf16_mib=4428.5 kda_fp8_mib=0.0 head=\"BF16\" head_mib=1210.0 elapsed_ms=50280"
+    },
+    {
+     "file": "results/2026-11-19-v6-bridge/logs/launch/v6-bf16core-serve-012553.weights.txt",
+     "lines": [
+      1,
+      8
+     ],
+     "what": "bridge launch: memory-ledger reports and weight line",
+     "text": "2026-11-20T09:26:12.961847Z memory ledger stage=coordinator sequence=0 dual_formats=[]\n2026-11-20T09:26:22.963432Z memory ledger stage=coordinator sequence=1 dual_formats=[]\n2026-11-20T09:26:56.126644Z  INFO cuteafd::families::glm5_flash: GLM 5.3 Flash coordinator weights validated after Spark admission (one copy each; elapsed includes wait) layers=45 gib=7.4712159633636475 split_gib=7.4712159633636475 kda_fp8=Off fp8_prefill=auto kda_bf16_mib=4428.5 kda_fp8_mib=0.0 head=\"BF16\" head_mib=1210.0 elapsed_ms=50280\n2026-11-20T09:27:03.313285Z memory ledger stage=coordinator sequence=2 dual_formats=[]\n2026-11-20T09:27:13.567758Z memory ledger stage=coordinator sequence=3 dual_formats=[]\n2026-11-20T09:27:21.431532Z memory ledger stage=glm5_flash ready dual_formats=[]\n2026-11-20T09:27:21.442575Z memory ledger stage=ready dual_formats=[]\n2026-11-20T09:27:23.569105Z memory ledger stage=coordinator sequence=4 dual_formats=[]"
+    },
+    {
+     "file": "results/2026-11-20-v6-context/logs/launch/v6-bf16core-serve-152551.weights.txt",
+     "lines": [
+      3,
+      3
+     ],
+     "what": "context launch: weight validation",
+     "text": "2026-11-20T23:27:01.138275Z  INFO cuteafd::families::glm5_flash: GLM 5.3 Flash coordinator weights validated after Spark admission (one copy each; elapsed includes wait) layers=45 gib=7.4712159633636475 split_gib=7.4712159633636475 kda_fp8=Off fp8_prefill=auto kda_bf16_mib=4428.5 kda_fp8_mib=0.0 head=\"BF16\" head_mib=1210.0 elapsed_ms=50611"
+    },
+    {
+     "file": "results/2026-11-20-v6-context/logs/launch/v6-bf16core-serve-152551.weights.txt",
+     "lines": [
+      1,
+      8
+     ],
+     "what": "context launch: memory-ledger reports and weight line",
+     "text": "2026-11-20T23:26:17.876991Z memory ledger stage=coordinator sequence=0 dual_formats=[]\n2026-11-20T23:26:27.883724Z memory ledger stage=coordinator sequence=1 dual_formats=[]\n2026-11-20T23:27:01.138275Z  INFO cuteafd::families::glm5_flash: GLM 5.3 Flash coordinator weights validated after Spark admission (one copy each; elapsed includes wait) layers=45 gib=7.4712159633636475 split_gib=7.4712159633636475 kda_fp8=Off fp8_prefill=auto kda_bf16_mib=4428.5 kda_fp8_mib=0.0 head=\"BF16\" head_mib=1210.0 elapsed_ms=50611\n2026-11-20T23:27:08.127519Z memory ledger stage=coordinator sequence=2 dual_formats=[]\n2026-11-20T23:27:18.340949Z memory ledger stage=coordinator sequence=3 dual_formats=[]\n2026-11-20T23:27:26.303013Z memory ledger stage=glm5_flash ready dual_formats=[]\n2026-11-20T23:27:26.308132Z memory ledger stage=ready dual_formats=[]\n2026-11-20T23:27:28.342561Z memory ledger stage=coordinator sequence=4 dual_formats=[]"
+    }
+   ],
+   "engine_scope": {
+    "cuteafd": "v6.0.0 (planner; loader log lines of two serve launches)",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "CuteAFD v6.0.0 planner output and loader log lines of the two v6-bf16core serve launches. Not claimed for later versions."
+   }
+  },
+  {
+   "id": "V6S-pools",
+   "run": "2026-11-19-v6-scoping",
+   "goal": "V6S-planner",
+   "question": "How many KV tokens does each checkpoint get at v6.0.0 defaults on two RTX PRO 6000?",
+   "statement": "By the planner, with KV maximum unbounded: BF16core 1,636,352, BF16core with --kda-fp8 row128 2,366,976, K4-Core-K6 3,320,320, HQA overlay 2,907,136, K3.25-Core-FP8 6,990,336, EXLR8 K4 2,970,624. The planner's KV target is 2,097,152 tokens; the BF16-core checkpoint does not reach it at v6.0.0 defaults. Planner estimates, not runtime admission.",
+   "class": "descriptive",
+   "status": "check",
+   "quantity": "planned KV pool",
+   "sign": "none",
+   "unit": "tokens",
+   "n": "6 configurations",
+   "interval": "none (planner estimates)",
+   "scope": {
+    "engine": "CuteAFD v6.0.0 release image (CPU planner)",
+    "checkpoint": "BF16core, K4-Core-K6, HQA overlay, K3.25-Core-FP8, EXLR8 K4",
+    "items": "checkpoint metadata",
+    "context": "none (planner)",
+    "path": "CPU planner (no request)",
+    "hardware": "CPU only (no GPU allocation)"
+   },
+   "family": null,
+   "replication": "none",
+   "evidence": [
+    {
+     "file": "results/2026-11-19-v6-scoping/stage0/logs/plan-bf16core.txt",
+     "lines": [
+      20,
+      20
+     ],
+     "what": "BF16core",
+     "text": "pool       1636352 tokens admitted with 42 RTX expert layers"
+    },
+    {
+     "file": "results/2026-11-19-v6-scoping/stage0/logs/plan-bf16core-row128.txt",
+     "lines": [
+      20,
+      20
+     ],
+     "what": "BF16core, row128 KDA",
+     "text": "pool       2366976 tokens admitted with 42 RTX expert layers"
+    },
+    {
+     "file": "results/2026-11-19-v6-scoping/stage0/logs/plan-k4k6.txt",
+     "lines": [
+      20,
+      20
+     ],
+     "what": "K4-Core-K6",
+     "text": "pool       3320320 tokens admitted with 42 RTX expert layers"
+    },
+    {
+     "file": "results/2026-11-19-v6-scoping/stage0/logs/plan-hqa-noview.txt",
+     "lines": [
+      20,
+      20
+     ],
+     "what": "HQA overlay",
+     "text": "pool       2907136 tokens admitted with 42 RTX expert layers"
+    },
+    {
+     "file": "results/2026-11-19-v6-scoping/stage0/logs/plan-k325fp8.txt",
+     "lines": [
+      20,
+      20
+     ],
+     "what": "K3.25-Core-FP8",
+     "text": "pool       6990336 tokens admitted with 42 RTX expert layers"
+    },
+    {
+     "file": "results/2026-11-19-v6-scoping/stage0/logs/plan-exlr8.txt",
+     "lines": [
+      573,
+      573
+     ],
+     "what": "EXLR8 K4",
+     "text": "KV pool     2970624 tokens"
+    },
+    {
+     "file": "results/2026-11-19-v6-scoping/stage0/logs/plan-hqa.txt",
+     "lines": [
+      12,
+      12
+     ],
+     "what": "the 2,097,152 target",
+     "text": "memory     rtx0: cap 97250MiB; weights 0MiB; workspaces 0MiB; reserve 100MiB [family reserve 0MiB, release padding 100MiB]; other 0MiB; KV target 2097152 min 262144 max unbounded, pool 0 tokens / 0MiB"
+    }
+   ],
+   "engine_scope": {
+    "cuteafd": "v6.0.0 (planner, source, release image; no request); v5.0.0 replies replayed",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "CPU checks on CuteAFD v6.0.0 (release image, planner, source) and an offline replay of the v5.0.0 = v6.0.0 loop abort over v5.0.0 replies. Nothing was measured on a GPU. Not claimed for later versions."
+   }
+  },
+  {
+   "id": "V6S-replay-repro",
+   "run": "2026-11-19-v6-scoping",
+   "goal": "V6S-replay",
+   "question": "Does an offline replay of CuteAFD's repeat guard reproduce the engine's loop aborts?",
+   "statement": "Yes, on 17,070 CuteAFD v5.0.0 task replies (14,681 distinct texts): all 16 replies the engine aborted fire in the replay at exactly the engine's completion_tokens (11 by rule F, 5 by rule R), and none of the 17,054 others fires. The guard file is the same at v5.0.0 and v6.0.0.",
+   "class": "descriptive",
+   "status": "check",
+   "quantity": "replay fires against engine endings",
+   "sign": "none",
+   "unit": "reply",
+   "n": "17,070 replies",
+   "interval": "none (exact comparison)",
+   "scope": {
+    "engine": "CuteAFD repeat_guard.rs blob d65d07d9 (v5.0.0 = v6.0.0), compiled offline; replies from CuteAFD v5.0.0",
+    "checkpoint": "the checkpoints of five CuteAFD v5.0.0 task runs",
+    "items": "task replies of 2026-11-10 to 2026-11-19 (v5.0.0 runs)",
+    "context": "replies to 32,770 tokens",
+    "path": "offline replay of generated token streams",
+    "hardware": "CPU"
+   },
+   "family": null,
+   "replication": "none",
+   "evidence": [
+    {
+     "file": "results/2026-11-19-v6-scoping/stage0b/out/v5-summary.json",
+     "pointer": "/replies",
+     "what": "replies",
+     "value": 17070
+    },
+    {
+     "file": "results/2026-11-19-v6-scoping/stage0b/out/v5-summary.json",
+     "pointer": "/unique_texts",
+     "what": "distinct texts",
+     "value": 14681
+    },
+    {
+     "file": "results/2026-11-19-v6-scoping/stage0b/out/v5-summary.json",
+     "pointer": "/engine_aborts",
+     "what": "engine aborts",
+     "value": 16
+    },
+    {
+     "file": "results/2026-11-19-v6-scoping/stage0b/out/v5-summary.json",
+     "pointer": "/engine_aborts_replay_fired_at_engine_completion_tokens",
+     "what": "fired at the engine's position",
+     "value": 16
+    },
+    {
+     "file": "results/2026-11-19-v6-scoping/stage0b/out/v5-summary.json",
+     "pointer": "/engine_aborts_by_rule",
+     "what": "by rule",
+     "value": {
+      "F": 11,
+      "R": 5
+     }
+    },
+    {
+     "file": "results/2026-11-19-v6-scoping/stage0b/out/v5-summary.json",
+     "pointer": "/not_aborted",
+     "what": "not aborted",
+     "value": 17054
+    },
+    {
+     "file": "results/2026-11-19-v6-scoping/stage0b/out/v5-summary.json",
+     "pointer": "/not_aborted_replay_fired",
+     "what": "not aborted, fired in the replay",
+     "value": 0
+    },
+    {
+     "file": "results/2026-11-19-v6-scoping/stage0/source-lines.txt",
+     "lines": [
+      64,
+      65
+     ],
+     "what": "blob at both tags",
+     "text": "repeat_guard.rs blob at v5.0.0: d65d07d90f44744f8e72b7e3431be4e375b6b105\nrepeat_guard.rs blob at v6.0.0: d65d07d90f44744f8e72b7e3431be4e375b6b105"
+    }
+   ],
+   "engine_scope": {
+    "cuteafd": "v5.0.0 replies; detector file identical in the v6.0.0 source (source reading)",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "Offline replay of the repeat guard as shipped in v5.0.0 and v6.0.0 (same file) over CuteAFD v5.0.0 replies; no v6.0.0 reply was replayed. Not claimed for later versions."
+   }
+  },
+  {
+   "id": "V6S-replay-nonverbatim",
+   "run": "2026-11-19-v6-scoping",
+   "goal": "V6S-replay",
+   "question": "Does the guard catch replies that ran to the cap while repeating themselves?",
+   "statement": "Not when the repetition is not verbatim: of 172 replies that ran to the 32,768-token cap, the guard fires on none, also with 4 copies instead of 8. Three of them end in a repeating region by an n-gram rule applied after the fact, with no exact period (repeated share 1.0, 1.0 and 0.9736; best lag match 0.0924, 0.2239 and 0.4716). Whether the guard would fire later on them is not known.",
+   "class": "descriptive",
+   "status": "check",
+   "quantity": "replay fires on replies that ran to the cap",
+   "sign": "none",
+   "unit": "reply",
+   "n": "172 replies",
+   "interval": "none",
+   "scope": {
+    "engine": "CuteAFD repeat_guard.rs blob d65d07d9 (v5.0.0 = v6.0.0), compiled offline; replies from CuteAFD v5.0.0",
+    "checkpoint": "k325-fp8, fp8c and the other CuteAFD v5.0.0 arms",
+    "items": "task replies that ran to the cap",
+    "context": "replies of 32,768 tokens",
+    "path": "offline replay of generated token streams",
+    "hardware": "CPU"
+   },
+   "family": null,
+   "replication": "none",
+   "evidence": [
+    {
+     "file": "results/2026-11-19-v6-scoping/stage0b/out/v5-summary.json",
+     "pointer": "/cap_hits",
+     "what": "replies at the cap",
+     "value": 172
+    },
+    {
+     "file": "results/2026-11-19-v6-scoping/stage0b/out/v5-summary.json",
+     "pointer": "/cap_hits_replay_fired",
+     "what": "fired",
+     "value": 0
+    },
+    {
+     "file": "results/2026-11-19-v6-scoping/stage0b/out/v5-summary.json",
+     "pointer": "/cap_hits_replay_fired_with_4_copies",
+     "what": "fired with 4 copies",
+     "value": 0
+    },
+    {
+     "file": "results/2026-11-19-v6-scoping/stage0b/out/v5-summary.json",
+     "pointer": "/cap_hits_terminal_by_r50",
+     "what": "the three repeating replies",
+     "value": [
+      {
+       "run": "2026-11-10-context-probe",
+       "arm": "k325-fp8",
+       "unit": "join-104-128k",
+       "rep": 1,
+       "r50_onset": 26100,
+       "r50_final": 1.0,
+       "exact_period_m08": null,
+       "top_lag_match": 0.0924
+      },
+      {
+       "run": "2026-11-10-context-probe",
+       "arm": "k325-fp8",
+       "unit": "join-116-64k",
+       "rep": 2,
+       "r50_onset": 20456,
+       "r50_final": 1.0,
+       "exact_period_m08": null,
+       "top_lag_match": 0.2239
+      },
+      {
+       "run": "2026-11-15-fp8-core-contrasts",
+       "arm": "fp8c",
+       "unit": "ledger-113-64k",
+       "rep": 1,
+       "r50_onset": 17009,
+       "r50_final": 0.9736,
+       "exact_period_m08": null,
+       "top_lag_match": 0.4716
+      }
+     ]
+    }
+   ],
+   "engine_scope": {
+    "cuteafd": "v5.0.0 replies; detector file identical in the v6.0.0 source (source reading)",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "Offline replay over CuteAFD v5.0.0 replies; no v6.0.0 reply was replayed. Not claimed for later versions."
+   }
+  },
+  {
+   "id": "V6S-map-bound",
+   "run": "2026-11-19-v6-scoping",
+   "goal": "V6S-replay",
+   "question": "Is rule R of the repeat guard bounded in how long a reply it can watch?",
+   "statement": "Yes: rule R remembers at most 65,536 distinct 32-token shingles and inserts no new shingle beyond that, and its source comment states that it then never fires on a new shingle. A block first seen after the map is full cannot reach eight copies under rule R; rule F is unaffected. The bound binds only on replies longer than 65,536 generated tokens, so it could not affect the replies above (longest 32,770 tokens, the re-tokenized stream including the inserted </think> token).",
+   "class": "source reading",
+   "status": "check",
+   "quantity": "rule R's map bound",
+   "sign": "none",
+   "unit": "source line",
+   "n": "2 locations, the same blob at v5.0.0 and v6.0.0",
+   "interval": "none",
+   "scope": {
+    "engine": "CuteAFD v5.0.0 and v6.0.0 source (repeat_guard.rs blob d65d07d9)",
+    "checkpoint": "any",
+    "items": "engine source",
+    "context": "replies past 65,536 generated tokens",
+    "path": "loop abort (decode)",
+    "hardware": "none (source reading)"
+   },
+   "family": null,
+   "replication": "none",
+   "evidence": [
+    {
+     "file": "results/2026-11-19-v6-scoping/stage0/source-lines.txt",
+     "lines": [
+      49,
+      49
+     ],
+     "what": "the bound",
+     "text": "   44  pub(crate) const MAX_ENTRIES: usize = 65_536;"
+    },
+    {
+     "file": "results/2026-11-19-v6-scoping/stage0/source-lines.txt",
+     "lines": [
+      47,
+      48
+     ],
+     "what": "the comment",
+     "text": "   42  /// The most distinct shingles rule R remembers; beyond this it stops inserting\n   43  /// and never fires on a new shingle (design §3, memory bound)."
+    },
+    {
+     "file": "results/2026-11-19-v6-scoping/stage0/source-lines.txt",
+     "lines": [
+      59,
+      59
+     ],
+     "what": "insert only below the bound",
+     "text": "  135                      if self.counts.len() < MAX_ENTRIES {"
+    },
+    {
+     "file": "results/2026-11-19-v6-scoping/stage0b/out/v5-summary.json",
+     "pointer": "/longest_stream_tokens",
+     "what": "longest replayed stream",
+     "value": 32770
+    }
+   ],
+   "engine_scope": {
+    "cuteafd": "v5.0.0 and v6.0.0 (source reading only)",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "Source reading at v5.0.0 and v6.0.0 (same file); nothing run. Not claimed for later versions."
+   }
+  },
+  {
+   "id": "V6C-gates",
+   "run": "2026-11-20-v6-context",
+   "goal": "V6C-gates",
+   "question": "Are the context run's comparisons clean: same prompts and complete passes?",
+   "statement": "Yes: prompt tokens were equal on every item pair of every contrast (v6 arms against the v6 anchor and v6 against v5.0.0, at 4K and 127K), and every v6 arm has passes 0-3 with every request final.",
+   "class": "descriptive",
+   "status": "protocol",
+   "quantity": "gates 4 and 7",
+   "sign": "none",
+   "unit": "item pair / pass",
+   "n": "240 pairs per length per contrast; 4 passes per arm",
+   "interval": "none (exact comparison)",
+   "scope": {
+    "engine": "CuteAFD v6.0.0 (coordinator image sha256:f2bd29c7...), launcher unmodified except a local infiniband guard; paired against CuteAFD v5.0.0 receipts of results/2026-11-10-context-probe",
+    "checkpoint": "the four v6 arms; the v5.0.0 comparators",
+    "items": "60 synthetic graded items (20 each of join, ledger, trace) at 4K and 127K, the context probe's items and seeds",
+    "context": "4K and 127K",
+    "path": "generation (sampled replies, thinking on, concurrency 8, reply cap 32,768 tokens)",
+    "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+   },
+   "family": null,
+   "replication": "none",
+   "evidence": [
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/pre_stated_read/gate4_parity",
+     "what": "gate 4",
+     "value": {
+      "v6-hqa - v6-bf16core": true,
+      "v6-k6compact - v6-bf16core": true,
+      "v6-exlr8-k4 - v6-bf16core": true,
+      "v6-bf16core - v5-anchor": true,
+      "v6-hqa - v5-hqa": true,
+      "v6-k6compact - v5-compact": true,
+      "v6-exlr8-k4 - v5-exlr8-k4": true
+     }
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/pre_stated_read/gate7_reps_complete",
+     "what": "gate 7",
+     "value": {
+      "v6-bf16core": true,
+      "v6-hqa": true,
+      "v6-k6compact": true,
+      "v6-exlr8-k4": true
+     }
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/family_A/v6-k6compact/prompt_tokens_parity",
+     "what": "parity, one contrast",
+     "value": {
+      "4k": {
+       "pairs": 240,
+       "exact": 240,
+       "min": 0,
+       "max": 0
+      },
+      "128k": {
+       "pairs": 240,
+       "exact": 240,
+       "min": 0,
+       "max": 0
+      }
+     }
+    }
+   ],
+   "engine_scope": {
+    "cuteafd": "v6.0.0 against v5.0.0 receipts",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "A cross-version contrast: CuteAFD v6.0.0 measured here, CuteAFD v5.0.0 read from its published receipts (results/2026-11-10-context-probe). Scoped to exactly those two versions; not claimed for later versions."
+   }
+  },
+  {
+   "id": "V6C-drop-bf16core",
+   "run": "2026-11-20-v6-context",
+   "goal": "V6C-drop",
+   "question": "On CuteAFD v6.0.0, does v6-bf16core's field score fall from 4K to 127K?",
+   "statement": "Yes: 0.987 at 4K and 0.916 at 127K, a drop of −0.0714, Bonferroni interval [−0.112, −0.036] (m = 4), four passes; ledger items alone −0.148 (exploratory). Passes 0-1 come from the bridge run and were read before this run's protocol was frozen; passes 2-3 are new.",
+   "class": "difference",
+   "status": "protocol",
+   "quantity": "field score, 127K − 4K, item-paired, all passes",
+   "sign": "127K − 4K: below 0 = lower at 127K",
+   "unit": "item",
+   "n": "60 items; 240 requests per length",
+   "interval": "95% percentile bootstrap over items, 10,000 draws, random.Random(5); Bonferroni m = 4",
+   "scope": {
+    "engine": "CuteAFD v6.0.0 (coordinator image sha256:f2bd29c7...), launcher unmodified except a local infiniband guard",
+    "checkpoint": "derived K4-Core-K6-BF16core @ 049c0180",
+    "items": "60 synthetic graded items (20 each of join, ledger, trace) at 4K and 127K, the context probe's items and seeds",
+    "context": "4K and 127K",
+    "path": "generation (sampled replies, thinking on, concurrency 8, reply cap 32,768 tokens)",
+    "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+   },
+   "family": "m = 4 (Bonferroni, 98.75% intervals): one drop per v6 arm; 4 of 4 exclude 0",
+   "replication": "none",
+   "evidence": [
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/family_D/v6-bf16core/drop_128k_minus_4k/estimate",
+     "what": "drop",
+     "value": -0.071354
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/family_D/v6-bf16core/drop_128k_minus_4k/ci95_bonferroni_m4",
+     "what": "98.75% interval",
+     "value": [
+      -0.111979,
+      -0.036458
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/descriptives/v6-bf16core/4k/field_score_all_reps/estimate",
+     "what": "4K",
+     "value": 0.986979
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/descriptives/v6-bf16core/128k/field_score_all_reps/estimate",
+     "what": "127K",
+     "value": 0.915625
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/family_D/v6-bf16core/exploratory_ledger_drop/estimate",
+     "what": "ledger drop (exploratory)",
+     "value": -0.148438
+    }
+   ],
+   "engine_scope": {
+    "cuteafd": "v6.0.0",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "Measured on CuteAFD v6.0.0 (preliminary set). Not measured on any later version; its results are not claimed for later versions. Contrasts against v5.0.0 receipts carry their own scope."
+   }
+  },
+  {
+   "id": "V6C-drop-hqa",
+   "run": "2026-11-20-v6-context",
+   "goal": "V6C-drop",
+   "question": "On CuteAFD v6.0.0, does v6-hqa's field score fall from 4K to 127K?",
+   "statement": "Yes: 0.986 at 4K and 0.919 at 127K, a drop of −0.0672, Bonferroni interval [−0.098, −0.040] (m = 4), four passes; ledger items alone −0.123 (exploratory). All four passes come from the bridge run and were read before this run's protocol was frozen, so this is a reading of seen data, not a fresh test.",
+   "class": "difference",
+   "status": "post hoc",
+   "quantity": "field score, 127K − 4K, item-paired, all passes",
+   "sign": "127K − 4K: below 0 = lower at 127K",
+   "unit": "item",
+   "n": "60 items; 240 requests per length",
+   "interval": "95% percentile bootstrap over items, 10,000 draws, random.Random(5); Bonferroni m = 4",
+   "scope": {
+    "engine": "CuteAFD v6.0.0 (coordinator image sha256:f2bd29c7...), launcher unmodified except a local infiniband guard",
+    "checkpoint": "HQA weights through a local overlay (derived HQA-noview @ 1080e0af = HQA @ e0ecc3d5 with two manifest keys removed)",
+    "items": "60 synthetic graded items (20 each of join, ledger, trace) at 4K and 127K, the context probe's items and seeds",
+    "context": "4K and 127K",
+    "path": "generation (sampled replies, thinking on, concurrency 8, reply cap 32,768 tokens)",
+    "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+   },
+   "family": "m = 4 (Bonferroni, 98.75% intervals): one drop per v6 arm; 4 of 4 exclude 0",
+   "replication": "none",
+   "evidence": [
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/family_D/v6-hqa/drop_128k_minus_4k/estimate",
+     "what": "drop",
+     "value": -0.067187
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/family_D/v6-hqa/drop_128k_minus_4k/ci95_bonferroni_m4",
+     "what": "98.75% interval",
+     "value": [
+      -0.098437,
+      -0.040104
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/descriptives/v6-hqa/4k/field_score_all_reps/estimate",
+     "what": "4K",
+     "value": 0.986458
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/descriptives/v6-hqa/128k/field_score_all_reps/estimate",
+     "what": "127K",
+     "value": 0.919271
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/family_D/v6-hqa/exploratory_ledger_drop/estimate",
+     "what": "ledger drop (exploratory)",
+     "value": -0.123438
+    }
+   ],
+   "engine_scope": {
+    "cuteafd": "v6.0.0",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "Measured on CuteAFD v6.0.0 (preliminary set). Not measured on any later version; its results are not claimed for later versions. Contrasts against v5.0.0 receipts carry their own scope."
+   }
+  },
+  {
+   "id": "V6C-drop-k6compact",
+   "run": "2026-11-20-v6-context",
+   "goal": "V6C-drop",
+   "question": "On CuteAFD v6.0.0, does v6-k6compact's field score fall from 4K to 127K?",
+   "statement": "Yes: 0.980 at 4K and 0.901 at 127K, a drop of −0.0792, Bonferroni interval [−0.116, −0.046] (m = 4), four passes; ledger items alone −0.150 (exploratory).",
+   "class": "difference",
+   "status": "protocol",
+   "quantity": "field score, 127K − 4K, item-paired, all passes",
+   "sign": "127K − 4K: below 0 = lower at 127K",
+   "unit": "item",
+   "n": "60 items; 240 requests per length",
+   "interval": "95% percentile bootstrap over items, 10,000 draws, random.Random(5); Bonferroni m = 4",
+   "scope": {
+    "engine": "CuteAFD v6.0.0 (coordinator image sha256:f2bd29c7...), launcher unmodified except a local infiniband guard",
+    "checkpoint": "wrldsuksgo2mars K4-Core-K6 @ 5d3fffe1, as published",
+    "items": "60 synthetic graded items (20 each of join, ledger, trace) at 4K and 127K, the context probe's items and seeds",
+    "context": "4K and 127K",
+    "path": "generation (sampled replies, thinking on, concurrency 8, reply cap 32,768 tokens)",
+    "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+   },
+   "family": "m = 4 (Bonferroni, 98.75% intervals): one drop per v6 arm; 4 of 4 exclude 0",
+   "replication": "none",
+   "evidence": [
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/family_D/v6-k6compact/drop_128k_minus_4k/estimate",
+     "what": "drop",
+     "value": -0.079167
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/family_D/v6-k6compact/drop_128k_minus_4k/ci95_bonferroni_m4",
+     "what": "98.75% interval",
+     "value": [
+      -0.116146,
+      -0.046354
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/descriptives/v6-k6compact/4k/field_score_all_reps/estimate",
+     "what": "4K",
+     "value": 0.979688
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/descriptives/v6-k6compact/128k/field_score_all_reps/estimate",
+     "what": "127K",
+     "value": 0.900521
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/family_D/v6-k6compact/exploratory_ledger_drop/estimate",
+     "what": "ledger drop (exploratory)",
+     "value": -0.15
+    }
+   ],
+   "engine_scope": {
+    "cuteafd": "v6.0.0",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "Measured on CuteAFD v6.0.0 (preliminary set). Not measured on any later version; its results are not claimed for later versions. Contrasts against v5.0.0 receipts carry their own scope."
+   }
+  },
+  {
+   "id": "V6C-drop-exlr8",
+   "run": "2026-11-20-v6-context",
+   "goal": "V6C-drop",
+   "question": "On CuteAFD v6.0.0, does v6-exlr8-k4's field score fall from 4K to 127K?",
+   "statement": "Yes: 0.978 at 4K and 0.903 at 127K, a drop of −0.0750, Bonferroni interval [−0.117, −0.040] (m = 4), four passes; ledger items alone −0.138 (exploratory).",
+   "class": "difference",
+   "status": "protocol",
+   "quantity": "field score, 127K − 4K, item-paired, all passes",
+   "sign": "127K − 4K: below 0 = lower at 127K",
+   "unit": "item",
+   "n": "60 items; 240 requests per length",
+   "interval": "95% percentile bootstrap over items, 10,000 draws, random.Random(5); Bonferroni m = 4",
+   "scope": {
+    "engine": "CuteAFD v6.0.0 (coordinator image sha256:f2bd29c7...), launcher unmodified except a local infiniband guard",
+    "checkpoint": "kindlingai glm-5.3-flash-exlr8-k2-k3-k4 @ 867580ab, manifest k4",
+    "items": "60 synthetic graded items (20 each of join, ledger, trace) at 4K and 127K, the context probe's items and seeds",
+    "context": "4K and 127K",
+    "path": "generation (sampled replies, thinking on, concurrency 8, reply cap 32,768 tokens)",
+    "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+   },
+   "family": "m = 4 (Bonferroni, 98.75% intervals): one drop per v6 arm; 4 of 4 exclude 0",
+   "replication": "none",
+   "evidence": [
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/family_D/v6-exlr8-k4/drop_128k_minus_4k/estimate",
+     "what": "drop",
+     "value": -0.075
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/family_D/v6-exlr8-k4/drop_128k_minus_4k/ci95_bonferroni_m4",
+     "what": "98.75% interval",
+     "value": [
+      -0.116667,
+      -0.039583
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/descriptives/v6-exlr8-k4/4k/field_score_all_reps/estimate",
+     "what": "4K",
+     "value": 0.978125
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/descriptives/v6-exlr8-k4/128k/field_score_all_reps/estimate",
+     "what": "127K",
+     "value": 0.903125
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/family_D/v6-exlr8-k4/exploratory_ledger_drop/estimate",
+     "what": "ledger drop (exploratory)",
+     "value": -0.1375
+    }
+   ],
+   "engine_scope": {
+    "cuteafd": "v6.0.0",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "Measured on CuteAFD v6.0.0 (preliminary set). Not measured on any later version; its results are not claimed for later versions. Contrasts against v5.0.0 receipts carry their own scope."
+   }
+  },
+  {
+   "id": "V6C-A-hqa",
+   "run": "2026-11-20-v6-context",
+   "goal": "V6C-arms",
+   "question": "On CuteAFD v6.0.0, does v6-hqa score differently from the v6.0.0 BF16-core anchor?",
+   "statement": "Not detected at either length: v6-hqa − v6-bf16core +0.0036 at 127K, Bonferroni interval [−0.040, +0.051], and −0.0005 at 4K, [−0.008, +0.007] (m = 6), four passes each. v6-hqa's four passes and v6-bf16core's passes 0-1 come from the bridge run and were read before this run's protocol was frozen, so this contrast is a reading of seen data, not a fresh test.",
+   "class": "not detected",
+   "status": "post hoc",
+   "quantity": "field score, item-paired, all passes",
+   "sign": "v6-hqa − v6-bf16core",
+   "unit": "item",
+   "n": "60 items; 240 requests per arm",
+   "interval": "95% percentile bootstrap over items, 10,000 draws, random.Random(5); Bonferroni m = 6",
+   "scope": {
+    "engine": "CuteAFD v6.0.0 (coordinator image sha256:f2bd29c7...), launcher unmodified except a local infiniband guard",
+    "checkpoint": "HQA weights through a local overlay (derived HQA-noview @ 1080e0af = HQA @ e0ecc3d5 with two manifest keys removed); derived K4-Core-K6-BF16core @ 049c0180",
+    "items": "60 synthetic graded items (20 each of join, ledger, trace) at 4K and 127K, the context probe's items and seeds",
+    "context": "4K and 127K",
+    "path": "generation (sampled replies, thinking on, concurrency 8, reply cap 32,768 tokens)",
+    "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+   },
+   "family": "m = 6 (Bonferroni, 99.17% intervals): three arms at 127K and 4K; 0 of 6 exclude 0",
+   "replication": "none",
+   "evidence": [
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/family_A/v6-hqa/all_rep_item_paired/at_128k/estimate",
+     "what": "127K estimate",
+     "value": 0.003646
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/family_A/v6-hqa/all_rep_item_paired/at_128k/ci95_bonferroni_m6",
+     "what": "127K interval",
+     "value": [
+      -0.040104,
+      0.050521
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/family_A/v6-hqa/all_rep_item_paired/at_4k/estimate",
+     "what": "4K estimate",
+     "value": -0.000521
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/family_A/v6-hqa/all_rep_item_paired/at_4k/ci95_bonferroni_m6",
+     "what": "4K interval",
+     "value": [
+      -0.008333,
+      0.006771
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/family_A/v6-hqa/all_rep_item_paired/at_4k/ci95_unadjusted",
+     "what": "4K unadjusted interval",
+     "value": [
+      -0.00625,
+      0.004687
+     ]
+    }
+   ],
+   "bound": "outside [−0.040, +0.051] at 127K and [−0.008, +0.007] at 4K excluded at m = 6",
+   "engine_scope": {
+    "cuteafd": "v6.0.0",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "Measured on CuteAFD v6.0.0 (preliminary set). Not measured on any later version; its results are not claimed for later versions. Contrasts against v5.0.0 receipts carry their own scope."
+   }
+  },
+  {
+   "id": "V6C-A-k6compact",
+   "run": "2026-11-20-v6-context",
+   "goal": "V6C-arms",
+   "question": "On CuteAFD v6.0.0, does v6-k6compact score differently from the v6.0.0 BF16-core anchor?",
+   "statement": "Not detected at either length: v6-k6compact − v6-bf16core −0.0151 at 127K, Bonferroni interval [−0.055, +0.023], and −0.0073 at 4K, [−0.018, +0.002] (m = 6), four passes each. The unadjusted 4K interval, [−0.015, −0.001], excludes 0; that is outside the family read. v6-bf16core's passes 0-1 come from the bridge run and were read before this run's protocol was frozen; the v6-k6compact passes are new.",
+   "class": "not detected",
+   "status": "protocol",
+   "quantity": "field score, item-paired, all passes",
+   "sign": "v6-k6compact − v6-bf16core",
+   "unit": "item",
+   "n": "60 items; 240 requests per arm",
+   "interval": "95% percentile bootstrap over items, 10,000 draws, random.Random(5); Bonferroni m = 6",
+   "scope": {
+    "engine": "CuteAFD v6.0.0 (coordinator image sha256:f2bd29c7...), launcher unmodified except a local infiniband guard",
+    "checkpoint": "wrldsuksgo2mars K4-Core-K6 @ 5d3fffe1, as published; derived K4-Core-K6-BF16core @ 049c0180",
+    "items": "60 synthetic graded items (20 each of join, ledger, trace) at 4K and 127K, the context probe's items and seeds",
+    "context": "4K and 127K",
+    "path": "generation (sampled replies, thinking on, concurrency 8, reply cap 32,768 tokens)",
+    "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+   },
+   "family": "m = 6 (Bonferroni, 99.17% intervals): three arms at 127K and 4K; 0 of 6 exclude 0",
+   "replication": "none",
+   "evidence": [
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/family_A/v6-k6compact/all_rep_item_paired/at_128k/estimate",
+     "what": "127K estimate",
+     "value": -0.015104
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/family_A/v6-k6compact/all_rep_item_paired/at_128k/ci95_bonferroni_m6",
+     "what": "127K interval",
+     "value": [
+      -0.054688,
+      0.023438
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/family_A/v6-k6compact/all_rep_item_paired/at_4k/estimate",
+     "what": "4K estimate",
+     "value": -0.007292
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/family_A/v6-k6compact/all_rep_item_paired/at_4k/ci95_bonferroni_m6",
+     "what": "4K interval",
+     "value": [
+      -0.017708,
+      0.001563
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/family_A/v6-k6compact/all_rep_item_paired/at_4k/ci95_unadjusted",
+     "what": "4K unadjusted interval",
+     "value": [
+      -0.014583,
+      -0.000521
+     ]
+    }
+   ],
+   "bound": "outside [−0.055, +0.023] at 127K and [−0.018, +0.002] at 4K excluded at m = 6",
+   "engine_scope": {
+    "cuteafd": "v6.0.0",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "Measured on CuteAFD v6.0.0 (preliminary set). Not measured on any later version; its results are not claimed for later versions. Contrasts against v5.0.0 receipts carry their own scope."
+   }
+  },
+  {
+   "id": "V6C-A-exlr8",
+   "run": "2026-11-20-v6-context",
+   "goal": "V6C-arms",
+   "question": "On CuteAFD v6.0.0, does v6-exlr8-k4 score differently from the v6.0.0 BF16-core anchor?",
+   "statement": "Not detected at either length: v6-exlr8-k4 − v6-bf16core −0.0125 at 127K, Bonferroni interval [−0.057, +0.036], and −0.0089 at 4K, [−0.020, +0.002] (m = 6), four passes each. The unadjusted 4K interval, [−0.017, −0.001], excludes 0; that is outside the family read. v6-bf16core's passes 0-1 come from the bridge run and were read before this run's protocol was frozen; the v6-exlr8-k4 passes are new.",
+   "class": "not detected",
+   "status": "protocol",
+   "quantity": "field score, item-paired, all passes",
+   "sign": "v6-exlr8-k4 − v6-bf16core",
+   "unit": "item",
+   "n": "60 items; 240 requests per arm",
+   "interval": "95% percentile bootstrap over items, 10,000 draws, random.Random(5); Bonferroni m = 6",
+   "scope": {
+    "engine": "CuteAFD v6.0.0 (coordinator image sha256:f2bd29c7...), launcher unmodified except a local infiniband guard",
+    "checkpoint": "kindlingai glm-5.3-flash-exlr8-k2-k3-k4 @ 867580ab, manifest k4; derived K4-Core-K6-BF16core @ 049c0180",
+    "items": "60 synthetic graded items (20 each of join, ledger, trace) at 4K and 127K, the context probe's items and seeds",
+    "context": "4K and 127K",
+    "path": "generation (sampled replies, thinking on, concurrency 8, reply cap 32,768 tokens)",
+    "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+   },
+   "family": "m = 6 (Bonferroni, 99.17% intervals): three arms at 127K and 4K; 0 of 6 exclude 0",
+   "replication": "none",
+   "evidence": [
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/family_A/v6-exlr8-k4/all_rep_item_paired/at_128k/estimate",
+     "what": "127K estimate",
+     "value": -0.0125
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/family_A/v6-exlr8-k4/all_rep_item_paired/at_128k/ci95_bonferroni_m6",
+     "what": "127K interval",
+     "value": [
+      -0.056771,
+      0.035937
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/family_A/v6-exlr8-k4/all_rep_item_paired/at_4k/estimate",
+     "what": "4K estimate",
+     "value": -0.008854
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/family_A/v6-exlr8-k4/all_rep_item_paired/at_4k/ci95_bonferroni_m6",
+     "what": "4K interval",
+     "value": [
+      -0.019792,
+      0.001563
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/family_A/v6-exlr8-k4/all_rep_item_paired/at_4k/ci95_unadjusted",
+     "what": "4K unadjusted interval",
+     "value": [
+      -0.016667,
+      -0.001042
+     ]
+    }
+   ],
+   "bound": "outside [−0.057, +0.036] at 127K and [−0.020, +0.002] at 4K excluded at m = 6",
+   "engine_scope": {
+    "cuteafd": "v6.0.0",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "Measured on CuteAFD v6.0.0 (preliminary set). Not measured on any later version; its results are not claimed for later versions. Contrasts against v5.0.0 receipts carry their own scope."
+   }
+  },
+  {
+   "id": "V6C-k6compact-vs-hqa",
+   "run": "2026-11-20-v6-context",
+   "goal": "V6C-secondary",
+   "question": "On CuteAFD v6.0.0, does v6-k6compact score differently from v6-hqa?",
+   "statement": "Not detected: v6-k6compact − v6-hqa −0.007 [−0.014, +0.000] at 4K and −0.019 [−0.049, +0.011] at 127K, unadjusted, four passes each.",
+   "class": "not detected",
+   "status": "protocol",
+   "quantity": "field score, item-paired, all passes",
+   "sign": "v6-k6compact − v6-hqa",
+   "unit": "item",
+   "n": "60 items",
+   "interval": "95% percentile bootstrap over items, 10,000 draws, random.Random(5); unadjusted (secondary)",
+   "scope": {
+    "engine": "CuteAFD v6.0.0 (coordinator image sha256:f2bd29c7...), launcher unmodified except a local infiniband guard",
+    "checkpoint": "wrldsuksgo2mars K4-Core-K6 @ 5d3fffe1, as published; HQA weights through a local overlay (derived HQA-noview @ 1080e0af = HQA @ e0ecc3d5 with two manifest keys removed)",
+    "items": "60 synthetic graded items (20 each of join, ledger, trace) at 4K and 127K, the context probe's items and seeds",
+    "context": "4K and 127K",
+    "path": "generation (sampled replies, thinking on, concurrency 8, reply cap 32,768 tokens)",
+    "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+   },
+   "family": "secondary, unadjusted: 2 contrasts x 2 lengths; 0 of 4 exclude 0",
+   "replication": "none",
+   "evidence": [
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/secondary_within_v6/v6-k6compact - v6-hqa/all_rep_item_paired/at_4k/estimate",
+     "what": "4K estimate",
+     "value": -0.006771
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/secondary_within_v6/v6-k6compact - v6-hqa/all_rep_item_paired/at_4k/ci95_unadjusted",
+     "what": "4K interval",
+     "value": [
+      -0.013542,
+      0.0
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/secondary_within_v6/v6-k6compact - v6-hqa/all_rep_item_paired/at_128k/estimate",
+     "what": "127K estimate",
+     "value": -0.01875
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/secondary_within_v6/v6-k6compact - v6-hqa/all_rep_item_paired/at_128k/ci95_unadjusted",
+     "what": "127K interval",
+     "value": [
+      -0.049479,
+      0.011458
+     ]
+    }
+   ],
+   "bound": "outside [−0.014, +0.000] at 4K and [−0.049, +0.011] at 127K excluded",
+   "engine_scope": {
+    "cuteafd": "v6.0.0",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "Measured on CuteAFD v6.0.0 (preliminary set). Not measured on any later version; its results are not claimed for later versions. Contrasts against v5.0.0 receipts carry their own scope."
+   }
+  },
+  {
+   "id": "V6C-exlr8-vs-hqa",
+   "run": "2026-11-20-v6-context",
+   "goal": "V6C-secondary",
+   "question": "On CuteAFD v6.0.0, does v6-exlr8-k4 score differently from v6-hqa?",
+   "statement": "Not detected: v6-exlr8-k4 − v6-hqa −0.008 [−0.017, +0.000] at 4K and −0.016 [−0.047, +0.014] at 127K, unadjusted, four passes each.",
+   "class": "not detected",
+   "status": "protocol",
+   "quantity": "field score, item-paired, all passes",
+   "sign": "v6-exlr8-k4 − v6-hqa",
+   "unit": "item",
+   "n": "60 items",
+   "interval": "95% percentile bootstrap over items, 10,000 draws, random.Random(5); unadjusted (secondary)",
+   "scope": {
+    "engine": "CuteAFD v6.0.0 (coordinator image sha256:f2bd29c7...), launcher unmodified except a local infiniband guard",
+    "checkpoint": "kindlingai glm-5.3-flash-exlr8-k2-k3-k4 @ 867580ab, manifest k4; HQA weights through a local overlay (derived HQA-noview @ 1080e0af = HQA @ e0ecc3d5 with two manifest keys removed)",
+    "items": "60 synthetic graded items (20 each of join, ledger, trace) at 4K and 127K, the context probe's items and seeds",
+    "context": "4K and 127K",
+    "path": "generation (sampled replies, thinking on, concurrency 8, reply cap 32,768 tokens)",
+    "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+   },
+   "family": "secondary, unadjusted: 2 contrasts x 2 lengths; 0 of 4 exclude 0",
+   "replication": "none",
+   "evidence": [
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/secondary_within_v6/v6-exlr8-k4 - v6-hqa/all_rep_item_paired/at_4k/estimate",
+     "what": "4K estimate",
+     "value": -0.008333
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/secondary_within_v6/v6-exlr8-k4 - v6-hqa/all_rep_item_paired/at_4k/ci95_unadjusted",
+     "what": "4K interval",
+     "value": [
+      -0.017188,
+      0.0
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/secondary_within_v6/v6-exlr8-k4 - v6-hqa/all_rep_item_paired/at_128k/estimate",
+     "what": "127K estimate",
+     "value": -0.016146
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/secondary_within_v6/v6-exlr8-k4 - v6-hqa/all_rep_item_paired/at_128k/ci95_unadjusted",
+     "what": "127K interval",
+     "value": [
+      -0.047396,
+      0.014063
+     ]
+    }
+   ],
+   "bound": "outside [−0.017, +0.000] at 4K and [−0.047, +0.014] at 127K excluded",
+   "engine_scope": {
+    "cuteafd": "v6.0.0",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "Measured on CuteAFD v6.0.0 (preliminary set). Not measured on any later version; its results are not claimed for later versions. Contrasts against v5.0.0 receipts carry their own scope."
+   }
+  },
+  {
+   "id": "V6C-cross-anchor",
+   "run": "2026-11-20-v6-context",
+   "goal": "V6C-cross",
+   "question": "On the anchor checkpoint, does CuteAFD v6.0.0 score differently from v5.0.0, or change the 4K-to-127K drop?",
+   "statement": "Not detected: v6 − v5 +0.002 [−0.005, +0.008] at 4K, −0.002 [−0.029, +0.024] at 127K, change in drop −0.004 [−0.031, +0.023]; unadjusted, four passes per arm. The v5.0.0 passes ran on 2026-11-10 with four lengths per pass, so the co-running batch differs.",
+   "class": "not detected",
+   "status": "protocol",
+   "quantity": "field score, item-paired, all passes; and the change in the 127K − 4K drop",
+   "sign": "v6-bf16core − v5-anchor",
+   "unit": "item",
+   "n": "60 items",
+   "interval": "95% percentile bootstrap over items, 10,000 draws, random.Random(5); unadjusted (secondary)",
+   "scope": {
+    "engine": "CuteAFD v6.0.0 (coordinator image sha256:f2bd29c7...), launcher unmodified except a local infiniband guard; paired against CuteAFD v5.0.0 receipts of results/2026-11-10-context-probe",
+    "checkpoint": "derived K4-Core-K6-BF16core @ 049c0180 on both; v5.0.0 ran its MLA and FFN as FP8 copies made at load, v6.0.0 in BF16",
+    "items": "60 synthetic graded items (20 each of join, ledger, trace) at 4K and 127K, the context probe's items and seeds",
+    "context": "4K and 127K",
+    "path": "generation (sampled replies, thinking on, concurrency 8, reply cap 32,768 tokens)",
+    "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+   },
+   "family": "secondary, unadjusted: 4 checkpoints x 3 quantities; 0 of 12 exclude 0",
+   "replication": "none",
+   "evidence": [
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/cross_engine_v6_minus_v5/v6-bf16core - v5-anchor/all_rep_item_paired/at_4k/estimate",
+     "what": "4K",
+     "value": 0.001563
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/cross_engine_v6_minus_v5/v6-bf16core - v5-anchor/all_rep_item_paired/at_4k/ci95_unadjusted",
+     "what": "4K interval",
+     "value": [
+      -0.004687,
+      0.007812
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/cross_engine_v6_minus_v5/v6-bf16core - v5-anchor/all_rep_item_paired/at_128k/estimate",
+     "what": "127K",
+     "value": -0.002083
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/cross_engine_v6_minus_v5/v6-bf16core - v5-anchor/all_rep_item_paired/at_128k/ci95_unadjusted",
+     "what": "127K interval",
+     "value": [
+      -0.028646,
+      0.023958
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/cross_engine_v6_minus_v5/v6-bf16core - v5-anchor/drop_change_v6_minus_v5/estimate",
+     "what": "drop change",
+     "value": -0.003646
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/cross_engine_v6_minus_v5/v6-bf16core - v5-anchor/drop_change_v6_minus_v5/ci95_unadjusted",
+     "what": "drop change interval",
+     "value": [
+      -0.030729,
+      0.023438
+     ]
+    }
+   ],
+   "bound": "outside [−0.029, +0.024] at 127K and [−0.031, +0.023] in the drop excluded",
+   "engine_scope": {
+    "cuteafd": "v6.0.0 against v5.0.0 receipts",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "A cross-version contrast: CuteAFD v6.0.0 measured here, CuteAFD v5.0.0 read from its published receipts (results/2026-11-10-context-probe). Scoped to exactly those two versions; not claimed for later versions."
+   }
+  },
+  {
+   "id": "V6C-cross-hqa",
+   "run": "2026-11-20-v6-context",
+   "goal": "V6C-cross",
+   "question": "On the hqa checkpoint, does CuteAFD v6.0.0 score differently from v5.0.0, or change the 4K-to-127K drop?",
+   "statement": "Not detected: v6 − v5 +0.003 [−0.003, +0.009] at 4K, −0.005 [−0.030, +0.019] at 127K, change in drop −0.008 [−0.034, +0.017]; unadjusted, four passes per arm. The v5.0.0 passes ran on 2026-11-10 with four lengths per pass, so the co-running batch differs.",
+   "class": "not detected",
+   "status": "protocol",
+   "quantity": "field score, item-paired, all passes; and the change in the 127K − 4K drop",
+   "sign": "v6-hqa − v5-hqa",
+   "unit": "item",
+   "n": "60 items",
+   "interval": "95% percentile bootstrap over items, 10,000 draws, random.Random(5); unadjusted (secondary)",
+   "scope": {
+    "engine": "CuteAFD v6.0.0 (coordinator image sha256:f2bd29c7...), launcher unmodified except a local infiniband guard; paired against CuteAFD v5.0.0 receipts of results/2026-11-10-context-probe",
+    "checkpoint": "HQA weights through a local overlay (derived HQA-noview @ 1080e0af = HQA @ e0ecc3d5 with two manifest keys removed) (v6); HQA @ e0ecc3d5 (v5)",
+    "items": "60 synthetic graded items (20 each of join, ledger, trace) at 4K and 127K, the context probe's items and seeds",
+    "context": "4K and 127K",
+    "path": "generation (sampled replies, thinking on, concurrency 8, reply cap 32,768 tokens)",
+    "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+   },
+   "family": "secondary, unadjusted: 4 checkpoints x 3 quantities; 0 of 12 exclude 0",
+   "replication": "none",
+   "evidence": [
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/cross_engine_v6_minus_v5/v6-hqa - v5-hqa/all_rep_item_paired/at_4k/estimate",
+     "what": "4K",
+     "value": 0.002604
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/cross_engine_v6_minus_v5/v6-hqa - v5-hqa/all_rep_item_paired/at_4k/ci95_unadjusted",
+     "what": "4K interval",
+     "value": [
+      -0.003125,
+      0.009375
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/cross_engine_v6_minus_v5/v6-hqa - v5-hqa/all_rep_item_paired/at_128k/estimate",
+     "what": "127K",
+     "value": -0.005208
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/cross_engine_v6_minus_v5/v6-hqa - v5-hqa/all_rep_item_paired/at_128k/ci95_unadjusted",
+     "what": "127K interval",
+     "value": [
+      -0.030208,
+      0.019271
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/cross_engine_v6_minus_v5/v6-hqa - v5-hqa/drop_change_v6_minus_v5/estimate",
+     "what": "drop change",
+     "value": -0.007812
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/cross_engine_v6_minus_v5/v6-hqa - v5-hqa/drop_change_v6_minus_v5/ci95_unadjusted",
+     "what": "drop change interval",
+     "value": [
+      -0.033854,
+      0.017188
+     ]
+    }
+   ],
+   "bound": "outside [−0.030, +0.019] at 127K and [−0.034, +0.017] in the drop excluded",
+   "engine_scope": {
+    "cuteafd": "v6.0.0 against v5.0.0 receipts",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "A cross-version contrast: CuteAFD v6.0.0 measured here, CuteAFD v5.0.0 read from its published receipts (results/2026-11-10-context-probe). Scoped to exactly those two versions; not claimed for later versions."
+   }
+  },
+  {
+   "id": "V6C-cross-compact",
+   "run": "2026-11-20-v6-context",
+   "goal": "V6C-cross",
+   "question": "On the compact checkpoint, does CuteAFD v6.0.0 score differently from v5.0.0, or change the 4K-to-127K drop?",
+   "statement": "Not detected: v6 − v5 −0.002 [−0.010, +0.006] at 4K, +0.014 [−0.021, +0.051] at 127K, change in drop +0.015 [−0.020, +0.052]; unadjusted, four passes per arm. The v5.0.0 passes ran on 2026-11-10 with four lengths per pass, so the co-running batch differs.",
+   "class": "not detected",
+   "status": "protocol",
+   "quantity": "field score, item-paired, all passes; and the change in the 127K − 4K drop",
+   "sign": "v6-k6compact − v5-compact",
+   "unit": "item",
+   "n": "60 items",
+   "interval": "95% percentile bootstrap over items, 10,000 draws, random.Random(5); unadjusted (secondary)",
+   "scope": {
+    "engine": "CuteAFD v6.0.0 (coordinator image sha256:f2bd29c7...), launcher unmodified except a local infiniband guard; paired against CuteAFD v5.0.0 receipts of results/2026-11-10-context-probe",
+    "checkpoint": "wrldsuksgo2mars K4-Core-K6 @ 5d3fffe1, as published (v6); the same tensors as HQA's compact view (v5)",
+    "items": "60 synthetic graded items (20 each of join, ledger, trace) at 4K and 127K, the context probe's items and seeds",
+    "context": "4K and 127K",
+    "path": "generation (sampled replies, thinking on, concurrency 8, reply cap 32,768 tokens)",
+    "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+   },
+   "family": "secondary, unadjusted: 4 checkpoints x 3 quantities; 0 of 12 exclude 0",
+   "replication": "none",
+   "evidence": [
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/cross_engine_v6_minus_v5/v6-k6compact - v5-compact/all_rep_item_paired/at_4k/estimate",
+     "what": "4K",
+     "value": -0.001563
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/cross_engine_v6_minus_v5/v6-k6compact - v5-compact/all_rep_item_paired/at_4k/ci95_unadjusted",
+     "what": "4K interval",
+     "value": [
+      -0.010417,
+      0.00625
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/cross_engine_v6_minus_v5/v6-k6compact - v5-compact/all_rep_item_paired/at_128k/estimate",
+     "what": "127K",
+     "value": 0.013542
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/cross_engine_v6_minus_v5/v6-k6compact - v5-compact/all_rep_item_paired/at_128k/ci95_unadjusted",
+     "what": "127K interval",
+     "value": [
+      -0.021354,
+      0.050521
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/cross_engine_v6_minus_v5/v6-k6compact - v5-compact/drop_change_v6_minus_v5/estimate",
+     "what": "drop change",
+     "value": 0.015104
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/cross_engine_v6_minus_v5/v6-k6compact - v5-compact/drop_change_v6_minus_v5/ci95_unadjusted",
+     "what": "drop change interval",
+     "value": [
+      -0.019792,
+      0.052083
+     ]
+    }
+   ],
+   "bound": "outside [−0.021, +0.051] at 127K and [−0.020, +0.052] in the drop excluded",
+   "engine_scope": {
+    "cuteafd": "v6.0.0 against v5.0.0 receipts",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "A cross-version contrast: CuteAFD v6.0.0 measured here, CuteAFD v5.0.0 read from its published receipts (results/2026-11-10-context-probe). Scoped to exactly those two versions; not claimed for later versions."
+   }
+  },
+  {
+   "id": "V6C-cross-exlr8",
+   "run": "2026-11-20-v6-context",
+   "goal": "V6C-cross",
+   "question": "On the exlr8 checkpoint, does CuteAFD v6.0.0 score differently from v5.0.0, or change the 4K-to-127K drop?",
+   "statement": "Not detected: v6 − v5 −0.005 [−0.013, +0.004] at 4K, −0.017 [−0.052, +0.016] at 127K, change in drop −0.013 [−0.048, +0.022]; unadjusted, four passes per arm. The v5.0.0 passes ran on 2026-11-10 with four lengths per pass, so the co-running batch differs.",
+   "class": "not detected",
+   "status": "protocol",
+   "quantity": "field score, item-paired, all passes; and the change in the 127K − 4K drop",
+   "sign": "v6-exlr8-k4 − v5-exlr8-k4",
+   "unit": "item",
+   "n": "60 items",
+   "interval": "95% percentile bootstrap over items, 10,000 draws, random.Random(5); unadjusted (secondary)",
+   "scope": {
+    "engine": "CuteAFD v6.0.0 (coordinator image sha256:f2bd29c7...), launcher unmodified except a local infiniband guard; paired against CuteAFD v5.0.0 receipts of results/2026-11-10-context-probe",
+    "checkpoint": "kindlingai glm-5.3-flash-exlr8-k2-k3-k4 @ 867580ab, manifest k4 on both",
+    "items": "60 synthetic graded items (20 each of join, ledger, trace) at 4K and 127K, the context probe's items and seeds",
+    "context": "4K and 127K",
+    "path": "generation (sampled replies, thinking on, concurrency 8, reply cap 32,768 tokens)",
+    "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+   },
+   "family": "secondary, unadjusted: 4 checkpoints x 3 quantities; 0 of 12 exclude 0",
+   "replication": "none",
+   "evidence": [
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/cross_engine_v6_minus_v5/v6-exlr8-k4 - v5-exlr8-k4/all_rep_item_paired/at_4k/estimate",
+     "what": "4K",
+     "value": -0.004687
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/cross_engine_v6_minus_v5/v6-exlr8-k4 - v5-exlr8-k4/all_rep_item_paired/at_4k/ci95_unadjusted",
+     "what": "4K interval",
+     "value": [
+      -0.0125,
+      0.003646
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/cross_engine_v6_minus_v5/v6-exlr8-k4 - v5-exlr8-k4/all_rep_item_paired/at_128k/estimate",
+     "what": "127K",
+     "value": -0.017188
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/cross_engine_v6_minus_v5/v6-exlr8-k4 - v5-exlr8-k4/all_rep_item_paired/at_128k/ci95_unadjusted",
+     "what": "127K interval",
+     "value": [
+      -0.051562,
+      0.016146
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/cross_engine_v6_minus_v5/v6-exlr8-k4 - v5-exlr8-k4/drop_change_v6_minus_v5/estimate",
+     "what": "drop change",
+     "value": -0.0125
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/cross_engine_v6_minus_v5/v6-exlr8-k4 - v5-exlr8-k4/drop_change_v6_minus_v5/ci95_unadjusted",
+     "what": "drop change interval",
+     "value": [
+      -0.047917,
+      0.022396
+     ]
+    }
+   ],
+   "bound": "outside [−0.052, +0.016] at 127K and [−0.048, +0.022] in the drop excluded",
+   "engine_scope": {
+    "cuteafd": "v6.0.0 against v5.0.0 receipts",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "A cross-version contrast: CuteAFD v6.0.0 measured here, CuteAFD v5.0.0 read from its published receipts (results/2026-11-10-context-probe). Scoped to exactly those two versions; not claimed for later versions."
+   }
+  },
+  {
+   "id": "V6C-static-cross",
+   "run": "2026-11-20-v6-context",
+   "goal": "V6C-static",
+   "question": "On the K4-Core-K6 and EXLR8 K4 checkpoints, does v6.0.0 move the distance from BF16 against v5.0.0?",
+   "statement": "Not detected on either set: K4-Core-K6 v6 − v5 KL −0.0006 [−0.0019, +0.0007] on the fidelity set and −0.0002 [−0.0007, +0.0003] on the teacher panel; EXLR8 K4 −0.0002 [−0.0017, +0.0014] and −0.0002 [−0.0011, +0.0008]. v6.0.0 scores prefill in streamed mode only and v5.0.0 scored it in full; that difference is not separable from v6.0.0's prefill-kernel change.",
+   "class": "not detected",
+   "status": "protocol",
+   "quantity": "KL from BF16, v6 − v5 per checkpoint",
+   "sign": "above 0 = v6 farther from BF16",
+   "unit": "row",
+   "n": "15,104 fidelity-set and 51,175 teacher-panel positions",
+   "interval": "95% paired row bootstrap",
+   "scope": {
+    "engine": "CuteAFD v6.0.0 (coordinator image sha256:f2bd29c7...), launcher unmodified except a local infiniband guard; paired against CuteAFD v5.0.0 receipts of results/2026-11-10-context-probe",
+    "checkpoint": "wrldsuksgo2mars K4-Core-K6 @ 5d3fffe1, as published; kindlingai glm-5.3-flash-exlr8-k2-k3-k4 @ 867580ab, manifest k4",
+    "items": "fidelity set (P-B): KL is the mean over the 15,104 generated-token (role gen) positions of its 32,768 rows, in 53 windows; contexts to 14.4K; teacher panel (P-A): 25 windows, 51,175 positions",
+    "context": "to 14.4K",
+    "path": "prefill (score mode)",
+    "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+   },
+   "family": "descriptive static set (protocol §5): 4 unadjusted v6 − v5 intervals here; 0 exclude 0",
+   "replication": "none",
+   "evidence": [
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/static/pb_v5compact_vs_v6k6compact/dkl",
+     "what": "K4-Core-K6 P-B: dKL",
+     "value": -0.0006355413505580389
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/static/pb_v5compact_vs_v6k6compact/ci95",
+     "what": "K4-Core-K6 P-B: interval",
+     "value": [
+      -0.0019380868413154532,
+      0.0006571208656328666
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/static/pa_v5compact_vs_v6k6compact/dkl",
+     "what": "K4-Core-K6 P-A: dKL",
+     "value": -0.00019774529889559877
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/static/pa_v5compact_vs_v6k6compact/ci95",
+     "what": "K4-Core-K6 P-A: interval",
+     "value": [
+      -0.0007071502721586475,
+      0.0002710363819781647
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/static/pb_v5exlr8_vs_v6exlr8/dkl",
+     "what": "EXLR8 P-B: dKL",
+     "value": -0.0001557238094251745
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/static/pb_v5exlr8_vs_v6exlr8/ci95",
+     "what": "EXLR8 P-B: interval",
+     "value": [
+      -0.0016708741857368614,
+      0.001377634020477404
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/static/pa_v5exlr8_vs_v6exlr8/dkl",
+     "what": "EXLR8 P-A: dKL",
+     "value": -0.0001530708348100717
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/static/pa_v5exlr8_vs_v6exlr8/ci95",
+     "what": "EXLR8 P-A: interval",
+     "value": [
+      -0.0011034592604468652,
+      0.0007730114437731949
+     ]
+    }
+   ],
+   "bound": "shifts beyond about ±0.002 on the fidelity set and ±0.001 on the teacher panel are excluded",
+   "engine_scope": {
+    "cuteafd": "v6.0.0 against v5.0.0 receipts",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "A cross-version contrast: CuteAFD v6.0.0 measured here, CuteAFD v5.0.0 read from its published receipts (results/2026-11-10-context-probe). Scoped to exactly those two versions; not claimed for later versions."
+   }
+  },
+  {
+   "id": "V6C-static-exlr8",
+   "run": "2026-11-20-v6-context",
+   "goal": "V6C-static",
+   "question": "On CuteAFD v6.0.0, is EXLR8 K4 farther from BF16 than the BF16-core anchor?",
+   "statement": "On the fidelity set, yes: v6-exlr8-k4 − v6-bf16core KL +0.0045 [+0.0023, +0.0066] (0.0359 against 0.0314). On the teacher panel, not detected: −0.0001 [−0.0036, +0.0027]. Static scoring is descriptive in the protocol: this is the one interval of the run's 12 unadjusted static intervals (6 pairs on 2 sets) that excludes 0. EXLR8 K4 differs from the anchor as a whole checkpoint (experts and a row-FP8 head among others); which part carries the distance is not tested.",
+   "class": "difference",
+   "status": "protocol",
+   "quantity": "KL from BF16, v6-exlr8-k4 − v6-bf16core",
+   "sign": "above 0 = farther from BF16",
+   "unit": "row",
+   "n": "15,104 fidelity-set and 51,175 teacher-panel positions",
+   "interval": "95% paired row bootstrap",
+   "scope": {
+    "engine": "CuteAFD v6.0.0 (coordinator image sha256:f2bd29c7...), launcher unmodified except a local infiniband guard",
+    "checkpoint": "kindlingai glm-5.3-flash-exlr8-k2-k3-k4 @ 867580ab, manifest k4; derived K4-Core-K6-BF16core @ 049c0180",
+    "items": "fidelity set (P-B): KL is the mean over the 15,104 generated-token (role gen) positions of its 32,768 rows, in 53 windows; contexts to 14.4K; teacher panel (P-A): 25 windows, 51,175 positions",
+    "context": "to 14.4K",
+    "path": "prefill (score mode)",
+    "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+   },
+   "family": "descriptive static set (protocol §5): 12 unadjusted intervals (6 pairs x 2 sets); 1 excludes 0",
+   "replication": "none",
+   "evidence": [
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/static/pb_v6bf16core_vs_v6exlr8/dkl",
+     "what": "P-B: dKL",
+     "value": 0.0045057043006420956
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/static/pb_v6bf16core_vs_v6exlr8/ci95",
+     "what": "P-B: interval",
+     "value": [
+      0.002326017272523813,
+      0.006583581707037132
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/static/pa_v6bf16core_vs_v6exlr8/dkl",
+     "what": "P-A: dKL",
+     "value": -5.225328594259627e-05
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/static/pa_v6bf16core_vs_v6exlr8/ci95",
+     "what": "P-A: interval",
+     "value": [
+      -0.0036450953381723713,
+      0.0026923224304118104
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/static/pb_v6bf16core_vs_v6exlr8/kl_B",
+     "what": "EXLR8 KL",
+     "value": 0.03587876786831228
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/static/pb_v6bf16core_vs_v6exlr8/kl_A",
+     "what": "BF16core KL",
+     "value": 0.03137306356767019
+    }
+   ],
+   "engine_scope": {
+    "cuteafd": "v6.0.0",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "Measured on CuteAFD v6.0.0 (preliminary set). Not measured on any later version; its results are not claimed for later versions. Contrasts against v5.0.0 receipts carry their own scope."
+   }
+  },
+  {
+   "id": "V6C-static-within",
+   "run": "2026-11-20-v6-context",
+   "goal": "V6C-static",
+   "question": "On CuteAFD v6.0.0, are hqa and K4-Core-K6 farther from BF16 than the BF16-core anchor, or from each other?",
+   "statement": "Not detected on either set: v6-hqa − v6-bf16core −0.0003 [−0.0018, +0.0012] (fidelity set) and +0.0009 [−0.0013, +0.0034] (teacher panel); v6-k6compact − v6-bf16core −0.0006 [−0.0022, +0.0009] and −0.0009 [−0.0044, +0.0016]; v6-k6compact − v6-hqa −0.0003 [−0.0017, +0.0010] and −0.0018 [−0.0059, +0.0014].",
+   "class": "not detected",
+   "status": "protocol",
+   "quantity": "KL from BF16, between v6 arms",
+   "sign": "B − A as written: above 0 = the first arm farther from BF16",
+   "unit": "row",
+   "n": "15,104 fidelity-set and 51,175 teacher-panel positions",
+   "interval": "95% paired row bootstrap",
+   "scope": {
+    "engine": "CuteAFD v6.0.0 (coordinator image sha256:f2bd29c7...), launcher unmodified except a local infiniband guard",
+    "checkpoint": "HQA weights through a local overlay (derived HQA-noview @ 1080e0af = HQA @ e0ecc3d5 with two manifest keys removed); wrldsuksgo2mars K4-Core-K6 @ 5d3fffe1, as published; derived K4-Core-K6-BF16core @ 049c0180",
+    "items": "fidelity set (P-B): KL is the mean over the 15,104 generated-token (role gen) positions of its 32,768 rows, in 53 windows; contexts to 14.4K; teacher panel (P-A): 25 windows, 51,175 positions",
+    "context": "to 14.4K",
+    "path": "prefill (score mode)",
+    "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+   },
+   "family": "descriptive static set (protocol §5): 12 unadjusted intervals (6 pairs x 2 sets); 1 excludes 0 (V6C-static-exlr8)",
+   "replication": "none",
+   "evidence": [
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/static/pb_v6bf16core_vs_v6hqa/dkl",
+     "what": "hqa P-B: dKL",
+     "value": -0.00031514437874562455
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/static/pb_v6bf16core_vs_v6hqa/ci95",
+     "what": "hqa P-B: interval",
+     "value": [
+      -0.0018470328762987887,
+      0.0011745045631726854
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/static/pa_v6bf16core_vs_v6hqa/dkl",
+     "what": "hqa P-A: dKL",
+     "value": 0.000934063162176185
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/static/pa_v6bf16core_vs_v6hqa/ci95",
+     "what": "hqa P-A: interval",
+     "value": [
+      -0.0012732137798232427,
+      0.0034452711008453965
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/static/pb_v6bf16core_vs_v6k6compact/dkl",
+     "what": "k6compact P-B: dKL",
+     "value": -0.0006091600365411282
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/static/pb_v6bf16core_vs_v6k6compact/ci95",
+     "what": "k6compact P-B: interval",
+     "value": [
+      -0.0022337986465649083,
+      0.0009095073388977302
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/static/pa_v6bf16core_vs_v6k6compact/dkl",
+     "what": "k6compact P-A: dKL",
+     "value": -0.0009044673503947494
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/static/pa_v6bf16core_vs_v6k6compact/ci95",
+     "what": "k6compact P-A: interval",
+     "value": [
+      -0.004398286999390635,
+      0.0015984628299130013
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/static/pb_v6hqa_vs_v6k6compact/dkl",
+     "what": "k6compact − hqa P-B: dKL",
+     "value": -0.0002940156577955035
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/static/pb_v6hqa_vs_v6k6compact/ci95",
+     "what": "k6compact − hqa P-B: interval",
+     "value": [
+      -0.0016651533502163572,
+      0.001042650595035756
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/static/pa_v6hqa_vs_v6k6compact/dkl",
+     "what": "k6compact − hqa P-A: dKL",
+     "value": -0.001838530512570934
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/static/pa_v6hqa_vs_v6k6compact/ci95",
+     "what": "k6compact − hqa P-A: interval",
+     "value": [
+      -0.005917798770017382,
+      0.0013694319817211227
+     ]
+    }
+   ],
+   "bound": "shifts beyond about ±0.002 on the fidelity set and ±0.006 on the teacher panel are excluded",
+   "engine_scope": {
+    "cuteafd": "v6.0.0",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "Measured on CuteAFD v6.0.0 (preliminary set). Not measured on any later version; its results are not claimed for later versions. Contrasts against v5.0.0 receipts carry their own scope."
+   }
+  },
+  {
+   "id": "V6C-descriptives",
+   "run": "2026-11-20-v6-context",
+   "goal": "V6C-desc",
+   "question": "How did each v6 arm score at 127K, on finished replies, and how many replies did not finish?",
+   "statement": "At 127K over four passes: v6-bf16core 0.916 (0.939 on finished replies; 5 at the cap, 1 loop abort); v6-hqa 0.919 (0.939 on finished replies; 4 at the cap, 1 loop abort); v6-k6compact 0.901 (0.944 on finished replies; 11 at the cap, 0 loop aborts); v6-exlr8-k4 0.903 (0.938 on finished replies; 9 at the cap, 0 loop aborts). Scores on finished replies span 0.938 to 0.944; the arms differ more in unfinished counts than in finished-only scores. Every reply at 4K finished, so finished replies also fall from 4K to 127K. Finished-only scores condition on finishing and are descriptive.",
+   "class": "descriptive",
+   "status": "protocol",
+   "quantity": "field score, finished-only score and unfinished replies by arm",
+   "sign": "none",
+   "unit": "request",
+   "n": "240 requests per arm at 127K",
+   "interval": "none (levels)",
+   "scope": {
+    "engine": "CuteAFD v6.0.0 (coordinator image sha256:f2bd29c7...), launcher unmodified except a local infiniband guard",
+    "checkpoint": "the four v6 arms",
+    "items": "60 synthetic graded items (20 each of join, ledger, trace) at 4K and 127K, the context probe's items and seeds",
+    "context": "4K and 127K",
+    "path": "generation (sampled replies, thinking on, concurrency 8, reply cap 32,768 tokens)",
+    "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+   },
+   "family": null,
+   "replication": "none",
+   "evidence": [
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/descriptives/v6-bf16core/128k/field_score_all_reps/estimate",
+     "what": "v6-bf16core 127K",
+     "value": 0.915625
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/descriptives/v6-bf16core/128k/finished_only_field_score",
+     "what": "v6-bf16core finished only",
+     "value": 0.9391
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/descriptives/v6-bf16core/128k/unfinished_total",
+     "what": "v6-bf16core unfinished",
+     "value": {
+      "cap": 5,
+      "repetition": 1
+     }
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/descriptives/v6-bf16core/4k/unfinished_total",
+     "what": "v6-bf16core unfinished at 4K",
+     "value": {
+      "cap": 0,
+      "repetition": 0
+     }
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/descriptives/v6-hqa/128k/field_score_all_reps/estimate",
+     "what": "v6-hqa 127K",
+     "value": 0.919271
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/descriptives/v6-hqa/128k/finished_only_field_score",
+     "what": "v6-hqa finished only",
+     "value": 0.9388
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/descriptives/v6-hqa/128k/unfinished_total",
+     "what": "v6-hqa unfinished",
+     "value": {
+      "cap": 4,
+      "repetition": 1
+     }
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/descriptives/v6-hqa/4k/unfinished_total",
+     "what": "v6-hqa unfinished at 4K",
+     "value": {
+      "cap": 0,
+      "repetition": 0
+     }
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/descriptives/v6-k6compact/128k/field_score_all_reps/estimate",
+     "what": "v6-k6compact 127K",
+     "value": 0.900521
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/descriptives/v6-k6compact/128k/finished_only_field_score",
+     "what": "v6-k6compact finished only",
+     "value": 0.9438
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/descriptives/v6-k6compact/128k/unfinished_total",
+     "what": "v6-k6compact unfinished",
+     "value": {
+      "cap": 11,
+      "repetition": 0
+     }
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/descriptives/v6-k6compact/4k/unfinished_total",
+     "what": "v6-k6compact unfinished at 4K",
+     "value": {
+      "cap": 0,
+      "repetition": 0
+     }
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/descriptives/v6-exlr8-k4/128k/field_score_all_reps/estimate",
+     "what": "v6-exlr8-k4 127K",
+     "value": 0.903125
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/descriptives/v6-exlr8-k4/128k/finished_only_field_score",
+     "what": "v6-exlr8-k4 finished only",
+     "value": 0.9383
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/descriptives/v6-exlr8-k4/128k/unfinished_total",
+     "what": "v6-exlr8-k4 unfinished",
+     "value": {
+      "cap": 9,
+      "repetition": 0
+     }
+    },
+    {
+     "file": "results/2026-11-20-v6-context/SUMMARY.json",
+     "pointer": "/descriptives/v6-exlr8-k4/4k/unfinished_total",
+     "what": "v6-exlr8-k4 unfinished at 4K",
+     "value": {
+      "cap": 0,
+      "repetition": 0
+     }
+    }
+   ],
+   "engine_scope": {
+    "cuteafd": "v6.0.0",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "Measured on CuteAFD v6.0.0 (preliminary set). Not measured on any later version; its results are not claimed for later versions. Contrasts against v5.0.0 receipts carry their own scope."
+   }
+  },
+  {
+   "id": "V6C-speed",
+   "run": "2026-11-20-v6-context",
+   "goal": "V6C-speed",
+   "question": "How fast did each v6 arm of the context run decode per request, and how long to the first token?",
+   "statement": "Per-pass medians at concurrency 8, range over four passes: v6-k6compact 26.86–28.78 at 4K and 28.5–31.57 at 127K tokens/s (first token 0.87–0.92 s and 26.32–26.46 s); v6-exlr8-k4 24.46–26.88 at 4K and 25.08–29.38 at 127K tokens/s (first token 1.12–2.08 s and 34.14–35.26 s); v6-bf16core 29.57–30.86 at 4K and 30.56–32.26 at 127K tokens/s (first token 0.8–0.81 s and 24.53–24.57 s) (passes 0-1 from the bridge run's launch). Decode rate per request = (completion tokens − 1) / time between the first and the last non-empty streamed delta, on the client clock, where completion tokens is the engine's usage count of generated output tokens (the driver sees no drafts); time to first token = time from sending the request to the first non-empty delta, which includes prefill and any queueing behind the other requests at concurrency 8. Descriptive; the arms ran on separate launches and are not a controlled speed comparison.",
+   "class": "descriptive",
+   "status": "post hoc",
+   "quantity": "median decode rate and median time to first token per pass",
+   "sign": "none",
+   "unit": "request",
+   "n": "60 requests per arm, length and pass",
+   "interval": "none (medians)",
+   "scope": {
+    "engine": "CuteAFD v6.0.0 (coordinator image sha256:f2bd29c7...), launcher unmodified except a local infiniband guard",
+    "checkpoint": "wrldsuksgo2mars K4-Core-K6 @ 5d3fffe1, as published; kindlingai glm-5.3-flash-exlr8-k2-k3-k4 @ 867580ab, manifest k4; derived K4-Core-K6-BF16core @ 049c0180",
+    "items": "60 synthetic graded items (20 each of join, ledger, trace) at 4K and 127K, the context probe's items and seeds",
+    "context": "4K and 127K",
+    "path": "generation (sampled replies, thinking on, concurrency 8): per-request client timing",
+    "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+   },
+   "family": null,
+   "replication": "none",
+   "evidence": [
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v6/v6-k6compact/by_length/4k/decode_tok_s_median_range",
+     "what": "v6-k6compact 4k: decode medians, range over passes",
+     "value": [
+      26.86,
+      28.78
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v6/v6-k6compact/by_length/4k/ttft_s_median_range",
+     "what": "v6-k6compact 4k: first-token medians, range over passes",
+     "value": [
+      0.87,
+      0.92
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v6/v6-k6compact/by_length/128k/decode_tok_s_median_range",
+     "what": "v6-k6compact 128k: decode medians, range over passes",
+     "value": [
+      28.5,
+      31.57
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v6/v6-k6compact/by_length/128k/ttft_s_median_range",
+     "what": "v6-k6compact 128k: first-token medians, range over passes",
+     "value": [
+      26.32,
+      26.46
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v6/v6-exlr8-k4/by_length/4k/decode_tok_s_median_range",
+     "what": "v6-exlr8-k4 4k: decode medians, range over passes",
+     "value": [
+      24.46,
+      26.88
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v6/v6-exlr8-k4/by_length/4k/ttft_s_median_range",
+     "what": "v6-exlr8-k4 4k: first-token medians, range over passes",
+     "value": [
+      1.12,
+      2.08
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v6/v6-exlr8-k4/by_length/128k/decode_tok_s_median_range",
+     "what": "v6-exlr8-k4 128k: decode medians, range over passes",
+     "value": [
+      25.08,
+      29.38
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v6/v6-exlr8-k4/by_length/128k/ttft_s_median_range",
+     "what": "v6-exlr8-k4 128k: first-token medians, range over passes",
+     "value": [
+      34.14,
+      35.26
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v6/v6-bf16core/by_length/4k/decode_tok_s_median_range",
+     "what": "v6-bf16core 4k: decode medians, range over passes",
+     "value": [
+      29.57,
+      30.86
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v6/v6-bf16core/by_length/4k/ttft_s_median_range",
+     "what": "v6-bf16core 4k: first-token medians, range over passes",
+     "value": [
+      0.8,
+      0.81
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v6/v6-bf16core/by_length/128k/decode_tok_s_median_range",
+     "what": "v6-bf16core 128k: decode medians, range over passes",
+     "value": [
+      30.56,
+      32.26
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v6/v6-bf16core/by_length/128k/ttft_s_median_range",
+     "what": "v6-bf16core 128k: first-token medians, range over passes",
+     "value": [
+      24.53,
+      24.57
+     ]
+    }
+   ],
+   "engine_scope": {
+    "cuteafd": "v6.0.0",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "Measured on CuteAFD v6.0.0, v6 arms against each other. Not claimed for later versions."
+   }
+  },
+  {
+   "id": "V6C-speed-v5",
+   "run": "2026-11-20-v6-context",
+   "goal": "V6C-speed",
+   "question": "Per checkpoint, how do v6.0.0's per-request decode rates and times to first token sit beside v5.0.0's from the earlier runs?",
+   "statement": "Descriptive, not a controlled comparison. On each of the four checkpoints measured on both versions, every v6.0.0 per-pass median decode rate is below every v5.0.0 per-pass median of the same checkpoint, at 4K and at 127K (the ranges do not overlap); at 127K: anchor / BF16-core 30.56–32.26 on v6.0.0 against 38.22–41.23 tokens/s on v5.0.0; hqa 26.82–29.99 on v6.0.0 against 34.21–35.84 tokens/s on v5.0.0; K4-Core-K6 / compact 28.5–31.57 on v6.0.0 against 36.79–37.9 tokens/s on v5.0.0; EXLR8 K4 25.08–29.38 on v6.0.0 against 31.42–33.7 tokens/s on v5.0.0. v5.0.0's two-length passes on the same driver, all on the BF16-core checkpoint, ran 31.83–37.46 at 127K; v6-bf16core's 30.56–32.26 overlaps only row128-best-partials (31.83–34.46), and at 4K none. Median time to first token at 127K: v6.0.0 24.53–35.26 s, v5.0.0 21.12–34.37 s. Differences the receipts show: the draft policy (v5.0.0 adaptive draft length, logged as draft length policy \"simple\"; v6.0.0 draft policy \"history\", block 7); the attention tier (v6.0.0 default bf16, v5.0.0 FP8-QK decode; v6-hqa-fp8att, with ATTENTION_PRECISION=fp8, ran 26.72–31.41 at 127K); the BF16-core anchor's MLA and FFN (FP8 copies on v5.0.0, BF16 on v6.0.0); different days; and four lengths per pass in the v5.0.0 context-probe passes against two here. No cause has been tested.",
+   "class": "descriptive",
+   "status": "post hoc",
+   "quantity": "median decode rate and median time to first token per pass, v6.0.0 beside v5.0.0",
+   "sign": "none",
+   "unit": "request",
+   "n": "60 requests per arm, length and pass",
+   "interval": "none (medians)",
+   "scope": {
+    "engine": "CuteAFD v6.0.0 (coordinator image sha256:f2bd29c7...), launcher unmodified except a local infiniband guard; paired against CuteAFD v5.0.0 receipts of results/2026-11-10-context-probe, results/2026-11-18-decision-closure, results/2026-11-19-phase3-replication and results/2026-11-19-head-prefill-ablation (published samples, read by pointer)",
+    "checkpoint": "four checkpoints on both versions (v6-bf16core / anchor, v6-hqa / hqa, v6-k6compact / compact, v6-exlr8-k4 / exlr8-k4); v5.0.0 two-length arms kdaoff-best, row128-best-partials, headoff-best, prefilloff-best (BF16-core checkpoint)",
+    "items": "60 synthetic graded items (20 each of join, ledger, trace) at 4K and 127K, the context probe's items and seeds",
+    "context": "4K and 127K",
+    "path": "generation (sampled replies, thinking on, concurrency 8): per-request client timing",
+    "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+   },
+   "family": "descriptive, outside any family",
+   "replication": "none",
+   "evidence": [
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v6/v6-bf16core/by_length/4k/decode_tok_s_median_range",
+     "what": "v6-bf16core 4k: decode medians, range over passes",
+     "value": [
+      29.57,
+      30.86
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v6/v6-bf16core/by_length/4k/ttft_s_median_range",
+     "what": "v6-bf16core 4k: first-token medians, range over passes",
+     "value": [
+      0.8,
+      0.81
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v6/v6-bf16core/by_length/128k/decode_tok_s_median_range",
+     "what": "v6-bf16core 128k: decode medians, range over passes",
+     "value": [
+      30.56,
+      32.26
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v6/v6-bf16core/by_length/128k/ttft_s_median_range",
+     "what": "v6-bf16core 128k: first-token medians, range over passes",
+     "value": [
+      24.53,
+      24.57
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v5-four-length/anchor/by_length/4k/decode_tok_s_median_range",
+     "what": "anchor 4k: decode medians, range over passes",
+     "value": [
+      36.96,
+      41.7
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v5-four-length/anchor/by_length/4k/ttft_s_median_range",
+     "what": "anchor 4k: first-token medians, range over passes",
+     "value": [
+      0.72,
+      0.72
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v5-four-length/anchor/by_length/128k/decode_tok_s_median_range",
+     "what": "anchor 128k: decode medians, range over passes",
+     "value": [
+      38.22,
+      41.23
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v5-four-length/anchor/by_length/128k/ttft_s_median_range",
+     "what": "anchor 128k: first-token medians, range over passes",
+     "value": [
+      21.79,
+      21.86
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v6/v6-hqa/by_length/4k/decode_tok_s_median_range",
+     "what": "v6-hqa 4k: decode medians, range over passes",
+     "value": [
+      25.29,
+      28.6
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v6/v6-hqa/by_length/4k/ttft_s_median_range",
+     "what": "v6-hqa 4k: first-token medians, range over passes",
+     "value": [
+      0.86,
+      0.9
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v6/v6-hqa/by_length/128k/decode_tok_s_median_range",
+     "what": "v6-hqa 128k: decode medians, range over passes",
+     "value": [
+      26.82,
+      29.99
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v6/v6-hqa/by_length/128k/ttft_s_median_range",
+     "what": "v6-hqa 128k: first-token medians, range over passes",
+     "value": [
+      26.04,
+      26.11
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v5-four-length/hqa/by_length/4k/decode_tok_s_median_range",
+     "what": "hqa 4k: decode medians, range over passes",
+     "value": [
+      33.64,
+      36.03
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v5-four-length/hqa/by_length/4k/ttft_s_median_range",
+     "what": "hqa 4k: first-token medians, range over passes",
+     "value": [
+      0.82,
+      0.83
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v5-four-length/hqa/by_length/128k/decode_tok_s_median_range",
+     "what": "hqa 128k: decode medians, range over passes",
+     "value": [
+      34.21,
+      35.84
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v5-four-length/hqa/by_length/128k/ttft_s_median_range",
+     "what": "hqa 128k: first-token medians, range over passes",
+     "value": [
+      25.07,
+      25.14
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v6/v6-k6compact/by_length/4k/decode_tok_s_median_range",
+     "what": "v6-k6compact 4k: decode medians, range over passes",
+     "value": [
+      26.86,
+      28.78
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v6/v6-k6compact/by_length/4k/ttft_s_median_range",
+     "what": "v6-k6compact 4k: first-token medians, range over passes",
+     "value": [
+      0.87,
+      0.92
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v6/v6-k6compact/by_length/128k/decode_tok_s_median_range",
+     "what": "v6-k6compact 128k: decode medians, range over passes",
+     "value": [
+      28.5,
+      31.57
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v6/v6-k6compact/by_length/128k/ttft_s_median_range",
+     "what": "v6-k6compact 128k: first-token medians, range over passes",
+     "value": [
+      26.32,
+      26.46
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v5-four-length/compact/by_length/4k/decode_tok_s_median_range",
+     "what": "compact 4k: decode medians, range over passes",
+     "value": [
+      34.04,
+      38.19
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v5-four-length/compact/by_length/4k/ttft_s_median_range",
+     "what": "compact 4k: first-token medians, range over passes",
+     "value": [
+      0.83,
+      0.84
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v5-four-length/compact/by_length/128k/decode_tok_s_median_range",
+     "what": "compact 128k: decode medians, range over passes",
+     "value": [
+      36.79,
+      37.9
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v5-four-length/compact/by_length/128k/ttft_s_median_range",
+     "what": "compact 128k: first-token medians, range over passes",
+     "value": [
+      25.36,
+      25.47
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v6/v6-exlr8-k4/by_length/4k/decode_tok_s_median_range",
+     "what": "v6-exlr8-k4 4k: decode medians, range over passes",
+     "value": [
+      24.46,
+      26.88
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v6/v6-exlr8-k4/by_length/4k/ttft_s_median_range",
+     "what": "v6-exlr8-k4 4k: first-token medians, range over passes",
+     "value": [
+      1.12,
+      2.08
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v6/v6-exlr8-k4/by_length/128k/decode_tok_s_median_range",
+     "what": "v6-exlr8-k4 128k: decode medians, range over passes",
+     "value": [
+      25.08,
+      29.38
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v6/v6-exlr8-k4/by_length/128k/ttft_s_median_range",
+     "what": "v6-exlr8-k4 128k: first-token medians, range over passes",
+     "value": [
+      34.14,
+      35.26
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v5-four-length/exlr8-k4/by_length/4k/decode_tok_s_median_range",
+     "what": "exlr8-k4 4k: decode medians, range over passes",
+     "value": [
+      30.89,
+      33.58
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v5-four-length/exlr8-k4/by_length/4k/ttft_s_median_range",
+     "what": "exlr8-k4 4k: first-token medians, range over passes",
+     "value": [
+      1.1,
+      3.02
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v5-four-length/exlr8-k4/by_length/128k/decode_tok_s_median_range",
+     "what": "exlr8-k4 128k: decode medians, range over passes",
+     "value": [
+      31.42,
+      33.7
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v5-four-length/exlr8-k4/by_length/128k/ttft_s_median_range",
+     "what": "exlr8-k4 128k: first-token medians, range over passes",
+     "value": [
+      33.8,
+      34.37
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v6/v6-hqa-fp8att/by_length/4k/decode_tok_s_median_range",
+     "what": "v6-hqa-fp8att 4k: decode medians, range over passes",
+     "value": [
+      26.87,
+      29.34
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v6/v6-hqa-fp8att/by_length/4k/ttft_s_median_range",
+     "what": "v6-hqa-fp8att 4k: first-token medians, range over passes",
+     "value": [
+      0.85,
+      0.86
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v6/v6-hqa-fp8att/by_length/128k/decode_tok_s_median_range",
+     "what": "v6-hqa-fp8att 128k: decode medians, range over passes",
+     "value": [
+      26.72,
+      31.41
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v6/v6-hqa-fp8att/by_length/128k/ttft_s_median_range",
+     "what": "v6-hqa-fp8att 128k: first-token medians, range over passes",
+     "value": [
+      25.99,
+      26.1
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v5-two-length/kdaoff-best/by_length/4k/decode_tok_s_median_range",
+     "what": "kdaoff-best 4k: decode medians, range over passes",
+     "value": [
+      33.14,
+      35.22
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v5-two-length/kdaoff-best/by_length/4k/ttft_s_median_range",
+     "what": "kdaoff-best 4k: first-token medians, range over passes",
+     "value": [
+      0.7,
+      0.71
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v5-two-length/kdaoff-best/by_length/128k/decode_tok_s_median_range",
+     "what": "kdaoff-best 128k: decode medians, range over passes",
+     "value": [
+      33.02,
+      37.46
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v5-two-length/kdaoff-best/by_length/128k/ttft_s_median_range",
+     "what": "kdaoff-best 128k: first-token medians, range over passes",
+     "value": [
+      21.21,
+      21.45
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v5-two-length/row128-best-partials/by_length/4k/decode_tok_s_median_range",
+     "what": "row128-best-partials 4k: decode medians, range over passes",
+     "value": [
+      31.31,
+      32.63
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v5-two-length/row128-best-partials/by_length/4k/ttft_s_median_range",
+     "what": "row128-best-partials 4k: first-token medians, range over passes",
+     "value": [
+      0.72,
+      0.73
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v5-two-length/row128-best-partials/by_length/128k/decode_tok_s_median_range",
+     "what": "row128-best-partials 128k: decode medians, range over passes",
+     "value": [
+      31.83,
+      34.46
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v5-two-length/row128-best-partials/by_length/128k/ttft_s_median_range",
+     "what": "row128-best-partials 128k: first-token medians, range over passes",
+     "value": [
+      21.86,
+      22.07
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v5-two-length/headoff-best/by_length/4k/decode_tok_s_median_range",
+     "what": "headoff-best 4k: decode medians, range over passes",
+     "value": [
+      31.48,
+      35.57
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v5-two-length/headoff-best/by_length/4k/ttft_s_median_range",
+     "what": "headoff-best 4k: first-token medians, range over passes",
+     "value": [
+      0.69,
+      0.7
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v5-two-length/headoff-best/by_length/128k/decode_tok_s_median_range",
+     "what": "headoff-best 128k: decode medians, range over passes",
+     "value": [
+      35.07,
+      37.14
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v5-two-length/headoff-best/by_length/128k/ttft_s_median_range",
+     "what": "headoff-best 128k: first-token medians, range over passes",
+     "value": [
+      21.12,
+      21.18
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v5-two-length/prefilloff-best/by_length/4k/decode_tok_s_median_range",
+     "what": "prefilloff-best 4k: decode medians, range over passes",
+     "value": [
+      31.72,
+      34.99
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v5-two-length/prefilloff-best/by_length/4k/ttft_s_median_range",
+     "what": "prefilloff-best 4k: first-token medians, range over passes",
+     "value": [
+      0.73,
+      0.73
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v5-two-length/prefilloff-best/by_length/128k/decode_tok_s_median_range",
+     "what": "prefilloff-best 128k: decode medians, range over passes",
+     "value": [
+      33.67,
+      35.75
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v5-two-length/prefilloff-best/by_length/128k/ttft_s_median_range",
+     "what": "prefilloff-best 128k: first-token medians, range over passes",
+     "value": [
+      21.99,
+      22.1
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v5-four-length/anchor/sources",
+     "what": "v5.0.0 four-length sources",
+     "value": [
+      "results/2026-11-10-context-probe/analysis/samples.csv",
+      "results/2026-11-10-context-probe/analysis/samples-extension.csv"
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/SPEED.json",
+     "pointer": "/groups/v5-two-length/kdaoff-best/sources",
+     "what": "v5.0.0 two-length sources",
+     "value": [
+      "results/2026-11-18-decision-closure/analysis/samples.csv",
+      "results/2026-11-19-phase3-replication/analysis/samples.csv"
+     ]
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/draft-policy-lines.txt",
+     "lines": [
+      3,
+      3
+     ],
+     "what": "v6.0.0 draft policy",
+     "text": "2026-11-19-v6-bridge/logs/v6-hqa-serve-201401.server.log: draft policy policy=history block=7 head=None copy_positions=32 requested_length=None"
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/draft-policy-lines.txt",
+     "lines": [
+      23,
+      23
+     ],
+     "what": "v5.0.0 draft length policy",
+     "text": "2026-11-10-context-probe/logs/hqa-serve-011434.server.log: draft length policy selected mode=\"simple\""
+    },
+    {
+     "file": "results/2026-11-20-v6-context/analysis/draft-policy-lines.txt",
+     "lines": [
+      39,
+      39
+     ],
+     "what": "v5.0.0 DRAFT_LENGTH default",
+     "text": "docs/options.md:247 at v5.0.0: | `DRAFT_LENGTH` | unset (adaptive) | positive int | Fixed verified draft tokens per step: min(value, native head width), further capped by the existing row budget at high concurrency. Overrides `DRAF"
+    },
+    {
+     "file": "results/2026-11-19-v6-bridge/protocol/PROTOCOL.md",
+     "lines": [
+      23,
+      23
+     ],
+     "what": "v5.0.0 decode tier",
+     "text": "- sparse-MLA decode tier: FP8-QK → BF16 (`ATTENTION_PRECISION=bf16`);"
+    }
+   ],
+   "engine_scope": {
+    "cuteafd": "v6.0.0 against v5.0.0 receipts",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "A cross-version contrast: CuteAFD v6.0.0 measured here, CuteAFD v5.0.0 read from its published receipts (results/2026-11-10-context-probe). Scoped to exactly those two versions; not claimed for later versions."
+   }
   }
  ],
  "syntheses": [
@@ -37455,6 +41184,230 @@
     ],
     "applies_to_later_versions": false,
     "note": "Union of the engine versions of its basis findings; not measured on CuteAFD v6.0.0 or later."
+   }
+  },
+  {
+   "id": "S-v6-long-fall",
+   "page": "v6",
+   "question": "On CuteAFD v6.0.0, does accuracy on long-context tasks fall from 4K to 127K?",
+   "judgement": "Yes, in all four configurations measured, the BF16-core anchor included: v6-bf16core 0.987 at 4K to 0.916 at 127K, v6-hqa 0.986 to 0.919, v6-k6compact 0.980 to 0.901 and v6-exlr8-k4 0.978 to 0.903, each drop detected at m = 4. Every reply at 4K finished, and finished replies also fall: v6-bf16core scores 0.939 on its finished replies at 127K, and the four arms 0.938 to 0.944. Unfinished replies (cap or loop abort) account for roughly a third to a half of each drop (descriptive, conditional on finishing). By the run's pre-stated read, the fall is therefore not specific to v5.0.0's prefill path, which v6.0.0 changed (MLA prefill kernel, KDA beta rounding). The v6-hqa passes, and two of v6-bf16core's four, were read before the run's protocol was frozen.",
+   "short": "Yes, in all four configurations including the v6.0.0 BF16-core anchor (0.987 at 4K to 0.916 at 127K); finished replies fall too, and unfinished replies account for roughly a third to a half of each drop.",
+   "strength": "supported",
+   "strength_basis": "A frozen protocol on one synthetic item set (60 items), four passes per arm, one engine version. Of the four drops, two (v6-k6compact, v6-exlr8-k4) are fresh tests under the pre-set rule; v6-bf16core's uses two passes read before the freeze and two new ones; v6-hqa's uses only passes read before the freeze (marked post hoc). The two fresh drops exclude 0 at m = 4 on their own and match the v5.0.0 fall, so supported, not established (one item set).",
+   "scope": "GLM-5.3-Flash on two RTX PRO 6000 Blackwell Max-Q (300 W); CuteAFD v6.0.0; generation with thinking on; synthetic join, ledger and trace items at 4K and 127K.",
+   "basis": [
+    {
+     "finding": "V6C-drop-bf16core",
+     "role": "supports",
+     "note": "the v6.0.0 anchor"
+    },
+    {
+     "finding": "V6C-drop-hqa",
+     "role": "supports",
+     "note": "HQA weights"
+    },
+    {
+     "finding": "V6C-drop-k6compact",
+     "role": "supports",
+     "note": "K4-Core-K6"
+    },
+    {
+     "finding": "V6C-drop-exlr8",
+     "role": "supports",
+     "note": "EXLR8 K4"
+    },
+    {
+     "finding": "V6C-descriptives",
+     "role": "context",
+     "note": "finished-only scores and unfinished replies"
+    },
+    {
+     "finding": "V6C-cross-anchor",
+     "role": "context",
+     "note": "change in drop against v5.0.0, anchor"
+    },
+    {
+     "finding": "V6C-cross-hqa",
+     "role": "context",
+     "note": "change in drop against v5.0.0, hqa"
+    }
+   ],
+   "does_not_show": [
+    "That the fall holds on real documents or other tasks: one synthetic item set.",
+    "Lengths between 4K and 127K: v6.0.0 was measured at two lengths.",
+    "Whether any single v6.0.0 change alters the size of the fall: the change in drop against v5.0.0 was not detected on any checkpoint, with intervals reaching 0.03 to 0.05 from 0 (V6C-cross-anchor, V6C-cross-hqa, V6C-cross-compact, V6C-cross-exlr8)."
+   ],
+   "engine_scope": {
+    "runs": [
+     "2026-11-20-v6-context"
+    ],
+    "cuteafd": [
+     "v6.0.0",
+     "v6.0.0 against v5.0.0 receipts"
+    ],
+    "vllm_fork": [],
+    "applies_to_later_versions": false,
+    "note": "Union of the engine versions of its basis findings; not measured on any CuteAFD version after v6.0.0."
+   }
+  },
+  {
+   "id": "S-v6-arms",
+   "page": "v6",
+   "question": "On CuteAFD v6.0.0, does any configuration score differently from the BF16-core anchor, or sit farther from BF16?",
+   "judgement": "On the tasks, no difference was detected at m = 6: hqa +0.0036 at 127K and −0.0005 at 4K, K4-Core-K6 −0.0151 and −0.0073, EXLR8 K4 −0.0125 and −0.0089, with 127K intervals reaching about 0.04 to 0.06 from 0. At 4K the unadjusted intervals of K4-Core-K6 and EXLR8 K4 exclude 0, outside the family read. The hqa contrast uses only passes read before the run's protocol was frozen. On distance from BF16, which the protocol treats as descriptive, one of 12 unadjusted static intervals excludes 0: EXLR8 K4 is farther than the anchor on the fidelity set (+0.0045); hqa and K4-Core-K6 are not detected to differ from the anchor on either set.",
+   "short": "On the tasks, not detected for hqa, K4-Core-K6 or EXLR8 K4 (m = 6); on distance from BF16 (descriptive), EXLR8 K4 sits farther on the fidelity set (+0.0045).",
+   "strength": "indicated",
+   "strength_basis": "The task family (m = 6) was frozen before any K4-Core-K6 or EXLR8 K4 request, but its hqa contrast uses only passes read before the freeze (marked post hoc), the anchor side of all three contrasts reuses two passes read before the freeze, and the distance-from-BF16 part is descriptive in the protocol. One item set and one engine version. Indicated.",
+   "scope": "GLM-5.3-Flash on two RTX PRO 6000 Blackwell Max-Q (300 W); CuteAFD v6.0.0; generation with thinking on; synthetic join, ledger and trace items at 4K and 127K.",
+   "basis": [
+    {
+     "finding": "V6C-A-hqa",
+     "role": "supports",
+     "note": "hqa against the anchor (post hoc: passes read before the freeze)"
+    },
+    {
+     "finding": "V6C-A-k6compact",
+     "role": "supports",
+     "note": "K4-Core-K6 against the anchor"
+    },
+    {
+     "finding": "V6C-A-exlr8",
+     "role": "supports",
+     "note": "EXLR8 K4 against the anchor"
+    },
+    {
+     "finding": "V6C-static-exlr8",
+     "role": "context",
+     "note": "EXLR8 K4, distance from BF16 (descriptive)"
+    },
+    {
+     "finding": "V6C-static-within",
+     "role": "context",
+     "note": "hqa and K4-Core-K6, distance from BF16 (descriptive)"
+    },
+    {
+     "finding": "V6C-k6compact-vs-hqa",
+     "role": "context",
+     "note": "secondary"
+    },
+    {
+     "finding": "V6C-exlr8-vs-hqa",
+     "role": "context",
+     "note": "secondary"
+    },
+    {
+     "finding": "V6C-descriptives",
+     "role": "context",
+     "note": "unfinished replies at 127K"
+    }
+   ],
+   "does_not_show": [
+    "Differences smaller than the intervals: at 127K they reach about 0.04 to 0.06 from 0.",
+    "That K4-Core-K6 and EXLR8 K4 cost nothing at 4K: their unadjusted 4K intervals exclude 0.",
+    "Speed or memory on v6.0.0: not measured here.",
+    "Other item sets, engine versions or reply caps."
+   ],
+   "engine_scope": {
+    "runs": [
+     "2026-11-20-v6-context"
+    ],
+    "cuteafd": [
+     "v6.0.0"
+    ],
+    "vllm_fork": [],
+    "applies_to_later_versions": false,
+    "note": "Union of the engine versions of its basis findings; not measured on any CuteAFD version after v6.0.0."
+   }
+  },
+  {
+   "id": "S-v6-carry",
+   "page": "v6",
+   "question": "Do CuteAFD v5.0.0's task scores and distances from BF16 carry over to v6.0.0 on the same weights?",
+   "judgement": "On task score, no change was detected on any of four checkpoints, at 4K, at 127K or in the size of the 4K-to-127K drop (on the HQA weights at 127K, −0.0052 [−0.034, +0.023] at m = 2). On distance from BF16, no change was detected on hqa, K4-Core-K6 or EXLR8 K4 (on the HQA weights, fidelity set +0.00083 [−0.00043, +0.00231]); the redefined anchor is slightly closer to BF16 on the teacher panel (−0.0016), since v6.0.0 runs the BF16-core checkpoint's MLA and FFN in BF16 where v5.0.0 ran FP8 copies. The bridge run's pre-stated read was \"borderline\": its rule fires when a task interval's bound lies within 0.005 of 0, and the 4K interval for v6-hqa − v5-hqa was +0.0026 [−0.0042, +0.010] at m = 2.",
+   "short": "No task-score change on four checkpoints and no distance change on hqa, K4-Core-K6 or EXLR8 K4; the redefined anchor is slightly closer to BF16 on the teacher panel; the bridge's pre-stated read was \"borderline\".",
+   "strength": "indicated",
+   "strength_basis": "The HQA contrast is a frozen protocol's primary family, but its frozen read was \"borderline\", not \"carries over\"; the other three checkpoints' v6 − v5 contrasts are secondary and unadjusted. The v5.0.0 passes ran on 2026-11-10 with four lengths per pass, so the pairing is not same-day and the co-running batch differs; v6.0.0 scores prefill streamed and v5.0.0 in full, which is not separable from the kernel change in the distance contrasts. Indicated.",
+   "scope": "GLM-5.3-Flash on two RTX PRO 6000 Blackwell Max-Q (300 W); CuteAFD v6.0.0 against CuteAFD v5.0.0 receipts; generation with thinking on; synthetic join, ledger and trace items at 4K and 127K; distance from BF16 to 14.4K.",
+   "basis": [
+    {
+     "finding": "V6B-static-S",
+     "role": "supports",
+     "note": "HQA weights, fidelity set"
+    },
+    {
+     "finding": "V6B-pa-hqa",
+     "role": "supports",
+     "note": "HQA weights, teacher panel"
+    },
+    {
+     "finding": "V6B-T128",
+     "role": "supports",
+     "note": "HQA weights, 127K, m = 2 (the same data as V6C-cross-hqa at 127K)"
+    },
+    {
+     "finding": "V6B-T4",
+     "role": "supports",
+     "note": "HQA weights, 4K, m = 2 (the same data as V6C-cross-hqa at 4K)"
+    },
+    {
+     "finding": "V6B-read",
+     "role": "limits",
+     "note": "the pre-stated read: borderline"
+    },
+    {
+     "finding": "V6C-cross-anchor",
+     "role": "supports",
+     "note": "anchor (redefined)"
+    },
+    {
+     "finding": "V6C-cross-hqa",
+     "role": "context",
+     "note": "hqa: the same contrast on the same passes as V6B-T128 and V6B-T4, adding the drop change"
+    },
+    {
+     "finding": "V6C-cross-compact",
+     "role": "supports",
+     "note": "K4-Core-K6 / compact"
+    },
+    {
+     "finding": "V6C-cross-exlr8",
+     "role": "supports",
+     "note": "EXLR8 K4"
+    },
+    {
+     "finding": "V6C-static-cross",
+     "role": "supports",
+     "note": "distance from BF16, two checkpoints"
+    },
+    {
+     "finding": "V6B-anchor-pa",
+     "role": "context",
+     "note": "the anchor redefinition"
+    },
+    {
+     "finding": "V6B-decode-tier",
+     "role": "context",
+     "note": "ATTENTION_PRECISION bf16 against fp8"
+    }
+   ],
+   "does_not_show": [
+    "That v6.0.0 changes nothing: at 127K the intervals reach about 0.03 to 0.05 from 0.",
+    "Which v6.0.0 change would move a result: the prefill kernel, the KDA beta rounding and the speculation policy change together; only ATTENTION_PRECISION was varied on its own (bf16 against fp8, V6B-decode-tier).",
+    "That v5.0.0 judgements apply to v6.0.0: they stay scoped to v5.0.0 and earlier.",
+    "A same-day pairing: the v5.0.0 passes ran on 2026-11-10."
+   ],
+   "engine_scope": {
+    "runs": [
+     "2026-11-19-v6-bridge",
+     "2026-11-20-v6-context"
+    ],
+    "cuteafd": [
+     "v6.0.0",
+     "v6.0.0 against v5.0.0 receipts"
+    ],
+    "vllm_fork": [],
+    "applies_to_later_versions": false,
+    "note": "Union of the engine versions of its basis findings; not measured on any CuteAFD version after v6.0.0."
    }
   }
  ]

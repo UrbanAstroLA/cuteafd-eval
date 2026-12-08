@@ -1480,5 +1480,193 @@
   "does_not_show": [
    "That every post hoc result here is wrong: each is labelled and kept, with its check linked."
   ]
+ },
+ {
+  "id": "S-v6-long-fall",
+  "page": "v6",
+  "question": "On CuteAFD v6.0.0, does accuracy on long-context tasks fall from 4K to 127K?",
+  "judgement": "Yes, in all four configurations measured, the BF16-core anchor included: v6-bf16core 0.987 at 4K to 0.916 at 127K, v6-hqa 0.986 to 0.919, v6-k6compact 0.980 to 0.901 and v6-exlr8-k4 0.978 to 0.903, each drop detected at m = 4. Every reply at 4K finished, and finished replies also fall: v6-bf16core scores 0.939 on its finished replies at 127K, and the four arms 0.938 to 0.944. Unfinished replies (cap or loop abort) account for roughly a third to a half of each drop (descriptive, conditional on finishing). By the run's pre-stated read, the fall is therefore not specific to v5.0.0's prefill path, which v6.0.0 changed (MLA prefill kernel, KDA beta rounding). The v6-hqa passes, and two of v6-bf16core's four, were read before the run's protocol was frozen.",
+  "short": "Yes, in all four configurations including the v6.0.0 BF16-core anchor (0.987 at 4K to 0.916 at 127K); finished replies fall too, and unfinished replies account for roughly a third to a half of each drop.",
+  "strength": "supported",
+  "strength_basis": "A frozen protocol on one synthetic item set (60 items), four passes per arm, one engine version. Of the four drops, two (v6-k6compact, v6-exlr8-k4) are fresh tests under the pre-set rule; v6-bf16core's uses two passes read before the freeze and two new ones; v6-hqa's uses only passes read before the freeze (marked post hoc). The two fresh drops exclude 0 at m = 4 on their own and match the v5.0.0 fall, so supported, not established (one item set).",
+  "scope": "GLM-5.3-Flash on two RTX PRO 6000 Blackwell Max-Q (300 W); CuteAFD v6.0.0; generation with thinking on; synthetic join, ledger and trace items at 4K and 127K.",
+  "basis": [
+   {
+    "finding": "V6C-drop-bf16core",
+    "role": "supports",
+    "note": "the v6.0.0 anchor"
+   },
+   {
+    "finding": "V6C-drop-hqa",
+    "role": "supports",
+    "note": "HQA weights"
+   },
+   {
+    "finding": "V6C-drop-k6compact",
+    "role": "supports",
+    "note": "K4-Core-K6"
+   },
+   {
+    "finding": "V6C-drop-exlr8",
+    "role": "supports",
+    "note": "EXLR8 K4"
+   },
+   {
+    "finding": "V6C-descriptives",
+    "role": "context",
+    "note": "finished-only scores and unfinished replies"
+   },
+   {
+    "finding": "V6C-cross-anchor",
+    "role": "context",
+    "note": "change in drop against v5.0.0, anchor"
+   },
+   {
+    "finding": "V6C-cross-hqa",
+    "role": "context",
+    "note": "change in drop against v5.0.0, hqa"
+   }
+  ],
+  "does_not_show": [
+   "That the fall holds on real documents or other tasks: one synthetic item set.",
+   "Lengths between 4K and 127K: v6.0.0 was measured at two lengths.",
+   "Whether any single v6.0.0 change alters the size of the fall: the change in drop against v5.0.0 was not detected on any checkpoint, with intervals reaching 0.03 to 0.05 from 0 (V6C-cross-anchor, V6C-cross-hqa, V6C-cross-compact, V6C-cross-exlr8)."
+  ]
+ },
+ {
+  "id": "S-v6-arms",
+  "page": "v6",
+  "question": "On CuteAFD v6.0.0, does any configuration score differently from the BF16-core anchor, or sit farther from BF16?",
+  "judgement": "On the tasks, no difference was detected at m = 6: hqa +0.0036 at 127K and −0.0005 at 4K, K4-Core-K6 −0.0151 and −0.0073, EXLR8 K4 −0.0125 and −0.0089, with 127K intervals reaching about 0.04 to 0.06 from 0. At 4K the unadjusted intervals of K4-Core-K6 and EXLR8 K4 exclude 0, outside the family read. The hqa contrast uses only passes read before the run's protocol was frozen. On distance from BF16, which the protocol treats as descriptive, one of 12 unadjusted static intervals excludes 0: EXLR8 K4 is farther than the anchor on the fidelity set (+0.0045); hqa and K4-Core-K6 are not detected to differ from the anchor on either set.",
+  "short": "On the tasks, not detected for hqa, K4-Core-K6 or EXLR8 K4 (m = 6); on distance from BF16 (descriptive), EXLR8 K4 sits farther on the fidelity set (+0.0045).",
+  "strength": "indicated",
+  "strength_basis": "The task family (m = 6) was frozen before any K4-Core-K6 or EXLR8 K4 request, but its hqa contrast uses only passes read before the freeze (marked post hoc), the anchor side of all three contrasts reuses two passes read before the freeze, and the distance-from-BF16 part is descriptive in the protocol. One item set and one engine version. Indicated.",
+  "scope": "GLM-5.3-Flash on two RTX PRO 6000 Blackwell Max-Q (300 W); CuteAFD v6.0.0; generation with thinking on; synthetic join, ledger and trace items at 4K and 127K.",
+  "basis": [
+   {
+    "finding": "V6C-A-hqa",
+    "role": "supports",
+    "note": "hqa against the anchor (post hoc: passes read before the freeze)"
+   },
+   {
+    "finding": "V6C-A-k6compact",
+    "role": "supports",
+    "note": "K4-Core-K6 against the anchor"
+   },
+   {
+    "finding": "V6C-A-exlr8",
+    "role": "supports",
+    "note": "EXLR8 K4 against the anchor"
+   },
+   {
+    "finding": "V6C-static-exlr8",
+    "role": "context",
+    "note": "EXLR8 K4, distance from BF16 (descriptive)"
+   },
+   {
+    "finding": "V6C-static-within",
+    "role": "context",
+    "note": "hqa and K4-Core-K6, distance from BF16 (descriptive)"
+   },
+   {
+    "finding": "V6C-k6compact-vs-hqa",
+    "role": "context",
+    "note": "secondary"
+   },
+   {
+    "finding": "V6C-exlr8-vs-hqa",
+    "role": "context",
+    "note": "secondary"
+   },
+   {
+    "finding": "V6C-descriptives",
+    "role": "context",
+    "note": "unfinished replies at 127K"
+   }
+  ],
+  "does_not_show": [
+   "Differences smaller than the intervals: at 127K they reach about 0.04 to 0.06 from 0.",
+   "That K4-Core-K6 and EXLR8 K4 cost nothing at 4K: their unadjusted 4K intervals exclude 0.",
+   "Speed or memory on v6.0.0: not measured here.",
+   "Other item sets, engine versions or reply caps."
+  ]
+ },
+ {
+  "id": "S-v6-carry",
+  "page": "v6",
+  "question": "Do CuteAFD v5.0.0's task scores and distances from BF16 carry over to v6.0.0 on the same weights?",
+  "judgement": "On task score, no change was detected on any of four checkpoints, at 4K, at 127K or in the size of the 4K-to-127K drop (on the HQA weights at 127K, −0.0052 [−0.034, +0.023] at m = 2). On distance from BF16, no change was detected on hqa, K4-Core-K6 or EXLR8 K4 (on the HQA weights, fidelity set +0.00083 [−0.00043, +0.00231]); the redefined anchor is slightly closer to BF16 on the teacher panel (−0.0016), since v6.0.0 runs the BF16-core checkpoint's MLA and FFN in BF16 where v5.0.0 ran FP8 copies. The bridge run's pre-stated read was \"borderline\": its rule fires when a task interval's bound lies within 0.005 of 0, and the 4K interval for v6-hqa − v5-hqa was +0.0026 [−0.0042, +0.010] at m = 2.",
+  "short": "No task-score change on four checkpoints and no distance change on hqa, K4-Core-K6 or EXLR8 K4; the redefined anchor is slightly closer to BF16 on the teacher panel; the bridge's pre-stated read was \"borderline\".",
+  "strength": "indicated",
+  "strength_basis": "The HQA contrast is a frozen protocol's primary family, but its frozen read was \"borderline\", not \"carries over\"; the other three checkpoints' v6 − v5 contrasts are secondary and unadjusted. The v5.0.0 passes ran on 2026-11-10 with four lengths per pass, so the pairing is not same-day and the co-running batch differs; v6.0.0 scores prefill streamed and v5.0.0 in full, which is not separable from the kernel change in the distance contrasts. Indicated.",
+  "scope": "GLM-5.3-Flash on two RTX PRO 6000 Blackwell Max-Q (300 W); CuteAFD v6.0.0 against CuteAFD v5.0.0 receipts; generation with thinking on; synthetic join, ledger and trace items at 4K and 127K; distance from BF16 to 14.4K.",
+  "basis": [
+   {
+    "finding": "V6B-static-S",
+    "role": "supports",
+    "note": "HQA weights, fidelity set"
+   },
+   {
+    "finding": "V6B-pa-hqa",
+    "role": "supports",
+    "note": "HQA weights, teacher panel"
+   },
+   {
+    "finding": "V6B-T128",
+    "role": "supports",
+    "note": "HQA weights, 127K, m = 2 (the same data as V6C-cross-hqa at 127K)"
+   },
+   {
+    "finding": "V6B-T4",
+    "role": "supports",
+    "note": "HQA weights, 4K, m = 2 (the same data as V6C-cross-hqa at 4K)"
+   },
+   {
+    "finding": "V6B-read",
+    "role": "limits",
+    "note": "the pre-stated read: borderline"
+   },
+   {
+    "finding": "V6C-cross-anchor",
+    "role": "supports",
+    "note": "anchor (redefined)"
+   },
+   {
+    "finding": "V6C-cross-hqa",
+    "role": "context",
+    "note": "hqa: the same contrast on the same passes as V6B-T128 and V6B-T4, adding the drop change"
+   },
+   {
+    "finding": "V6C-cross-compact",
+    "role": "supports",
+    "note": "K4-Core-K6 / compact"
+   },
+   {
+    "finding": "V6C-cross-exlr8",
+    "role": "supports",
+    "note": "EXLR8 K4"
+   },
+   {
+    "finding": "V6C-static-cross",
+    "role": "supports",
+    "note": "distance from BF16, two checkpoints"
+   },
+   {
+    "finding": "V6B-anchor-pa",
+    "role": "context",
+    "note": "the anchor redefinition"
+   },
+   {
+    "finding": "V6B-decode-tier",
+    "role": "context",
+    "note": "ATTENTION_PRECISION bf16 against fp8"
+   }
+  ],
+  "does_not_show": [
+   "That v6.0.0 changes nothing: at 127K the intervals reach about 0.03 to 0.05 from 0.",
+   "Which v6.0.0 change would move a result: the prefill kernel, the KDA beta rounding and the speculation policy change together; only ATTENTION_PRECISION was varied on its own (bf16 against fp8, V6B-decode-tier).",
+   "That v5.0.0 judgements apply to v6.0.0: they stay scoped to v5.0.0 and earlier.",
+   "A same-day pairing: the v5.0.0 passes ran on 2026-11-10."
+  ]
  }
 ]

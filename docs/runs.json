@@ -1,5 +1,5 @@
 {
- "version_scope": "All measurements: CuteAFD ≤ v5.0.0 and the vLLM fork ≤ v0.9.2 (per run). CuteAFD v6.0.0 (released 2026-11-19) changes defaults, settings and numerics on the measured paths; no result here is claimed for v6.0.0 or later, except source readings explicitly marked as v6.0.0 source.",
+ "version_scope": "Measurements per run: the runs up to 2026-11-19-fp8c-scale-rule-validation are CuteAFD ≤ v5.0.0 and the vLLM fork ≤ v0.9.2; three later runs (2026-11-19-v6-scoping, 2026-11-19-v6-bridge, 2026-11-20-v6-context) are a preliminary set on CuteAFD v6.0.0, some of whose contrasts pair v6.0.0 against v5.0.0 receipts. CuteAFD v6.0.0 (released 2026-11-19) changes defaults, settings and numerics on the measured paths: no v5.0.0-or-earlier result is claimed for v6.0.0, and no result is claimed for any version after v6.0.0. Each finding's engine_scope names its versions.",
  "runs": [
   {
    "id": "2026-10-26-cuteafd-setup-checks",
@@ -8617,6 +8617,680 @@
     "SUMMARY.json",
     "protocol/*",
     "code/*"
+   ]
+  },
+  {
+   "id": "2026-11-19-v6-bridge",
+   "date": "2026-11-19",
+   "title": "CuteAFD v5.0.0 to v6.0.0 on the HQA weights: does a v5.0.0 measurement carry over?",
+   "kind": "measurement",
+   "question": "On the same HQA weights, do CuteAFD v5.0.0's task scores at 4K and 127K and its distance from BF16 carry over to v6.0.0, and how much do v6.0.0's decode attention tier and its BF16-core anchor change?",
+   "engines": [
+    "tpurtell/cuteafd v6.0.0 (tag 15148d339; coordinator image sha256:f2bd29c7...), launcher unmodified except a local infiniband guard; settings per launch with --set; serve form for tasks, score form for distance from BF16",
+    "CuteAFD v5.0.0 comparators read from results/2026-11-10-context-probe (hqa and anchor, passes 0-3; BF16 scores)"
+   ],
+   "engine_scope": {
+    "cuteafd": "v6.0.0 (paired against v5.0.0 receipts)",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "Measured on CuteAFD v6.0.0, paired against CuteAFD v5.0.0 receipts of results/2026-11-10-context-probe. Scoped to those two versions; not claimed for later versions."
+   },
+   "checkpoints": [
+    "v6-hqa, v6-hqa-fp8att: derived/GLM-5.3-Flash-EXL3-K4-Core-K6-HQA-noview @ 1080e0af (local overlay: the weight files of wrldsuksgo2mars/GLM-5.3-Flash-EXL3-K4-Core-K6-HQA @ e0ecc3d5, two manifest keys removed; not a producer release)",
+    "v6-bf16core: derived/GLM-5.3-Flash-EXL3-K4-Core-K6-BF16core @ 049c0180c693ebbad90190dca8d5f0a7ca4d3753 (local derived checkpoint, not a producer release)",
+    "v5 comparators: hqa (HQA @ e0ecc3d5) and anchor (BF16core @ 049c0180), read unchanged",
+    "drafter in every arm: incoai/GLM-5.3-Flash-DFlash2 @ bf582e4e"
+   ],
+   "hardware": "2x NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition (300 W); GPU only, experts local; about 3 GiB of desktop graphics on GPU 1",
+   "protocol": {
+    "file": "protocol/PROTOCOL.md",
+    "frozen": "2026-11-19T20:05:17-0800",
+    "amendments": []
+   },
+   "goals": [
+    {
+     "id": "V6B-gates",
+     "question": "Are the comparisons clean (prompt parity, P-B repeatability, ATTENTION_PRECISION separation on score-mode prefill)?",
+     "added": "protocol",
+     "design": {
+      "instrument": "prompt tokens per item pair; P-B row hashes",
+      "arms": [
+       "v6-hqa",
+       "v6-hqa-fp8att",
+       "v5-hqa"
+      ],
+      "items": "60 synthetic graded items (20 each of join, ledger, trace) at 4K and 127K, the context probe's items and seeds",
+      "unit": "item pair / row",
+      "n": "240 pairs per length; 32,768 rows",
+      "repeats": "two v6-hqa score launches",
+      "interval": "none (exact)"
+     },
+     "files": [
+      "bf16ref/scores/pb/rows-equal-*",
+      "bf16ref/scores/pb/pb-pair-v6hqa-r0-r1.json",
+      "bf16ref/scores/pb/pb-pair-v6hqa-vs-v6hqafp8att.json",
+      "bf16ref/scores/pb/pb-pair-v5hqa-vs-v6hqa-r1.json"
+     ],
+     "result_docs": [
+      "RESULTS.md",
+      "SUMMARY.json"
+     ],
+     "status": "done",
+     "headline": "All three gates passed.",
+     "findings": [
+      "V6B-gates"
+     ]
+    },
+    {
+     "id": "V6B-read",
+     "question": "Do v5.0.0's HQA numbers carry over to v6.0.0 (the pre-stated bridge read)?",
+     "added": "protocol",
+     "design": {
+      "instrument": "graded tasks (field score) and KL from BF16 on both instruments",
+      "arms": [
+       "v6-hqa",
+       "v5-hqa"
+      ],
+      "items": "60 synthetic graded items (20 each of join, ledger, trace) at 4K and 127K, the context probe's items and seeds; fidelity set; teacher panel",
+      "unit": "item / row",
+      "n": "60 items; 15,104 and 51,175 positions",
+      "repeats": "four passes per arm",
+      "interval": "95% percentile bootstrap over items, 10,000 draws, random.Random(5); Bonferroni m = 2; paired row bootstrap"
+     },
+     "files": [
+      "bf16ref/scores/pb/pb-v6-hqa-r?.json",
+      "bf16ref/scores/pb/validate-v6-hqa-r?.json",
+      "bf16ref/scores/pb/pb-pair-v5hqa-vs-v6hqa.json",
+      "bf16ref/scores/pa/pa-v6-hqa.json",
+      "bf16ref/scores/pa/pa-pair-v5hqa-vs-v6hqa.json",
+      "analysis/samples.csv"
+     ],
+     "result_docs": [
+      "RESULTS.md",
+      "SUMMARY.json"
+     ],
+     "status": "done",
+     "headline": "Borderline by the frozen rule (the 4K interval sits within 0.005 of 0); nothing detected.",
+     "findings": [
+      "V6B-static-S",
+      "V6B-T128",
+      "V6B-T4",
+      "V6B-read",
+      "V6B-pa-hqa"
+     ]
+    },
+    {
+     "id": "V6B-decomp",
+     "question": "How much do ATTENTION_PRECISION (bf16 against fp8) and the rest of the engine change contribute?",
+     "added": "protocol",
+     "design": {
+      "instrument": "graded tasks",
+      "arms": [
+       "v6-hqa",
+       "v6-hqa-fp8att",
+       "v5-hqa"
+      ],
+      "items": "60 synthetic graded items (20 each of join, ledger, trace) at 4K and 127K, the context probe's items and seeds",
+      "unit": "item",
+      "n": "60 items",
+      "repeats": "two passes of v6-hqa-fp8att",
+      "interval": "95% percentile bootstrap over items, 10,000 draws, random.Random(5); unadjusted"
+     },
+     "files": [
+      "bf16ref/scores/pb/pb-v6-hqa-fp8att-*",
+      "bf16ref/scores/pb/validate-v6-hqa-fp8att-*"
+     ],
+     "result_docs": [
+      "RESULTS.md",
+      "SUMMARY.json"
+     ],
+     "status": "done",
+     "headline": "Neither detected.",
+     "findings": [
+      "V6B-decode-tier",
+      "V6B-engine-rest"
+     ]
+    },
+    {
+     "id": "V6B-anchor",
+     "question": "How does v6.0.0's BF16-core anchor compare with v5.0.0's anchor and with v6-hqa?",
+     "added": "protocol",
+     "design": {
+      "instrument": "graded tasks and KL from BF16",
+      "arms": [
+       "v6-bf16core",
+       "v5-anchor",
+       "v6-hqa"
+      ],
+      "items": "60 synthetic graded items (20 each of join, ledger, trace) at 4K and 127K, the context probe's items and seeds",
+      "unit": "item / row",
+      "n": "60 items; 15,104 and 51,175 positions",
+      "repeats": "two passes of v6-bf16core",
+      "interval": "95% percentile bootstrap over items, 10,000 draws, random.Random(5); unadjusted; paired row bootstrap"
+     },
+     "files": [
+      "bf16ref/scores/pb/pb-v6-bf16core-*",
+      "bf16ref/scores/pb/validate-v6-bf16core-*",
+      "bf16ref/scores/pb/pb-pair-v5anchor-vs-v6bf16core.json",
+      "bf16ref/scores/pb/pb-pair-v6hqa-vs-v6bf16core.json",
+      "bf16ref/scores/pa/pa-v6-bf16core.json",
+      "bf16ref/scores/pa/pa-pair-v5anchor-vs-v6bf16core.json",
+      "bf16ref/scores/pa/pa-pair-v6hqa-vs-v6bf16core.json"
+     ],
+     "result_docs": [
+      "RESULTS.md",
+      "SUMMARY.json"
+     ],
+     "status": "done",
+     "headline": "No task difference detected; the v6 anchor is slightly closer to BF16 on the teacher panel.",
+     "findings": [
+      "V6B-anchor-tasks",
+      "V6B-bf16core-vs-hqa",
+      "V6B-anchor-pa"
+     ]
+    },
+    {
+     "id": "V6B-desc",
+     "question": "How did each arm score and end?",
+     "added": "protocol",
+     "design": {
+      "instrument": "descriptives",
+      "arms": [
+       "v6-hqa",
+       "v6-hqa-fp8att",
+       "v6-bf16core"
+      ],
+      "items": "60 synthetic graded items (20 each of join, ledger, trace) at 4K and 127K, the context probe's items and seeds",
+      "unit": "request",
+      "n": "120-240 requests per length",
+      "repeats": "all passes",
+      "interval": "none"
+     },
+     "files": [
+      "bf16ref/logs/*"
+     ],
+     "result_docs": [
+      "RESULTS.md",
+      "SUMMARY.json"
+     ],
+     "status": "done",
+     "headline": "127K: 0.904 to 0.922; 4K: every reply finished.",
+     "findings": [
+      "V6B-descriptives",
+      "V6B-speed"
+     ]
+    }
+   ],
+   "run_files": [
+    "README.md",
+    "RUN.json",
+    "MANIFEST.json",
+    "RESULTS.md",
+    "SUMMARY.json",
+    "protocol/*",
+    "code/*",
+    "configs/*",
+    "logs/*"
+   ]
+  },
+  {
+   "id": "2026-11-19-v6-scoping",
+   "date": "2026-11-19",
+   "title": "CuteAFD v6.0.0 before any measurement: launch, planner and metadata checks, and its loop abort replayed on v5.0.0 replies",
+   "kind": "check",
+   "question": "Which of the earlier studies' checkpoints does CuteAFD v6.0.0 serve and how, which checkpoints hold the same tensors, and does CuteAFD's loop abort (the same file in v5.0.0 and v6.0.0) behave on the v5.0.0 replies as the engine did?",
+   "engines": [
+    "tpurtell/cuteafd v6.0.0 (tag 15148d339; coordinator image sha256:f2bd29c7...): dry launches and the CPU planner, no request",
+    "repeat_guard.rs (blob d65d07d9, the same at v5.0.0 and v6.0.0), compiled offline; replies from CuteAFD v5.0.0 runs"
+   ],
+   "engine_scope": {
+    "cuteafd": "v6.0.0 (planner, source, release image; no request); v5.0.0 replies replayed",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "CPU checks on CuteAFD v6.0.0 (release image, planner, source) and an offline replay of the v5.0.0 = v6.0.0 loop abort over v5.0.0 replies. Nothing was measured on a GPU. Not claimed for later versions."
+   },
+   "checkpoints": [
+    "HQA: wrldsuksgo2mars/GLM-5.3-Flash-EXL3-K4-Core-K6-HQA @ e0ecc3d55d117e656a03d5790521cad0c4fcb624 (no longer on the hub; local copy)",
+    "HQA overlay: derived/GLM-5.3-Flash-EXL3-K4-Core-K6-HQA-noview @ 1080e0af (local overlay: the weight files of wrldsuksgo2mars/GLM-5.3-Flash-EXL3-K4-Core-K6-HQA @ e0ecc3d5, two manifest keys removed; not a producer release)",
+    "K4-Core-K6: wrldsuksgo2mars/GLM-5.3-Flash-EXL3-K4-Core-K6 @ 5d3fffe1df9c4a109bbbdafb60dc19df9fac019d",
+    "K4-MC: wrldsuksgo2mars/GLM-5.3-Flash-EXL3-K4-MC @ 558931fe (two metadata files only)",
+    "BF16core: derived/GLM-5.3-Flash-EXL3-K4-Core-K6-BF16core @ 049c0180c693ebbad90190dca8d5f0a7ca4d3753 (local derived checkpoint, not a producer release)",
+    "K3.25-Core-FP8, EXLR8 K4: planner only"
+   ],
+   "hardware": "CPU only",
+   "protocol": {
+    "file": "stage0/CHECKS.md",
+    "frozen": "none: CPU checks and an offline replay",
+    "amendments": []
+   },
+   "goals": [
+    {
+     "id": "V6S-launch",
+     "question": "Does v6.0.0 serve the published HQA checkpoint, and can it serve the same weights otherwise?",
+     "added": "check",
+     "design": {
+      "instrument": "dry launch, CPU planner, source at v6.0.0",
+      "arms": [
+       "HQA",
+       "HQA overlay"
+      ],
+      "items": "checkpoint metadata",
+      "unit": "checkpoint",
+      "n": "2",
+      "repeats": "one",
+      "interval": "none"
+     },
+     "files": [
+      "stage0/logs/dryrun-hqa.log",
+      "stage0/logs/plan-hqa.txt",
+      "stage0/logs/plan-hqa-noview.txt",
+      "stage0/hqa-noview.manifest.txt",
+      "stage0/source-lines.txt",
+      "stage0/drivers/source_lines.py",
+      "stage0/IMAGE.txt"
+     ],
+     "result_docs": [
+      "stage0/CHECKS.md"
+     ],
+     "status": "done",
+     "headline": "Refused (two manifest keys); a local overlay of the same weights is ready.",
+     "findings": [
+      "V6S-hqa-refused",
+      "V6S-overlay"
+     ]
+    },
+    {
+     "id": "V6S-index",
+     "question": "Which checkpoints hold the same tensors?",
+     "added": "accounting",
+     "design": {
+      "instrument": "index and snapshot-link comparison",
+      "arms": [
+       "K4-MC k6",
+       "K4-Core-K6",
+       "HQA compact view"
+      ],
+      "items": "index metadata",
+      "unit": "tensor",
+      "n": "151,198",
+      "repeats": "one",
+      "interval": "none (exact)"
+     },
+     "files": [
+      "stage0/index_check.json",
+      "stage0/drivers/index_check.py"
+     ],
+     "result_docs": [
+      "stage0/CHECKS.md"
+     ],
+     "status": "done",
+     "headline": "K4-MC's k6 index is K4-Core-K6's; v5.0.0's compact view holds K4-Core-K6's tensors.",
+     "findings": [
+      "V6S-k4mc-index",
+      "V6S-compact-identity"
+     ]
+    },
+    {
+     "id": "V6S-planner",
+     "question": "What precision and KV pool does v6.0.0 plan for each checkpoint at defaults?",
+     "added": "check",
+     "design": {
+      "instrument": "CPU planner",
+      "arms": [
+       "BF16core",
+       "BF16core row128",
+       "K4-Core-K6",
+       "HQA overlay",
+       "K3.25-Core-FP8",
+       "EXLR8 K4"
+      ],
+      "items": "checkpoint metadata",
+      "unit": "configuration",
+      "n": "6",
+      "repeats": "one",
+      "interval": "none"
+     },
+     "files": [
+      "stage0/logs/plan-k4k6.txt",
+      "stage0/logs/plan-bf16core.txt",
+      "stage0/logs/plan-bf16core-row128.txt",
+      "stage0/logs/plan-exlr8.txt",
+      "stage0/logs/plan-k325fp8.txt"
+     ],
+     "result_docs": [
+      "stage0/CHECKS.md"
+     ],
+     "status": "done",
+     "headline": "A BF16 core stays BF16 (no FP8 MLA/FFN copies planned); BF16core gets 1,636,352 KV tokens at defaults.",
+     "findings": [
+      "V6S-bf16-precision",
+      "V6S-pools"
+     ]
+    },
+    {
+     "id": "V6S-replay",
+     "question": "Does the loop abort, replayed offline, behave on v5.0.0 replies as the engine did, and where are its limits?",
+     "added": "check",
+     "design": {
+      "instrument": "offline replay of the shipped repeat guard",
+      "arms": [
+       "17,070 v5.0.0 task replies"
+      ],
+      "items": "task replies of five v5.0.0 runs",
+      "unit": "reply",
+      "n": "17,070",
+      "repeats": "one",
+      "interval": "none (exact comparison)"
+     },
+     "files": [
+      "stage0b/out/*",
+      "stage0b/drivers/*",
+      "stage0b/harness/*"
+     ],
+     "result_docs": [
+      "stage0b/REPLAY-V5.md"
+     ],
+     "status": "done",
+     "headline": "Reproduces all 16 engine aborts exactly and fires on nothing else; misses repetition that is not verbatim; rule R is bounded at 65,536 shingles.",
+     "findings": [
+      "V6S-replay-repro",
+      "V6S-replay-nonverbatim",
+      "V6S-map-bound"
+     ]
+    }
+   ],
+   "run_files": [
+    "README.md",
+    "RUN.json",
+    "MANIFEST.json",
+    "stage0/CHECKS.md",
+    "stage0b/REPLAY-V5.md"
+   ]
+  },
+  {
+   "id": "2026-11-20-v6-context",
+   "date": "2026-11-20",
+   "title": "CuteAFD v6.0.0: the 4K to 127K drop and four configurations against the v6.0.0 BF16-core anchor",
+   "kind": "measurement",
+   "question": "On CuteAFD v6.0.0, is the accuracy drop from 4K to 127K present in every configuration, does any of hqa, K4-Core-K6 and EXLR8 K4 separate from the BF16-core anchor, and do these checkpoints score or sit differently from v5.0.0?",
+   "engines": [
+    "tpurtell/cuteafd v6.0.0 (tag 15148d339; coordinator image sha256:f2bd29c7...), launcher unmodified except a local infiniband guard; settings per launch with --set; serve form for tasks, score form for distance from BF16; EXLR8 K4 loaded through a one-host SparkNest store",
+    "CuteAFD v5.0.0 comparators read from results/2026-11-10-context-probe (anchor, hqa, compact, exlr8-k4, passes 0-3)"
+   ],
+   "engine_scope": {
+    "cuteafd": "v6.0.0",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "Measured on CuteAFD v6.0.0 (preliminary set). Not measured on any later version; its results are not claimed for later versions. Contrasts against v5.0.0 receipts carry their own scope."
+   },
+   "checkpoints": [
+    "v6-k6compact: wrldsuksgo2mars/GLM-5.3-Flash-EXL3-K4-Core-K6 @ 5d3fffe1df9c4a109bbbdafb60dc19df9fac019d, as published",
+    "v6-exlr8-k4: kindlingai/glm-5.3-flash-exlr8-k2-k3-k4 @ 867580abd28d142bb4c56218bb81a752b7dea988, manifest k4",
+    "v6-bf16core: derived/GLM-5.3-Flash-EXL3-K4-Core-K6-BF16core @ 049c0180c693ebbad90190dca8d5f0a7ca4d3753 (local derived checkpoint, not a producer release)",
+    "v6-hqa (passes 0-3 read from results/2026-11-19-v6-bridge): derived/GLM-5.3-Flash-EXL3-K4-Core-K6-HQA-noview @ 1080e0af (local overlay: the weight files of wrldsuksgo2mars/GLM-5.3-Flash-EXL3-K4-Core-K6-HQA @ e0ecc3d5, two manifest keys removed; not a producer release)",
+    "drafter in every arm: incoai/GLM-5.3-Flash-DFlash2 @ bf582e4e"
+   ],
+   "hardware": "2x NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition (300 W); GPU only, experts local; about 3 GiB of desktop graphics on GPU 1",
+   "protocol": {
+    "file": "protocol/PROTOCOL.md",
+    "frozen": "2026-11-20T08:05:58-0800",
+    "amendments": []
+   },
+   "goals": [
+    {
+     "id": "V6C-gates",
+     "question": "Are the comparisons clean (prompt parity, complete passes)?",
+     "added": "protocol",
+     "design": {
+      "instrument": "prompt tokens per item pair; pass completeness",
+      "arms": [
+       "four v6 arms",
+       "four v5 comparators"
+      ],
+      "items": "60 synthetic graded items (20 each of join, ledger, trace) at 4K and 127K, the context probe's items and seeds",
+      "unit": "item pair",
+      "n": "240 per length per contrast",
+      "repeats": "four passes per arm",
+      "interval": "none (exact)"
+     },
+     "files": [
+      "logs/*"
+     ],
+     "result_docs": [
+      "RESULTS.md",
+      "SUMMARY.json"
+     ],
+     "status": "done",
+     "headline": "Both gates passed.",
+     "findings": [
+      "V6C-gates"
+     ]
+    },
+    {
+     "id": "V6C-drop",
+     "question": "Is the 4K-to-127K drop present on v6.0.0 in every arm (family D)?",
+     "added": "protocol",
+     "design": {
+      "instrument": "graded tasks, field score",
+      "arms": [
+       "v6-bf16core",
+       "v6-hqa",
+       "v6-k6compact",
+       "v6-exlr8-k4"
+      ],
+      "items": "60 synthetic graded items (20 each of join, ledger, trace) at 4K and 127K, the context probe's items and seeds",
+      "unit": "item",
+      "n": "60 items",
+      "repeats": "four passes per arm",
+      "interval": "95% percentile bootstrap over items, 10,000 draws, random.Random(5); Bonferroni m = 4"
+     },
+     "files": [
+      "analysis/samples.csv"
+     ],
+     "result_docs": [
+      "RESULTS.md",
+      "SUMMARY.json"
+     ],
+     "status": "done",
+     "headline": "Present in all four arms.",
+     "findings": [
+      "V6C-drop-bf16core",
+      "V6C-drop-hqa",
+      "V6C-drop-k6compact",
+      "V6C-drop-exlr8"
+     ]
+    },
+    {
+     "id": "V6C-arms",
+     "question": "Does any arm separate from the v6.0.0 anchor at 4K or 127K (family A)?",
+     "added": "protocol",
+     "design": {
+      "instrument": "graded tasks, field score",
+      "arms": [
+       "v6-hqa",
+       "v6-k6compact",
+       "v6-exlr8-k4",
+       "v6-bf16core"
+      ],
+      "items": "60 synthetic graded items (20 each of join, ledger, trace) at 4K and 127K, the context probe's items and seeds",
+      "unit": "item",
+      "n": "60 items",
+      "repeats": "four passes per arm",
+      "interval": "95% percentile bootstrap over items, 10,000 draws, random.Random(5); Bonferroni m = 6"
+     },
+     "files": [],
+     "result_docs": [
+      "RESULTS.md",
+      "SUMMARY.json"
+     ],
+     "status": "done",
+     "headline": "No arm separates (m = 6).",
+     "findings": [
+      "V6C-A-hqa",
+      "V6C-A-k6compact",
+      "V6C-A-exlr8"
+     ]
+    },
+    {
+     "id": "V6C-secondary",
+     "question": "Do K4-Core-K6 and EXLR8 K4 score differently from hqa?",
+     "added": "protocol",
+     "design": {
+      "instrument": "graded tasks",
+      "arms": [
+       "v6-k6compact",
+       "v6-exlr8-k4",
+       "v6-hqa"
+      ],
+      "items": "60 synthetic graded items (20 each of join, ledger, trace) at 4K and 127K, the context probe's items and seeds",
+      "unit": "item",
+      "n": "60 items",
+      "repeats": "four passes per arm",
+      "interval": "95% percentile bootstrap over items, 10,000 draws, random.Random(5); unadjusted"
+     },
+     "files": [],
+     "result_docs": [
+      "RESULTS.md",
+      "SUMMARY.json"
+     ],
+     "status": "done",
+     "headline": "Not detected.",
+     "findings": [
+      "V6C-k6compact-vs-hqa",
+      "V6C-exlr8-vs-hqa"
+     ]
+    },
+    {
+     "id": "V6C-cross",
+     "question": "Per checkpoint, does v6.0.0 score differently from v5.0.0, or change the drop?",
+     "added": "protocol",
+     "design": {
+      "instrument": "graded tasks",
+      "arms": [
+       "four checkpoints, v6 and v5"
+      ],
+      "items": "60 synthetic graded items (20 each of join, ledger, trace) at 4K and 127K, the context probe's items and seeds",
+      "unit": "item",
+      "n": "60 items",
+      "repeats": "four passes per arm",
+      "interval": "95% percentile bootstrap over items, 10,000 draws, random.Random(5); unadjusted"
+     },
+     "files": [],
+     "result_docs": [
+      "RESULTS.md",
+      "SUMMARY.json"
+     ],
+     "status": "done",
+     "headline": "Not detected on any checkpoint.",
+     "findings": [
+      "V6C-cross-anchor",
+      "V6C-cross-hqa",
+      "V6C-cross-compact",
+      "V6C-cross-exlr8"
+     ]
+    },
+    {
+     "id": "V6C-static",
+     "question": "How far is each v6 arm from BF16, against the anchor and against v5.0.0?",
+     "added": "protocol",
+     "design": {
+      "instrument": "KL from BF16, fidelity set and teacher panel",
+      "arms": [
+       "v6-k6compact",
+       "v6-exlr8-k4",
+       "v6-hqa",
+       "v6-bf16core"
+      ],
+      "items": "fidelity set; teacher panel",
+      "unit": "row",
+      "n": "15,104 and 51,175 positions",
+      "repeats": "one score launch per new arm",
+      "interval": "95% paired row bootstrap"
+     },
+     "files": [
+      "bf16ref/*"
+     ],
+     "result_docs": [
+      "RESULTS.md",
+      "SUMMARY.json"
+     ],
+     "status": "done",
+     "headline": "Only EXLR8 K4 is detected farther from BF16 than the anchor (fidelity set); nothing moved against v5.0.0.",
+     "findings": [
+      "V6C-static-cross",
+      "V6C-static-exlr8",
+      "V6C-static-within"
+     ]
+    },
+    {
+     "id": "V6C-desc",
+     "question": "How did each arm score and end at 127K?",
+     "added": "protocol",
+     "design": {
+      "instrument": "descriptives",
+      "arms": [
+       "four v6 arms"
+      ],
+      "items": "60 synthetic graded items (20 each of join, ledger, trace) at 4K and 127K, the context probe's items and seeds",
+      "unit": "request",
+      "n": "240 per arm per length",
+      "repeats": "four passes",
+      "interval": "none"
+     },
+     "files": [],
+     "result_docs": [
+      "RESULTS.md",
+      "SUMMARY.json"
+     ],
+     "status": "done",
+     "headline": "Finished-only 127K scores span 0.938 to 0.944; the arms differ more in unfinished counts.",
+     "findings": [
+      "V6C-descriptives"
+     ]
+    },
+    {
+     "id": "V6C-speed",
+     "question": "How fast did each arm decode per request, and how does that sit beside v5.0.0?",
+     "added": "post hoc",
+     "design": {
+      "instrument": "per-request decode rate and time to first token (client timing), medians per pass",
+      "arms": [
+       "four v6 arms",
+       "v6-hqa-fp8att",
+       "v5.0.0 arms of four earlier runs"
+      ],
+      "items": "60 synthetic graded items (20 each of join, ledger, trace) at 4K and 127K, the context probe's items and seeds",
+      "unit": "request",
+      "n": "60 per arm, length and pass",
+      "repeats": "all passes",
+      "interval": "none (descriptive)"
+     },
+     "files": [
+      "analysis/SPEED.json",
+      "analysis/speed_summary.py",
+      "analysis/draft_lines.py",
+      "analysis/draft-policy-lines.txt"
+     ],
+     "result_docs": [
+      "analysis/SPEED.json"
+     ],
+     "status": "done",
+     "headline": "Descriptive: lower per-request decode rate on v6.0.0 in every checkpoint measured on both versions; no cause tested.",
+     "findings": [
+      "V6C-speed",
+      "V6C-speed-v5"
+     ]
+    }
+   ],
+   "run_files": [
+    "README.md",
+    "RUN.json",
+    "MANIFEST.json",
+    "RESULTS.md",
+    "SUMMARY.json",
+    "protocol/*",
+    "code/*",
+    "configs/*"
    ]
   }
  ]

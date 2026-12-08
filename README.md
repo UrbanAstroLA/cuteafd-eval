@@ -1,6 +1,6 @@
 # cuteafd-eval
 
-> Measured on CuteAFD ≤ v5.0.0 and the vLLM fork ≤ v0.9.2; not measured on CuteAFD v6.0.0 or later (engine version per run on [Studies](https://urbanastrola.github.io/cuteafd-eval/studies.html); [what v6.0.0 changes](https://urbanastrola.github.io/cuteafd-eval/method.html#versions)).
+> Measured on CuteAFD ≤ v5.0.0 and the vLLM fork ≤ v0.9.2, except a preliminary set on CuteAFD v6.0.0 ([v6.0.0 record](https://urbanastrola.github.io/cuteafd-eval/v6.html)); nothing is claimed for a later version than the one measured (engine version per run on [Studies](https://urbanastrola.github.io/cuteafd-eval/studies.html); [what v6.0.0 changes](https://urbanastrola.github.io/cuteafd-eval/method.html#versions)).
 
 Maintained by Michael M: [UrbanAstroLA](https://github.com/UrbanAstroLA) on GitHub, [@UrbanAstroFella](https://x.com/UrbanAstroFella) on X.
 
@@ -60,6 +60,9 @@ An interval that includes 0 is reported as *not detected*, with the largest effe
 | Do the engines reuse a repeated prompt? | CuteAFD: yes (0.017 s for a repeated 8K prompt). vLLM fork: only in whole 4,352-token blocks, nothing below 17,408 tokens. ([running](https://urbanastrola.github.io/cuteafd-eval/running.html#s-S-run-prefix)) | supported |
 | Does multi-turn tool calling differ between the engines or checkpoints? | All arms 158-163 of 176; the engines differ on 5-7 of 88 scenarios; CuteAFD repeats exactly. ([tools](https://urbanastrola.github.io/cuteafd-eval/tools.html#s-S-tools)) | supported |
 | Do leads found after looking at the data hold on new data? | Not in these runs: six leads found after looking each shrank or failed on new data or more passes. ([method](https://urbanastrola.github.io/cuteafd-eval/method.html#s-M-leads)) | established |
+| On CuteAFD v6.0.0, does accuracy on long-context tasks fall from 4K to 127K? | Yes, in all four configurations including the v6.0.0 BF16-core anchor (0.987 at 4K to 0.916 at 127K); finished replies fall too, and unfinished replies account for roughly a third to a half of each drop. ([v6](https://urbanastrola.github.io/cuteafd-eval/v6.html#s-S-v6-long-fall)) | supported |
+| On CuteAFD v6.0.0, does any configuration score differently from the BF16-core anchor, or sit farther from BF16? | On the tasks, not detected for hqa, K4-Core-K6 or EXLR8 K4 (m = 6); on distance from BF16 (descriptive), EXLR8 K4 sits farther on the fidelity set (+0.0045). ([v6](https://urbanastrola.github.io/cuteafd-eval/v6.html#s-S-v6-arms)) | indicated |
+| Do CuteAFD v5.0.0's task scores and distances from BF16 carry over to v6.0.0 on the same weights? | No task-score change on four checkpoints and no distance change on hqa, K4-Core-K6 or EXLR8 K4; the redefined anchor is slightly closer to BF16 on the teacher panel; the bridge's pre-stated read was "borderline". ([v6](https://urbanastrola.github.io/cuteafd-eval/v6.html#s-S-v6-carry)) | indicated |
 
 ## Studies
 
@@ -91,6 +94,9 @@ Kind, from each run's RUN.json: *measurement* (a frozen protocol), *exploratory*
 | [2026-11-19](results/2026-11-19-fp8c-scale-rule-validation) | measurement | CuteAFD v5.0.0 + local one-line change (fp8-compact uses FP8_SCALES) | With a one-line local change so that ATTENTION_MODE=fp8-compact uses the configured FP8_SCALES, does the pow2 or best rule move fp8-compact's distance from BF16 against the fixed amax rule? | 7 |
 | [2026-11-19](results/2026-11-19-head-prefill-ablation) | measurement | CuteAFD v5.0.0 | With KDA in BF16 and best scales, does turning the FP8 head off, or the FP8 MLA/FFN prefill off, move 127K accuracy? | 4 |
 | [2026-11-19](results/2026-11-19-phase3-replication) | measurement | CuteAFD v5.0.0 | With four passes on each arm, does kdaoff-best still score below anchor at 127K, and does row128-best-partials keep the accuracy of anchor and core-fp8? | 5 |
+| [2026-11-19](results/2026-11-19-v6-bridge) | measurement | CuteAFD v6.0.0 (paired against v5.0.0 receipts) | On the same HQA weights, do CuteAFD v5.0.0's task scores at 4K and 127K and its distance from BF16 carry over to v6.0.0, and how much do v6.0.0's decode attention tier and its BF16-core anchor change? | 13 |
+| [2026-11-19](results/2026-11-19-v6-scoping) | check | CuteAFD v6.0.0 (planner, source, release image; no request); v5.0.0 replies replayed | Which of the earlier studies' checkpoints does CuteAFD v6.0.0 serve and how, which checkpoints hold the same tensors, and does CuteAFD's loop abort (the same file in v5.0.0 and v6.0.0) behave on the v5.0.0 replies as the engine did? | 9 |
+| [2026-11-20](results/2026-11-20-v6-context) | measurement | CuteAFD v6.0.0 | On CuteAFD v6.0.0, is the accuracy drop from 4K to 127K present in every configuration, does any of hqa, K4-Core-K6 and EXLR8 K4 separate from the BF16-core anchor, and do these checkpoints score or sit differently from v5.0.0? | 20 |
 <!-- results:end -->
 
 ## Checking the numbers

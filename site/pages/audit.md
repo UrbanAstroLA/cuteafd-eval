@@ -17,3 +17,14 @@ Kinds: *overreach* (a statement went beyond the data), *number* (a value or rang
 ## Review of the K3.25 analysis (2026-10-27) {#review}
 
 {{include results/2026-10-26-cuteafd-vs-vllm/AUDIT-2026-10-27.md}}
+
+## Earlier page changes {#earlier-changes}
+
+Dated entries moved here from a page's Changes section when it reached three.
+
+**[Method](method.html)**
+
+- **2026-11-13** Rebuilt on findings. The instrument table, the protocol table, the setup table and the run list
+  are generated from the run index, so they cover every run. The day-by-day timeline of the first two runs is
+  replaced by the protocol table and each run's own record; the earlier page is in the repository history
+  (`docs/method.html` before this change).

@@ -53,3 +53,9 @@ with no finding yet; its headline gives the values as the run's own result file 
 
 {{study 2026-11-19-fp8c-scale-rule-validation}}
 
+{{study 2026-11-19-v6-scoping}}
+
+{{study 2026-11-19-v6-bridge}}
+
+{{study 2026-11-20-v6-context}}
+

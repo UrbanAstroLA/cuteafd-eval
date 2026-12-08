@@ -103,9 +103,11 @@ fork runs with the local core loader are a local loader modification, not a rele
 
 ## Engine versions {#versions}
 
-Every finding names the engine version it was measured on; CuteAFD results here come from v3.0.1 to v5.0.0. CuteAFD
+Every finding names the engine version it was measured on; CuteAFD results here come from v3.0.1 to v5.0.0, plus a
+preliminary set on v6.0.0 ([v6.0.0 record](v6.html)). CuteAFD
 v6.0.0 (tag 15148d339, released 2026-11-19) changes the following on the GLM-5.3-Flash paths these studies measured.
-Each item is read from v6.0.0's source, documentation or commit history; none was measured here.
+Each item is read from v6.0.0's source, documentation or commit history; of these, only the `ATTENTION_PRECISION`
+default was varied on its own here ([v6.0.0 record](v6.html#bridge)).
 
 - `ATTENTION_MODE` and `FULL_PREFILL_LOGITS` are no longer documented options (`docs/options.md`; `ATTENTION_MODE` was
   replaced by `CORE_VIEW`, commit d4b301b3a).
@@ -131,10 +133,8 @@ Each item is read from v6.0.0's source, documentation or commit history; none wa
 
 ## Changes {#changes}
 
+- **2026-11-20** Engine versions: a preliminary set of runs on CuteAFD v6.0.0 is now published ([v6.0.0 record](v6.html)).
 - **2026-11-19** Engine versions: what CuteAFD v6.0.0 changes on the measured paths, read from its source; the studies here are scoped to v5.0.0 and earlier.
 - **2026-11-19** A sixth lead that shrank on new data: the post hoc all-tests-pass lead on code, re-tested under
   pre-registration ([corrections](audit.html#c44)).
-- **2026-11-13** Rebuilt on findings. The instrument table, the protocol table, the setup table and the run list
-  are generated from the run index, so they cover every run. The day-by-day timeline of the first two runs is
-  replaced by the protocol table and each run's own record; the earlier page is in the repository history
-  (`docs/method.html` before this change).
+Earlier changes to this page: [audit](audit.html#earlier-changes).

@@ -8,7 +8,8 @@ the run's own definition is in its study record.
 ### CuteAFD {#t-cuteafd}
 tpurtell's engine, built for attention/FFN disaggregation. Here it always ran on two GPUs with the experts local.
 Versions tested: v3.0.1 (2026-10-26/27), v4.0.0 (2026-10-30 to 11-06) and v5.0.0 (2026-11-10 to 11-19), all with
-the release launcher unmodified; one run (2026-11-19-fp8c-scale-rule-validation) used a local build of v5.0.0 with
+the release launcher unmodified, and a preliminary set on v6.0.0 (2026-11-19/20, [v6.0.0 record](v6.html)), with
+the release launcher unmodified except a local infiniband guard; one run (2026-11-19-fp8c-scale-rule-validation) used a local build of v5.0.0 with
 one line changed, not an upstream release. Settings are named by their environment variables (e.g. `GLM5_FLASH_KDA_FP8`).
 
 ### vLLM fork {#t-vllm-fork}
@@ -66,6 +67,10 @@ The final projection from hidden state to vocabulary logits.
 | w-amax, w-pow2, w-best | fp8c in a local validation build (one line changed, not an upstream release) in which fp8-compact uses the configured `FP8_SCALES`: amax, pow2 or best |
 | fp8c | K4-Core-K6-HQA with `ATTENTION_MODE=fp8-compact`: the BF16 `q_b_proj` and `o_proj` converted to E4M3 at load |
 | k325-hqa, k325-fp8c | a local graft: the K3.25 routed experts under the K4-Core-K6-HQA core, in hqa and fp8-compact mode; not a producer release |
+| v6-bf16core | v6 runs: the BF16-core checkpoint under CuteAFD v6.0.0 defaults, every core matrix in BF16 including MLA and FFN (v6.0.0 plans no FP8 copies of them); the v6.0.0 anchor. Not the same configuration as v5's anchor |
+| v6-hqa, v6-hqa-fp8att | v6 runs: the K4-Core-K6-HQA weights through a local overlay with two manifest keys removed (v6.0.0 refuses the published checkpoint), BF16 `q_b_proj` and `o_proj`, at v6.0.0 defaults (BF16 attention tier); v6-hqa-fp8att with `ATTENTION_PRECISION=fp8` |
+| v6-k6compact | v6 runs: K4-Core-K6 as published, which holds the same tensors as v5's compact |
+| v6-exlr8-k4 | v6 runs: the EXLR8 K4 checkpoint at v6.0.0 defaults |
 
 **Row128** is CuteAFD's FP8 storage of the KDA projections on the BF16-core checkpoint. The **scale rule**
 (`FP8_SCALES`) sets each FP8 block's scale: amax (largest value / 448), pow2 (the next power of two up) or best (per
@@ -91,7 +96,8 @@ K4-Core-K6's experts, calibrated on another panel ([CP-panel-tilt](v5.html#f-CP-
 
 ### Fidelity set (P-B) {#t-fidelity-set}
 The engine author's published set: 64 windows, contexts to 14.4K, scored on 15,104 generated positions in 53
-windows. Its relation to any checkpoint's calibration data is not known.
+windows. Each KL level or difference on it is the mean over those generated-token positions (role `gen`, 15,104 of
+the 32,768 scored rows). Its relation to any checkpoint's calibration data is not known.
 
 ### NLL {#t-nll}
 Negative log-likelihood of given text, in nats per token. It is per tokenizer, so it is comparable only within one
@@ -108,6 +114,16 @@ repetition abort scores 0. **Every field right** is the share of replies scoring
 
 ### Unfinished reply {#t-unfinished}
 A reply that did not end with `stop`, because it reached the reply cap or the repetition abort.
+
+### Decode rate and time to first token {#t-request-speed}
+Per request, on the client clock, as the task driver computes them (the v5.0.0 and v6.0.0 runs use the same
+definition): decode rate = (completion tokens − 1) / time between the first and the last non-empty streamed delta,
+where completion tokens is the engine's usage count of generated output tokens (the driver sees no drafts); time to
+first token = time from sending the request to the first non-empty delta, which includes prefill and any queueing
+behind the other requests at concurrency 8. Pages report medians per arm, length and pass.
+
+### Loop abort (repeat guard) {#t-loop-abort}
+CuteAFD's in-engine check, from v5.0.0, that ends a reply as `repetition` when its generated tokens repeat: rule R fires on the eighth verbatim copy of a block longer than 256 tokens, rule F on a period of up to 256 tokens repeated over 1,024 tokens. The same file at v5.0.0 and v6.0.0.
 
 ### Thinking length ratio {#t-ratio}
 The thinking-length runs: the geometric mean over paired (prompt, seed) replies of reasoning tokens A / B, counting
