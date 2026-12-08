@@ -1,0 +1,983 @@
+{
+ "about": "Per-request speed, descriptive (written 2026-11-20 at publication, after the run; not part of the frozen analysis).",
+ "definition": {
+  "decode_tok_s": "(completion_tokens - 1) / (time of the last non-empty streamed delta - time of the first), per request, client clock; completion_tokens is the engine's usage count of generated tokens",
+  "ttft_s": "time from sending the request to the first non-empty streamed delta, per request, client clock"
+ },
+ "groups": {
+  "v5-four-length": {
+   "anchor": {
+    "engine": "CuteAFD v5.0.0",
+    "lengths_per_pass": 4,
+    "sources": [
+     "results/2026-11-10-context-probe/analysis/samples.csv",
+     "results/2026-11-10-context-probe/analysis/samples-extension.csv"
+    ],
+    "by_length": {
+     "128k": {
+      "per_pass": {
+       "rep0": {
+        "n": 60,
+        "decode_tok_s_median": 38.92,
+        "ttft_s_median": 21.79
+       },
+       "rep1": {
+        "n": 60,
+        "decode_tok_s_median": 41.23,
+        "ttft_s_median": 21.83
+       },
+       "rep2": {
+        "n": 60,
+        "decode_tok_s_median": 39.12,
+        "ttft_s_median": 21.86
+       },
+       "rep3": {
+        "n": 60,
+        "decode_tok_s_median": 38.22,
+        "ttft_s_median": 21.8
+       }
+      },
+      "decode_tok_s_median_range": [
+       38.22,
+       41.23
+      ],
+      "ttft_s_median_range": [
+       21.79,
+       21.86
+      ]
+     },
+     "4k": {
+      "per_pass": {
+       "rep0": {
+        "n": 60,
+        "decode_tok_s_median": 41.7,
+        "ttft_s_median": 0.72
+       },
+       "rep1": {
+        "n": 60,
+        "decode_tok_s_median": 37.88,
+        "ttft_s_median": 0.72
+       },
+       "rep2": {
+        "n": 60,
+        "decode_tok_s_median": 36.96,
+        "ttft_s_median": 0.72
+       },
+       "rep3": {
+        "n": 60,
+        "decode_tok_s_median": 38.77,
+        "ttft_s_median": 0.72
+       }
+      },
+      "decode_tok_s_median_range": [
+       36.96,
+       41.7
+      ],
+      "ttft_s_median_range": [
+       0.72,
+       0.72
+      ]
+     }
+    }
+   },
+   "compact": {
+    "engine": "CuteAFD v5.0.0",
+    "lengths_per_pass": 4,
+    "sources": [
+     "results/2026-11-10-context-probe/analysis/samples.csv",
+     "results/2026-11-10-context-probe/analysis/samples-extension.csv"
+    ],
+    "by_length": {
+     "128k": {
+      "per_pass": {
+       "rep0": {
+        "n": 60,
+        "decode_tok_s_median": 36.88,
+        "ttft_s_median": 25.47
+       },
+       "rep1": {
+        "n": 60,
+        "decode_tok_s_median": 37.14,
+        "ttft_s_median": 25.44
+       },
+       "rep2": {
+        "n": 60,
+        "decode_tok_s_median": 37.9,
+        "ttft_s_median": 25.38
+       },
+       "rep3": {
+        "n": 60,
+        "decode_tok_s_median": 36.79,
+        "ttft_s_median": 25.36
+       }
+      },
+      "decode_tok_s_median_range": [
+       36.79,
+       37.9
+      ],
+      "ttft_s_median_range": [
+       25.36,
+       25.47
+      ]
+     },
+     "4k": {
+      "per_pass": {
+       "rep0": {
+        "n": 60,
+        "decode_tok_s_median": 34.04,
+        "ttft_s_median": 0.84
+       },
+       "rep1": {
+        "n": 60,
+        "decode_tok_s_median": 38.19,
+        "ttft_s_median": 0.83
+       },
+       "rep2": {
+        "n": 60,
+        "decode_tok_s_median": 36.35,
+        "ttft_s_median": 0.83
+       },
+       "rep3": {
+        "n": 60,
+        "decode_tok_s_median": 35.17,
+        "ttft_s_median": 0.83
+       }
+      },
+      "decode_tok_s_median_range": [
+       34.04,
+       38.19
+      ],
+      "ttft_s_median_range": [
+       0.83,
+       0.84
+      ]
+     }
+    }
+   },
+   "exlr8-k4": {
+    "engine": "CuteAFD v5.0.0",
+    "lengths_per_pass": 4,
+    "sources": [
+     "results/2026-11-10-context-probe/analysis/samples-reference.csv",
+     "results/2026-11-10-context-probe/analysis/samples-extension.csv"
+    ],
+    "by_length": {
+     "128k": {
+      "per_pass": {
+       "rep0": {
+        "n": 60,
+        "decode_tok_s_median": 31.42,
+        "ttft_s_median": 34.35
+       },
+       "rep1": {
+        "n": 60,
+        "decode_tok_s_median": 32.69,
+        "ttft_s_median": 34.16
+       },
+       "rep2": {
+        "n": 60,
+        "decode_tok_s_median": 32.94,
+        "ttft_s_median": 33.8
+       },
+       "rep3": {
+        "n": 60,
+        "decode_tok_s_median": 33.7,
+        "ttft_s_median": 34.37
+       }
+      },
+      "decode_tok_s_median_range": [
+       31.42,
+       33.7
+      ],
+      "ttft_s_median_range": [
+       33.8,
+       34.37
+      ]
+     },
+     "4k": {
+      "per_pass": {
+       "rep0": {
+        "n": 60,
+        "decode_tok_s_median": 33.58,
+        "ttft_s_median": 2.07
+       },
+       "rep1": {
+        "n": 60,
+        "decode_tok_s_median": 33.5,
+        "ttft_s_median": 3.02
+       },
+       "rep2": {
+        "n": 60,
+        "decode_tok_s_median": 30.93,
+        "ttft_s_median": 1.1
+       },
+       "rep3": {
+        "n": 60,
+        "decode_tok_s_median": 30.89,
+        "ttft_s_median": 3.02
+       }
+      },
+      "decode_tok_s_median_range": [
+       30.89,
+       33.58
+      ],
+      "ttft_s_median_range": [
+       1.1,
+       3.02
+      ]
+     }
+    }
+   },
+   "hqa": {
+    "engine": "CuteAFD v5.0.0",
+    "lengths_per_pass": 4,
+    "sources": [
+     "results/2026-11-10-context-probe/analysis/samples.csv",
+     "results/2026-11-10-context-probe/analysis/samples-extension.csv"
+    ],
+    "by_length": {
+     "128k": {
+      "per_pass": {
+       "rep0": {
+        "n": 60,
+        "decode_tok_s_median": 35.84,
+        "ttft_s_median": 25.09
+       },
+       "rep1": {
+        "n": 60,
+        "decode_tok_s_median": 34.87,
+        "ttft_s_median": 25.07
+       },
+       "rep2": {
+        "n": 60,
+        "decode_tok_s_median": 34.21,
+        "ttft_s_median": 25.08
+       },
+       "rep3": {
+        "n": 60,
+        "decode_tok_s_median": 34.83,
+        "ttft_s_median": 25.14
+       }
+      },
+      "decode_tok_s_median_range": [
+       34.21,
+       35.84
+      ],
+      "ttft_s_median_range": [
+       25.07,
+       25.14
+      ]
+     },
+     "4k": {
+      "per_pass": {
+       "rep0": {
+        "n": 60,
+        "decode_tok_s_median": 33.75,
+        "ttft_s_median": 0.82
+       },
+       "rep1": {
+        "n": 60,
+        "decode_tok_s_median": 36.03,
+        "ttft_s_median": 0.82
+       },
+       "rep2": {
+        "n": 60,
+        "decode_tok_s_median": 33.64,
+        "ttft_s_median": 0.83
+       },
+       "rep3": {
+        "n": 60,
+        "decode_tok_s_median": 34.91,
+        "ttft_s_median": 0.83
+       }
+      },
+      "decode_tok_s_median_range": [
+       33.64,
+       36.03
+      ],
+      "ttft_s_median_range": [
+       0.82,
+       0.83
+      ]
+     }
+    }
+   }
+  },
+  "v5-two-length": {
+   "headoff-best": {
+    "engine": "CuteAFD v5.0.0",
+    "lengths_per_pass": 2,
+    "sources": [
+     "results/2026-11-19-head-prefill-ablation/analysis/samples.csv"
+    ],
+    "by_length": {
+     "128k": {
+      "per_pass": {
+       "rep0": {
+        "n": 60,
+        "decode_tok_s_median": 37.14,
+        "ttft_s_median": 21.18
+       },
+       "rep1": {
+        "n": 60,
+        "decode_tok_s_median": 35.07,
+        "ttft_s_median": 21.12
+       },
+       "rep2": {
+        "n": 60,
+        "decode_tok_s_median": 36.03,
+        "ttft_s_median": 21.12
+       },
+       "rep3": {
+        "n": 60,
+        "decode_tok_s_median": 36.45,
+        "ttft_s_median": 21.14
+       }
+      },
+      "decode_tok_s_median_range": [
+       35.07,
+       37.14
+      ],
+      "ttft_s_median_range": [
+       21.12,
+       21.18
+      ]
+     },
+     "4k": {
+      "per_pass": {
+       "rep0": {
+        "n": 60,
+        "decode_tok_s_median": 34.4,
+        "ttft_s_median": 0.7
+       },
+       "rep1": {
+        "n": 60,
+        "decode_tok_s_median": 31.48,
+        "ttft_s_median": 0.7
+       },
+       "rep2": {
+        "n": 60,
+        "decode_tok_s_median": 34.71,
+        "ttft_s_median": 0.69
+       },
+       "rep3": {
+        "n": 60,
+        "decode_tok_s_median": 35.57,
+        "ttft_s_median": 0.7
+       }
+      },
+      "decode_tok_s_median_range": [
+       31.48,
+       35.57
+      ],
+      "ttft_s_median_range": [
+       0.69,
+       0.7
+      ]
+     }
+    }
+   },
+   "kdaoff-best": {
+    "engine": "CuteAFD v5.0.0",
+    "lengths_per_pass": 2,
+    "sources": [
+     "results/2026-11-18-decision-closure/analysis/samples.csv",
+     "results/2026-11-19-phase3-replication/analysis/samples.csv"
+    ],
+    "by_length": {
+     "128k": {
+      "per_pass": {
+       "rep0": {
+        "n": 60,
+        "decode_tok_s_median": 34.11,
+        "ttft_s_median": 21.45
+       },
+       "rep1": {
+        "n": 60,
+        "decode_tok_s_median": 36.42,
+        "ttft_s_median": 21.41
+       },
+       "rep2": {
+        "n": 60,
+        "decode_tok_s_median": 37.46,
+        "ttft_s_median": 21.27
+       },
+       "rep3": {
+        "n": 60,
+        "decode_tok_s_median": 33.02,
+        "ttft_s_median": 21.21
+       }
+      },
+      "decode_tok_s_median_range": [
+       33.02,
+       37.46
+      ],
+      "ttft_s_median_range": [
+       21.21,
+       21.45
+      ]
+     },
+     "4k": {
+      "per_pass": {
+       "rep0": {
+        "n": 60,
+        "decode_tok_s_median": 33.14,
+        "ttft_s_median": 0.71
+       },
+       "rep1": {
+        "n": 60,
+        "decode_tok_s_median": 33.39,
+        "ttft_s_median": 0.71
+       },
+       "rep2": {
+        "n": 60,
+        "decode_tok_s_median": 33.8,
+        "ttft_s_median": 0.7
+       },
+       "rep3": {
+        "n": 60,
+        "decode_tok_s_median": 35.22,
+        "ttft_s_median": 0.7
+       }
+      },
+      "decode_tok_s_median_range": [
+       33.14,
+       35.22
+      ],
+      "ttft_s_median_range": [
+       0.7,
+       0.71
+      ]
+     }
+    }
+   },
+   "prefilloff-best": {
+    "engine": "CuteAFD v5.0.0",
+    "lengths_per_pass": 2,
+    "sources": [
+     "results/2026-11-19-head-prefill-ablation/analysis/samples.csv"
+    ],
+    "by_length": {
+     "128k": {
+      "per_pass": {
+       "rep0": {
+        "n": 60,
+        "decode_tok_s_median": 35.37,
+        "ttft_s_median": 22.03
+       },
+       "rep1": {
+        "n": 60,
+        "decode_tok_s_median": 34.52,
+        "ttft_s_median": 21.99
+       },
+       "rep2": {
+        "n": 60,
+        "decode_tok_s_median": 35.75,
+        "ttft_s_median": 22.1
+       },
+       "rep3": {
+        "n": 60,
+        "decode_tok_s_median": 33.67,
+        "ttft_s_median": 22.07
+       }
+      },
+      "decode_tok_s_median_range": [
+       33.67,
+       35.75
+      ],
+      "ttft_s_median_range": [
+       21.99,
+       22.1
+      ]
+     },
+     "4k": {
+      "per_pass": {
+       "rep0": {
+        "n": 60,
+        "decode_tok_s_median": 34.02,
+        "ttft_s_median": 0.73
+       },
+       "rep1": {
+        "n": 60,
+        "decode_tok_s_median": 31.72,
+        "ttft_s_median": 0.73
+       },
+       "rep2": {
+        "n": 60,
+        "decode_tok_s_median": 33.55,
+        "ttft_s_median": 0.73
+       },
+       "rep3": {
+        "n": 60,
+        "decode_tok_s_median": 34.99,
+        "ttft_s_median": 0.73
+       }
+      },
+      "decode_tok_s_median_range": [
+       31.72,
+       34.99
+      ],
+      "ttft_s_median_range": [
+       0.73,
+       0.73
+      ]
+     }
+    }
+   },
+   "row128-best-partials": {
+    "engine": "CuteAFD v5.0.0",
+    "lengths_per_pass": 2,
+    "sources": [
+     "results/2026-11-18-decision-closure/analysis/samples.csv",
+     "results/2026-11-19-phase3-replication/analysis/samples.csv"
+    ],
+    "by_length": {
+     "128k": {
+      "per_pass": {
+       "rep0": {
+        "n": 60,
+        "decode_tok_s_median": 33.98,
+        "ttft_s_median": 22.05
+       },
+       "rep1": {
+        "n": 60,
+        "decode_tok_s_median": 34.46,
+        "ttft_s_median": 22.07
+       },
+       "rep2": {
+        "n": 60,
+        "decode_tok_s_median": 32.0,
+        "ttft_s_median": 21.9
+       },
+       "rep3": {
+        "n": 60,
+        "decode_tok_s_median": 31.83,
+        "ttft_s_median": 21.86
+       }
+      },
+      "decode_tok_s_median_range": [
+       31.83,
+       34.46
+      ],
+      "ttft_s_median_range": [
+       21.86,
+       22.07
+      ]
+     },
+     "4k": {
+      "per_pass": {
+       "rep0": {
+        "n": 60,
+        "decode_tok_s_median": 32.63,
+        "ttft_s_median": 0.73
+       },
+       "rep1": {
+        "n": 60,
+        "decode_tok_s_median": 31.31,
+        "ttft_s_median": 0.73
+       },
+       "rep2": {
+        "n": 60,
+        "decode_tok_s_median": 32.4,
+        "ttft_s_median": 0.72
+       },
+       "rep3": {
+        "n": 60,
+        "decode_tok_s_median": 31.93,
+        "ttft_s_median": 0.72
+       }
+      },
+      "decode_tok_s_median_range": [
+       31.31,
+       32.63
+      ],
+      "ttft_s_median_range": [
+       0.72,
+       0.73
+      ]
+     }
+    }
+   }
+  },
+  "v6": {
+   "v6-bf16core": {
+    "engine": "CuteAFD v6.0.0",
+    "lengths_per_pass": 2,
+    "sources": [
+     "results/2026-11-19-v6-bridge/analysis/samples.csv",
+     "results/2026-11-20-v6-context/analysis/samples.csv"
+    ],
+    "by_length": {
+     "128k": {
+      "per_pass": {
+       "rep0": {
+        "n": 60,
+        "decode_tok_s_median": 30.91,
+        "ttft_s_median": 24.53
+       },
+       "rep1": {
+        "n": 60,
+        "decode_tok_s_median": 32.26,
+        "ttft_s_median": 24.57
+       },
+       "rep2": {
+        "n": 60,
+        "decode_tok_s_median": 31.21,
+        "ttft_s_median": 24.57
+       },
+       "rep3": {
+        "n": 60,
+        "decode_tok_s_median": 30.56,
+        "ttft_s_median": 24.57
+       }
+      },
+      "decode_tok_s_median_range": [
+       30.56,
+       32.26
+      ],
+      "ttft_s_median_range": [
+       24.53,
+       24.57
+      ]
+     },
+     "4k": {
+      "per_pass": {
+       "rep0": {
+        "n": 60,
+        "decode_tok_s_median": 29.93,
+        "ttft_s_median": 0.8
+       },
+       "rep1": {
+        "n": 60,
+        "decode_tok_s_median": 30.22,
+        "ttft_s_median": 0.81
+       },
+       "rep2": {
+        "n": 60,
+        "decode_tok_s_median": 30.86,
+        "ttft_s_median": 0.81
+       },
+       "rep3": {
+        "n": 60,
+        "decode_tok_s_median": 29.57,
+        "ttft_s_median": 0.81
+       }
+      },
+      "decode_tok_s_median_range": [
+       29.57,
+       30.86
+      ],
+      "ttft_s_median_range": [
+       0.8,
+       0.81
+      ]
+     }
+    }
+   },
+   "v6-exlr8-k4": {
+    "engine": "CuteAFD v6.0.0",
+    "lengths_per_pass": 2,
+    "sources": [
+     "results/2026-11-20-v6-context/analysis/samples.csv"
+    ],
+    "by_length": {
+     "128k": {
+      "per_pass": {
+       "rep0": {
+        "n": 60,
+        "decode_tok_s_median": 29.38,
+        "ttft_s_median": 34.27
+       },
+       "rep1": {
+        "n": 60,
+        "decode_tok_s_median": 25.08,
+        "ttft_s_median": 34.14
+       },
+       "rep2": {
+        "n": 60,
+        "decode_tok_s_median": 26.01,
+        "ttft_s_median": 34.88
+       },
+       "rep3": {
+        "n": 60,
+        "decode_tok_s_median": 28.14,
+        "ttft_s_median": 35.26
+       }
+      },
+      "decode_tok_s_median_range": [
+       25.08,
+       29.38
+      ],
+      "ttft_s_median_range": [
+       34.14,
+       35.26
+      ]
+     },
+     "4k": {
+      "per_pass": {
+       "rep0": {
+        "n": 60,
+        "decode_tok_s_median": 26.88,
+        "ttft_s_median": 1.12
+       },
+       "rep1": {
+        "n": 60,
+        "decode_tok_s_median": 25.45,
+        "ttft_s_median": 1.12
+       },
+       "rep2": {
+        "n": 60,
+        "decode_tok_s_median": 24.46,
+        "ttft_s_median": 1.13
+       },
+       "rep3": {
+        "n": 60,
+        "decode_tok_s_median": 26.39,
+        "ttft_s_median": 2.08
+       }
+      },
+      "decode_tok_s_median_range": [
+       24.46,
+       26.88
+      ],
+      "ttft_s_median_range": [
+       1.12,
+       2.08
+      ]
+     }
+    }
+   },
+   "v6-hqa": {
+    "engine": "CuteAFD v6.0.0",
+    "lengths_per_pass": 2,
+    "sources": [
+     "results/2026-11-19-v6-bridge/analysis/samples.csv"
+    ],
+    "by_length": {
+     "128k": {
+      "per_pass": {
+       "rep0": {
+        "n": 60,
+        "decode_tok_s_median": 29.41,
+        "ttft_s_median": 26.04
+       },
+       "rep1": {
+        "n": 60,
+        "decode_tok_s_median": 29.99,
+        "ttft_s_median": 26.11
+       },
+       "rep2": {
+        "n": 60,
+        "decode_tok_s_median": 26.82,
+        "ttft_s_median": 26.04
+       },
+       "rep3": {
+        "n": 60,
+        "decode_tok_s_median": 28.73,
+        "ttft_s_median": 26.04
+       }
+      },
+      "decode_tok_s_median_range": [
+       26.82,
+       29.99
+      ],
+      "ttft_s_median_range": [
+       26.04,
+       26.11
+      ]
+     },
+     "4k": {
+      "per_pass": {
+       "rep0": {
+        "n": 60,
+        "decode_tok_s_median": 27.54,
+        "ttft_s_median": 0.9
+       },
+       "rep1": {
+        "n": 60,
+        "decode_tok_s_median": 25.29,
+        "ttft_s_median": 0.86
+       },
+       "rep2": {
+        "n": 60,
+        "decode_tok_s_median": 28.6,
+        "ttft_s_median": 0.86
+       },
+       "rep3": {
+        "n": 60,
+        "decode_tok_s_median": 28.26,
+        "ttft_s_median": 0.86
+       }
+      },
+      "decode_tok_s_median_range": [
+       25.29,
+       28.6
+      ],
+      "ttft_s_median_range": [
+       0.86,
+       0.9
+      ]
+     }
+    }
+   },
+   "v6-hqa-fp8att": {
+    "engine": "CuteAFD v6.0.0",
+    "lengths_per_pass": 2,
+    "sources": [
+     "results/2026-11-19-v6-bridge/analysis/samples.csv"
+    ],
+    "by_length": {
+     "128k": {
+      "per_pass": {
+       "rep0": {
+        "n": 60,
+        "decode_tok_s_median": 26.72,
+        "ttft_s_median": 25.99
+       },
+       "rep1": {
+        "n": 60,
+        "decode_tok_s_median": 31.41,
+        "ttft_s_median": 26.1
+       }
+      },
+      "decode_tok_s_median_range": [
+       26.72,
+       31.41
+      ],
+      "ttft_s_median_range": [
+       25.99,
+       26.1
+      ]
+     },
+     "4k": {
+      "per_pass": {
+       "rep0": {
+        "n": 60,
+        "decode_tok_s_median": 26.87,
+        "ttft_s_median": 0.85
+       },
+       "rep1": {
+        "n": 60,
+        "decode_tok_s_median": 29.34,
+        "ttft_s_median": 0.86
+       }
+      },
+      "decode_tok_s_median_range": [
+       26.87,
+       29.34
+      ],
+      "ttft_s_median_range": [
+       0.85,
+       0.86
+      ]
+     }
+    }
+   },
+   "v6-k6compact": {
+    "engine": "CuteAFD v6.0.0",
+    "lengths_per_pass": 2,
+    "sources": [
+     "results/2026-11-20-v6-context/analysis/samples.csv"
+    ],
+    "by_length": {
+     "128k": {
+      "per_pass": {
+       "rep0": {
+        "n": 60,
+        "decode_tok_s_median": 31.57,
+        "ttft_s_median": 26.32
+       },
+       "rep1": {
+        "n": 60,
+        "decode_tok_s_median": 29.72,
+        "ttft_s_median": 26.36
+       },
+       "rep2": {
+        "n": 60,
+        "decode_tok_s_median": 30.94,
+        "ttft_s_median": 26.46
+       },
+       "rep3": {
+        "n": 60,
+        "decode_tok_s_median": 28.5,
+        "ttft_s_median": 26.43
+       }
+      },
+      "decode_tok_s_median_range": [
+       28.5,
+       31.57
+      ],
+      "ttft_s_median_range": [
+       26.32,
+       26.46
+      ]
+     },
+     "4k": {
+      "per_pass": {
+       "rep0": {
+        "n": 60,
+        "decode_tok_s_median": 27.05,
+        "ttft_s_median": 0.92
+       },
+       "rep1": {
+        "n": 60,
+        "decode_tok_s_median": 26.86,
+        "ttft_s_median": 0.87
+       },
+       "rep2": {
+        "n": 60,
+        "decode_tok_s_median": 28.78,
+        "ttft_s_median": 0.87
+       },
+       "rep3": {
+        "n": 60,
+        "decode_tok_s_median": 27.24,
+        "ttft_s_median": 0.87
+       }
+      },
+      "decode_tok_s_median_range": [
+       26.86,
+       28.78
+      ],
+      "ttft_s_median_range": [
+       0.87,
+       0.92
+      ]
+     }
+    }
+   }
+  }
+ },
+ "ranges": {
+  "v5-four-length": {
+   "4k": [
+    30.89,
+    41.7
+   ],
+   "128k": [
+    31.42,
+    41.23
+   ]
+  },
+  "v5-two-length": {
+   "4k": [
+    31.31,
+    35.57
+   ],
+   "128k": [
+    31.83,
+    37.46
+   ]
+  },
+  "v6": {
+   "4k": [
+    24.46,
+    30.86
+   ],
+   "128k": [
+    25.08,
+    32.26
+   ]
+  }
+ }
+}

@@ -1,0 +1,42 @@
+2026-11-19-v6-bridge/logs/v6-bf16core-serve-012553.server.log: draft policy policy=history block=7 head=None copy_positions=32 requested_length=None
+2026-11-19-v6-bridge/logs/v6-hqa-fp8att-serve-233734.server.log: draft policy policy=history block=7 head=None copy_positions=32 requested_length=None
+2026-11-19-v6-bridge/logs/v6-hqa-serve-201401.server.log: draft policy policy=history block=7 head=None copy_positions=32 requested_length=None
+2026-11-20-v6-context/logs/v6-bf16core-serve-152551.server.log: draft policy policy=history block=7 head=None copy_positions=32 requested_length=None
+2026-11-20-v6-context/logs/v6-exlr8-k4-serve-114923.server.log: draft policy policy=history block=7 head=None copy_positions=32 requested_length=None
+2026-11-20-v6-context/logs/v6-k6compact-serve-081456.server.log: draft policy policy=history block=7 head=None copy_positions=32 requested_length=None
+2026-11-10-context-probe/logs/anchor-serve-000059.server.log: draft length policy selected mode="simple"
+2026-11-10-context-probe/logs/anchor-serve-040244.server.log: draft length policy selected mode="simple"
+2026-11-10-context-probe/logs/anchor-serve-170213.server.log: draft length policy selected mode="simple"
+2026-11-10-context-probe/logs/anchor-serve-191604.server.log: draft length policy selected mode="simple"
+2026-11-10-context-probe/logs/anchor-serve-195517.server.log: draft length policy selected mode="simple"
+2026-11-10-context-probe/logs/anchor-serve-223559.server.log: draft length policy selected mode="simple"
+2026-11-10-context-probe/logs/compact-serve-010836.server.log: draft length policy selected mode="simple"
+2026-11-10-context-probe/logs/compact-serve-023828.server.log: draft length policy selected mode="simple"
+2026-11-10-context-probe/logs/compact-serve-065548.server.log: draft length policy selected mode="simple"
+2026-11-10-context-probe/logs/compact-serve-193703.server.log: draft length policy selected mode="simple"
+2026-11-10-context-probe/logs/compact-serve-223548.server.log: draft length policy selected mode="simple"
+2026-11-10-context-probe/logs/exlr8-k4-serve-023210.server.log: draft length policy selected mode="simple"
+2026-11-10-context-probe/logs/exlr8-k4-serve-131200.server.log: draft length policy selected mode="simple"
+2026-11-10-context-probe/logs/exlr8-k4-serve-132420.server.log: draft length policy selected mode="simple"
+2026-11-10-context-probe/logs/exlr8-k4-serve-145053.server.log: draft length policy selected mode="simple"
+2026-11-10-context-probe/logs/exlr8-k4-serve-210453.server.log: draft length policy selected mode="simple"
+2026-11-10-context-probe/logs/hqa-serve-011434.server.log: draft length policy selected mode="simple"
+2026-11-10-context-probe/logs/hqa-serve-052343.server.log: draft length policy selected mode="simple"
+2026-11-10-context-probe/logs/hqa-serve-175418.server.log: draft length policy selected mode="simple"
+2026-11-10-context-probe/logs/hqa-serve-181633.server.log: draft length policy selected mode="simple"
+2026-11-10-context-probe/logs/hqa-serve-211428.server.log: draft length policy selected mode="simple"
+2026-11-10-context-probe/logs/hqa-serve-234826.server.log: draft length policy selected mode="simple"
+2026-11-10-context-probe/logs/k325-fp8-serve-115719.server.log: draft length policy selected mode="simple"
+2026-11-10-context-probe/logs/k325-fp8-serve-131413.server.log: draft length policy selected mode="simple"
+2026-11-10-context-probe/logs/k325-fp8-serve-142836.server.log: draft length policy selected mode="simple"
+2026-11-10-context-probe/logs/k325-fp8-serve-154307.server.log: draft length policy selected mode="simple"
+2026-11-18-decision-closure/logs/kdaoff-best-serve-155455.server.log: draft length policy selected mode="simple"
+2026-11-18-decision-closure/logs/row128-best-partials-serve-172239.server.log: draft length policy selected mode="simple"
+2026-11-19-phase3-replication/logs/kdaoff-best-serve-220357.server.log: draft length policy selected mode="simple"
+2026-11-19-phase3-replication/logs/row128-best-partials-serve-233340.server.log: draft length policy selected mode="simple"
+2026-11-19-head-prefill-ablation/logs/headoff-best-serve-025343.server.log: draft length policy selected mode="simple"
+2026-11-19-head-prefill-ablation/logs/prefilloff-best-serve-054557.server.log: draft length policy selected mode="simple"
+docs/options.md:247 at v5.0.0: | `DRAFT_LENGTH` | unset (adaptive) | positive int | Fixed verified draft tokens per step: min(value, native head width), further capped by the existing row budget at high concurrency. Overrides `DRAF
+docs/options.md:249 at v5.0.0: | `DRAFT_POLICY` | unset | `shared`, `simple`, `simple-rc`, `simple-derived` | Drafter block policy diagnostic. |
+docs/options.md:772 at v6.0.0: | `DRAFT_LENGTH` | unset (follows `DRAFT_POLICY`) | positive int | Measurement override: verify a fixed number of draft tokens per step, min(value, the drafter's native block), further capped by the r
+docs/options.md:774 at v6.0.0: | `DRAFT_POLICY` | `history` | `history`, `off` | How many drafted positions each request verifies; one policy for every family and drafter. `history` keeps a position while its acceptance probability
