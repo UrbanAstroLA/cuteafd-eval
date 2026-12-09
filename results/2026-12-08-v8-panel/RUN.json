@@ -1,0 +1,44 @@
+{
+ "id": "2026-12-08-v8-panel",
+ "kind": "measurement",
+ "title": "CuteAFD v8.0.0: agentic and long-context panel (MRCR 8-needle, BFCL v4 multi-turn, LOCA-bench) on GLM K4-MC-MUL1 and EXLR8 K4",
+ "protocol": "frozen 2026-12-07 19:49 before the first request (protocol/PROTOCOL.md, protocol/FROZEN.sha256); the protocol's third arm (ERNIE K4-MC) is not part of this record",
+ "hardware": "2x NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition (300 W); GPU only, experts local",
+ "engine": "tpurtell/cuteafd v8.0.0 (tag commit 1f907a1a9; cuteafd-coordinator:v8.0.0@sha256:5d79d76218a09b9d6df4534c369e43543a68905e1e0e1ffcc2151bdcec2b5b12), launcher unmodified except a local infiniband guard; EXLR8 K4 loaded through a one-host SparkNest store",
+ "checkpoints": {
+  "mul1": "wrldsuksgo2mars/GLM-5.3-Flash-EXL3-K4-MC-MUL1 @ 1bca67feffab2747e0e489e571185bc06336ee26",
+  "exlr8": "kindlingai/glm-5.3-flash-exlr8-k2-k3-k4 @ 867580abd28d142bb4c56218bb81a752b7dea988, manifest k4",
+  "drafter": "incoai/GLM-5.3-Flash-DFlash2 @ bf582e4eacc1810f76656d1811693ff6c6737d2a"
+ },
+ "slots": {
+  "panel": {
+   "title": "MRCR 8-needle x2, BFCL v4 multi-turn (300), LOCA-bench 32K and 128K (45 each)",
+   "status": "done",
+   "files": [
+    "protocol/PROTOCOL.md",
+    "protocol/FROZEN.sha256",
+    "SUMMARY.json",
+    "analysis/mrcr-rows.csv",
+    "analysis/bfcl-rows.csv",
+    "analysis/loca-rows.csv",
+    "analysis/loop-abort-lines.txt",
+    "code/panel-chain.sh",
+    "code/panel_longctx.py",
+    "code/score_longctx.py",
+    "code/run_agentic.sh",
+    "code/bfcl_driver.py",
+    "code/loca_driver.py",
+    "code/per_item.py",
+    "code/summarize_panel.py",
+    "code/loca-env.sh",
+    "inputs/bfcl-test-case-ids.json",
+    "inputs/loca-final_32k_3seed.json",
+    "inputs/loca-final_128k_3seed.json",
+    "inputs/mrcr-items.json",
+    "configs/glm53-flash-exl3-k4-mc-mul1-k8-2rtx.config",
+    "configs/glm53-flash-exlr8-k4-2rtx.config",
+    "logs/chain.log"
+   ]
+  }
+ }
+}

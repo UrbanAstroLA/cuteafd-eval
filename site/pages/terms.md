@@ -8,8 +8,8 @@ the run's own definition is in its study record.
 ### CuteAFD {#t-cuteafd}
 tpurtell's engine, built for attention/FFN disaggregation. Here it always ran on two GPUs with the experts local.
 Versions tested: v3.0.1 (2026-10-26/27), v4.0.0 (2026-10-30 to 11-06) and v5.0.0 (2026-11-10 to 11-19), all with
-the release launcher unmodified, and a preliminary set on v6.0.0 (2026-11-19/20, [v6.0.0 record](v6.html)), with
-the release launcher unmodified except a local infiniband guard; one run (2026-11-19-fp8c-scale-rule-validation) used a local build of v5.0.0 with
+the release launcher unmodified, a preliminary set on v6.0.0 (2026-11-19/20, [v6.0.0 record](v6.html)) and three runs on v8.0.0 (2026-12-07/08,
+[v8.0.0 runs](studies.html#2026-12-07-v8-study)), both with the release launcher unmodified except a local infiniband guard; one run (2026-11-19-fp8c-scale-rule-validation) used a local build of v5.0.0 with
 one line changed, not an upstream release. Settings are named by their environment variables (e.g. `GLM5_FLASH_KDA_FP8`).
 
 ### vLLM fork {#t-vllm-fork}
@@ -71,6 +71,7 @@ The final projection from hidden state to vocabulary logits.
 | v6-hqa, v6-hqa-fp8att | v6 runs: the K4-Core-K6-HQA weights through a local overlay with two manifest keys removed (v6.0.0 refuses the published checkpoint), BF16 `q_b_proj` and `o_proj`, at v6.0.0 defaults (BF16 attention tier); v6-hqa-fp8att with `ATTENTION_PRECISION=fp8` |
 | v6-k6compact | v6 runs: K4-Core-K6 as published, which holds the same tensors as v5's compact |
 | v6-exlr8-k4 | v6 runs: the EXLR8 K4 checkpoint at v6.0.0 defaults |
+| k6, mul1, ernie, exlr8 | v8 runs: GLM-5.3-Flash K4-Core-K6 (4-bit experts, 6-bit core and head); GLM-5.3-Flash K4-MC-MUL1 (4-bit experts with the MUL1 codebook) with `CORE_VIEW=k8-compact`; ERNIE-5.5-Flash-Preview K4-MC (the same expert quantization) with `CORE_VIEW=k8-compact` and `HOST_CACHE_BYTES=0`; kindlingai's EXLR8 K4 (manifest k4), loaded through a one-host SparkNest store; all at CuteAFD v8.0.0 defaults otherwise |
 
 **Row128** is CuteAFD's FP8 storage of the KDA projections on the BF16-core checkpoint. The **scale rule**
 (`FP8_SCALES`) sets each FP8 block's scale: amax (largest value / 448), pow2 (the next power of two up) or best (per

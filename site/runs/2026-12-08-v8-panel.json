@@ -1,0 +1,160 @@
+{
+ "id": "2026-12-08-v8-panel",
+ "date": "2026-12-07",
+ "title": "CuteAFD v8.0.0: agentic and long-context panel (MRCR 8-needle, BFCL v4 multi-turn, LOCA-bench) on GLM K4-MC-MUL1 and EXLR8 K4",
+ "kind": "measurement",
+ "question": "On CuteAFD v8.0.0, how do two 4-bit quantizations of GLM-5.3-Flash (K4-MC-MUL1 and EXLR8 K4) compare on long-context recall, multi-turn tool use and long agent tasks under a full conversation window?",
+ "engines": [
+  "tpurtell/cuteafd v8.0.0 (tag commit 1f907a1a9; coordinator image sha256:5d79d76218a09b9d6df4534c369e43543a68905e1e0e1ffcc2151bdcec2b5b12), launcher unmodified except a local infiniband guard; one launch per arm; EXLR8 K4 loaded through a one-host SparkNest store",
+  "harnesses: openai/mrcr @ f4c69fae (items), gorilla BFCL @ 6ea57973, hkust-nlp LOCA-bench @ 8b6fac49, upstream unmodified"
+ ],
+ "engine_scope": {
+  "cuteafd": "v8.0.0",
+  "vllm_fork": null,
+  "applies_to_later_versions": false,
+  "note": "Measured on CuteAFD v8.0.0 (tag commit 1f907a1a9, image sha256:5d79d762...). Quality and behaviour only. Not measured on any other version; its results are not claimed for later versions or for v6.0.0 or earlier."
+ },
+ "checkpoints": [
+  "mul1: wrldsuksgo2mars/GLM-5.3-Flash-EXL3-K4-MC-MUL1 @ 1bca67feffab2747e0e489e571185bc06336ee26, CORE_VIEW=k8-compact",
+  "exlr8: kindlingai/glm-5.3-flash-exlr8-k2-k3-k4 @ 867580abd28d142bb4c56218bb81a752b7dea988, manifest k4 (a different 4-bit quantization method; whole-checkpoint difference)",
+  "drafter: incoai/GLM-5.3-Flash-DFlash2 @ bf582e4eacc1810f76656d1811693ff6c6737d2a"
+ ],
+ "hardware": "2x NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition (300 W); GPU only, experts local",
+ "protocol": {
+  "file": "protocol/PROTOCOL.md",
+  "frozen": "2026-12-07 19:49, before the first request (protocol/FROZEN.sha256); its third arm (ERNIE K4-MC) is not part of this record",
+  "amendments": []
+ },
+ "goals": [
+  {
+   "id": "V8P-recall",
+   "question": "Does EXLR8 K4 recall the requested answer among 8 near-identical ones in 64K-256K conversations as well as MUL1?",
+   "added": "protocol",
+   "design": {
+    "arms": [
+     "mul1",
+     "exlr8"
+    ],
+    "interval": "95% percentile paired bootstrap, 10,000 resamples, seed 20261204",
+    "instrument": "MRCR 8-needle, reference grader on reply content",
+    "items": "90 items (60 at 64K-128K, 30 at 128K-256K)",
+    "unit": "item (mean of two passes)",
+    "n": "90 items",
+    "repeats": "two passes (seeds 1234, 1235)"
+   },
+   "files": [
+    "analysis/mrcr-rows.csv",
+    "analysis/loop-abort-lines.txt"
+   ],
+   "result_docs": [
+    "README.md",
+    "SUMMARY.json"
+   ],
+   "status": "done",
+   "headline": "0.618 vs 0.620; EXLR8 − MUL1 +0.002 [−0.064, +0.069]: not detected.",
+   "findings": [
+    "V8P-MRCR",
+    "V8P-MRCR-endings"
+   ]
+  },
+  {
+   "id": "V8P-tools",
+   "question": "Does EXLR8 K4 complete BFCL v4 multi-turn entries as often as MUL1?",
+   "added": "protocol",
+   "design": {
+    "arms": [
+     "mul1",
+     "exlr8"
+    ],
+    "interval": "95% percentile paired bootstrap, 10,000 resamples, seed 20261204",
+    "instrument": "BFCL v4 multi-turn, upstream evaluate (end state and required calls)",
+    "items": "200 multi_turn_long_context + 100 multi_turn_miss_param",
+    "unit": "entry",
+    "n": "300 entries",
+    "repeats": "one pass"
+   },
+   "files": [
+    "analysis/bfcl-rows.csv"
+   ],
+   "result_docs": [
+    "README.md",
+    "SUMMARY.json"
+   ],
+   "status": "done",
+   "headline": "Long context 124 vs 134 of 200 (−5.0 [−10.0, −0.5]); missing parameter 46 vs 53 of 100 (not detected).",
+   "findings": [
+    "V8P-BFCL-long",
+    "V8P-BFCL-miss"
+   ]
+  },
+  {
+   "id": "V8P-agent",
+   "question": "Does EXLR8 K4 complete LOCA-bench tasks as often as MUL1, with 32K and with 128K of environment data?",
+   "added": "protocol",
+   "design": {
+    "arms": [
+     "mul1",
+     "exlr8"
+    ],
+    "interval": "95% percentile paired bootstrap, 10,000 resamples, seed 20261204",
+    "instrument": "LOCA-bench, each task's own checker (0/1)",
+    "items": "15 tasks x environment seeds 42/123/456, at 32K and 128K",
+    "unit": "task and environment seed",
+    "n": "45 per size",
+    "repeats": "one pass per size"
+   },
+   "files": [
+    "analysis/loca-rows.csv"
+   ],
+   "result_docs": [
+    "README.md",
+    "SUMMARY.json"
+   ],
+   "status": "done",
+   "headline": "32K: 42 vs 35 of 45 (+15.6 [+2.2, +28.9]); 128K: 17 vs 15 (not detected).",
+   "findings": [
+    "V8P-LOCA-32k",
+    "V8P-LOCA-128k",
+    "V8P-LOCA-behaviour"
+   ]
+  },
+  {
+   "id": "V8P-cache",
+   "question": "Do the two checkpoints use the engine's prefix cache differently on the multi-turn tests?",
+   "added": "protocol",
+   "design": {
+    "arms": [
+     "mul1",
+     "exlr8"
+    ],
+    "interval": "none (counts)",
+    "instrument": "the engine's prefix-cache hit lines in each arm's server log, attributed to a test by the chain log's times",
+    "items": "BFCL and LOCA requests",
+    "unit": "test",
+    "n": "3 tests per arm",
+    "repeats": "one"
+   },
+   "files": [],
+   "result_docs": [
+    "README.md",
+    "SUMMARY.json"
+   ],
+   "status": "done",
+   "headline": "Similar: hit tokens within about 10% per test; MRCR reports none.",
+   "findings": [
+    "V8P-cache"
+   ]
+  }
+ ],
+ "run_files": [
+  "README.md",
+  "RUN.json",
+  "MANIFEST.json",
+  "SUMMARY.json",
+  "protocol/*",
+  "code/*",
+  "configs/*",
+  "inputs/*",
+  "logs/*"
+ ]
+}

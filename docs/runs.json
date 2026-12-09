@@ -9292,6 +9292,475 @@
     "code/*",
     "configs/*"
    ]
+  },
+  {
+   "id": "2026-12-07-v8-exlr8",
+   "date": "2026-12-07",
+   "title": "CuteAFD v8.0.0: tool use and science questions on EXLR8 K4, beside the v8 study's arms",
+   "kind": "measurement",
+   "question": "On CuteAFD v8.0.0, how does kindlingai's EXLR8 K4 of GLM-5.3-Flash score and behave on multi-turn tool use and on graduate-level science questions, beside the v8 study's arms?",
+   "engines": [
+    "tpurtell/cuteafd v8.0.0 (tag commit 1f907a1a9; coordinator image sha256:5d79d76218a09b9d6df4534c369e43543a68905e1e0e1ffcc2151bdcec2b5b12), launcher unmodified except a local infiniband guard; EXLR8 K4 loaded through a one-host SparkNest store (the engine's pushed-store route); two launches (tool use 2026-12-07, science questions 2026-12-08)",
+    "the v8 study's arms read from results/2026-12-07-v8-study (SUMMARY.json, analysis/tool-rows.csv, analysis/sq-rows.csv)"
+   ],
+   "engine_scope": {
+    "cuteafd": "v8.0.0",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "Measured on CuteAFD v8.0.0 (tag commit 1f907a1a9, image sha256:5d79d762...). Quality and behaviour only. Not measured on any other version; its results are not claimed for later versions or for v6.0.0 or earlier."
+   },
+   "checkpoints": [
+    "exlr8: kindlingai/glm-5.3-flash-exlr8-k2-k3-k4 @ 867580abd28d142bb4c56218bb81a752b7dea988, manifest k4 (a different 4-bit quantization method; whole-checkpoint difference)",
+    "drafter: incoai/GLM-5.3-Flash-DFlash2 @ bf582e4eacc1810f76656d1811693ff6c6737d2a"
+   ],
+   "hardware": "2x NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition (300 W); GPU only, experts local",
+   "protocol": {
+    "file": "protocol/PROTOCOL.md",
+    "frozen": "not frozen for this arm: the tool-use and science-question commands of results/2026-12-07-v8-study, unchanged (added after that run)",
+    "amendments": []
+   },
+   "goals": [
+    {
+     "id": "V8X-start",
+     "question": "Does EXLR8 K4 start on CuteAFD v8.0.0?",
+     "added": "follow-up",
+     "design": {
+      "instrument": "launch outcome",
+      "arms": [
+       "exlr8"
+      ],
+      "items": "launch only",
+      "unit": "launch",
+      "n": "1",
+      "repeats": "one",
+      "interval": "none"
+     },
+     "files": [
+      "logs/*"
+     ],
+     "result_docs": [
+      "README.md"
+     ],
+     "status": "done",
+     "headline": "Yes, through a one-host SparkNest store.",
+     "findings": [
+      "V8X-start"
+     ]
+    },
+    {
+     "id": "V8X-tools",
+     "question": "How does EXLR8 K4 score and behave on multi-turn tool use?",
+     "added": "follow-up",
+     "design": {
+      "instrument": "tool-eval-bench hard (commit cf54b4b), 88 scenarios, 176 points",
+      "arms": [
+       "exlr8",
+       "k6, mul1, ernie (read from the v8 study)"
+      ],
+      "items": "88 scenarios",
+      "unit": "repeat / scenario",
+      "n": "88 scenarios",
+      "repeats": "three (seeds 1001-1003), one launch",
+      "interval": "none (descriptive)"
+     },
+     "files": [
+      "analysis/tool-rows.csv",
+      "analysis/loop-abort-lines.txt"
+     ],
+     "result_docs": [
+      "README.md",
+      "SUMMARY.json"
+     ],
+     "status": "done",
+     "headline": "158 of 176; misses TC-43 like the other GLM arms; no runaway signal recorded.",
+     "findings": [
+      "V8X-TC-points",
+      "V8X-TC-safety",
+      "V8X-TC-stability",
+      "V8X-TC-behaviour",
+      "V8X-TC-categories",
+      "V8X-TC-pairs"
+     ]
+    },
+    {
+     "id": "V8X-science",
+     "question": "How does EXLR8 K4 score on the science questions, and how do its replies end?",
+     "added": "follow-up",
+     "design": {
+      "instrument": "198 science multiple-choice questions; stated final answer (hand-checked) and flexible-extract",
+      "arms": [
+       "exlr8",
+       "mul1, ernie (read from the v8 study)"
+      ],
+      "items": "198 questions",
+      "unit": "question",
+      "n": "198 questions",
+      "repeats": "two passes (seeds 1234, 1235), one launch",
+      "interval": "95% percentile bootstrap over questions, 10,000 draws, random.Random(20261204)"
+     },
+     "files": [
+      "analysis/sq-rows.csv",
+      "analysis/sq-loop-abort-lines.txt"
+     ],
+     "result_docs": [
+      "README.md",
+      "SUMMARY.json"
+     ],
+     "status": "done",
+     "headline": "88.4% by the stated answer; EXLR8 − MUL1 +0.3 points [−2.0, +2.5]; ERNIE − EXLR8 +5.6 [+2.8, +8.6].",
+     "findings": [
+      "V8X-SQ-accuracy",
+      "V8X-SQ-exlr8-mul1",
+      "V8X-SQ-ernie-exlr8",
+      "V8X-SQ-scoring",
+      "V8X-SQ-endings"
+     ]
+    }
+   ],
+   "run_files": [
+    "README.md",
+    "RUN.json",
+    "MANIFEST.json",
+    "SUMMARY.json",
+    "protocol/*",
+    "code/*",
+    "configs/*",
+    "analysis/summarize_exlr8.py"
+   ]
+  },
+  {
+   "id": "2026-12-07-v8-study",
+   "date": "2026-12-07",
+   "title": "CuteAFD v8.0.0: tool use on three checkpoints, and science questions on GLM K4-MC-MUL1 and ERNIE K4-MC",
+   "kind": "measurement",
+   "question": "On CuteAFD v8.0.0, how do GLM-5.3-Flash K4-Core-K6, GLM-5.3-Flash K4-MC-MUL1 and ERNIE-5.5-Flash-Preview K4-MC score on multi-turn tool use, how do the two K4-MC checkpoints score on graduate-level science questions, and how do their replies end?",
+   "engines": [
+    "tpurtell/cuteafd v8.0.0 (tag commit 1f907a1a9; coordinator image sha256:5d79d76218a09b9d6df4534c369e43543a68905e1e0e1ffcc2151bdcec2b5b12), launcher unmodified except a local infiniband guard; one launch per arm",
+    "CuteAFD v4.0.0 tool-use rows read from results/2026-11-02-tool-calling (K4-Core-K6 only)"
+   ],
+   "engine_scope": {
+    "cuteafd": "v8.0.0",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "Measured on CuteAFD v8.0.0 (tag commit 1f907a1a9, image sha256:5d79d762...). Quality only; speed was measured but is not published. Not measured on any other version; its results are not claimed for later versions or for v6.0.0 or earlier. The K4-Core-K6 tool-use comparison against v4.0.0 carries its own scope."
+   },
+   "checkpoints": [
+    "k6: wrldsuksgo2mars/GLM-5.3-Flash-EXL3-K4-Core-K6 @ 5d3fffe1df9c4a109bbbdafb60dc19df9fac019d (4-bit experts, 6-bit core and head); MLA KV fp8",
+    "mul1: wrldsuksgo2mars/GLM-5.3-Flash-EXL3-K4-MC-MUL1 @ 1bca67feffab2747e0e489e571185bc06336ee26 (4-bit experts, MUL1 codebook), CORE_VIEW=k8-compact; MLA KV fp8",
+    "ernie: wrldsuksgo2mars/ERNIE-5.5-Flash-Preview-EXL3-K4-MC @ 09ff8d43b2f40f687082bb4b6e5eb316bc7ee423 (the same expert encoding), CORE_VIEW=k8-compact, MLA KV i8, HOST_CACHE_BYTES=0 (amendment 1)",
+    "drafter: incoai/GLM-5.3-Flash-DFlash2 @ bf582e4eacc1810f76656d1811693ff6c6737d2a on the GLM arms; ERNIE uses its bundled drafter",
+    "thinking: GLM arms enable_thinking true (science questions) and clear_thinking false (tool use); ERNIE its template default"
+   ],
+   "hardware": "2x NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition (300 W); GPU only, experts local",
+   "protocol": {
+    "file": "protocol/PROTOCOL.md",
+    "frozen": "2026-12-07 (protocol/FROZEN.json)",
+    "amendments": [
+     "Amendment 1 (frozen 2026-12-07 15:06:22 -0800, before the first measured ERNIE request): the ERNIE arm runs with HOST_CACHE_BYTES=0 (protocol/AMENDMENT-1.md)"
+    ]
+   },
+   "goals": [
+    {
+     "id": "V8-gates",
+     "question": "Did each arm start and answer, and did the GLM arms render the tool conversations alike?",
+     "added": "protocol",
+     "design": {
+      "instrument": "smoke request; live prompt-token counts of three tool conversations",
+      "arms": [
+       "k6",
+       "mul1",
+       "ernie"
+      ],
+      "items": "one smoke question; three fixed tool conversations",
+      "unit": "conversation",
+      "n": "3 per GLM arm",
+      "repeats": "one",
+      "interval": "none (exact)"
+     },
+     "files": [
+      "gate/*",
+      "logs/*.smoke.txt"
+     ],
+     "result_docs": [
+      "README.md",
+      "SUMMARY.json"
+     ],
+     "status": "done",
+     "headline": "Every arm answered; the GLM arms rendered the conversations alike.",
+     "findings": [
+      "V8-gates"
+     ]
+    },
+    {
+     "id": "V8-start",
+     "question": "Does the ERNIE arm start with the launcher's defaults?",
+     "added": "amendment",
+     "design": {
+      "instrument": "launch outcome",
+      "arms": [
+       "ernie"
+      ],
+      "items": "launch only",
+      "unit": "launch",
+      "n": "2 default, 2 with HOST_CACHE_BYTES=0",
+      "repeats": "as listed",
+      "interval": "none"
+     },
+     "files": [
+      "logs/ernie-start-failure.txt",
+      "logs/ernie-hc0-diagnostic.start.log"
+     ],
+     "result_docs": [
+      "protocol/AMENDMENT-1.md"
+     ],
+     "status": "done",
+     "headline": "Not with the default host prefix cache; with HOST_CACHE_BYTES=0, yes.",
+     "findings": [
+      "V8-ernie-start"
+     ]
+    },
+    {
+     "id": "V8-tools",
+     "question": "How do the three arms score and behave on multi-turn tool use?",
+     "added": "protocol",
+     "design": {
+      "instrument": "tool-eval-bench hard (commit cf54b4b), 88 scenarios, 176 points",
+      "arms": [
+       "k6",
+       "mul1",
+       "ernie"
+      ],
+      "items": "88 scenarios",
+      "unit": "repeat / scenario",
+      "n": "88 scenarios",
+      "repeats": "three (seeds 1001-1003), one launch",
+      "interval": "none (descriptive)"
+     },
+     "files": [
+      "analysis/tool-rows.csv",
+      "analysis/loop-abort-lines.txt"
+     ],
+     "result_docs": [
+      "README.md",
+      "SUMMARY.json"
+     ],
+     "status": "done",
+     "headline": "161, 157 and 155 of 176; one scenario (TC-43) failed by both GLM arms.",
+     "findings": [
+      "V8-TC-points",
+      "V8-TC-safety",
+      "V8-TC-stability",
+      "V8-TC-behaviour",
+      "V8-TC-categories",
+      "V8-TC-pairs",
+      "V8-TC-k6-v4"
+     ]
+    },
+    {
+     "id": "V8-science",
+     "question": "How do the two K4-MC checkpoints score on graduate-level science questions, and how do their replies end?",
+     "added": "protocol",
+     "design": {
+      "instrument": "198 science multiple-choice questions; stated final answer (hand-checked) and flexible-extract",
+      "arms": [
+       "mul1",
+       "ernie"
+      ],
+      "items": "198 questions",
+      "unit": "question",
+      "n": "198 questions",
+      "repeats": "two passes (seeds 1234, 1235)",
+      "interval": "95% percentile bootstrap over questions, 10,000 draws, random.Random(20261204)"
+     },
+     "files": [
+      "analysis/sq-rows.csv"
+     ],
+     "result_docs": [
+      "README.md",
+      "SUMMARY.json"
+     ],
+     "status": "done",
+     "headline": "ERNIE 93.9%, MUL1 88.1% by the stated answer; ERNIE − MUL1 +5.8 points [+2.8, +9.1].",
+     "findings": [
+      "V8-SQ-accuracy",
+      "V8-SQ-ernie-mul1",
+      "V8-SQ-ernie-mul1-flex",
+      "V8-SQ-scoring",
+      "V8-SQ-endings"
+     ]
+    }
+   ],
+   "run_files": [
+    "README.md",
+    "RUN.json",
+    "MANIFEST.json",
+    "SUMMARY.json",
+    "protocol/*",
+    "code/*",
+    "configs/*",
+    "analysis/summarize_v8.py",
+    "logs/chain.log"
+   ]
+  },
+  {
+   "id": "2026-12-08-v8-panel",
+   "date": "2026-12-07",
+   "title": "CuteAFD v8.0.0: agentic and long-context panel (MRCR 8-needle, BFCL v4 multi-turn, LOCA-bench) on GLM K4-MC-MUL1 and EXLR8 K4",
+   "kind": "measurement",
+   "question": "On CuteAFD v8.0.0, how do two 4-bit quantizations of GLM-5.3-Flash (K4-MC-MUL1 and EXLR8 K4) compare on long-context recall, multi-turn tool use and long agent tasks under a full conversation window?",
+   "engines": [
+    "tpurtell/cuteafd v8.0.0 (tag commit 1f907a1a9; coordinator image sha256:5d79d76218a09b9d6df4534c369e43543a68905e1e0e1ffcc2151bdcec2b5b12), launcher unmodified except a local infiniband guard; one launch per arm; EXLR8 K4 loaded through a one-host SparkNest store",
+    "harnesses: openai/mrcr @ f4c69fae (items), gorilla BFCL @ 6ea57973, hkust-nlp LOCA-bench @ 8b6fac49, upstream unmodified"
+   ],
+   "engine_scope": {
+    "cuteafd": "v8.0.0",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "Measured on CuteAFD v8.0.0 (tag commit 1f907a1a9, image sha256:5d79d762...). Quality and behaviour only. Not measured on any other version; its results are not claimed for later versions or for v6.0.0 or earlier."
+   },
+   "checkpoints": [
+    "mul1: wrldsuksgo2mars/GLM-5.3-Flash-EXL3-K4-MC-MUL1 @ 1bca67feffab2747e0e489e571185bc06336ee26, CORE_VIEW=k8-compact",
+    "exlr8: kindlingai/glm-5.3-flash-exlr8-k2-k3-k4 @ 867580abd28d142bb4c56218bb81a752b7dea988, manifest k4 (a different 4-bit quantization method; whole-checkpoint difference)",
+    "drafter: incoai/GLM-5.3-Flash-DFlash2 @ bf582e4eacc1810f76656d1811693ff6c6737d2a"
+   ],
+   "hardware": "2x NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition (300 W); GPU only, experts local",
+   "protocol": {
+    "file": "protocol/PROTOCOL.md",
+    "frozen": "2026-12-07 19:49, before the first request (protocol/FROZEN.sha256); its third arm (ERNIE K4-MC) is not part of this record",
+    "amendments": []
+   },
+   "goals": [
+    {
+     "id": "V8P-recall",
+     "question": "Does EXLR8 K4 recall the requested answer among 8 near-identical ones in 64K-256K conversations as well as MUL1?",
+     "added": "protocol",
+     "design": {
+      "arms": [
+       "mul1",
+       "exlr8"
+      ],
+      "interval": "95% percentile paired bootstrap, 10,000 resamples, seed 20261204",
+      "instrument": "MRCR 8-needle, reference grader on reply content",
+      "items": "90 items (60 at 64K-128K, 30 at 128K-256K)",
+      "unit": "item (mean of two passes)",
+      "n": "90 items",
+      "repeats": "two passes (seeds 1234, 1235)"
+     },
+     "files": [
+      "analysis/mrcr-rows.csv",
+      "analysis/loop-abort-lines.txt"
+     ],
+     "result_docs": [
+      "README.md",
+      "SUMMARY.json"
+     ],
+     "status": "done",
+     "headline": "0.618 vs 0.620; EXLR8 − MUL1 +0.002 [−0.064, +0.069]: not detected.",
+     "findings": [
+      "V8P-MRCR",
+      "V8P-MRCR-endings"
+     ]
+    },
+    {
+     "id": "V8P-tools",
+     "question": "Does EXLR8 K4 complete BFCL v4 multi-turn entries as often as MUL1?",
+     "added": "protocol",
+     "design": {
+      "arms": [
+       "mul1",
+       "exlr8"
+      ],
+      "interval": "95% percentile paired bootstrap, 10,000 resamples, seed 20261204",
+      "instrument": "BFCL v4 multi-turn, upstream evaluate (end state and required calls)",
+      "items": "200 multi_turn_long_context + 100 multi_turn_miss_param",
+      "unit": "entry",
+      "n": "300 entries",
+      "repeats": "one pass"
+     },
+     "files": [
+      "analysis/bfcl-rows.csv"
+     ],
+     "result_docs": [
+      "README.md",
+      "SUMMARY.json"
+     ],
+     "status": "done",
+     "headline": "Long context 124 vs 134 of 200 (−5.0 [−10.0, −0.5]); missing parameter 46 vs 53 of 100 (not detected).",
+     "findings": [
+      "V8P-BFCL-long",
+      "V8P-BFCL-miss"
+     ]
+    },
+    {
+     "id": "V8P-agent",
+     "question": "Does EXLR8 K4 complete LOCA-bench tasks as often as MUL1, with 32K and with 128K of environment data?",
+     "added": "protocol",
+     "design": {
+      "arms": [
+       "mul1",
+       "exlr8"
+      ],
+      "interval": "95% percentile paired bootstrap, 10,000 resamples, seed 20261204",
+      "instrument": "LOCA-bench, each task's own checker (0/1)",
+      "items": "15 tasks x environment seeds 42/123/456, at 32K and 128K",
+      "unit": "task and environment seed",
+      "n": "45 per size",
+      "repeats": "one pass per size"
+     },
+     "files": [
+      "analysis/loca-rows.csv"
+     ],
+     "result_docs": [
+      "README.md",
+      "SUMMARY.json"
+     ],
+     "status": "done",
+     "headline": "32K: 42 vs 35 of 45 (+15.6 [+2.2, +28.9]); 128K: 17 vs 15 (not detected).",
+     "findings": [
+      "V8P-LOCA-32k",
+      "V8P-LOCA-128k",
+      "V8P-LOCA-behaviour"
+     ]
+    },
+    {
+     "id": "V8P-cache",
+     "question": "Do the two checkpoints use the engine's prefix cache differently on the multi-turn tests?",
+     "added": "protocol",
+     "design": {
+      "arms": [
+       "mul1",
+       "exlr8"
+      ],
+      "interval": "none (counts)",
+      "instrument": "the engine's prefix-cache hit lines in each arm's server log, attributed to a test by the chain log's times",
+      "items": "BFCL and LOCA requests",
+      "unit": "test",
+      "n": "3 tests per arm",
+      "repeats": "one"
+     },
+     "files": [],
+     "result_docs": [
+      "README.md",
+      "SUMMARY.json"
+     ],
+     "status": "done",
+     "headline": "Similar: hit tokens within about 10% per test; MRCR reports none.",
+     "findings": [
+      "V8P-cache"
+     ]
+    }
+   ],
+   "run_files": [
+    "README.md",
+    "RUN.json",
+    "MANIFEST.json",
+    "SUMMARY.json",
+    "protocol/*",
+    "code/*",
+    "configs/*",
+    "inputs/*",
+    "logs/*"
+   ]
   }
  ]
 }

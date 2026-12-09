@@ -22,8 +22,16 @@ Kinds: *overreach* (a statement went beyond the data), *number* (a value or rang
 
 Dated entries moved here from a page's Changes section when it reached three.
 
+**[Answers](index.html)**
+
+- **2026-11-13** Rebuilt from findings: the answers table replaces the earlier summary sections; each answer now has a
+  strength and links to its basis. The earlier page is in the repository history (`docs/index.html` before this
+  change).
+
 **[Method](method.html)**
 
+- **2026-11-19** A sixth lead that shrank on new data: the post hoc all-tests-pass lead on code, re-tested under
+  pre-registration ([corrections](audit.html#c44)).
 - **2026-11-13** Rebuilt on findings. The instrument table, the protocol table, the setup table and the run list
   are generated from the run index, so they cover every run. The day-by-day timeline of the first two runs is
   replaced by the protocol table and each run's own record; the earlier page is in the repository history

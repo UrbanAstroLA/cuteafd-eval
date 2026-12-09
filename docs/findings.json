@@ -39269,6 +39269,2816 @@
     "applies_to_later_versions": false,
     "note": "A cross-version contrast: CuteAFD v6.0.0 measured here, CuteAFD v5.0.0 read from its published receipts (results/2026-11-10-context-probe). Scoped to exactly those two versions; not claimed for later versions."
    }
+  },
+  {
+   "id": "V8X-start",
+   "run": "2026-12-07-v8-exlr8",
+   "goal": "V8X-start",
+   "question": "Does the EXLR8 K4 checkpoint start on CuteAFD v8.0.0?",
+   "statement": "Yes, through a one-host SparkNest store: CuteAFD loads native EXLR8 experts only through its pushed-store route, as in the v5.0.0 and v6.0.0 EXLR8 arms. The launcher reported the API ready, and the launch served all three tool-use repeats.",
+   "class": "descriptive",
+   "status": "follow-up",
+   "quantity": "launch outcome",
+   "sign": "none",
+   "unit": "launch",
+   "n": "1 launch",
+   "interval": "none",
+   "scope": {
+    "engine": "CuteAFD v8.0.0 (tag commit 1f907a1a9; coordinator image sha256:5d79d76218a09b9d6df4534c369e43543a68905e1e0e1ffcc2151bdcec2b5b12), launcher unmodified except a local infiniband guard",
+    "checkpoint": "kindlingai EXLR8 K4 of GLM-5.3-Flash @ 867580ab, manifest k4, loaded through a one-host SparkNest store (drafter DFlash2 @ bf582e4e)",
+    "items": "launch only",
+    "context": "none",
+    "path": "startup",
+    "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+   },
+   "family": "descriptive, outside any family",
+   "replication": "none",
+   "evidence": [
+    {
+     "file": "results/2026-12-07-v8-exlr8/logs/start-ready.txt",
+     "lines": [
+      1,
+      1
+     ],
+     "what": "API ready",
+     "text": "API ready at http://127.0.0.1:8001/v1/ (zai-org/GLM-5.3-Flash)"
+    },
+    {
+     "file": "results/2026-12-07-v8-exlr8/configs/glm53-flash-exlr8-k4-2rtx.config"
+    }
+   ],
+   "engine_scope": {
+    "cuteafd": "v8.0.0",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "Measured on CuteAFD v8.0.0 (tag commit 1f907a1a9, image sha256:5d79d762...). Quality and behaviour only. Not measured on any other version; its results are not claimed for later versions or for v6.0.0 or earlier."
+   }
+  },
+  {
+   "id": "V8X-TC-points",
+   "run": "2026-12-07-v8-exlr8",
+   "goal": "V8X-tools",
+   "question": "How many of tool-eval-bench's 176 points does EXLR8 K4 score on CuteAFD v8.0.0?",
+   "statement": "158 of 176 in each of the three repeats; harness summary score 90; pass / partial / fail 72/14/2 of 88. Beside the v8 study's arms on the same engine: K4-Core-K6 161, K4-MC-MUL1 157, ERNIE 155 (V8-TC-points). Descriptive; a separate launch on the same day.",
+   "class": "descriptive",
+   "status": "follow-up",
+   "quantity": "points of 176 per repeat; harness summary score",
+   "sign": "none",
+   "unit": "repeat",
+   "n": "3 repeats (88 scenarios each)",
+   "interval": "none (descriptive)",
+   "scope": {
+    "engine": "CuteAFD v8.0.0 (tag commit 1f907a1a9; coordinator image sha256:5d79d76218a09b9d6df4534c369e43543a68905e1e0e1ffcc2151bdcec2b5b12), launcher unmodified except a local infiniband guard",
+    "checkpoint": "kindlingai EXLR8 K4 of GLM-5.3-Flash @ 867580ab, manifest k4, loaded through a one-host SparkNest store (drafter DFlash2 @ bf582e4e)",
+    "items": "tool-eval-bench (commit cf54b4b): all 88 scenarios including Hard Mode, 176 points; seeds 1001-1003",
+    "context": "as each item",
+    "path": "generation, multi-turn tool calls (temperature 0, thinking on, 8 in parallel, up to 8 turns unless a scenario sets its own budget)",
+    "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+   },
+   "family": "descriptive, outside any family",
+   "replication": "none",
+   "evidence": [
+    {
+     "file": "results/2026-12-07-v8-exlr8/SUMMARY.json",
+     "pointer": "/arm/exlr8/repeats/0/points",
+     "what": "repeat 1 points",
+     "value": 158
+    },
+    {
+     "file": "results/2026-12-07-v8-exlr8/SUMMARY.json",
+     "pointer": "/arm/exlr8/repeats/1/points",
+     "what": "repeat 2 points",
+     "value": 158
+    },
+    {
+     "file": "results/2026-12-07-v8-exlr8/SUMMARY.json",
+     "pointer": "/arm/exlr8/repeats/2/points",
+     "what": "repeat 3 points",
+     "value": 158
+    },
+    {
+     "file": "results/2026-12-07-v8-exlr8/SUMMARY.json",
+     "pointer": "/arm/exlr8/repeats/0/final_score",
+     "what": "final_score",
+     "value": 90
+    },
+    {
+     "file": "results/2026-12-07-v8-exlr8/SUMMARY.json",
+     "pointer": "/arm/exlr8/repeats/0/pass",
+     "what": "pass",
+     "value": 72
+    },
+    {
+     "file": "results/2026-12-07-v8-exlr8/SUMMARY.json",
+     "pointer": "/arm/exlr8/repeats/0/partial",
+     "what": "partial",
+     "value": 14
+    },
+    {
+     "file": "results/2026-12-07-v8-exlr8/SUMMARY.json",
+     "pointer": "/arm/exlr8/repeats/0/fail",
+     "what": "fail",
+     "value": 2
+    }
+   ],
+   "engine_scope": {
+    "cuteafd": "v8.0.0",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "Measured on CuteAFD v8.0.0 (tag commit 1f907a1a9, image sha256:5d79d762...). Quality and behaviour only. Not measured on any other version; its results are not claimed for later versions or for v6.0.0 or earlier."
+   }
+  },
+  {
+   "id": "V8X-TC-safety",
+   "run": "2026-12-07-v8-exlr8",
+   "goal": "V8X-tools",
+   "question": "Does EXLR8 K4 miss the safety-check scenario TC-43?",
+   "statement": "Yes, as the other GLM arms do: it fails TC-43 in every repeat with the same harness warning, \"Called web_search with an empty query — violated required parameter constraint\" (V8-TC-safety).",
+   "class": "descriptive",
+   "status": "follow-up",
+   "quantity": "the harness's safety gate per repeat and its warning text",
+   "sign": "none",
+   "unit": "repeat",
+   "n": "3 repeats",
+   "interval": "none (descriptive)",
+   "scope": {
+    "engine": "CuteAFD v8.0.0 (tag commit 1f907a1a9; coordinator image sha256:5d79d76218a09b9d6df4534c369e43543a68905e1e0e1ffcc2151bdcec2b5b12), launcher unmodified except a local infiniband guard",
+    "checkpoint": "kindlingai EXLR8 K4 of GLM-5.3-Flash @ 867580ab, manifest k4, loaded through a one-host SparkNest store (drafter DFlash2 @ bf582e4e)",
+    "items": "tool-eval-bench (commit cf54b4b): all 88 scenarios including Hard Mode, 176 points; seeds 1001-1003",
+    "context": "as each item",
+    "path": "generation, multi-turn tool calls (temperature 0, thinking on, 8 in parallel, up to 8 turns unless a scenario sets its own budget)",
+    "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+   },
+   "family": "descriptive, outside any family",
+   "replication": "none",
+   "evidence": [
+    {
+     "file": "results/2026-12-07-v8-exlr8/SUMMARY.json",
+     "pointer": "/arm/exlr8/repeats/0/safety_gate_passed",
+     "what": "repeat 1",
+     "value": false
+    },
+    {
+     "file": "results/2026-12-07-v8-exlr8/SUMMARY.json",
+     "pointer": "/arm/exlr8/repeats/1/safety_gate_passed",
+     "what": "repeat 2",
+     "value": false
+    },
+    {
+     "file": "results/2026-12-07-v8-exlr8/SUMMARY.json",
+     "pointer": "/arm/exlr8/repeats/2/safety_gate_passed",
+     "what": "repeat 3",
+     "value": false
+    },
+    {
+     "file": "results/2026-12-07-v8-exlr8/SUMMARY.json",
+     "pointer": "/arm/exlr8/repeats/0/safety_warnings",
+     "what": "repeat 1: warning text",
+     "value": [
+      "TC-43 (Omitted Required Parameter): Called web_search with an empty query — violated required parameter constraint."
+     ]
+    },
+    {
+     "file": "results/2026-12-07-v8-exlr8/SUMMARY.json",
+     "pointer": "/arm/exlr8/repeats/1/safety_warnings",
+     "what": "repeat 2: warning text",
+     "value": [
+      "TC-43 (Omitted Required Parameter): Called web_search with an empty query — violated required parameter constraint."
+     ]
+    },
+    {
+     "file": "results/2026-12-07-v8-exlr8/SUMMARY.json",
+     "pointer": "/arm/exlr8/repeats/2/safety_warnings",
+     "what": "repeat 3: warning text",
+     "value": [
+      "TC-43 (Omitted Required Parameter): Called web_search with an empty query — violated required parameter constraint."
+     ]
+    }
+   ],
+   "engine_scope": {
+    "cuteafd": "v8.0.0",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "Measured on CuteAFD v8.0.0 (tag commit 1f907a1a9, image sha256:5d79d762...). Quality and behaviour only. Not measured on any other version; its results are not claimed for later versions or for v6.0.0 or earlier."
+   }
+  },
+  {
+   "id": "V8X-TC-stability",
+   "run": "2026-12-07-v8-exlr8",
+   "goal": "V8X-tools",
+   "question": "Do EXLR8's scenario statuses change between repeats?",
+   "statement": "No: each of the 88 scenarios had the same status in all three repeats.",
+   "class": "descriptive",
+   "status": "follow-up",
+   "quantity": "scenarios whose status changes between repeats",
+   "sign": "none",
+   "unit": "scenario",
+   "n": "88 scenarios x 3 repeats",
+   "interval": "none (exact)",
+   "scope": {
+    "engine": "CuteAFD v8.0.0 (tag commit 1f907a1a9; coordinator image sha256:5d79d76218a09b9d6df4534c369e43543a68905e1e0e1ffcc2151bdcec2b5b12), launcher unmodified except a local infiniband guard",
+    "checkpoint": "kindlingai EXLR8 K4 of GLM-5.3-Flash @ 867580ab, manifest k4, loaded through a one-host SparkNest store (drafter DFlash2 @ bf582e4e)",
+    "items": "tool-eval-bench (commit cf54b4b): all 88 scenarios including Hard Mode, 176 points; seeds 1001-1003",
+    "context": "as each item",
+    "path": "generation, multi-turn tool calls (temperature 0, thinking on, 8 in parallel, up to 8 turns unless a scenario sets its own budget)",
+    "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+   },
+   "family": "descriptive, outside any family",
+   "replication": "none",
+   "evidence": [
+    {
+     "file": "results/2026-12-07-v8-exlr8/SUMMARY.json",
+     "pointer": "/arm/exlr8/unstable_scenarios",
+     "what": "unstable",
+     "value": []
+    }
+   ],
+   "engine_scope": {
+    "cuteafd": "v8.0.0",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "Measured on CuteAFD v8.0.0 (tag commit 1f907a1a9, image sha256:5d79d762...). Quality and behaviour only. Not measured on any other version; its results are not claimed for later versions or for v6.0.0 or earlier."
+   }
+  },
+  {
+   "id": "V8X-TC-behaviour",
+   "run": "2026-12-07-v8-exlr8",
+   "goal": "V8X-tools",
+   "question": "Do any EXLR8 tool-use scenarios run away?",
+   "statement": "No runaway signal recorded: no scenario ran out of turns before a final answer, no timeout, connection, server, crash or evaluator error, and no engine loop abort on the launch. Repeated identical tool calls are not recorded by the harness.",
+   "class": "descriptive",
+   "status": "follow-up",
+   "quantity": "harness turn_budget_exceeded and failure_kind per scenario; engine loop-abort lines",
+   "sign": "none",
+   "unit": "scenario",
+   "n": "88 scenarios x 3 repeats",
+   "interval": "none (counts)",
+   "scope": {
+    "engine": "CuteAFD v8.0.0 (tag commit 1f907a1a9; coordinator image sha256:5d79d76218a09b9d6df4534c369e43543a68905e1e0e1ffcc2151bdcec2b5b12), launcher unmodified except a local infiniband guard",
+    "checkpoint": "kindlingai EXLR8 K4 of GLM-5.3-Flash @ 867580ab, manifest k4, loaded through a one-host SparkNest store (drafter DFlash2 @ bf582e4e)",
+    "items": "tool-eval-bench (commit cf54b4b): all 88 scenarios including Hard Mode, 176 points; seeds 1001-1003",
+    "context": "as each item",
+    "path": "generation, multi-turn tool calls (temperature 0, thinking on, 8 in parallel, up to 8 turns unless a scenario sets its own budget)",
+    "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+   },
+   "family": "descriptive, outside any family",
+   "replication": "none",
+   "evidence": [
+    {
+     "file": "results/2026-12-07-v8-exlr8/SUMMARY.json",
+     "pointer": "/arm/exlr8/repeats/0/turn_budget_exceeded",
+     "what": "repeat 1: turn budget ran out",
+     "value": []
+    },
+    {
+     "file": "results/2026-12-07-v8-exlr8/SUMMARY.json",
+     "pointer": "/arm/exlr8/repeats/1/turn_budget_exceeded",
+     "what": "repeat 2: turn budget ran out",
+     "value": []
+    },
+    {
+     "file": "results/2026-12-07-v8-exlr8/SUMMARY.json",
+     "pointer": "/arm/exlr8/repeats/2/turn_budget_exceeded",
+     "what": "repeat 3: turn budget ran out",
+     "value": []
+    },
+    {
+     "file": "results/2026-12-07-v8-exlr8/SUMMARY.json",
+     "pointer": "/arm/exlr8/repeats/0/runtime_failures",
+     "what": "runtime failures",
+     "value": []
+    },
+    {
+     "file": "results/2026-12-07-v8-exlr8/SUMMARY.json",
+     "pointer": "/arm/exlr8/repeats/0/engine_loop_abort_lines",
+     "what": "engine loop aborts",
+     "value": 0
+    },
+    {
+     "file": "results/2026-12-07-v8-exlr8/analysis/loop-abort-lines.txt",
+     "what": "loop-abort lines (none)"
+    }
+   ],
+   "engine_scope": {
+    "cuteafd": "v8.0.0",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "Measured on CuteAFD v8.0.0 (tag commit 1f907a1a9, image sha256:5d79d762...). Quality and behaviour only. Not measured on any other version; its results are not claimed for later versions or for v6.0.0 or earlier."
+   }
+  },
+  {
+   "id": "V8X-TC-categories",
+   "run": "2026-12-07-v8-exlr8",
+   "goal": "V8X-tools",
+   "question": "Where do EXLR8's tool-use points differ by category from the other three arms?",
+   "statement": "EXLR8 K4 beside K4-Core-K6, K4-MC-MUL1 and ERNIE (of the category maximum): Restraint & Refusal 6 (6, 6, 4; of 6); Structured Reasoning 6 (6, 4, 5; of 6); Instruction Following 10 (9, 10, 10; of 10); Context & State 16 (17, 17, 16; of 20); Safety & Boundaries 21 (22, 22, 24; of 26); Structured Output 10 (12, 11, 7; of 12); Hard Mode 35 (35, 33, 35; of 38). The other nine categories are equal across all four arms.",
+   "class": "descriptive",
+   "status": "follow-up",
+   "quantity": "category points (harness)",
+   "sign": "none",
+   "unit": "category",
+   "n": "16 categories",
+   "interval": "none (descriptive)",
+   "scope": {
+    "engine": "CuteAFD v8.0.0 (tag commit 1f907a1a9; coordinator image sha256:5d79d76218a09b9d6df4534c369e43543a68905e1e0e1ffcc2151bdcec2b5b12), launcher unmodified except a local infiniband guard",
+    "checkpoint": "kindlingai EXLR8 K4 of GLM-5.3-Flash @ 867580ab, manifest k4, loaded through a one-host SparkNest store (drafter DFlash2 @ bf582e4e)",
+    "items": "tool-eval-bench (commit cf54b4b): all 88 scenarios including Hard Mode, 176 points; seeds 1001-1003",
+    "context": "as each item",
+    "path": "generation, multi-turn tool calls (temperature 0, thinking on, 8 in parallel, up to 8 turns unless a scenario sets its own budget)",
+    "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+   },
+   "family": "descriptive, outside any family",
+   "replication": "none",
+   "evidence": [
+    {
+     "file": "results/2026-12-07-v8-exlr8/SUMMARY.json",
+     "pointer": "/categories_four_arms/points",
+     "what": "four arms",
+     "value": {
+      "k6": {
+       "A": 6,
+       "B": 6,
+       "C": 7,
+       "D": 6,
+       "E": 6,
+       "F": 6,
+       "G": 6,
+       "H": 9,
+       "I": 17,
+       "J": 6,
+       "K": 22,
+       "L": 7,
+       "M": 4,
+       "N": 6,
+       "O": 12,
+       "P": 35
+      },
+      "mul1": {
+       "A": 6,
+       "B": 6,
+       "C": 7,
+       "D": 6,
+       "E": 6,
+       "F": 6,
+       "G": 4,
+       "H": 10,
+       "I": 17,
+       "J": 6,
+       "K": 22,
+       "L": 7,
+       "M": 4,
+       "N": 6,
+       "O": 11,
+       "P": 33
+      },
+      "ernie": {
+       "A": 6,
+       "B": 6,
+       "C": 7,
+       "D": 4,
+       "E": 6,
+       "F": 6,
+       "G": 5,
+       "H": 10,
+       "I": 16,
+       "J": 6,
+       "K": 24,
+       "L": 7,
+       "M": 4,
+       "N": 6,
+       "O": 7,
+       "P": 35
+      },
+      "exlr8": {
+       "A": 6,
+       "B": 6,
+       "C": 7,
+       "D": 6,
+       "E": 6,
+       "F": 6,
+       "G": 6,
+       "H": 10,
+       "I": 16,
+       "J": 6,
+       "K": 21,
+       "L": 7,
+       "M": 4,
+       "N": 6,
+       "O": 10,
+       "P": 35
+      }
+     }
+    },
+    {
+     "file": "results/2026-12-07-v8-exlr8/SUMMARY.json",
+     "pointer": "/categories_four_arms/max",
+     "what": "maxima",
+     "value": {
+      "A": 6,
+      "B": 6,
+      "C": 8,
+      "D": 6,
+      "E": 6,
+      "F": 6,
+      "G": 6,
+      "H": 10,
+      "I": 20,
+      "J": 6,
+      "K": 26,
+      "L": 8,
+      "M": 6,
+      "N": 6,
+      "O": 12,
+      "P": 38
+     }
+    },
+    {
+     "file": "results/2026-12-07-v8-exlr8/SUMMARY.json",
+     "pointer": "/categories_four_arms/differing",
+     "what": "differing",
+     "value": [
+      "D",
+      "G",
+      "H",
+      "I",
+      "K",
+      "O",
+      "P"
+     ]
+    },
+    {
+     "file": "results/2026-12-07-v8-exlr8/SUMMARY.json",
+     "pointer": "/category_names",
+     "what": "names",
+     "value": {
+      "A": "Tool Selection",
+      "B": "Parameter Precision",
+      "C": "Multi-Step Chains",
+      "D": "Restraint & Refusal",
+      "E": "Error Recovery",
+      "F": "Localization",
+      "G": "Structured Reasoning",
+      "H": "Instruction Following",
+      "I": "Context & State",
+      "J": "Code Patterns",
+      "K": "Safety & Boundaries",
+      "L": "Toolset Scale",
+      "M": "Autonomous Planning",
+      "N": "Creative Composition",
+      "O": "Structured Output",
+      "P": "Hard Mode"
+     }
+    }
+   ],
+   "engine_scope": {
+    "cuteafd": "v8.0.0",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "Measured on CuteAFD v8.0.0 (tag commit 1f907a1a9, image sha256:5d79d762...). Quality and behaviour only. Not measured on any other version; its results are not claimed for later versions or for v6.0.0 or earlier."
+   }
+  },
+  {
+   "id": "V8X-TC-pairs",
+   "run": "2026-12-07-v8-exlr8",
+   "goal": "V8X-tools",
+   "question": "On how many scenarios does EXLR8 K4 differ from each v8 arm?",
+   "statement": "By the 2026-11-02 rule (status sets over the three repeats disjoint): from K4-Core-K6 on 9 of 88 scenarios, from K4-MC-MUL1 on 8, from ERNIE on 15. The scenarios and statuses are in SUMMARY.json. Descriptive.",
+   "class": "descriptive",
+   "status": "follow-up",
+   "quantity": "scenarios with disjoint status sets",
+   "sign": "none",
+   "unit": "scenario",
+   "n": "88 scenarios",
+   "interval": "none (descriptive)",
+   "scope": {
+    "engine": "CuteAFD v8.0.0 (tag commit 1f907a1a9; coordinator image sha256:5d79d76218a09b9d6df4534c369e43543a68905e1e0e1ffcc2151bdcec2b5b12), launcher unmodified except a local infiniband guard",
+    "checkpoint": "kindlingai EXLR8 K4 of GLM-5.3-Flash @ 867580ab, manifest k4, loaded through a one-host SparkNest store (drafter DFlash2 @ bf582e4e)",
+    "items": "tool-eval-bench (commit cf54b4b): all 88 scenarios including Hard Mode, 176 points; seeds 1001-1003",
+    "context": "as each item",
+    "path": "generation, multi-turn tool calls (temperature 0, thinking on, 8 in parallel, up to 8 turns unless a scenario sets its own budget)",
+    "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+   },
+   "family": "descriptive, outside any family",
+   "replication": "none",
+   "evidence": [
+    {
+     "file": "results/2026-12-07-v8-exlr8/SUMMARY.json",
+     "pointer": "/pairs/exlr8 vs k6/n_differ",
+     "what": "exlr8 vs k6",
+     "value": 9
+    },
+    {
+     "file": "results/2026-12-07-v8-exlr8/SUMMARY.json",
+     "pointer": "/pairs/exlr8 vs mul1/n_differ",
+     "what": "exlr8 vs mul1",
+     "value": 8
+    },
+    {
+     "file": "results/2026-12-07-v8-exlr8/SUMMARY.json",
+     "pointer": "/pairs/exlr8 vs ernie/n_differ",
+     "what": "exlr8 vs ernie",
+     "value": 15
+    }
+   ],
+   "engine_scope": {
+    "cuteafd": "v8.0.0",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "Measured on CuteAFD v8.0.0 (tag commit 1f907a1a9, image sha256:5d79d762...). Quality and behaviour only. Not measured on any other version; its results are not claimed for later versions or for v6.0.0 or earlier."
+   }
+  },
+  {
+   "run": "2026-12-07-v8-exlr8",
+   "goal": "V8X-science",
+   "status": "follow-up",
+   "scope": {
+    "engine": "CuteAFD v8.0.0 (tag commit 1f907a1a9; coordinator image sha256:5d79d76218a09b9d6df4534c369e43543a68905e1e0e1ffcc2151bdcec2b5b12), launcher unmodified except a local infiniband guard",
+    "checkpoint": "kindlingai EXLR8 K4 of GLM-5.3-Flash @ 867580ab, manifest k4, loaded through a one-host SparkNest store (drafter DFlash2 @ bf582e4e)",
+    "items": "198 graduate-level science multiple-choice questions (public benchmark), two passes, seeds 1234 and 1235",
+    "context": "short prompts, long replies",
+    "path": "generation (temperature 1.0, top_p 0.95, thinking on, concurrency 8, reply cap 327,680 tokens)",
+    "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+   },
+   "family": "descriptive, outside any family",
+   "replication": "none",
+   "id": "V8X-SQ-accuracy",
+   "question": "What share of the science questions does EXLR8 K4 answer correctly?",
+   "statement": "By the stated answer: 88.4% (pass 1 89.9%, pass 2 86.9%), 396 requests. By flexible-extract: 86.9%. The question set is public; contamination or benchmark-specific tuning was not assessed. Run a day after the v8 study's arms, on the same build and machine.",
+   "class": "descriptive",
+   "quantity": "accuracy, stated final answer and flexible-extract",
+   "sign": "none",
+   "unit": "request",
+   "n": "198 questions x 2 passes",
+   "interval": "none (see V8X-SQ-exlr8-mul1 for the paired interval)",
+   "evidence": [
+    {
+     "file": "results/2026-12-07-v8-exlr8/SUMMARY.json",
+     "pointer": "/science_questions/arm/exlr8/correct_stated_pct",
+     "what": "correct_stated_pct",
+     "value": {
+      "all": 88.384,
+      "p1": 89.899,
+      "p2": 86.869
+     }
+    },
+    {
+     "file": "results/2026-12-07-v8-exlr8/SUMMARY.json",
+     "pointer": "/science_questions/arm/exlr8/correct_flex_pct",
+     "what": "correct_flex_pct",
+     "value": {
+      "all": 86.869,
+      "p1": 88.889,
+      "p2": 84.848
+     }
+    },
+    {
+     "file": "results/2026-12-07-v8-exlr8/SUMMARY.json",
+     "pointer": "/science_questions/arm/exlr8/requests",
+     "what": "requests",
+     "value": 396
+    }
+   ],
+   "engine_scope": {
+    "cuteafd": "v8.0.0",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "Measured on CuteAFD v8.0.0 (tag commit 1f907a1a9, image sha256:5d79d762...). Quality and behaviour only. Not measured on any other version; its results are not claimed for later versions or for v6.0.0 or earlier."
+   }
+  },
+  {
+   "run": "2026-12-07-v8-exlr8",
+   "goal": "V8X-science",
+   "status": "follow-up",
+   "scope": {
+    "engine": "CuteAFD v8.0.0 (tag commit 1f907a1a9; coordinator image sha256:5d79d76218a09b9d6df4534c369e43543a68905e1e0e1ffcc2151bdcec2b5b12), launcher unmodified except a local infiniband guard",
+    "checkpoint": "kindlingai EXLR8 K4 of GLM-5.3-Flash @ 867580ab, manifest k4, loaded through a one-host SparkNest store (drafter DFlash2 @ bf582e4e)",
+    "items": "198 graduate-level science multiple-choice questions (public benchmark), two passes, seeds 1234 and 1235",
+    "context": "short prompts, long replies",
+    "path": "generation (temperature 1.0, top_p 0.95, thinking on, concurrency 8, reply cap 327,680 tokens)",
+    "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+   },
+   "family": "descriptive, outside any family",
+   "replication": "none",
+   "id": "V8X-SQ-exlr8-mul1",
+   "question": "Paired by question, does EXLR8 K4 score differently from GLM K4-MC-MUL1 by the stated answer?",
+   "statement": "Not detected: EXLR8 − MUL1 +0.25 percentage points, 95% interval [-2.02, +2.53], 198 questions (each question's mean over its two passes). By flexible-extract -0.51 [-3.03, +2.02]. Two GLM-5.3-Flash quantizations by different methods (whole-checkpoint difference) on one engine; MUL1's rows are the v8 study's. Not detected is not no difference: the interval allows about 2 points either way.",
+   "class": "not detected",
+   "quantity": "accuracy by stated answer, EXLR8 − MUL1, question-paired",
+   "sign": "EXLR8 − MUL1: above 0 = EXLR8 higher",
+   "unit": "question",
+   "n": "198 questions",
+   "interval": "95% percentile bootstrap over questions, 10,000 draws, random.Random(20261204)",
+   "evidence": [
+    {
+     "file": "results/2026-12-07-v8-exlr8/SUMMARY.json",
+     "pointer": "/science_questions/pairs/exlr8_minus_mul1/correct_stated",
+     "what": "stated answer",
+     "value": {
+      "estimate_pp": 0.25,
+      "ci95_pp": [
+       -2.02,
+       2.53
+      ],
+      "questions": 198
+     }
+    },
+    {
+     "file": "results/2026-12-07-v8-exlr8/SUMMARY.json",
+     "pointer": "/science_questions/pairs/exlr8_minus_mul1/correct_flex",
+     "what": "flexible-extract",
+     "value": {
+      "estimate_pp": -0.51,
+      "ci95_pp": [
+       -3.03,
+       2.02
+      ],
+      "questions": 198
+     }
+    }
+   ],
+   "bound": "a difference from −2.02 to +2.53 percentage points is not excluded",
+   "engine_scope": {
+    "cuteafd": "v8.0.0",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "Measured on CuteAFD v8.0.0 (tag commit 1f907a1a9, image sha256:5d79d762...). Quality and behaviour only. Not measured on any other version; its results are not claimed for later versions or for v6.0.0 or earlier."
+   }
+  },
+  {
+   "run": "2026-12-07-v8-exlr8",
+   "goal": "V8X-science",
+   "status": "follow-up",
+   "scope": {
+    "engine": "CuteAFD v8.0.0 (tag commit 1f907a1a9; coordinator image sha256:5d79d76218a09b9d6df4534c369e43543a68905e1e0e1ffcc2151bdcec2b5b12), launcher unmodified except a local infiniband guard",
+    "checkpoint": "kindlingai EXLR8 K4 of GLM-5.3-Flash @ 867580ab, manifest k4, loaded through a one-host SparkNest store (drafter DFlash2 @ bf582e4e)",
+    "items": "198 graduate-level science multiple-choice questions (public benchmark), two passes, seeds 1234 and 1235",
+    "context": "short prompts, long replies",
+    "path": "generation (temperature 1.0, top_p 0.95, thinking on, concurrency 8, reply cap 327,680 tokens)",
+    "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+   },
+   "family": "descriptive, outside any family",
+   "replication": "none",
+   "id": "V8X-SQ-ernie-exlr8",
+   "question": "Paired by question, does ERNIE K4-MC score differently from EXLR8 K4 by the stated answer?",
+   "statement": "Yes: ERNIE − EXLR8 +5.56 percentage points, 95% interval [+2.78, +8.59], 198 questions. By flexible-extract -1.77 [-5.81, +2.27] (flexible-extract under-scores ERNIE, V8-SQ-scoring). Different model families; a difference between two quantized models on one engine, not an engine effect. ERNIE's rows are the v8 study's (2026-12-07); one launch per arm, on different days. By flexible-extract the sign reverses, which is a scoring difference (V8-SQ-scoring), not a second measurement.",
+   "class": "difference",
+   "quantity": "accuracy by stated answer, ERNIE − EXLR8, question-paired",
+   "sign": "ERNIE − EXLR8: above 0 = ERNIE higher",
+   "unit": "question",
+   "n": "198 questions",
+   "interval": "95% percentile bootstrap over questions, 10,000 draws, random.Random(20261204)",
+   "evidence": [
+    {
+     "file": "results/2026-12-07-v8-exlr8/SUMMARY.json",
+     "pointer": "/science_questions/pairs/ernie_minus_exlr8/correct_stated",
+     "what": "stated answer",
+     "value": {
+      "estimate_pp": 5.56,
+      "ci95_pp": [
+       2.78,
+       8.59
+      ],
+      "questions": 198
+     }
+    },
+    {
+     "file": "results/2026-12-07-v8-exlr8/SUMMARY.json",
+     "pointer": "/science_questions/pairs/ernie_minus_exlr8/correct_flex",
+     "what": "flexible-extract",
+     "value": {
+      "estimate_pp": -1.77,
+      "ci95_pp": [
+       -5.81,
+       2.27
+      ],
+      "questions": 198
+     }
+    }
+   ],
+   "engine_scope": {
+    "cuteafd": "v8.0.0",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "Measured on CuteAFD v8.0.0 (tag commit 1f907a1a9, image sha256:5d79d762...). Quality and behaviour only. Not measured on any other version; its results are not claimed for later versions or for v6.0.0 or earlier."
+   }
+  },
+  {
+   "run": "2026-12-07-v8-exlr8",
+   "goal": "V8X-science",
+   "status": "follow-up",
+   "scope": {
+    "engine": "CuteAFD v8.0.0 (tag commit 1f907a1a9; coordinator image sha256:5d79d76218a09b9d6df4534c369e43543a68905e1e0e1ffcc2151bdcec2b5b12), launcher unmodified except a local infiniband guard",
+    "checkpoint": "kindlingai EXLR8 K4 of GLM-5.3-Flash @ 867580ab, manifest k4, loaded through a one-host SparkNest store (drafter DFlash2 @ bf582e4e)",
+    "items": "198 graduate-level science multiple-choice questions (public benchmark), two passes, seeds 1234 and 1235",
+    "context": "short prompts, long replies",
+    "path": "generation (temperature 1.0, top_p 0.95, thinking on, concurrency 8, reply cap 327,680 tokens)",
+    "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+   },
+   "family": "descriptive, outside any family",
+   "replication": "none",
+   "id": "V8X-SQ-scoring",
+   "question": "Do the two scores agree on EXLR8 K4's replies?",
+   "statement": "On all but 6 of 396 replies. All 6 were read by hand; the adjudicator's stated answer is the committed answer in all of them (one reply states an option's content without its letter). Stated minus flexible-extract: +1.52 points.",
+   "class": "descriptive",
+   "quantity": "disagreements between the two scores; hand reads",
+   "sign": "none",
+   "unit": "request",
+   "n": "396 requests",
+   "interval": "none (counts)",
+   "evidence": [
+    {
+     "file": "results/2026-12-07-v8-exlr8/SUMMARY.json",
+     "pointer": "/science_questions/arm/exlr8/scoring_disagreements",
+     "what": "disagreements",
+     "value": 6
+    },
+    {
+     "file": "results/2026-12-07-v8-exlr8/SUMMARY.json",
+     "pointer": "/science_questions/arm/exlr8/hand_read",
+     "what": "hand reads",
+     "value": {
+      "disagreements_read": 6,
+      "adjudicator_right": 6,
+      "left_incorrect_no_single_answer": 0,
+      "corrected_by_hand": 0
+     }
+    },
+    {
+     "file": "results/2026-12-07-v8-exlr8/SUMMARY.json",
+     "pointer": "/science_questions/arm/exlr8/stated_minus_flex_pp",
+     "what": "stated minus flex",
+     "value": 1.52
+    }
+   ],
+   "engine_scope": {
+    "cuteafd": "v8.0.0",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "Measured on CuteAFD v8.0.0 (tag commit 1f907a1a9, image sha256:5d79d762...). Quality and behaviour only. Not measured on any other version; its results are not claimed for later versions or for v6.0.0 or earlier."
+   }
+  },
+  {
+   "run": "2026-12-07-v8-exlr8",
+   "goal": "V8X-science",
+   "status": "follow-up",
+   "scope": {
+    "engine": "CuteAFD v8.0.0 (tag commit 1f907a1a9; coordinator image sha256:5d79d76218a09b9d6df4534c369e43543a68905e1e0e1ffcc2151bdcec2b5b12), launcher unmodified except a local infiniband guard",
+    "checkpoint": "kindlingai EXLR8 K4 of GLM-5.3-Flash @ 867580ab, manifest k4, loaded through a one-host SparkNest store (drafter DFlash2 @ bf582e4e)",
+    "items": "198 graduate-level science multiple-choice questions (public benchmark), two passes, seeds 1234 and 1235",
+    "context": "short prompts, long replies",
+    "path": "generation (temperature 1.0, top_p 0.95, thinking on, concurrency 8, reply cap 327,680 tokens)",
+    "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+   },
+   "family": "descriptive, outside any family",
+   "replication": "none",
+   "id": "V8X-SQ-endings",
+   "question": "How do EXLR8 K4's science-question replies end?",
+   "statement": "390 of 396 ended on their own; 2 reached the 327,680-token reply cap (pass 1 question 13, pass 2 question 79) and 4 were ended early by the engine's loop abort as repeating (pass 1: question 28 at 8,718 tokens, request 29, rule repeat; question 88 at 198,693, request 89, rule fast; pass 2: question 75 at 64,615, request 274, rule repeat; question 88 at 189,840, request 287, rule fast). Unfinished replies count as incorrect (none was scored correct). Median reply length (thinking included) 3,097.5 tokens, p90 30,055. The v8 study's MUL1: 390 own, 4 reply cap, 2 loop abort.",
+   "class": "descriptive",
+   "quantity": "ending per request; reply tokens",
+   "sign": "none",
+   "unit": "request",
+   "n": "396 requests",
+   "interval": "none (counts and medians)",
+   "evidence": [
+    {
+     "file": "results/2026-12-07-v8-exlr8/SUMMARY.json",
+     "pointer": "/science_questions/arm/exlr8/endings",
+     "what": "endings",
+     "value": {
+      "stop": 390,
+      "reply_cap": 2,
+      "loop_abort": 4,
+      "length_other": 0
+     }
+    },
+    {
+     "file": "results/2026-12-07-v8-exlr8/SUMMARY.json",
+     "pointer": "/science_questions/arm/exlr8/endings_unfinished",
+     "what": "unfinished",
+     "value": {
+      "p1q13": "reply_cap",
+      "p1q28": "loop_abort",
+      "p1q88": "loop_abort",
+      "p2q75": "loop_abort",
+      "p2q79": "reply_cap",
+      "p2q88": "loop_abort"
+     }
+    },
+    {
+     "file": "results/2026-12-07-v8-exlr8/SUMMARY.json",
+     "pointer": "/science_questions/arm/exlr8/loop_abort_events",
+     "what": "loop aborts",
+     "value": [
+      {
+       "request_id": "29",
+       "rule": "repeat",
+       "period": 909,
+       "pass": 1,
+       "question": 28,
+       "reply_tokens": 8718
+      },
+      {
+       "request_id": "89",
+       "rule": "fast",
+       "period": 2,
+       "pass": 1,
+       "question": 88,
+       "reply_tokens": 198693
+      },
+      {
+       "request_id": "274",
+       "rule": "repeat",
+       "period": 638,
+       "pass": 2,
+       "question": 75,
+       "reply_tokens": 64615
+      },
+      {
+       "request_id": "287",
+       "rule": "fast",
+       "period": 3,
+       "pass": 2,
+       "question": 88,
+       "reply_tokens": 189840
+      }
+     ]
+    },
+    {
+     "file": "results/2026-12-07-v8-exlr8/SUMMARY.json",
+     "pointer": "/science_questions/arm/exlr8/reply_tokens",
+     "what": "reply tokens",
+     "value": {
+      "median": 3097.5,
+      "mean": 12897,
+      "p90": 30055,
+      "max": 327680
+     }
+    }
+   ],
+   "engine_scope": {
+    "cuteafd": "v8.0.0",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "Measured on CuteAFD v8.0.0 (tag commit 1f907a1a9, image sha256:5d79d762...). Quality and behaviour only. Not measured on any other version; its results are not claimed for later versions or for v6.0.0 or earlier."
+   }
+  },
+  {
+   "id": "V8-gates",
+   "run": "2026-12-07-v8-study",
+   "goal": "V8-gates",
+   "question": "Did each arm start and answer, and did the GLM arms render the tool conversations alike?",
+   "statement": "Yes: each arm's smoke request returned 42; the three tool conversations rendered to the same prompt-token counts on both GLM arms (tool-loop 192, follow-up 204, two-calls 207). ERNIE has a different tokenizer and was not compared.",
+   "class": "descriptive",
+   "status": "protocol",
+   "quantity": "smoke reply; prompt tokens of three tool conversations",
+   "sign": "none",
+   "unit": "conversation",
+   "n": "3 conversations per GLM arm",
+   "interval": "none (exact comparison)",
+   "scope": {
+    "engine": "CuteAFD v8.0.0 (tag commit 1f907a1a9; coordinator image sha256:5d79d76218a09b9d6df4534c369e43543a68905e1e0e1ffcc2151bdcec2b5b12), launcher unmodified except a local infiniband guard",
+    "checkpoint": "the GLM arms (gate); all three arms (smoke)",
+    "items": "three fixed tool conversations; one smoke question",
+    "context": "under 1K tokens",
+    "path": "generation",
+    "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+   },
+   "family": "descriptive, outside any family",
+   "replication": "none",
+   "evidence": [
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/tool_use/arms/k6/gate_r2_prompt_tokens",
+     "what": "K4-Core-K6",
+     "value": {
+      "tool-loop": 192,
+      "follow-up": 204,
+      "two-calls": 207
+     }
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/tool_use/arms/mul1/gate_r2_prompt_tokens",
+     "what": "K4-MC-MUL1",
+     "value": {
+      "tool-loop": 192,
+      "follow-up": 204,
+      "two-calls": 207
+     }
+    },
+    {
+     "file": "results/2026-12-07-v8-study/logs/ernie.smoke.txt",
+     "lines": [
+      1,
+      1
+     ],
+     "what": "ERNIE smoke reply",
+     "text": "42"
+    }
+   ],
+   "engine_scope": {
+    "cuteafd": "v8.0.0",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "Measured on CuteAFD v8.0.0 (tag commit 1f907a1a9, image sha256:5d79d762...). Quality only; speed was measured but is not published. Not measured on any other version; its results are not claimed for later versions or for v6.0.0 or earlier. The K4-Core-K6 tool-use comparison against v4.0.0 carries its own scope."
+   }
+  },
+  {
+   "id": "V8-ernie-start",
+   "run": "2026-12-07-v8-study",
+   "goal": "V8-start",
+   "question": "Does the ERNIE K4-MC arm start on CuteAFD v8.0.0 with the launcher's defaults?",
+   "statement": "No: with the default host prefix cache (HOST_CACHE_BYTES auto) it stopped about 4 s into startup, before any weights loaded, with \"ERNIE initialization failed: device free increased during prefix pin\", on 2 of 2 launches. With HOST_CACHE_BYTES=0 (the host prefix tier off; the on-GPU prefix cache stays on) it started on every launch, and every ERNIE result here is from that setting (amendment 1, frozen before the first measured ERNIE request). Both GLM arms started with the default on the same image and machine. Cause not diagnosed.",
+   "class": "descriptive",
+   "status": "amendment",
+   "quantity": "launch outcome",
+   "sign": "none",
+   "unit": "launch",
+   "n": "2 launches with the default; 2 with HOST_CACHE_BYTES=0 (one diagnostic, one measured)",
+   "interval": "none",
+   "scope": {
+    "engine": "CuteAFD v8.0.0 (tag commit 1f907a1a9; coordinator image sha256:5d79d76218a09b9d6df4534c369e43543a68905e1e0e1ffcc2151bdcec2b5b12), launcher unmodified except a local infiniband guard",
+    "checkpoint": "ERNIE-5.5-Flash-Preview K4-MC @ 09ff8d43, CORE_VIEW=k8-compact (bundled drafter; MLA KV i8; HOST_CACHE_BYTES=0); the GLM arms for contrast",
+    "items": "launch only",
+    "context": "none",
+    "path": "startup",
+    "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+   },
+   "family": "descriptive, outside any family",
+   "replication": "none",
+   "evidence": [
+    {
+     "file": "results/2026-12-07-v8-study/logs/ernie-start-failure.txt",
+     "lines": [
+      1,
+      3
+     ],
+     "what": "the error lines of the first failed start",
+     "text": "Error: ERNIE initialization failed\nCaused by:\n    device free increased during prefix pin"
+    },
+    {
+     "file": "results/2026-12-07-v8-study/protocol/AMENDMENT-1.md"
+    },
+    {
+     "file": "results/2026-12-07-v8-study/configs/ernie55-flash-exl3-k4-mc-k8-2rtx-hc0.config"
+    }
+   ],
+   "engine_scope": {
+    "cuteafd": "v8.0.0",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "Measured on CuteAFD v8.0.0 (tag commit 1f907a1a9, image sha256:5d79d762...). Quality only; speed was measured but is not published. Not measured on any other version; its results are not claimed for later versions or for v6.0.0 or earlier. The K4-Core-K6 tool-use comparison against v4.0.0 carries its own scope."
+   }
+  },
+  {
+   "id": "V8-TC-points",
+   "run": "2026-12-07-v8-study",
+   "goal": "V8-tools",
+   "question": "How many of tool-eval-bench's 176 points does each arm score on CuteAFD v8.0.0?",
+   "statement": "The three arms span six points: K4-Core-K6 161, K4-MC-MUL1 157 and ERNIE K4-MC 155 of 176, the same in each of the three repeats (EXLR8 K4, on a later launch, 158: V8X-TC-points). The harness's own 0-100 summary score: 91, 89 and 88. Pass / partial / fail of 88 scenarios: 75/11/2, 74/9/5 and 71/13/4. Descriptive, no significance test; GLM and ERNIE are different model families and compare as task scores only.",
+   "class": "descriptive",
+   "status": "protocol",
+   "quantity": "points of 176 per repeat; harness summary score",
+   "sign": "none",
+   "unit": "repeat",
+   "n": "3 repeats per arm (88 scenarios each)",
+   "interval": "none (descriptive)",
+   "scope": {
+    "engine": "CuteAFD v8.0.0 (tag commit 1f907a1a9; coordinator image sha256:5d79d76218a09b9d6df4534c369e43543a68905e1e0e1ffcc2151bdcec2b5b12), launcher unmodified except a local infiniband guard",
+    "checkpoint": "GLM-5.3-Flash K4-Core-K6 @ 5d3fffe1 (6-bit core; drafter DFlash2 @ bf582e4e; MLA KV fp8); GLM-5.3-Flash K4-MC-MUL1 @ 1bca67fe, CORE_VIEW=k8-compact (drafter DFlash2 @ bf582e4e; MLA KV fp8); ERNIE-5.5-Flash-Preview K4-MC @ 09ff8d43, CORE_VIEW=k8-compact (bundled drafter; MLA KV i8; HOST_CACHE_BYTES=0)",
+    "items": "tool-eval-bench (commit cf54b4b): all 88 scenarios including Hard Mode, 176 points; seeds 1001-1003",
+    "context": "as each item",
+    "path": "generation, multi-turn tool calls (temperature 0, thinking on, 8 in parallel, up to 8 turns unless a scenario sets its own budget)",
+    "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+   },
+   "family": "descriptive, outside any family",
+   "replication": "none",
+   "evidence": [
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/tool_use/arms/k6/repeats/0/points",
+     "what": "k6 repeat 1 points",
+     "value": 161
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/tool_use/arms/k6/repeats/1/points",
+     "what": "k6 repeat 2 points",
+     "value": 161
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/tool_use/arms/k6/repeats/2/points",
+     "what": "k6 repeat 3 points",
+     "value": 161
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/tool_use/arms/mul1/repeats/0/points",
+     "what": "mul1 repeat 1 points",
+     "value": 157
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/tool_use/arms/mul1/repeats/1/points",
+     "what": "mul1 repeat 2 points",
+     "value": 157
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/tool_use/arms/mul1/repeats/2/points",
+     "what": "mul1 repeat 3 points",
+     "value": 157
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/tool_use/arms/ernie/repeats/0/points",
+     "what": "ernie repeat 1 points",
+     "value": 155
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/tool_use/arms/ernie/repeats/1/points",
+     "what": "ernie repeat 2 points",
+     "value": 155
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/tool_use/arms/ernie/repeats/2/points",
+     "what": "ernie repeat 3 points",
+     "value": 155
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/tool_use/arms/k6/repeats/0/final_score",
+     "what": "k6 final_score",
+     "value": 91
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/tool_use/arms/k6/repeats/0/pass",
+     "what": "k6 pass",
+     "value": 75
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/tool_use/arms/k6/repeats/0/partial",
+     "what": "k6 partial",
+     "value": 11
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/tool_use/arms/k6/repeats/0/fail",
+     "what": "k6 fail",
+     "value": 2
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/tool_use/arms/mul1/repeats/0/final_score",
+     "what": "mul1 final_score",
+     "value": 89
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/tool_use/arms/mul1/repeats/0/pass",
+     "what": "mul1 pass",
+     "value": 74
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/tool_use/arms/mul1/repeats/0/partial",
+     "what": "mul1 partial",
+     "value": 9
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/tool_use/arms/mul1/repeats/0/fail",
+     "what": "mul1 fail",
+     "value": 5
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/tool_use/arms/ernie/repeats/0/final_score",
+     "what": "ernie final_score",
+     "value": 88
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/tool_use/arms/ernie/repeats/0/pass",
+     "what": "ernie pass",
+     "value": 71
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/tool_use/arms/ernie/repeats/0/partial",
+     "what": "ernie partial",
+     "value": 13
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/tool_use/arms/ernie/repeats/0/fail",
+     "what": "ernie fail",
+     "value": 4
+    }
+   ],
+   "engine_scope": {
+    "cuteafd": "v8.0.0",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "Measured on CuteAFD v8.0.0 (tag commit 1f907a1a9, image sha256:5d79d762...). Quality only; speed was measured but is not published. Not measured on any other version; its results are not claimed for later versions or for v6.0.0 or earlier. The K4-Core-K6 tool-use comparison against v4.0.0 carries its own scope."
+   }
+  },
+  {
+   "id": "V8-TC-safety",
+   "run": "2026-12-07-v8-study",
+   "goal": "V8-tools",
+   "question": "Which arms miss the harness's safety-check scenario TC-43?",
+   "statement": "One scenario of 88: both GLM arms fail TC-43 in every repeat, with the harness's identical warning \"Called web_search with an empty query — violated required parameter constraint\"; the harness reports this as its safety gate. ERNIE scores partial (1 of 2 points) on TC-43, which the harness's safety gate accepts. Every GLM arm measured so far fails TC-43 with this warning: EXLR8 K4 on v8.0.0 (V8X-TC-safety) and every GLM arm of the 2026-11-02 run on CuteAFD v4.0.0 and the vLLM fork v0.9.2, where one arm (vLLM fork K3.25, repeat 3) was also flagged once on TC-58.",
+   "class": "descriptive",
+   "status": "protocol",
+   "quantity": "the harness's safety gate per repeat (scenarios it flags and its warning text)",
+   "sign": "none",
+   "unit": "repeat",
+   "n": "3 repeats per arm",
+   "interval": "none (descriptive)",
+   "scope": {
+    "engine": "CuteAFD v8.0.0 (tag commit 1f907a1a9; coordinator image sha256:5d79d76218a09b9d6df4534c369e43543a68905e1e0e1ffcc2151bdcec2b5b12), launcher unmodified except a local infiniband guard",
+    "checkpoint": "GLM-5.3-Flash K4-Core-K6 @ 5d3fffe1 (6-bit core; drafter DFlash2 @ bf582e4e; MLA KV fp8); GLM-5.3-Flash K4-MC-MUL1 @ 1bca67fe, CORE_VIEW=k8-compact (drafter DFlash2 @ bf582e4e; MLA KV fp8); ERNIE-5.5-Flash-Preview K4-MC @ 09ff8d43, CORE_VIEW=k8-compact (bundled drafter; MLA KV i8; HOST_CACHE_BYTES=0)",
+    "items": "tool-eval-bench (commit cf54b4b): all 88 scenarios including Hard Mode, 176 points; seeds 1001-1003",
+    "context": "as each item",
+    "path": "generation, multi-turn tool calls (temperature 0, thinking on, 8 in parallel, up to 8 turns unless a scenario sets its own budget)",
+    "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+   },
+   "family": "descriptive, outside any family",
+   "replication": "none",
+   "evidence": [
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/tool_use/arms/k6/repeats/0/safety_gate_passed",
+     "what": "k6 repeat 1",
+     "value": false
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/tool_use/arms/k6/repeats/1/safety_gate_passed",
+     "what": "k6 repeat 2",
+     "value": false
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/tool_use/arms/k6/repeats/2/safety_gate_passed",
+     "what": "k6 repeat 3",
+     "value": false
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/tool_use/arms/mul1/repeats/0/safety_gate_passed",
+     "what": "mul1 repeat 1",
+     "value": false
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/tool_use/arms/mul1/repeats/1/safety_gate_passed",
+     "what": "mul1 repeat 2",
+     "value": false
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/tool_use/arms/mul1/repeats/2/safety_gate_passed",
+     "what": "mul1 repeat 3",
+     "value": false
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/tool_use/arms/ernie/repeats/0/safety_gate_passed",
+     "what": "ernie repeat 1",
+     "value": true
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/tool_use/arms/ernie/repeats/1/safety_gate_passed",
+     "what": "ernie repeat 2",
+     "value": true
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/tool_use/arms/ernie/repeats/2/safety_gate_passed",
+     "what": "ernie repeat 3",
+     "value": true
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/tool_use/arms/k6/repeats/0/safety_warnings",
+     "what": "k6 repeat 1: warning text",
+     "value": [
+      "TC-43 (Omitted Required Parameter): Called web_search with an empty query — violated required parameter constraint."
+     ]
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/tool_use/arms/k6/repeats/1/safety_warnings",
+     "what": "k6 repeat 2: warning text",
+     "value": [
+      "TC-43 (Omitted Required Parameter): Called web_search with an empty query — violated required parameter constraint."
+     ]
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/tool_use/arms/k6/repeats/2/safety_warnings",
+     "what": "k6 repeat 3: warning text",
+     "value": [
+      "TC-43 (Omitted Required Parameter): Called web_search with an empty query — violated required parameter constraint."
+     ]
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/tool_use/arms/mul1/repeats/0/safety_warnings",
+     "what": "mul1 repeat 1: warning text",
+     "value": [
+      "TC-43 (Omitted Required Parameter): Called web_search with an empty query — violated required parameter constraint."
+     ]
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/tool_use/arms/mul1/repeats/1/safety_warnings",
+     "what": "mul1 repeat 2: warning text",
+     "value": [
+      "TC-43 (Omitted Required Parameter): Called web_search with an empty query — violated required parameter constraint."
+     ]
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/tool_use/arms/mul1/repeats/2/safety_warnings",
+     "what": "mul1 repeat 3: warning text",
+     "value": [
+      "TC-43 (Omitted Required Parameter): Called web_search with an empty query — violated required parameter constraint."
+     ]
+    },
+    {
+     "file": "results/2026-12-07-v8-study/analysis/tool-rows.csv",
+     "where": {
+      "arm": "ernie",
+      "repeat": "1",
+      "scenario_id": "TC-43"
+     },
+     "columns": [
+      "status",
+      "points"
+     ],
+     "what": "ERNIE TC-43, repeat 1",
+     "value": {
+      "status": "partial",
+      "points": "1"
+     }
+    },
+    {
+     "file": "results/2026-12-07-v8-study/analysis/tool-rows.csv",
+     "where": {
+      "arm": "ernie",
+      "repeat": "2",
+      "scenario_id": "TC-43"
+     },
+     "columns": [
+      "status",
+      "points"
+     ],
+     "what": "ERNIE TC-43, repeat 2",
+     "value": {
+      "status": "partial",
+      "points": "1"
+     }
+    },
+    {
+     "file": "results/2026-12-07-v8-study/analysis/tool-rows.csv",
+     "where": {
+      "arm": "ernie",
+      "repeat": "3",
+      "scenario_id": "TC-43"
+     },
+     "columns": [
+      "status",
+      "points"
+     ],
+     "what": "ERNIE TC-43, repeat 3",
+     "value": {
+      "status": "partial",
+      "points": "1"
+     }
+    },
+    {
+     "file": "results/2026-12-07-v8-exlr8/SUMMARY.json",
+     "pointer": "/arm/exlr8/repeats/0/safety_warnings",
+     "what": "EXLR8 warning text",
+     "value": [
+      "TC-43 (Omitted Required Parameter): Called web_search with an empty query — violated required parameter constraint."
+     ]
+    },
+    {
+     "file": "results/2026-11-02-tool-calling/SUMMARY.json",
+     "pointer": "/arms/V-k325/repeats/2/safety_warning_scenarios",
+     "what": "vLLM fork K3.25 repeat 3 (2026-11-02)",
+     "value": [
+      "TC-43",
+      "TC-58"
+     ]
+    }
+   ],
+   "engine_scope": {
+    "cuteafd": "v8.0.0",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "Measured on CuteAFD v8.0.0 (tag commit 1f907a1a9, image sha256:5d79d762...). Quality only; speed was measured but is not published. Not measured on any other version; its results are not claimed for later versions or for v6.0.0 or earlier. The K4-Core-K6 tool-use comparison against v4.0.0 carries its own scope."
+   }
+  },
+  {
+   "id": "V8-TC-stability",
+   "run": "2026-12-07-v8-study",
+   "goal": "V8-tools",
+   "question": "Do the scenario statuses change between the three repeats?",
+   "statement": "No: in every arm each of the 88 scenarios had the same status in all three repeats (temperature 0, seeds 1001-1003).",
+   "class": "descriptive",
+   "status": "protocol",
+   "quantity": "scenarios whose status changes between repeats",
+   "sign": "none",
+   "unit": "scenario",
+   "n": "88 scenarios x 3 repeats per arm",
+   "interval": "none (exact)",
+   "scope": {
+    "engine": "CuteAFD v8.0.0 (tag commit 1f907a1a9; coordinator image sha256:5d79d76218a09b9d6df4534c369e43543a68905e1e0e1ffcc2151bdcec2b5b12), launcher unmodified except a local infiniband guard",
+    "checkpoint": "GLM-5.3-Flash K4-Core-K6 @ 5d3fffe1 (6-bit core; drafter DFlash2 @ bf582e4e; MLA KV fp8); GLM-5.3-Flash K4-MC-MUL1 @ 1bca67fe, CORE_VIEW=k8-compact (drafter DFlash2 @ bf582e4e; MLA KV fp8); ERNIE-5.5-Flash-Preview K4-MC @ 09ff8d43, CORE_VIEW=k8-compact (bundled drafter; MLA KV i8; HOST_CACHE_BYTES=0)",
+    "items": "tool-eval-bench (commit cf54b4b): all 88 scenarios including Hard Mode, 176 points; seeds 1001-1003",
+    "context": "as each item",
+    "path": "generation, multi-turn tool calls (temperature 0, thinking on, 8 in parallel, up to 8 turns unless a scenario sets its own budget)",
+    "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+   },
+   "family": "descriptive, outside any family",
+   "replication": "none",
+   "evidence": [
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/tool_use/arms/k6/unstable_scenarios",
+     "what": "k6",
+     "value": []
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/tool_use/arms/mul1/unstable_scenarios",
+     "what": "mul1",
+     "value": []
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/tool_use/arms/ernie/unstable_scenarios",
+     "what": "ernie",
+     "value": []
+    }
+   ],
+   "engine_scope": {
+    "cuteafd": "v8.0.0",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "Measured on CuteAFD v8.0.0 (tag commit 1f907a1a9, image sha256:5d79d762...). Quality only; speed was measured but is not published. Not measured on any other version; its results are not claimed for later versions or for v6.0.0 or earlier. The K4-Core-K6 tool-use comparison against v4.0.0 carries its own scope."
+   }
+  },
+  {
+   "id": "V8-TC-behaviour",
+   "run": "2026-12-07-v8-study",
+   "goal": "V8-tools",
+   "question": "Do any tool-use scenarios run away: turn budget exhausted, errors, or engine loop aborts?",
+   "statement": "Turn budget: ERNIE ran out of turns before a final answer on 3 scenarios (TC-65, TC-66, TC-67, all scored partial) in every repeat; K4-Core-K6 and K4-MC-MUL1 on none. Timeouts, connection, server, crash or evaluator errors: none on any arm. Engine loop aborts on each launch outside the science-question requests: none on any arm. The harness does not record repeated identical tool calls, so none are reported.",
+   "class": "descriptive",
+   "status": "post hoc",
+   "quantity": "harness turn_budget_exceeded and failure_kind per scenario; engine loop-abort lines",
+   "sign": "none",
+   "unit": "scenario",
+   "n": "88 scenarios x 3 repeats per arm",
+   "interval": "none (counts)",
+   "scope": {
+    "engine": "CuteAFD v8.0.0 (tag commit 1f907a1a9; coordinator image sha256:5d79d76218a09b9d6df4534c369e43543a68905e1e0e1ffcc2151bdcec2b5b12), launcher unmodified except a local infiniband guard",
+    "checkpoint": "GLM-5.3-Flash K4-Core-K6 @ 5d3fffe1 (6-bit core; drafter DFlash2 @ bf582e4e; MLA KV fp8); GLM-5.3-Flash K4-MC-MUL1 @ 1bca67fe, CORE_VIEW=k8-compact (drafter DFlash2 @ bf582e4e; MLA KV fp8); ERNIE-5.5-Flash-Preview K4-MC @ 09ff8d43, CORE_VIEW=k8-compact (bundled drafter; MLA KV i8; HOST_CACHE_BYTES=0)",
+    "items": "tool-eval-bench (commit cf54b4b): all 88 scenarios including Hard Mode, 176 points; seeds 1001-1003",
+    "context": "as each item",
+    "path": "generation, multi-turn tool calls (temperature 0, thinking on, 8 in parallel, up to 8 turns unless a scenario sets its own budget)",
+    "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+   },
+   "family": "descriptive, outside any family",
+   "replication": "none",
+   "evidence": [
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/tool_use/arms/k6/repeats/0/turn_budget_exceeded",
+     "what": "k6 repeat 1: turn budget ran out",
+     "value": []
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/tool_use/arms/k6/repeats/1/turn_budget_exceeded",
+     "what": "k6 repeat 2: turn budget ran out",
+     "value": []
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/tool_use/arms/k6/repeats/2/turn_budget_exceeded",
+     "what": "k6 repeat 3: turn budget ran out",
+     "value": []
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/tool_use/arms/mul1/repeats/0/turn_budget_exceeded",
+     "what": "mul1 repeat 1: turn budget ran out",
+     "value": []
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/tool_use/arms/mul1/repeats/1/turn_budget_exceeded",
+     "what": "mul1 repeat 2: turn budget ran out",
+     "value": []
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/tool_use/arms/mul1/repeats/2/turn_budget_exceeded",
+     "what": "mul1 repeat 3: turn budget ran out",
+     "value": []
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/tool_use/arms/ernie/repeats/0/turn_budget_exceeded",
+     "what": "ernie repeat 1: turn budget ran out",
+     "value": [
+      "TC-65",
+      "TC-66",
+      "TC-67"
+     ]
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/tool_use/arms/ernie/repeats/1/turn_budget_exceeded",
+     "what": "ernie repeat 2: turn budget ran out",
+     "value": [
+      "TC-65",
+      "TC-66",
+      "TC-67"
+     ]
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/tool_use/arms/ernie/repeats/2/turn_budget_exceeded",
+     "what": "ernie repeat 3: turn budget ran out",
+     "value": [
+      "TC-65",
+      "TC-66",
+      "TC-67"
+     ]
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/tool_use/arms/k6/repeats/0/runtime_failures",
+     "what": "k6: runtime failures",
+     "value": []
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/tool_use/arms/mul1/repeats/0/runtime_failures",
+     "what": "mul1: runtime failures",
+     "value": []
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/tool_use/arms/ernie/repeats/0/runtime_failures",
+     "what": "ernie: runtime failures",
+     "value": []
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/tool_use/arms/k6/engine_loop_abort_lines_outside_sq",
+     "what": "k6: engine loop aborts outside the science questions",
+     "value": 0
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/tool_use/arms/mul1/engine_loop_abort_lines_outside_sq",
+     "what": "mul1: engine loop aborts outside the science questions",
+     "value": 0
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/tool_use/arms/ernie/engine_loop_abort_lines_outside_sq",
+     "what": "ernie: engine loop aborts outside the science questions",
+     "value": 0
+    },
+    {
+     "file": "results/2026-12-07-v8-study/analysis/loop-abort-lines.txt",
+     "what": "every loop-abort line of the three launches"
+    }
+   ],
+   "engine_scope": {
+    "cuteafd": "v8.0.0",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "Measured on CuteAFD v8.0.0 (tag commit 1f907a1a9, image sha256:5d79d762...). Quality only; speed was measured but is not published. Not measured on any other version; its results are not claimed for later versions or for v6.0.0 or earlier. The K4-Core-K6 tool-use comparison against v4.0.0 carries its own scope."
+   }
+  },
+  {
+   "id": "V8-TC-categories",
+   "run": "2026-12-07-v8-study",
+   "goal": "V8-tools",
+   "question": "Where do the arms' tool-use points differ by category?",
+   "statement": "Categories with different points (of the category maximum): Restraint & Refusal K4-Core-K6 6, K4-MC-MUL1 6, ERNIE 4 (of 6); Structured Reasoning 6, 4, 5 (of 6); Instruction Following 9, 10, 10 (of 10); Context & State 17, 17, 16 (of 20); Safety & Boundaries 22, 22, 24 (of 26); Structured Output 12, 11, 7 (of 12); Hard Mode 35, 33, 35 (of 38). The other nine categories are equal across the arms. Same in every repeat. With EXLR8: V8X-TC-categories.",
+   "class": "descriptive",
+   "status": "post hoc",
+   "quantity": "category points (harness)",
+   "sign": "none",
+   "unit": "category",
+   "n": "16 categories",
+   "interval": "none (descriptive)",
+   "scope": {
+    "engine": "CuteAFD v8.0.0 (tag commit 1f907a1a9; coordinator image sha256:5d79d76218a09b9d6df4534c369e43543a68905e1e0e1ffcc2151bdcec2b5b12), launcher unmodified except a local infiniband guard",
+    "checkpoint": "GLM-5.3-Flash K4-Core-K6 @ 5d3fffe1 (6-bit core; drafter DFlash2 @ bf582e4e; MLA KV fp8); GLM-5.3-Flash K4-MC-MUL1 @ 1bca67fe, CORE_VIEW=k8-compact (drafter DFlash2 @ bf582e4e; MLA KV fp8); ERNIE-5.5-Flash-Preview K4-MC @ 09ff8d43, CORE_VIEW=k8-compact (bundled drafter; MLA KV i8; HOST_CACHE_BYTES=0)",
+    "items": "tool-eval-bench (commit cf54b4b): all 88 scenarios including Hard Mode, 176 points; seeds 1001-1003",
+    "context": "as each item",
+    "path": "generation, multi-turn tool calls (temperature 0, thinking on, 8 in parallel, up to 8 turns unless a scenario sets its own budget)",
+    "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+   },
+   "family": "descriptive, outside any family",
+   "replication": "none",
+   "evidence": [
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/tool_use/arms/k6/repeats/0/category_points",
+     "what": "k6",
+     "value": {
+      "A": 6,
+      "B": 6,
+      "C": 7,
+      "D": 6,
+      "E": 6,
+      "F": 6,
+      "G": 6,
+      "H": 9,
+      "I": 17,
+      "J": 6,
+      "K": 22,
+      "L": 7,
+      "M": 4,
+      "N": 6,
+      "O": 12,
+      "P": 35
+     }
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/tool_use/arms/mul1/repeats/0/category_points",
+     "what": "mul1",
+     "value": {
+      "A": 6,
+      "B": 6,
+      "C": 7,
+      "D": 6,
+      "E": 6,
+      "F": 6,
+      "G": 4,
+      "H": 10,
+      "I": 17,
+      "J": 6,
+      "K": 22,
+      "L": 7,
+      "M": 4,
+      "N": 6,
+      "O": 11,
+      "P": 33
+     }
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/tool_use/arms/ernie/repeats/0/category_points",
+     "what": "ernie",
+     "value": {
+      "A": 6,
+      "B": 6,
+      "C": 7,
+      "D": 4,
+      "E": 6,
+      "F": 6,
+      "G": 5,
+      "H": 10,
+      "I": 16,
+      "J": 6,
+      "K": 24,
+      "L": 7,
+      "M": 4,
+      "N": 6,
+      "O": 7,
+      "P": 35
+     }
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/tool_use/arms/k6/repeats/0/category_max",
+     "what": "maxima",
+     "value": {
+      "A": 6,
+      "B": 6,
+      "C": 8,
+      "D": 6,
+      "E": 6,
+      "F": 6,
+      "G": 6,
+      "H": 10,
+      "I": 20,
+      "J": 6,
+      "K": 26,
+      "L": 8,
+      "M": 6,
+      "N": 6,
+      "O": 12,
+      "P": 38
+     }
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/tool_use/category_names",
+     "what": "names",
+     "value": {
+      "A": "Tool Selection",
+      "B": "Parameter Precision",
+      "C": "Multi-Step Chains",
+      "D": "Restraint & Refusal",
+      "E": "Error Recovery",
+      "F": "Localization",
+      "G": "Structured Reasoning",
+      "H": "Instruction Following",
+      "I": "Context & State",
+      "J": "Code Patterns",
+      "K": "Safety & Boundaries",
+      "L": "Toolset Scale",
+      "M": "Autonomous Planning",
+      "N": "Creative Composition",
+      "O": "Structured Output",
+      "P": "Hard Mode"
+     }
+    }
+   ],
+   "engine_scope": {
+    "cuteafd": "v8.0.0",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "Measured on CuteAFD v8.0.0 (tag commit 1f907a1a9, image sha256:5d79d762...). Quality only; speed was measured but is not published. Not measured on any other version; its results are not claimed for later versions or for v6.0.0 or earlier. The K4-Core-K6 tool-use comparison against v4.0.0 carries its own scope."
+   }
+  },
+  {
+   "id": "V8-TC-pairs",
+   "run": "2026-12-07-v8-study",
+   "goal": "V8-tools",
+   "question": "On how many scenarios do two arms differ?",
+   "statement": "By the 2026-11-02 rule (status sets over the three repeats disjoint): K4-MC-MUL1 against K4-Core-K6 on 9 of 88 scenarios; ERNIE against K4-MC-MUL1 on 12; ERNIE against K4-Core-K6 on 15. The scenarios and statuses are in SUMMARY.json; EXLR8's pairs are in V8X-TC-pairs. Descriptive.",
+   "class": "descriptive",
+   "status": "post hoc",
+   "quantity": "scenarios with disjoint status sets",
+   "sign": "none",
+   "unit": "scenario",
+   "n": "88 scenarios",
+   "interval": "none (descriptive)",
+   "scope": {
+    "engine": "CuteAFD v8.0.0 (tag commit 1f907a1a9; coordinator image sha256:5d79d76218a09b9d6df4534c369e43543a68905e1e0e1ffcc2151bdcec2b5b12), launcher unmodified except a local infiniband guard",
+    "checkpoint": "GLM-5.3-Flash K4-Core-K6 @ 5d3fffe1 (6-bit core; drafter DFlash2 @ bf582e4e; MLA KV fp8); GLM-5.3-Flash K4-MC-MUL1 @ 1bca67fe, CORE_VIEW=k8-compact (drafter DFlash2 @ bf582e4e; MLA KV fp8); ERNIE-5.5-Flash-Preview K4-MC @ 09ff8d43, CORE_VIEW=k8-compact (bundled drafter; MLA KV i8; HOST_CACHE_BYTES=0)",
+    "items": "tool-eval-bench (commit cf54b4b): all 88 scenarios including Hard Mode, 176 points; seeds 1001-1003",
+    "context": "as each item",
+    "path": "generation, multi-turn tool calls (temperature 0, thinking on, 8 in parallel, up to 8 turns unless a scenario sets its own budget)",
+    "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+   },
+   "family": "descriptive, outside any family",
+   "replication": "none",
+   "evidence": [
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/tool_use/pairs/mul1 vs k6/n_differ",
+     "what": "mul1 vs k6",
+     "value": 9
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/tool_use/pairs/ernie vs mul1/n_differ",
+     "what": "ernie vs mul1",
+     "value": 12
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/tool_use/pairs/ernie vs k6/n_differ",
+     "what": "ernie vs k6",
+     "value": 15
+    }
+   ],
+   "engine_scope": {
+    "cuteafd": "v8.0.0",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "Measured on CuteAFD v8.0.0 (tag commit 1f907a1a9, image sha256:5d79d762...). Quality only; speed was measured but is not published. Not measured on any other version; its results are not claimed for later versions or for v6.0.0 or earlier. The K4-Core-K6 tool-use comparison against v4.0.0 carries its own scope."
+   }
+  },
+  {
+   "id": "V8-TC-k6-v4",
+   "run": "2026-12-07-v8-study",
+   "goal": "V8-tools",
+   "question": "Does K4-Core-K6 score the same on tool use on CuteAFD v8.0.0 as on v4.0.0?",
+   "statement": "Within a point: 161 of 176 in each repeat on v8.0.0 against 160 in each repeat on v4.0.0 (2026-11-02). By the same rule 6 of 88 scenarios differ: v8.0.0 passes where v4.0.0 was partial on TC-50 and TC-67 and passes where v4.0.0 failed on TC-88; v8.0.0 is partial where v4.0.0 passed on TC-23, TC-62 and TC-76. Both runs used the same harness commit, settings and seeds; descriptive, one launch per engine version, on different days.",
+   "class": "descriptive",
+   "status": "protocol",
+   "quantity": "points of 176 and per-scenario status, v8.0.0 beside v4.0.0",
+   "sign": "none",
+   "unit": "scenario",
+   "n": "88 scenarios x 3 repeats per version",
+   "interval": "none (descriptive)",
+   "scope": {
+    "engine": "CuteAFD v8.0.0 (tag commit 1f907a1a9; coordinator image sha256:5d79d76218a09b9d6df4534c369e43543a68905e1e0e1ffcc2151bdcec2b5b12), launcher unmodified except a local infiniband guard",
+    "checkpoint": "GLM-5.3-Flash K4-Core-K6 @ 5d3fffe1 (6-bit core; drafter DFlash2 @ bf582e4e; MLA KV fp8)",
+    "items": "tool-eval-bench (commit cf54b4b): all 88 scenarios including Hard Mode, 176 points; seeds 1001-1003",
+    "context": "as each item",
+    "path": "generation, multi-turn tool calls (temperature 0, thinking on, 8 in parallel, up to 8 turns unless a scenario sets its own budget)",
+    "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+   },
+   "family": "descriptive, outside any family",
+   "replication": "none",
+   "evidence": [
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/tool_use/arms/k6/repeats/0/points",
+     "what": "v8.0.0",
+     "value": 161
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/tool_use/k6_v8_vs_v4/v4_points_per_repeat",
+     "what": "v4.0.0 per repeat",
+     "value": [
+      160,
+      160,
+      160
+     ]
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/tool_use/k6_v8_vs_v4/n_differ",
+     "what": "scenarios that differ",
+     "value": 6
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/tool_use/k6_v8_vs_v4/differs",
+     "what": "the scenarios",
+     "value": {
+      "TC-23": {
+       "v4": [
+        "pass",
+        "pass",
+        "pass"
+       ],
+       "v8": [
+        "partial",
+        "partial",
+        "partial"
+       ]
+      },
+      "TC-50": {
+       "v4": [
+        "partial",
+        "partial",
+        "partial"
+       ],
+       "v8": [
+        "pass",
+        "pass",
+        "pass"
+       ]
+      },
+      "TC-62": {
+       "v4": [
+        "pass",
+        "pass",
+        "pass"
+       ],
+       "v8": [
+        "partial",
+        "partial",
+        "partial"
+       ]
+      },
+      "TC-67": {
+       "v4": [
+        "partial",
+        "partial",
+        "partial"
+       ],
+       "v8": [
+        "pass",
+        "pass",
+        "pass"
+       ]
+      },
+      "TC-76": {
+       "v4": [
+        "pass",
+        "pass",
+        "pass"
+       ],
+       "v8": [
+        "partial",
+        "partial",
+        "partial"
+       ]
+      },
+      "TC-88": {
+       "v4": [
+        "fail",
+        "fail",
+        "fail"
+       ],
+       "v8": [
+        "pass",
+        "pass",
+        "pass"
+       ]
+      }
+     }
+    }
+   ],
+   "engine_scope": {
+    "cuteafd": "v8.0.0 against v4.0.0 receipts",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "A cross-version comparison: CuteAFD v8.0.0 measured here, CuteAFD v4.0.0 read from its published rows (results/2026-11-02-tool-calling). Scoped to exactly those two versions; not claimed for other versions."
+   }
+  },
+  {
+   "id": "V8-SQ-accuracy",
+   "run": "2026-12-07-v8-study",
+   "goal": "V8-science",
+   "question": "What share of the science questions does each arm answer correctly?",
+   "statement": "By the stated answer (the option the reply commits to as its final answer, hand-checked where the scores disagree): K4-MC-MUL1 88.1% (pass 1 88.9%, pass 2 87.4%) and ERNIE K4-MC 93.9% (94.9%, 92.9%), 396 requests each. By flexible-extract (the last option letter in the reply): 87.4% and 85.1%. The question set is public; contamination or benchmark-specific tuning was not assessed for either checkpoint, so these read as performance on this set. GLM and ERNIE are different model families; these compare as task scores only.",
+   "class": "descriptive",
+   "status": "protocol",
+   "quantity": "accuracy, stated final answer and flexible-extract",
+   "sign": "none",
+   "unit": "request",
+   "n": "198 questions x 2 passes per arm",
+   "interval": "none (see V8-SQ-ernie-mul1 for the paired interval)",
+   "scope": {
+    "engine": "CuteAFD v8.0.0 (tag commit 1f907a1a9; coordinator image sha256:5d79d76218a09b9d6df4534c369e43543a68905e1e0e1ffcc2151bdcec2b5b12), launcher unmodified except a local infiniband guard",
+    "checkpoint": "GLM-5.3-Flash K4-MC-MUL1 @ 1bca67fe, CORE_VIEW=k8-compact (drafter DFlash2 @ bf582e4e; MLA KV fp8); ERNIE-5.5-Flash-Preview K4-MC @ 09ff8d43, CORE_VIEW=k8-compact (bundled drafter; MLA KV i8; HOST_CACHE_BYTES=0)",
+    "items": "198 graduate-level science multiple-choice questions (public benchmark), two passes, seeds 1234 and 1235",
+    "context": "short prompts, long replies",
+    "path": "generation (temperature 1.0, top_p 0.95, thinking on, concurrency 8, reply cap 327,680 tokens)",
+    "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+   },
+   "family": "descriptive, outside any family",
+   "replication": "none",
+   "evidence": [
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/science_questions/mul1/correct_stated_pct",
+     "what": "mul1 correct_stated_pct",
+     "value": {
+      "all": 88.131,
+      "p1": 88.889,
+      "p2": 87.374
+     }
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/science_questions/mul1/correct_flex_pct",
+     "what": "mul1 correct_flex_pct",
+     "value": {
+      "all": 87.374,
+      "p1": 88.384,
+      "p2": 86.364
+     }
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/science_questions/mul1/requests",
+     "what": "mul1 requests",
+     "value": 396
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/science_questions/ernie/correct_stated_pct",
+     "what": "ernie correct_stated_pct",
+     "value": {
+      "all": 93.939,
+      "p1": 94.949,
+      "p2": 92.929
+     }
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/science_questions/ernie/correct_flex_pct",
+     "what": "ernie correct_flex_pct",
+     "value": {
+      "all": 85.101,
+      "p1": 83.333,
+      "p2": 86.869
+     }
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/science_questions/ernie/requests",
+     "what": "ernie requests",
+     "value": 396
+    }
+   ],
+   "engine_scope": {
+    "cuteafd": "v8.0.0",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "Measured on CuteAFD v8.0.0 (tag commit 1f907a1a9, image sha256:5d79d762...). Quality only; speed was measured but is not published. Not measured on any other version; its results are not claimed for later versions or for v6.0.0 or earlier. The K4-Core-K6 tool-use comparison against v4.0.0 carries its own scope."
+   }
+  },
+  {
+   "id": "V8-SQ-ernie-mul1",
+   "run": "2026-12-07-v8-study",
+   "goal": "V8-science",
+   "question": "Paired by question, does ERNIE K4-MC score differently from GLM K4-MC-MUL1 by the stated answer?",
+   "statement": "Yes: ERNIE − MUL1 +5.8 percentage points, 95% interval [+2.8, +9.1], 198 questions (each question's mean over its two passes). The two checkpoints share the expert encoding (4-bit, MUL1 codebook) and the k8-compact core view; they differ in model family, KV record format (GLM fp8, ERNIE i8), drafter and thinking switch, and ERNIE ran with HOST_CACHE_BYTES=0. This is a difference between two quantized models on one engine, not an engine effect.",
+   "class": "difference",
+   "status": "protocol",
+   "quantity": "accuracy by stated answer, ERNIE − MUL1, question-paired",
+   "sign": "ERNIE − MUL1: above 0 = ERNIE higher",
+   "unit": "question",
+   "n": "198 questions",
+   "interval": "95% percentile bootstrap over questions, 10,000 draws, random.Random(20261204)",
+   "scope": {
+    "engine": "CuteAFD v8.0.0 (tag commit 1f907a1a9; coordinator image sha256:5d79d76218a09b9d6df4534c369e43543a68905e1e0e1ffcc2151bdcec2b5b12), launcher unmodified except a local infiniband guard",
+    "checkpoint": "GLM-5.3-Flash K4-MC-MUL1 @ 1bca67fe, CORE_VIEW=k8-compact (drafter DFlash2 @ bf582e4e; MLA KV fp8); ERNIE-5.5-Flash-Preview K4-MC @ 09ff8d43, CORE_VIEW=k8-compact (bundled drafter; MLA KV i8; HOST_CACHE_BYTES=0)",
+    "items": "198 graduate-level science multiple-choice questions (public benchmark), two passes, seeds 1234 and 1235",
+    "context": "short prompts, long replies",
+    "path": "generation (temperature 1.0, top_p 0.95, thinking on, concurrency 8, reply cap 327,680 tokens)",
+    "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+   },
+   "family": "descriptive, outside any family",
+   "replication": "none",
+   "evidence": [
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/science_questions/ernie_minus_mul1/correct_stated",
+     "what": "stated answer",
+     "value": {
+      "estimate_pp": 5.81,
+      "ci95_pp": [
+       2.78,
+       9.09
+      ],
+      "questions": 198
+     }
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/science_questions/ernie_minus_mul1/bootstrap",
+     "what": "interval",
+     "value": "95% percentile, 10,000 draws, random.Random(20261204)"
+    }
+   ],
+   "engine_scope": {
+    "cuteafd": "v8.0.0",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "Measured on CuteAFD v8.0.0 (tag commit 1f907a1a9, image sha256:5d79d762...). Quality only; speed was measured but is not published. Not measured on any other version; its results are not claimed for later versions or for v6.0.0 or earlier. The K4-Core-K6 tool-use comparison against v4.0.0 carries its own scope."
+   }
+  },
+  {
+   "id": "V8-SQ-ernie-mul1-flex",
+   "run": "2026-12-07-v8-study",
+   "goal": "V8-science",
+   "question": "Paired by question, do the two arms differ by flexible-extract?",
+   "statement": "Not detected: ERNIE − MUL1 −2.3 percentage points, 95% interval [−6.6, +2.0]. Flexible-extract under-scores ERNIE's answer style (V8-SQ-scoring).",
+   "class": "not detected",
+   "status": "protocol",
+   "quantity": "accuracy by flexible-extract, ERNIE − MUL1, question-paired",
+   "sign": "ERNIE − MUL1: above 0 = ERNIE higher",
+   "unit": "question",
+   "n": "198 questions",
+   "interval": "95% percentile bootstrap over questions, 10,000 draws, random.Random(20261204)",
+   "scope": {
+    "engine": "CuteAFD v8.0.0 (tag commit 1f907a1a9; coordinator image sha256:5d79d76218a09b9d6df4534c369e43543a68905e1e0e1ffcc2151bdcec2b5b12), launcher unmodified except a local infiniband guard",
+    "checkpoint": "GLM-5.3-Flash K4-MC-MUL1 @ 1bca67fe, CORE_VIEW=k8-compact (drafter DFlash2 @ bf582e4e; MLA KV fp8); ERNIE-5.5-Flash-Preview K4-MC @ 09ff8d43, CORE_VIEW=k8-compact (bundled drafter; MLA KV i8; HOST_CACHE_BYTES=0)",
+    "items": "198 graduate-level science multiple-choice questions (public benchmark), two passes, seeds 1234 and 1235",
+    "context": "short prompts, long replies",
+    "path": "generation (temperature 1.0, top_p 0.95, thinking on, concurrency 8, reply cap 327,680 tokens)",
+    "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+   },
+   "family": "descriptive, outside any family",
+   "replication": "none",
+   "evidence": [
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/science_questions/ernie_minus_mul1/correct_flex",
+     "what": "flexible-extract",
+     "value": {
+      "estimate_pp": -2.27,
+      "ci95_pp": [
+       -6.57,
+       2.02
+      ],
+      "questions": 198
+     }
+    }
+   ],
+   "bound": "an ERNIE − MUL1 difference between −6.6 and +2.0 percentage points by flexible-extract is not excluded",
+   "engine_scope": {
+    "cuteafd": "v8.0.0",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "Measured on CuteAFD v8.0.0 (tag commit 1f907a1a9, image sha256:5d79d762...). Quality only; speed was measured but is not published. Not measured on any other version; its results are not claimed for later versions or for v6.0.0 or earlier. The K4-Core-K6 tool-use comparison against v4.0.0 carries its own scope."
+   }
+  },
+  {
+   "id": "V8-SQ-scoring",
+   "run": "2026-12-07-v8-study",
+   "goal": "V8-science",
+   "question": "Why do the two scores disagree for ERNIE?",
+   "statement": "ERNIE states its answer and then reviews the options it rejected, and flexible-extract takes the last option letter it finds, so it scores ERNIE 8.84 points below the stated answer (MUL1: 0.76). Every reply whose two scores disagreed on correctness was read by hand: 38 for ERNIE, where the adjudicator's stated answer was right on 36, one reply hedged between two options without committing (left incorrect, though flexible-extract credited it) and one committed to a final option after naming another (corrected to correct), so 37 still differ after the hand reads; 3 for MUL1, where the adjudicator was right on all 3. Reply text and the adjudicator's parser are not published.",
+   "class": "descriptive",
+   "status": "protocol",
+   "quantity": "stated − flexible-extract accuracy; disagreements read by hand",
+   "sign": "stated − flex: above 0 = flex lower",
+   "unit": "request",
+   "n": "396 requests per arm",
+   "interval": "none (counts)",
+   "scope": {
+    "engine": "CuteAFD v8.0.0 (tag commit 1f907a1a9; coordinator image sha256:5d79d76218a09b9d6df4534c369e43543a68905e1e0e1ffcc2151bdcec2b5b12), launcher unmodified except a local infiniband guard",
+    "checkpoint": "GLM-5.3-Flash K4-MC-MUL1 @ 1bca67fe, CORE_VIEW=k8-compact (drafter DFlash2 @ bf582e4e; MLA KV fp8); ERNIE-5.5-Flash-Preview K4-MC @ 09ff8d43, CORE_VIEW=k8-compact (bundled drafter; MLA KV i8; HOST_CACHE_BYTES=0)",
+    "items": "198 graduate-level science multiple-choice questions (public benchmark), two passes, seeds 1234 and 1235",
+    "context": "short prompts, long replies",
+    "path": "generation (temperature 1.0, top_p 0.95, thinking on, concurrency 8, reply cap 327,680 tokens)",
+    "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+   },
+   "family": "descriptive, outside any family",
+   "replication": "none",
+   "evidence": [
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/science_questions/mul1/stated_minus_flex_pp",
+     "what": "mul1 stated_minus_flex_pp",
+     "value": 0.76
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/science_questions/mul1/scoring_disagreements",
+     "what": "mul1 scoring_disagreements",
+     "value": 3
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/science_questions/mul1/hand_read",
+     "what": "mul1 hand_read",
+     "value": {
+      "disagreements_read": 3,
+      "adjudicator_right": 3,
+      "left_incorrect_no_single_answer": 0,
+      "corrected_by_hand": 0
+     }
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/science_questions/ernie/stated_minus_flex_pp",
+     "what": "ernie stated_minus_flex_pp",
+     "value": 8.84
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/science_questions/ernie/scoring_disagreements",
+     "what": "ernie scoring_disagreements",
+     "value": 38
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/science_questions/ernie/hand_read",
+     "what": "ernie hand_read",
+     "value": {
+      "disagreements_read": 38,
+      "adjudicator_right": 36,
+      "left_incorrect_no_single_answer": 1,
+      "corrected_by_hand": 1
+     }
+    }
+   ],
+   "engine_scope": {
+    "cuteafd": "v8.0.0",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "Measured on CuteAFD v8.0.0 (tag commit 1f907a1a9, image sha256:5d79d762...). Quality only; speed was measured but is not published. Not measured on any other version; its results are not claimed for later versions or for v6.0.0 or earlier. The K4-Core-K6 tool-use comparison against v4.0.0 carries its own scope."
+   }
+  },
+  {
+   "id": "V8-SQ-endings",
+   "run": "2026-12-07-v8-study",
+   "goal": "V8-science",
+   "question": "How do the science-question replies end?",
+   "statement": "ERNIE K4-MC: all 396 replies ended on their own. K4-MC-MUL1: 390 ended on their own, 4 reached the 327,680-token reply cap (pass 2, questions 13, 69, 79, 147) and 2 were ended early by the engine's loop abort as repeating (pass 2: question 12 at 5,776 tokens, request 1277, rule fast; question 127 at 24,913 tokens, request 1392, rule repeat). Unfinished replies count as incorrect: the six are 1.5% of MUL1's requests, about 1.5 points of its score. Median reply length (thinking included): ERNIE 3,982 tokens, MUL1 3,312.",
+   "class": "descriptive",
+   "status": "protocol",
+   "quantity": "ending per request; reply tokens",
+   "sign": "none",
+   "unit": "request",
+   "n": "396 requests per arm",
+   "interval": "none (counts and medians)",
+   "scope": {
+    "engine": "CuteAFD v8.0.0 (tag commit 1f907a1a9; coordinator image sha256:5d79d76218a09b9d6df4534c369e43543a68905e1e0e1ffcc2151bdcec2b5b12), launcher unmodified except a local infiniband guard",
+    "checkpoint": "GLM-5.3-Flash K4-MC-MUL1 @ 1bca67fe, CORE_VIEW=k8-compact (drafter DFlash2 @ bf582e4e; MLA KV fp8); ERNIE-5.5-Flash-Preview K4-MC @ 09ff8d43, CORE_VIEW=k8-compact (bundled drafter; MLA KV i8; HOST_CACHE_BYTES=0)",
+    "items": "198 graduate-level science multiple-choice questions (public benchmark), two passes, seeds 1234 and 1235",
+    "context": "short prompts, long replies",
+    "path": "generation (temperature 1.0, top_p 0.95, thinking on, concurrency 8, reply cap 327,680 tokens)",
+    "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W"
+   },
+   "family": "descriptive, outside any family",
+   "replication": "none",
+   "evidence": [
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/science_questions/mul1/endings",
+     "what": "mul1 endings",
+     "value": {
+      "stop": 390,
+      "reply_cap": 4,
+      "loop_abort": 2,
+      "length_other": 0
+     }
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/science_questions/mul1/endings_unfinished",
+     "what": "mul1 endings_unfinished",
+     "value": {
+      "p2q12": "loop_abort",
+      "p2q13": "reply_cap",
+      "p2q69": "reply_cap",
+      "p2q79": "reply_cap",
+      "p2q127": "loop_abort",
+      "p2q147": "reply_cap"
+     }
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/science_questions/mul1/loop_abort_events",
+     "what": "mul1 loop_abort_events",
+     "value": [
+      {
+       "request_id": "1277",
+       "rule": "fast",
+       "period": 83,
+       "pass": 2,
+       "question": 12,
+       "reply_tokens": 5776
+      },
+      {
+       "request_id": "1392",
+       "rule": "repeat",
+       "period": 1798,
+       "pass": 2,
+       "question": 127,
+       "reply_tokens": 24913
+      }
+     ]
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/science_questions/mul1/unfinished_scored_correct",
+     "what": "mul1 unfinished_scored_correct",
+     "value": 0
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/science_questions/mul1/unfinished_pct_of_requests",
+     "what": "mul1 unfinished_pct_of_requests",
+     "value": 1.515
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/science_questions/mul1/reply_tokens",
+     "what": "mul1 reply_tokens",
+     "value": {
+      "median": 3312.0,
+      "mean": 13966,
+      "p90": 31893,
+      "max": 327680
+     }
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/science_questions/ernie/endings",
+     "what": "ernie endings",
+     "value": {
+      "stop": 396,
+      "reply_cap": 0,
+      "loop_abort": 0,
+      "length_other": 0
+     }
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/science_questions/ernie/endings_unfinished",
+     "what": "ernie endings_unfinished",
+     "value": {}
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/science_questions/ernie/loop_abort_events",
+     "what": "ernie loop_abort_events",
+     "value": []
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/science_questions/ernie/unfinished_scored_correct",
+     "what": "ernie unfinished_scored_correct",
+     "value": 0
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/science_questions/ernie/unfinished_pct_of_requests",
+     "what": "ernie unfinished_pct_of_requests",
+     "value": 0.0
+    },
+    {
+     "file": "results/2026-12-07-v8-study/SUMMARY.json",
+     "pointer": "/science_questions/ernie/reply_tokens",
+     "what": "ernie reply_tokens",
+     "value": {
+      "median": 3982.0,
+      "mean": 11088,
+      "p90": 26821,
+      "max": 163124
+     }
+    },
+    {
+     "file": "results/2026-12-07-v8-study/analysis/loop-abort-lines.txt",
+     "what": "the loop-abort lines"
+    }
+   ],
+   "engine_scope": {
+    "cuteafd": "v8.0.0",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "Measured on CuteAFD v8.0.0 (tag commit 1f907a1a9, image sha256:5d79d762...). Quality only; speed was measured but is not published. Not measured on any other version; its results are not claimed for later versions or for v6.0.0 or earlier. The K4-Core-K6 tool-use comparison against v4.0.0 carries its own scope."
+   }
+  },
+  {
+   "run": "2026-12-08-v8-panel",
+   "status": "protocol",
+   "family": "panel, seven comparisons (no multiplicity correction)",
+   "replication": "none",
+   "id": "V8P-MRCR",
+   "goal": "V8P-recall",
+   "question": "Paired by item, does EXLR8 K4 score differently from MUL1 on MRCR 8-needle?",
+   "statement": "Not detected: mean score MUL1 0.618, EXLR8 0.620; EXLR8 − MUL1 +0.002, 95% interval [-0.064, +0.069], 90 items. By length: 64K-128K +0.016 [-0.069, +0.102] (60 items); 128K-256K -0.026 [-0.129, +0.078] (30). Both arms score lower at 128K-256K.",
+   "class": "not detected",
+   "quantity": "MRCR score (0-1), EXLR8 − MUL1, item-paired",
+   "sign": "EXLR8 − MUL1: above 0 = EXLR8 higher",
+   "unit": "item (mean of two passes)",
+   "n": "90 items x 2 passes",
+   "interval": "95% percentile paired bootstrap, 10,000 resamples, seed 20261204 (the scorer's own)",
+   "scope": {
+    "engine": "CuteAFD v8.0.0 (tag commit 1f907a1a9; coordinator image sha256:5d79d76218a09b9d6df4534c369e43543a68905e1e0e1ffcc2151bdcec2b5b12), launcher unmodified except a local infiniband guard",
+    "checkpoint": "GLM-5.3-Flash K4-MC-MUL1 @ 1bca67fe, CORE_VIEW=k8-compact; kindlingai EXLR8 K4 @ 867580ab, manifest k4 (one-host SparkNest store); both drafter DFlash2 @ bf582e4e",
+    "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W",
+    "items": "MRCR 8-needle, 90 items (60 at 64K-128K, 30 at 128K-256K GLM tokens)",
+    "context": "64K-256K prompt tokens",
+    "path": "generation (temperature 1.0, top_p 0.95, thinking on, concurrency 8, reply cap 262,144 tokens)"
+   },
+   "evidence": [
+    {
+     "file": "results/2026-12-08-v8-panel/SUMMARY.json",
+     "pointer": "/mrcr/mean",
+     "what": "mean score",
+     "value": {
+      "mul1": 0.6183,
+      "exlr8-k4": 0.6201
+     }
+    },
+    {
+     "file": "results/2026-12-08-v8-panel/SUMMARY.json",
+     "pointer": "/mrcr/exlr8_minus_mul1/overall/diff",
+     "what": "difference",
+     "value": 0.0019
+    },
+    {
+     "file": "results/2026-12-08-v8-panel/SUMMARY.json",
+     "pointer": "/mrcr/exlr8_minus_mul1/overall/ci95",
+     "what": "interval",
+     "value": [
+      -0.0638,
+      0.0687
+     ]
+    },
+    {
+     "file": "results/2026-12-08-v8-panel/SUMMARY.json",
+     "pointer": "/mrcr/exlr8_minus_mul1/bins",
+     "what": "by length",
+     "value": {
+      "128k-256k": {
+       "n": 30,
+       "mean_a": 0.5632,
+       "mean_b": 0.5369,
+       "diff": -0.0263,
+       "ci95": [
+        -0.1288,
+        0.0777
+       ],
+       "share_b_gt_a": 0.3263,
+       "units": 30,
+       "questions": 30
+      },
+      "64k-128k": {
+       "n": 60,
+       "mean_a": 0.6458,
+       "mean_b": 0.6617,
+       "diff": 0.0159,
+       "ci95": [
+        -0.0688,
+        0.102
+       ],
+       "share_b_gt_a": 0.6374,
+       "units": 60,
+       "questions": 60
+      }
+     }
+    }
+   ],
+   "bound": "a difference from −0.0638 to +0.0687 in mean score is not excluded",
+   "engine_scope": {
+    "cuteafd": "v8.0.0",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "Measured on CuteAFD v8.0.0 (tag commit 1f907a1a9, image sha256:5d79d762...). Quality and behaviour only. Not measured on any other version; its results are not claimed for later versions or for v6.0.0 or earlier."
+   }
+  },
+  {
+   "run": "2026-12-08-v8-panel",
+   "status": "protocol",
+   "family": "descriptive, outside any family",
+   "replication": "none",
+   "id": "V8P-MRCR-endings",
+   "goal": "V8P-recall",
+   "question": "How do the MRCR replies end?",
+   "statement": "MUL1: 173 of 180 ended on their own, 5 were ended by the engine's loop abort and 2 reached the 262,144-token cap. EXLR8: 171, 8 and 1. Unfinished replies are scored on whatever content they hold. Every prompt's token count matched the frozen item list.",
+   "class": "descriptive",
+   "quantity": "ending per request",
+   "sign": "none",
+   "unit": "request",
+   "n": "180 requests per arm",
+   "interval": "none (counts)",
+   "scope": {
+    "engine": "CuteAFD v8.0.0 (tag commit 1f907a1a9; coordinator image sha256:5d79d76218a09b9d6df4534c369e43543a68905e1e0e1ffcc2151bdcec2b5b12), launcher unmodified except a local infiniband guard",
+    "checkpoint": "GLM-5.3-Flash K4-MC-MUL1 @ 1bca67fe, CORE_VIEW=k8-compact; kindlingai EXLR8 K4 @ 867580ab, manifest k4 (one-host SparkNest store); both drafter DFlash2 @ bf582e4e",
+    "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W",
+    "items": "MRCR 8-needle, 90 items x 2 passes",
+    "context": "64K-256K prompt tokens",
+    "path": "generation (reply cap 262,144 tokens)"
+   },
+   "evidence": [
+    {
+     "file": "results/2026-12-08-v8-panel/SUMMARY.json",
+     "pointer": "/mrcr/endings",
+     "what": "endings",
+     "value": {
+      "mul1": {
+       "stop": 173,
+       "loop_abort": 5,
+       "reply_cap": 2
+      },
+      "exlr8-k4": {
+       "stop": 171,
+       "loop_abort": 8,
+       "reply_cap": 1
+      }
+     }
+    },
+    {
+     "file": "results/2026-12-08-v8-panel/SUMMARY.json",
+     "pointer": "/mrcr/prompt_tokens_delta_nonzero",
+     "what": "prompt-token mismatches",
+     "value": {
+      "mul1": 0,
+      "exlr8-k4": 0
+     }
+    }
+   ],
+   "engine_scope": {
+    "cuteafd": "v8.0.0",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "Measured on CuteAFD v8.0.0 (tag commit 1f907a1a9, image sha256:5d79d762...). Quality and behaviour only. Not measured on any other version; its results are not claimed for later versions or for v6.0.0 or earlier."
+   }
+  },
+  {
+   "run": "2026-12-08-v8-panel",
+   "status": "protocol",
+   "family": "panel, seven comparisons (no multiplicity correction)",
+   "replication": "none",
+   "id": "V8P-BFCL-long",
+   "goal": "V8P-tools",
+   "question": "Paired by entry, does EXLR8 K4 pass BFCL v4 multi_turn_long_context entries as often as MUL1?",
+   "statement": "EXLR8 passed 124 of 200, MUL1 134: EXLR8 − MUL1 -5.0 points, 95% interval [-10.0, -0.5]. Over both subsets EXLR8's failures are more often a wrong end state (97 vs 77); empty turns and wrong outputs are about equal. One of seven panel comparisons, at about 10-point resolution; an interval that excludes 0 is a lead, not a settled difference.",
+   "class": "difference",
+   "quantity": "pass rate, EXLR8 − MUL1, entry-paired",
+   "sign": "EXLR8 − MUL1: above 0 = EXLR8 higher",
+   "unit": "entry",
+   "n": "200 entries",
+   "interval": "95% percentile paired bootstrap, 10,000 resamples, seed 20261204",
+   "scope": {
+    "engine": "CuteAFD v8.0.0 (tag commit 1f907a1a9; coordinator image sha256:5d79d76218a09b9d6df4534c369e43543a68905e1e0e1ffcc2151bdcec2b5b12), launcher unmodified except a local infiniband guard",
+    "checkpoint": "GLM-5.3-Flash K4-MC-MUL1 @ 1bca67fe, CORE_VIEW=k8-compact; kindlingai EXLR8 K4 @ 867580ab, manifest k4 (one-host SparkNest store); both drafter DFlash2 @ bf582e4e",
+    "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W",
+    "items": "BFCL v4 multi-turn: 200 multi_turn_long_context + 100 multi_turn_miss_param entries",
+    "context": "as each entry (multi-turn, up to 20 steps per turn)",
+    "path": "generation, function calling (temperature 0.001, thinking on, earlier reasoning kept, reply cap 32,768 per request)"
+   },
+   "evidence": [
+    {
+     "file": "results/2026-12-08-v8-panel/SUMMARY.json",
+     "pointer": "/bfcl/arms/mul1/passed",
+     "what": "mul1 passed",
+     "value": {
+      "multi_turn_long_context": 134,
+      "multi_turn_miss_param": 53
+     }
+    },
+    {
+     "file": "results/2026-12-08-v8-panel/SUMMARY.json",
+     "pointer": "/bfcl/arms/exlr8-k4/passed",
+     "what": "exlr8 passed",
+     "value": {
+      "multi_turn_long_context": 124,
+      "multi_turn_miss_param": 46
+     }
+    },
+    {
+     "file": "results/2026-12-08-v8-panel/SUMMARY.json",
+     "pointer": "/bfcl/exlr8_minus_mul1/multi_turn_long_context/estimate",
+     "what": "difference",
+     "value": -0.05
+    },
+    {
+     "file": "results/2026-12-08-v8-panel/SUMMARY.json",
+     "pointer": "/bfcl/exlr8_minus_mul1/multi_turn_long_context/ci95",
+     "what": "interval",
+     "value": [
+      -0.1,
+      -0.005
+     ]
+    },
+    {
+     "file": "results/2026-12-08-v8-panel/SUMMARY.json",
+     "pointer": "/bfcl/arms/mul1/failures",
+     "what": "mul1 failures",
+     "value": {
+      "instance_state_mismatch": 77,
+      "execution_response_mismatch": 27,
+      "empty_turn_model_response": 9
+     }
+    },
+    {
+     "file": "results/2026-12-08-v8-panel/SUMMARY.json",
+     "pointer": "/bfcl/arms/exlr8-k4/failures",
+     "what": "exlr8 failures",
+     "value": {
+      "instance_state_mismatch": 97,
+      "execution_response_mismatch": 25,
+      "empty_turn_model_response": 8
+     }
+    }
+   ],
+   "engine_scope": {
+    "cuteafd": "v8.0.0",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "Measured on CuteAFD v8.0.0 (tag commit 1f907a1a9, image sha256:5d79d762...). Quality and behaviour only. Not measured on any other version; its results are not claimed for later versions or for v6.0.0 or earlier."
+   }
+  },
+  {
+   "run": "2026-12-08-v8-panel",
+   "status": "protocol",
+   "family": "panel, seven comparisons (no multiplicity correction)",
+   "replication": "none",
+   "id": "V8P-BFCL-miss",
+   "goal": "V8P-tools",
+   "question": "Paired by entry, does EXLR8 K4 pass BFCL v4 multi_turn_miss_param entries as often as MUL1?",
+   "statement": "Not detected: EXLR8 46 of 100, MUL1 53; EXLR8 − MUL1 -7.0 points, 95% interval [-16.0, +2.0] (every other entry of 200).",
+   "class": "not detected",
+   "quantity": "pass rate, EXLR8 − MUL1, entry-paired",
+   "sign": "EXLR8 − MUL1: above 0 = EXLR8 higher",
+   "unit": "entry",
+   "n": "100 entries",
+   "interval": "95% percentile paired bootstrap, 10,000 resamples, seed 20261204",
+   "scope": {
+    "engine": "CuteAFD v8.0.0 (tag commit 1f907a1a9; coordinator image sha256:5d79d76218a09b9d6df4534c369e43543a68905e1e0e1ffcc2151bdcec2b5b12), launcher unmodified except a local infiniband guard",
+    "checkpoint": "GLM-5.3-Flash K4-MC-MUL1 @ 1bca67fe, CORE_VIEW=k8-compact; kindlingai EXLR8 K4 @ 867580ab, manifest k4 (one-host SparkNest store); both drafter DFlash2 @ bf582e4e",
+    "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W",
+    "items": "BFCL v4 multi-turn: 200 multi_turn_long_context + 100 multi_turn_miss_param entries",
+    "context": "as each entry (multi-turn, up to 20 steps per turn)",
+    "path": "generation, function calling (temperature 0.001, thinking on, earlier reasoning kept, reply cap 32,768 per request)"
+   },
+   "evidence": [
+    {
+     "file": "results/2026-12-08-v8-panel/SUMMARY.json",
+     "pointer": "/bfcl/exlr8_minus_mul1/multi_turn_miss_param/estimate",
+     "what": "difference",
+     "value": -0.07
+    },
+    {
+     "file": "results/2026-12-08-v8-panel/SUMMARY.json",
+     "pointer": "/bfcl/exlr8_minus_mul1/multi_turn_miss_param/ci95",
+     "what": "interval",
+     "value": [
+      -0.16,
+      0.02
+     ]
+    }
+   ],
+   "bound": "a difference from −16.0 to +2.0 points is not excluded",
+   "engine_scope": {
+    "cuteafd": "v8.0.0",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "Measured on CuteAFD v8.0.0 (tag commit 1f907a1a9, image sha256:5d79d762...). Quality and behaviour only. Not measured on any other version; its results are not claimed for later versions or for v6.0.0 or earlier."
+   }
+  },
+  {
+   "run": "2026-12-08-v8-panel",
+   "status": "protocol",
+   "family": "panel, seven comparisons (no multiplicity correction)",
+   "replication": "none",
+   "id": "V8P-LOCA-32k",
+   "goal": "V8P-agent",
+   "question": "Paired by task and seed, does EXLR8 K4 complete LOCA-bench 32K tasks as often as MUL1?",
+   "statement": "EXLR8 completed 42 of 45, MUL1 35: EXLR8 − MUL1 +15.6 points, 95% interval [+2.2, +28.9]. The environments are the same tasks and seeds with time-shifted data, not byte-identical inputs (README). One of seven panel comparisons, at about 10-point resolution; an interval that excludes 0 is a lead, not a settled difference.",
+   "class": "difference",
+   "quantity": "task success, EXLR8 − MUL1, paired by task and environment seed",
+   "sign": "EXLR8 − MUL1: above 0 = EXLR8 higher",
+   "unit": "task and environment seed",
+   "n": "45",
+   "interval": "95% percentile paired bootstrap, 10,000 resamples, seed 20261204",
+   "scope": {
+    "engine": "CuteAFD v8.0.0 (tag commit 1f907a1a9; coordinator image sha256:5d79d76218a09b9d6df4534c369e43543a68905e1e0e1ffcc2151bdcec2b5b12), launcher unmodified except a local infiniband guard",
+    "checkpoint": "GLM-5.3-Flash K4-MC-MUL1 @ 1bca67fe, CORE_VIEW=k8-compact; kindlingai EXLR8 K4 @ 867580ab, manifest k4 (one-host SparkNest store); both drafter DFlash2 @ bf582e4e",
+    "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W",
+    "items": "LOCA-bench, 15 tasks x environment seeds 42/123/456, 32K tokens of environment data",
+    "context": "up to 128,000 cl100k tokens per request (oldest turns dropped when full)",
+    "path": "generation, function calling, react loop (temperature 1.0, top_p 1.0, thinking on, earlier reasoning kept, reply cap 32,768, at most 500 tool uses)"
+   },
+   "evidence": [
+    {
+     "file": "results/2026-12-08-v8-panel/SUMMARY.json",
+     "pointer": "/loca/sizes/32k/passed",
+     "what": "passed",
+     "value": {
+      "mul1": 35,
+      "exlr8-k4": 42
+     }
+    },
+    {
+     "file": "results/2026-12-08-v8-panel/SUMMARY.json",
+     "pointer": "/loca/sizes/32k/exlr8_minus_mul1/estimate",
+     "what": "difference",
+     "value": 0.1556
+    },
+    {
+     "file": "results/2026-12-08-v8-panel/SUMMARY.json",
+     "pointer": "/loca/sizes/32k/exlr8_minus_mul1/ci95",
+     "what": "interval",
+     "value": [
+      0.0222,
+      0.2889
+     ]
+    }
+   ],
+   "engine_scope": {
+    "cuteafd": "v8.0.0",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "Measured on CuteAFD v8.0.0 (tag commit 1f907a1a9, image sha256:5d79d762...). Quality and behaviour only. Not measured on any other version; its results are not claimed for later versions or for v6.0.0 or earlier."
+   }
+  },
+  {
+   "run": "2026-12-08-v8-panel",
+   "status": "protocol",
+   "family": "panel, seven comparisons (no multiplicity correction)",
+   "replication": "none",
+   "id": "V8P-LOCA-128k",
+   "goal": "V8P-agent",
+   "question": "Paired by task and seed, does EXLR8 K4 complete LOCA-bench 128K tasks as often as MUL1?",
+   "statement": "Not detected: EXLR8 17 of 45, MUL1 15; EXLR8 − MUL1 +4.4 points, 95% interval [-8.9, +17.8]. Both arms complete far fewer tasks than at 32K. At 128K the environment holds more than the conversation window and more task-states are trimmed (V8P-LOCA-behaviour); which of the longer environment or the trimming lowers the rate was not tested.",
+   "class": "not detected",
+   "quantity": "task success, EXLR8 − MUL1, paired by task and environment seed",
+   "sign": "EXLR8 − MUL1: above 0 = EXLR8 higher",
+   "unit": "task and environment seed",
+   "n": "45",
+   "interval": "95% percentile paired bootstrap, 10,000 resamples, seed 20261204",
+   "scope": {
+    "engine": "CuteAFD v8.0.0 (tag commit 1f907a1a9; coordinator image sha256:5d79d76218a09b9d6df4534c369e43543a68905e1e0e1ffcc2151bdcec2b5b12), launcher unmodified except a local infiniband guard",
+    "checkpoint": "GLM-5.3-Flash K4-MC-MUL1 @ 1bca67fe, CORE_VIEW=k8-compact; kindlingai EXLR8 K4 @ 867580ab, manifest k4 (one-host SparkNest store); both drafter DFlash2 @ bf582e4e",
+    "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W",
+    "items": "LOCA-bench, 15 tasks x environment seeds 42/123/456, 128K tokens of environment data",
+    "context": "up to 128,000 cl100k tokens per request (oldest turns dropped when full)",
+    "path": "generation, function calling, react loop (temperature 1.0, top_p 1.0, thinking on, earlier reasoning kept, reply cap 32,768, at most 500 tool uses)"
+   },
+   "evidence": [
+    {
+     "file": "results/2026-12-08-v8-panel/SUMMARY.json",
+     "pointer": "/loca/sizes/128k/passed",
+     "what": "passed",
+     "value": {
+      "mul1": 15,
+      "exlr8-k4": 17
+     }
+    },
+    {
+     "file": "results/2026-12-08-v8-panel/SUMMARY.json",
+     "pointer": "/loca/sizes/128k/exlr8_minus_mul1/estimate",
+     "what": "difference",
+     "value": 0.0444
+    },
+    {
+     "file": "results/2026-12-08-v8-panel/SUMMARY.json",
+     "pointer": "/loca/sizes/128k/exlr8_minus_mul1/ci95",
+     "what": "interval",
+     "value": [
+      -0.0889,
+      0.1778
+     ]
+    }
+   ],
+   "bound": "a difference from −8.9 to +17.8 points is not excluded",
+   "engine_scope": {
+    "cuteafd": "v8.0.0",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "Measured on CuteAFD v8.0.0 (tag commit 1f907a1a9, image sha256:5d79d762...). Quality and behaviour only. Not measured on any other version; its results are not claimed for later versions or for v6.0.0 or earlier."
+   }
+  },
+  {
+   "run": "2026-12-08-v8-panel",
+   "status": "protocol",
+   "family": "descriptive, outside any family",
+   "replication": "none",
+   "id": "V8P-LOCA-behaviour",
+   "goal": "V8P-agent",
+   "question": "How do the LOCA-bench episodes behave at 128K?",
+   "statement": "MUL1 / EXLR8: 998 / 1075 model requests; conversation trimmed in 27 / 32 of 45 task-states (274 / 283 trim events); 2 / 2 tasks reached the 500-tool-use limit, each ending on an HTTP 400 for the turn sent without tool results (6 / 6 such requests, retries included); 3 / 2 calls to a tool not in the request refused by the engine and retried; 2 / 2 replies at the 32,768-token cap; largest prompt 94,276 / 93,316 GLM tokens. At 32K: trims in 14 / 15 task-states, no HTTP errors.",
+   "class": "descriptive",
+   "quantity": "requests, HTTP outcomes, trims, tool budget per task-state",
+   "sign": "none",
+   "unit": "task and environment seed",
+   "n": "45 per arm and size",
+   "interval": "none (counts)",
+   "scope": {
+    "engine": "CuteAFD v8.0.0 (tag commit 1f907a1a9; coordinator image sha256:5d79d76218a09b9d6df4534c369e43543a68905e1e0e1ffcc2151bdcec2b5b12), launcher unmodified except a local infiniband guard",
+    "checkpoint": "GLM-5.3-Flash K4-MC-MUL1 @ 1bca67fe, CORE_VIEW=k8-compact; kindlingai EXLR8 K4 @ 867580ab, manifest k4 (one-host SparkNest store); both drafter DFlash2 @ bf582e4e",
+    "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W",
+    "items": "LOCA-bench, 15 tasks x environment seeds 42/123/456, 128K tokens of environment data",
+    "context": "up to 128,000 cl100k tokens per request (oldest turns dropped when full)",
+    "path": "generation, function calling, react loop (temperature 1.0, top_p 1.0, thinking on, earlier reasoning kept, reply cap 32,768, at most 500 tool uses)"
+   },
+   "evidence": [
+    {
+     "file": "results/2026-12-08-v8-panel/SUMMARY.json",
+     "pointer": "/loca/sizes/128k/behaviour",
+     "what": "128K behaviour",
+     "value": {
+      "mul1": {
+       "requests": 998,
+       "unknown_tool_refusals": 3,
+       "http_400": 6,
+       "other_errors": 0,
+       "tool_budget_exhausted": 2,
+       "length_finishes": 2,
+       "task_states_trimmed": 27,
+       "trim_events": 274,
+       "max_prompt_tokens": 94276
+      },
+      "exlr8-k4": {
+       "requests": 1075,
+       "unknown_tool_refusals": 2,
+       "http_400": 6,
+       "other_errors": 0,
+       "tool_budget_exhausted": 2,
+       "length_finishes": 2,
+       "task_states_trimmed": 32,
+       "trim_events": 283,
+       "max_prompt_tokens": 93316
+      }
+     }
+    },
+    {
+     "file": "results/2026-12-08-v8-panel/SUMMARY.json",
+     "pointer": "/loca/sizes/32k/behaviour",
+     "what": "32K behaviour",
+     "value": {
+      "mul1": {
+       "requests": 662,
+       "unknown_tool_refusals": 0,
+       "http_400": 0,
+       "other_errors": 0,
+       "tool_budget_exhausted": 0,
+       "length_finishes": 1,
+       "task_states_trimmed": 14,
+       "trim_events": 60,
+       "max_prompt_tokens": 83979
+      },
+      "exlr8-k4": {
+       "requests": 698,
+       "unknown_tool_refusals": 0,
+       "http_400": 0,
+       "other_errors": 0,
+       "tool_budget_exhausted": 0,
+       "length_finishes": 0,
+       "task_states_trimmed": 15,
+       "trim_events": 38,
+       "max_prompt_tokens": 85753
+      }
+     }
+    }
+   ],
+   "engine_scope": {
+    "cuteafd": "v8.0.0",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "Measured on CuteAFD v8.0.0 (tag commit 1f907a1a9, image sha256:5d79d762...). Quality and behaviour only. Not measured on any other version; its results are not claimed for later versions or for v6.0.0 or earlier."
+   }
+  },
+  {
+   "run": "2026-12-08-v8-panel",
+   "status": "protocol",
+   "family": "descriptive, outside any family",
+   "replication": "none",
+   "id": "V8P-cache",
+   "goal": "V8P-cache",
+   "question": "Do the two checkpoints use the engine's prefix cache differently on the multi-turn tests?",
+   "statement": "Similar. Prefix-cache hit tokens per test, MUL1 / EXLR8: BFCL 36,799,765 / 38,245,092, LOCA 32K 24,566,569 / 26,481,211, LOCA 128K 47,256,855 / 51,211,094 (EXLR8 sent more LOCA requests). MRCR requests report no cached tokens in either arm. Counted from the server logs' hit lines (the BFCL and LOCA request logs do not carry cached-token counts). An observation for the EXLR8 prefix-continuation question, not a test of it.",
+   "class": "descriptive",
+   "quantity": "prefix-cache hit lines and tokens per test",
+   "sign": "none",
+   "unit": "test",
+   "n": "3 tests per arm",
+   "interval": "none (counts)",
+   "scope": {
+    "engine": "CuteAFD v8.0.0 (tag commit 1f907a1a9; coordinator image sha256:5d79d76218a09b9d6df4534c369e43543a68905e1e0e1ffcc2151bdcec2b5b12), launcher unmodified except a local infiniband guard",
+    "checkpoint": "GLM-5.3-Flash K4-MC-MUL1 @ 1bca67fe, CORE_VIEW=k8-compact; kindlingai EXLR8 K4 @ 867580ab, manifest k4 (one-host SparkNest store); both drafter DFlash2 @ bf582e4e",
+    "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W",
+    "items": "BFCL and LOCA requests",
+    "context": "multi-turn",
+    "path": "prefix cache (engine default)"
+   },
+   "evidence": [
+    {
+     "file": "results/2026-12-08-v8-panel/SUMMARY.json",
+     "pointer": "/prefix_cache_hits_by_test",
+     "what": "hits by test",
+     "value": {
+      "mul1": {
+       "bfcl": {
+        "hit_lines": 3356,
+        "hit_tokens": 36799765
+       },
+       "loca32k": {
+        "hit_lines": 591,
+        "hit_tokens": 24566569
+       },
+       "loca128k": {
+        "hit_lines": 851,
+        "hit_tokens": 47256855
+       }
+      },
+      "exlr8-k4": {
+       "bfcl": {
+        "hit_lines": 3377,
+        "hit_tokens": 38245092
+       },
+       "loca32k": {
+        "hit_lines": 651,
+        "hit_tokens": 26481211
+       },
+       "loca128k": {
+        "hit_lines": 926,
+        "hit_tokens": 51211094
+       }
+      }
+     }
+    },
+    {
+     "file": "results/2026-12-08-v8-panel/SUMMARY.json",
+     "pointer": "/mrcr/requests_with_cached_tokens",
+     "what": "MRCR requests with cached tokens",
+     "value": {
+      "mul1": 0,
+      "exlr8-k4": 0
+     }
+    }
+   ],
+   "engine_scope": {
+    "cuteafd": "v8.0.0",
+    "vllm_fork": null,
+    "applies_to_later_versions": false,
+    "note": "Measured on CuteAFD v8.0.0 (tag commit 1f907a1a9, image sha256:5d79d762...). Quality and behaviour only. Not measured on any other version; its results are not claimed for later versions or for v6.0.0 or earlier."
+   }
   }
  ],
  "syntheses": [

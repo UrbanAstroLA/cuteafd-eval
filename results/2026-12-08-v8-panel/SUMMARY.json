@@ -1,0 +1,313 @@
+{
+ "run": "2026-12-08-v8-panel",
+ "engine": "CuteAFD v8.0.0 (tag commit 1f907a1a9)",
+ "arms": {
+  "mul1": "GLM-5.3-Flash K4-MC-MUL1 (k8-compact)",
+  "exlr8-k4": "kindlingai EXLR8 K4 of GLM-5.3-Flash"
+ },
+ "direction": "exlr8-k4 - mul1",
+ "bootstrap": {
+  "resamples": 10000,
+  "seed": 20261204,
+  "interval": "95% percentile"
+ },
+ "mrcr": {
+  "items": 90,
+  "passes": [
+   1,
+   2
+  ],
+  "bins": {
+   "64k-128k": 60,
+   "128k-256k": 30
+  },
+  "scorer": "score_longctx.py (frozen): reference grader on reply content",
+  "dropped_missing": [],
+  "mean": {
+   "mul1": 0.6183,
+   "exlr8-k4": 0.6201
+  },
+  "mean_per_pass": {
+   "mul1": {
+    "1": 0.6241,
+    "2": 0.6125
+   },
+   "exlr8-k4": {
+    "1": 0.6098,
+    "2": 0.6305
+   }
+  },
+  "exlr8_minus_mul1": {
+   "overall": {
+    "n": 90,
+    "mean_a": 0.6183,
+    "mean_b": 0.6201,
+    "diff": 0.0019,
+    "ci95": [
+     -0.0638,
+     0.0687
+    ],
+    "share_b_gt_a": 0.5069,
+    "units": 90,
+    "questions": 90
+   },
+   "bins": {
+    "128k-256k": {
+     "n": 30,
+     "mean_a": 0.5632,
+     "mean_b": 0.5369,
+     "diff": -0.0263,
+     "ci95": [
+      -0.1288,
+      0.0777
+     ],
+     "share_b_gt_a": 0.3263,
+     "units": 30,
+     "questions": 30
+    },
+    "64k-128k": {
+     "n": 60,
+     "mean_a": 0.6458,
+     "mean_b": 0.6617,
+     "diff": 0.0159,
+     "ci95": [
+      -0.0688,
+      0.102
+     ],
+     "share_b_gt_a": 0.6374,
+     "units": 60,
+     "questions": 60
+    }
+   }
+  },
+  "endings": {
+   "mul1": {
+    "stop": 173,
+    "loop_abort": 5,
+    "reply_cap": 2
+   },
+   "exlr8-k4": {
+    "stop": 171,
+    "loop_abort": 8,
+    "reply_cap": 1
+   }
+  },
+  "driver_finish_classes": {
+   "mul1": {
+    "stop": 173,
+    "cap_loop": 5,
+    "cap": 2
+   },
+   "exlr8-k4": {
+    "stop": 171,
+    "cap": 6,
+    "cap_loop": 3
+   }
+  },
+  "reply_tokens_p50_p90_max": {
+   "mul1": [
+    1798,
+    17998,
+    262144
+   ],
+   "exlr8-k4": [
+    2144,
+    13028,
+    262144
+   ]
+  },
+  "requests_with_cached_tokens": {
+   "mul1": 0,
+   "exlr8-k4": 0
+  },
+  "prompt_tokens_delta_nonzero": {
+   "mul1": 0,
+   "exlr8-k4": 0
+  }
+ },
+ "bfcl": {
+  "entries": 300,
+  "subsets": {
+   "multi_turn_long_context": 200,
+   "multi_turn_miss_param": 100
+  },
+  "scorer": "bfcl evaluate (upstream), per entry",
+  "arms": {
+   "mul1": {
+    "passed": {
+     "multi_turn_long_context": 134,
+     "multi_turn_miss_param": 53
+    },
+    "failures": {
+     "instance_state_mismatch": 77,
+     "execution_response_mismatch": 27,
+     "empty_turn_model_response": 9
+    },
+    "requests": 3656
+   },
+   "exlr8-k4": {
+    "passed": {
+     "multi_turn_long_context": 124,
+     "multi_turn_miss_param": 46
+    },
+    "failures": {
+     "instance_state_mismatch": 97,
+     "execution_response_mismatch": 25,
+     "empty_turn_model_response": 8
+    },
+    "requests": 3681
+   }
+  },
+  "exlr8_minus_mul1": {
+   "multi_turn_long_context": {
+    "estimate": -0.05,
+    "ci95": [
+     -0.1,
+     -0.005
+    ],
+    "share_b_gt_a": 0.0136,
+    "units": 200,
+    "unit": "entry",
+    "n": 200
+   },
+   "multi_turn_miss_param": {
+    "estimate": -0.07,
+    "ci95": [
+     -0.16,
+     0.02
+    ],
+    "share_b_gt_a": 0.0486,
+    "units": 100,
+    "unit": "entry",
+    "n": 100
+   }
+  }
+ },
+ "loca": {
+  "task_states": 45,
+  "sizes": {
+   "32k": {
+    "passed": {
+     "mul1": 35,
+     "exlr8-k4": 42
+    },
+    "exlr8_minus_mul1": {
+     "estimate": 0.1556,
+     "ci95": [
+      0.0222,
+      0.2889
+     ],
+     "share_b_gt_a": 0.984,
+     "units": 45,
+     "unit": "task and environment seed",
+     "n": 45
+    },
+    "behaviour": {
+     "mul1": {
+      "requests": 662,
+      "unknown_tool_refusals": 0,
+      "http_400": 0,
+      "other_errors": 0,
+      "tool_budget_exhausted": 0,
+      "length_finishes": 1,
+      "task_states_trimmed": 14,
+      "trim_events": 60,
+      "max_prompt_tokens": 83979
+     },
+     "exlr8-k4": {
+      "requests": 698,
+      "unknown_tool_refusals": 0,
+      "http_400": 0,
+      "other_errors": 0,
+      "tool_budget_exhausted": 0,
+      "length_finishes": 0,
+      "task_states_trimmed": 15,
+      "trim_events": 38,
+      "max_prompt_tokens": 85753
+     }
+    }
+   },
+   "128k": {
+    "passed": {
+     "mul1": 15,
+     "exlr8-k4": 17
+    },
+    "exlr8_minus_mul1": {
+     "estimate": 0.0444,
+     "ci95": [
+      -0.0889,
+      0.1778
+     ],
+     "share_b_gt_a": 0.7098,
+     "units": 45,
+     "unit": "task and environment seed",
+     "n": 45
+    },
+    "behaviour": {
+     "mul1": {
+      "requests": 998,
+      "unknown_tool_refusals": 3,
+      "http_400": 6,
+      "other_errors": 0,
+      "tool_budget_exhausted": 2,
+      "length_finishes": 2,
+      "task_states_trimmed": 27,
+      "trim_events": 274,
+      "max_prompt_tokens": 94276
+     },
+     "exlr8-k4": {
+      "requests": 1075,
+      "unknown_tool_refusals": 2,
+      "http_400": 6,
+      "other_errors": 0,
+      "tool_budget_exhausted": 2,
+      "length_finishes": 2,
+      "task_states_trimmed": 32,
+      "trim_events": 283,
+      "max_prompt_tokens": 93316
+     }
+    }
+   }
+  }
+ },
+ "engine_loop_aborts_by_test": {
+  "mul1": {
+   "mrcr": 5
+  },
+  "exlr8-k4": {
+   "mrcr": 8,
+   "bfcl": 1
+  }
+ },
+ "prefix_cache_hits_by_test": {
+  "mul1": {
+   "bfcl": {
+    "hit_lines": 3356,
+    "hit_tokens": 36799765
+   },
+   "loca32k": {
+    "hit_lines": 591,
+    "hit_tokens": 24566569
+   },
+   "loca128k": {
+    "hit_lines": 851,
+    "hit_tokens": 47256855
+   }
+  },
+  "exlr8-k4": {
+   "bfcl": {
+    "hit_lines": 3377,
+    "hit_tokens": 38245092
+   },
+   "loca32k": {
+    "hit_lines": 651,
+    "hit_tokens": 26481211
+   },
+   "loca128k": {
+    "hit_lines": 926,
+    "hit_tokens": 51211094
+   }
+  }
+ },
+ "not_in_this_summary": "the protocol's third arm (ERNIE-5.5-Flash-Preview K4-MC)"
+}

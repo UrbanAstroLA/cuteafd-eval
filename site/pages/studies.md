@@ -59,3 +59,9 @@ with no finding yet; its headline gives the values as the run's own result file 
 
 {{study 2026-11-20-v6-context}}
 
+{{study 2026-12-07-v8-study}}
+
+{{study 2026-12-07-v8-exlr8}}
+
+{{study 2026-12-08-v8-panel}}
+

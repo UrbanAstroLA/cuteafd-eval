@@ -1,0 +1,514 @@
+[
+ {
+  "run": "2026-12-08-v8-panel",
+  "status": "protocol",
+  "family": "panel, seven comparisons (no multiplicity correction)",
+  "replication": "none",
+  "id": "V8P-MRCR",
+  "goal": "V8P-recall",
+  "question": "Paired by item, does EXLR8 K4 score differently from MUL1 on MRCR 8-needle?",
+  "statement": "Not detected: mean score MUL1 0.618, EXLR8 0.620; EXLR8 − MUL1 +0.002, 95% interval [-0.064, +0.069], 90 items. By length: 64K-128K +0.016 [-0.069, +0.102] (60 items); 128K-256K -0.026 [-0.129, +0.078] (30). Both arms score lower at 128K-256K.",
+  "class": "not detected",
+  "quantity": "MRCR score (0-1), EXLR8 − MUL1, item-paired",
+  "sign": "EXLR8 − MUL1: above 0 = EXLR8 higher",
+  "unit": "item (mean of two passes)",
+  "n": "90 items x 2 passes",
+  "interval": "95% percentile paired bootstrap, 10,000 resamples, seed 20261204 (the scorer's own)",
+  "scope": {
+   "engine": "CuteAFD v8.0.0 (tag commit 1f907a1a9; coordinator image sha256:5d79d76218a09b9d6df4534c369e43543a68905e1e0e1ffcc2151bdcec2b5b12), launcher unmodified except a local infiniband guard",
+   "checkpoint": "GLM-5.3-Flash K4-MC-MUL1 @ 1bca67fe, CORE_VIEW=k8-compact; kindlingai EXLR8 K4 @ 867580ab, manifest k4 (one-host SparkNest store); both drafter DFlash2 @ bf582e4e",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W",
+   "items": "MRCR 8-needle, 90 items (60 at 64K-128K, 30 at 128K-256K GLM tokens)",
+   "context": "64K-256K prompt tokens",
+   "path": "generation (temperature 1.0, top_p 0.95, thinking on, concurrency 8, reply cap 262,144 tokens)"
+  },
+  "evidence": [
+   {
+    "file": "results/2026-12-08-v8-panel/SUMMARY.json",
+    "pointer": "/mrcr/mean",
+    "what": "mean score",
+    "value": {
+     "mul1": 0.6183,
+     "exlr8-k4": 0.6201
+    }
+   },
+   {
+    "file": "results/2026-12-08-v8-panel/SUMMARY.json",
+    "pointer": "/mrcr/exlr8_minus_mul1/overall/diff",
+    "what": "difference",
+    "value": 0.0019
+   },
+   {
+    "file": "results/2026-12-08-v8-panel/SUMMARY.json",
+    "pointer": "/mrcr/exlr8_minus_mul1/overall/ci95",
+    "what": "interval",
+    "value": [
+     -0.0638,
+     0.0687
+    ]
+   },
+   {
+    "file": "results/2026-12-08-v8-panel/SUMMARY.json",
+    "pointer": "/mrcr/exlr8_minus_mul1/bins",
+    "what": "by length",
+    "value": {
+     "128k-256k": {
+      "n": 30,
+      "mean_a": 0.5632,
+      "mean_b": 0.5369,
+      "diff": -0.0263,
+      "ci95": [
+       -0.1288,
+       0.0777
+      ],
+      "share_b_gt_a": 0.3263,
+      "units": 30,
+      "questions": 30
+     },
+     "64k-128k": {
+      "n": 60,
+      "mean_a": 0.6458,
+      "mean_b": 0.6617,
+      "diff": 0.0159,
+      "ci95": [
+       -0.0688,
+       0.102
+      ],
+      "share_b_gt_a": 0.6374,
+      "units": 60,
+      "questions": 60
+     }
+    }
+   }
+  ],
+  "bound": "a difference from −0.0638 to +0.0687 in mean score is not excluded"
+ },
+ {
+  "run": "2026-12-08-v8-panel",
+  "status": "protocol",
+  "family": "descriptive, outside any family",
+  "replication": "none",
+  "id": "V8P-MRCR-endings",
+  "goal": "V8P-recall",
+  "question": "How do the MRCR replies end?",
+  "statement": "MUL1: 173 of 180 ended on their own, 5 were ended by the engine's loop abort and 2 reached the 262,144-token cap. EXLR8: 171, 8 and 1. Unfinished replies are scored on whatever content they hold. Every prompt's token count matched the frozen item list.",
+  "class": "descriptive",
+  "quantity": "ending per request",
+  "sign": "none",
+  "unit": "request",
+  "n": "180 requests per arm",
+  "interval": "none (counts)",
+  "scope": {
+   "engine": "CuteAFD v8.0.0 (tag commit 1f907a1a9; coordinator image sha256:5d79d76218a09b9d6df4534c369e43543a68905e1e0e1ffcc2151bdcec2b5b12), launcher unmodified except a local infiniband guard",
+   "checkpoint": "GLM-5.3-Flash K4-MC-MUL1 @ 1bca67fe, CORE_VIEW=k8-compact; kindlingai EXLR8 K4 @ 867580ab, manifest k4 (one-host SparkNest store); both drafter DFlash2 @ bf582e4e",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W",
+   "items": "MRCR 8-needle, 90 items x 2 passes",
+   "context": "64K-256K prompt tokens",
+   "path": "generation (reply cap 262,144 tokens)"
+  },
+  "evidence": [
+   {
+    "file": "results/2026-12-08-v8-panel/SUMMARY.json",
+    "pointer": "/mrcr/endings",
+    "what": "endings",
+    "value": {
+     "mul1": {
+      "stop": 173,
+      "loop_abort": 5,
+      "reply_cap": 2
+     },
+     "exlr8-k4": {
+      "stop": 171,
+      "loop_abort": 8,
+      "reply_cap": 1
+     }
+    }
+   },
+   {
+    "file": "results/2026-12-08-v8-panel/SUMMARY.json",
+    "pointer": "/mrcr/prompt_tokens_delta_nonzero",
+    "what": "prompt-token mismatches",
+    "value": {
+     "mul1": 0,
+     "exlr8-k4": 0
+    }
+   }
+  ]
+ },
+ {
+  "run": "2026-12-08-v8-panel",
+  "status": "protocol",
+  "family": "panel, seven comparisons (no multiplicity correction)",
+  "replication": "none",
+  "id": "V8P-BFCL-long",
+  "goal": "V8P-tools",
+  "question": "Paired by entry, does EXLR8 K4 pass BFCL v4 multi_turn_long_context entries as often as MUL1?",
+  "statement": "EXLR8 passed 124 of 200, MUL1 134: EXLR8 − MUL1 -5.0 points, 95% interval [-10.0, -0.5]. Over both subsets EXLR8's failures are more often a wrong end state (97 vs 77); empty turns and wrong outputs are about equal. One of seven panel comparisons, at about 10-point resolution; an interval that excludes 0 is a lead, not a settled difference.",
+  "class": "difference",
+  "quantity": "pass rate, EXLR8 − MUL1, entry-paired",
+  "sign": "EXLR8 − MUL1: above 0 = EXLR8 higher",
+  "unit": "entry",
+  "n": "200 entries",
+  "interval": "95% percentile paired bootstrap, 10,000 resamples, seed 20261204",
+  "scope": {
+   "engine": "CuteAFD v8.0.0 (tag commit 1f907a1a9; coordinator image sha256:5d79d76218a09b9d6df4534c369e43543a68905e1e0e1ffcc2151bdcec2b5b12), launcher unmodified except a local infiniband guard",
+   "checkpoint": "GLM-5.3-Flash K4-MC-MUL1 @ 1bca67fe, CORE_VIEW=k8-compact; kindlingai EXLR8 K4 @ 867580ab, manifest k4 (one-host SparkNest store); both drafter DFlash2 @ bf582e4e",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W",
+   "items": "BFCL v4 multi-turn: 200 multi_turn_long_context + 100 multi_turn_miss_param entries",
+   "context": "as each entry (multi-turn, up to 20 steps per turn)",
+   "path": "generation, function calling (temperature 0.001, thinking on, earlier reasoning kept, reply cap 32,768 per request)"
+  },
+  "evidence": [
+   {
+    "file": "results/2026-12-08-v8-panel/SUMMARY.json",
+    "pointer": "/bfcl/arms/mul1/passed",
+    "what": "mul1 passed",
+    "value": {
+     "multi_turn_long_context": 134,
+     "multi_turn_miss_param": 53
+    }
+   },
+   {
+    "file": "results/2026-12-08-v8-panel/SUMMARY.json",
+    "pointer": "/bfcl/arms/exlr8-k4/passed",
+    "what": "exlr8 passed",
+    "value": {
+     "multi_turn_long_context": 124,
+     "multi_turn_miss_param": 46
+    }
+   },
+   {
+    "file": "results/2026-12-08-v8-panel/SUMMARY.json",
+    "pointer": "/bfcl/exlr8_minus_mul1/multi_turn_long_context/estimate",
+    "what": "difference",
+    "value": -0.05
+   },
+   {
+    "file": "results/2026-12-08-v8-panel/SUMMARY.json",
+    "pointer": "/bfcl/exlr8_minus_mul1/multi_turn_long_context/ci95",
+    "what": "interval",
+    "value": [
+     -0.1,
+     -0.005
+    ]
+   },
+   {
+    "file": "results/2026-12-08-v8-panel/SUMMARY.json",
+    "pointer": "/bfcl/arms/mul1/failures",
+    "what": "mul1 failures",
+    "value": {
+     "instance_state_mismatch": 77,
+     "execution_response_mismatch": 27,
+     "empty_turn_model_response": 9
+    }
+   },
+   {
+    "file": "results/2026-12-08-v8-panel/SUMMARY.json",
+    "pointer": "/bfcl/arms/exlr8-k4/failures",
+    "what": "exlr8 failures",
+    "value": {
+     "instance_state_mismatch": 97,
+     "execution_response_mismatch": 25,
+     "empty_turn_model_response": 8
+    }
+   }
+  ]
+ },
+ {
+  "run": "2026-12-08-v8-panel",
+  "status": "protocol",
+  "family": "panel, seven comparisons (no multiplicity correction)",
+  "replication": "none",
+  "id": "V8P-BFCL-miss",
+  "goal": "V8P-tools",
+  "question": "Paired by entry, does EXLR8 K4 pass BFCL v4 multi_turn_miss_param entries as often as MUL1?",
+  "statement": "Not detected: EXLR8 46 of 100, MUL1 53; EXLR8 − MUL1 -7.0 points, 95% interval [-16.0, +2.0] (every other entry of 200).",
+  "class": "not detected",
+  "quantity": "pass rate, EXLR8 − MUL1, entry-paired",
+  "sign": "EXLR8 − MUL1: above 0 = EXLR8 higher",
+  "unit": "entry",
+  "n": "100 entries",
+  "interval": "95% percentile paired bootstrap, 10,000 resamples, seed 20261204",
+  "scope": {
+   "engine": "CuteAFD v8.0.0 (tag commit 1f907a1a9; coordinator image sha256:5d79d76218a09b9d6df4534c369e43543a68905e1e0e1ffcc2151bdcec2b5b12), launcher unmodified except a local infiniband guard",
+   "checkpoint": "GLM-5.3-Flash K4-MC-MUL1 @ 1bca67fe, CORE_VIEW=k8-compact; kindlingai EXLR8 K4 @ 867580ab, manifest k4 (one-host SparkNest store); both drafter DFlash2 @ bf582e4e",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W",
+   "items": "BFCL v4 multi-turn: 200 multi_turn_long_context + 100 multi_turn_miss_param entries",
+   "context": "as each entry (multi-turn, up to 20 steps per turn)",
+   "path": "generation, function calling (temperature 0.001, thinking on, earlier reasoning kept, reply cap 32,768 per request)"
+  },
+  "evidence": [
+   {
+    "file": "results/2026-12-08-v8-panel/SUMMARY.json",
+    "pointer": "/bfcl/exlr8_minus_mul1/multi_turn_miss_param/estimate",
+    "what": "difference",
+    "value": -0.07
+   },
+   {
+    "file": "results/2026-12-08-v8-panel/SUMMARY.json",
+    "pointer": "/bfcl/exlr8_minus_mul1/multi_turn_miss_param/ci95",
+    "what": "interval",
+    "value": [
+     -0.16,
+     0.02
+    ]
+   }
+  ],
+  "bound": "a difference from −16.0 to +2.0 points is not excluded"
+ },
+ {
+  "run": "2026-12-08-v8-panel",
+  "status": "protocol",
+  "family": "panel, seven comparisons (no multiplicity correction)",
+  "replication": "none",
+  "id": "V8P-LOCA-32k",
+  "goal": "V8P-agent",
+  "question": "Paired by task and seed, does EXLR8 K4 complete LOCA-bench 32K tasks as often as MUL1?",
+  "statement": "EXLR8 completed 42 of 45, MUL1 35: EXLR8 − MUL1 +15.6 points, 95% interval [+2.2, +28.9]. The environments are the same tasks and seeds with time-shifted data, not byte-identical inputs (README). One of seven panel comparisons, at about 10-point resolution; an interval that excludes 0 is a lead, not a settled difference.",
+  "class": "difference",
+  "quantity": "task success, EXLR8 − MUL1, paired by task and environment seed",
+  "sign": "EXLR8 − MUL1: above 0 = EXLR8 higher",
+  "unit": "task and environment seed",
+  "n": "45",
+  "interval": "95% percentile paired bootstrap, 10,000 resamples, seed 20261204",
+  "scope": {
+   "engine": "CuteAFD v8.0.0 (tag commit 1f907a1a9; coordinator image sha256:5d79d76218a09b9d6df4534c369e43543a68905e1e0e1ffcc2151bdcec2b5b12), launcher unmodified except a local infiniband guard",
+   "checkpoint": "GLM-5.3-Flash K4-MC-MUL1 @ 1bca67fe, CORE_VIEW=k8-compact; kindlingai EXLR8 K4 @ 867580ab, manifest k4 (one-host SparkNest store); both drafter DFlash2 @ bf582e4e",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W",
+   "items": "LOCA-bench, 15 tasks x environment seeds 42/123/456, 32K tokens of environment data",
+   "context": "up to 128,000 cl100k tokens per request (oldest turns dropped when full)",
+   "path": "generation, function calling, react loop (temperature 1.0, top_p 1.0, thinking on, earlier reasoning kept, reply cap 32,768, at most 500 tool uses)"
+  },
+  "evidence": [
+   {
+    "file": "results/2026-12-08-v8-panel/SUMMARY.json",
+    "pointer": "/loca/sizes/32k/passed",
+    "what": "passed",
+    "value": {
+     "mul1": 35,
+     "exlr8-k4": 42
+    }
+   },
+   {
+    "file": "results/2026-12-08-v8-panel/SUMMARY.json",
+    "pointer": "/loca/sizes/32k/exlr8_minus_mul1/estimate",
+    "what": "difference",
+    "value": 0.1556
+   },
+   {
+    "file": "results/2026-12-08-v8-panel/SUMMARY.json",
+    "pointer": "/loca/sizes/32k/exlr8_minus_mul1/ci95",
+    "what": "interval",
+    "value": [
+     0.0222,
+     0.2889
+    ]
+   }
+  ]
+ },
+ {
+  "run": "2026-12-08-v8-panel",
+  "status": "protocol",
+  "family": "panel, seven comparisons (no multiplicity correction)",
+  "replication": "none",
+  "id": "V8P-LOCA-128k",
+  "goal": "V8P-agent",
+  "question": "Paired by task and seed, does EXLR8 K4 complete LOCA-bench 128K tasks as often as MUL1?",
+  "statement": "Not detected: EXLR8 17 of 45, MUL1 15; EXLR8 − MUL1 +4.4 points, 95% interval [-8.9, +17.8]. Both arms complete far fewer tasks than at 32K. At 128K the environment holds more than the conversation window and more task-states are trimmed (V8P-LOCA-behaviour); which of the longer environment or the trimming lowers the rate was not tested.",
+  "class": "not detected",
+  "quantity": "task success, EXLR8 − MUL1, paired by task and environment seed",
+  "sign": "EXLR8 − MUL1: above 0 = EXLR8 higher",
+  "unit": "task and environment seed",
+  "n": "45",
+  "interval": "95% percentile paired bootstrap, 10,000 resamples, seed 20261204",
+  "scope": {
+   "engine": "CuteAFD v8.0.0 (tag commit 1f907a1a9; coordinator image sha256:5d79d76218a09b9d6df4534c369e43543a68905e1e0e1ffcc2151bdcec2b5b12), launcher unmodified except a local infiniband guard",
+   "checkpoint": "GLM-5.3-Flash K4-MC-MUL1 @ 1bca67fe, CORE_VIEW=k8-compact; kindlingai EXLR8 K4 @ 867580ab, manifest k4 (one-host SparkNest store); both drafter DFlash2 @ bf582e4e",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W",
+   "items": "LOCA-bench, 15 tasks x environment seeds 42/123/456, 128K tokens of environment data",
+   "context": "up to 128,000 cl100k tokens per request (oldest turns dropped when full)",
+   "path": "generation, function calling, react loop (temperature 1.0, top_p 1.0, thinking on, earlier reasoning kept, reply cap 32,768, at most 500 tool uses)"
+  },
+  "evidence": [
+   {
+    "file": "results/2026-12-08-v8-panel/SUMMARY.json",
+    "pointer": "/loca/sizes/128k/passed",
+    "what": "passed",
+    "value": {
+     "mul1": 15,
+     "exlr8-k4": 17
+    }
+   },
+   {
+    "file": "results/2026-12-08-v8-panel/SUMMARY.json",
+    "pointer": "/loca/sizes/128k/exlr8_minus_mul1/estimate",
+    "what": "difference",
+    "value": 0.0444
+   },
+   {
+    "file": "results/2026-12-08-v8-panel/SUMMARY.json",
+    "pointer": "/loca/sizes/128k/exlr8_minus_mul1/ci95",
+    "what": "interval",
+    "value": [
+     -0.0889,
+     0.1778
+    ]
+   }
+  ],
+  "bound": "a difference from −8.9 to +17.8 points is not excluded"
+ },
+ {
+  "run": "2026-12-08-v8-panel",
+  "status": "protocol",
+  "family": "descriptive, outside any family",
+  "replication": "none",
+  "id": "V8P-LOCA-behaviour",
+  "goal": "V8P-agent",
+  "question": "How do the LOCA-bench episodes behave at 128K?",
+  "statement": "MUL1 / EXLR8: 998 / 1075 model requests; conversation trimmed in 27 / 32 of 45 task-states (274 / 283 trim events); 2 / 2 tasks reached the 500-tool-use limit, each ending on an HTTP 400 for the turn sent without tool results (6 / 6 such requests, retries included); 3 / 2 calls to a tool not in the request refused by the engine and retried; 2 / 2 replies at the 32,768-token cap; largest prompt 94,276 / 93,316 GLM tokens. At 32K: trims in 14 / 15 task-states, no HTTP errors.",
+  "class": "descriptive",
+  "quantity": "requests, HTTP outcomes, trims, tool budget per task-state",
+  "sign": "none",
+  "unit": "task and environment seed",
+  "n": "45 per arm and size",
+  "interval": "none (counts)",
+  "scope": {
+   "engine": "CuteAFD v8.0.0 (tag commit 1f907a1a9; coordinator image sha256:5d79d76218a09b9d6df4534c369e43543a68905e1e0e1ffcc2151bdcec2b5b12), launcher unmodified except a local infiniband guard",
+   "checkpoint": "GLM-5.3-Flash K4-MC-MUL1 @ 1bca67fe, CORE_VIEW=k8-compact; kindlingai EXLR8 K4 @ 867580ab, manifest k4 (one-host SparkNest store); both drafter DFlash2 @ bf582e4e",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W",
+   "items": "LOCA-bench, 15 tasks x environment seeds 42/123/456, 128K tokens of environment data",
+   "context": "up to 128,000 cl100k tokens per request (oldest turns dropped when full)",
+   "path": "generation, function calling, react loop (temperature 1.0, top_p 1.0, thinking on, earlier reasoning kept, reply cap 32,768, at most 500 tool uses)"
+  },
+  "evidence": [
+   {
+    "file": "results/2026-12-08-v8-panel/SUMMARY.json",
+    "pointer": "/loca/sizes/128k/behaviour",
+    "what": "128K behaviour",
+    "value": {
+     "mul1": {
+      "requests": 998,
+      "unknown_tool_refusals": 3,
+      "http_400": 6,
+      "other_errors": 0,
+      "tool_budget_exhausted": 2,
+      "length_finishes": 2,
+      "task_states_trimmed": 27,
+      "trim_events": 274,
+      "max_prompt_tokens": 94276
+     },
+     "exlr8-k4": {
+      "requests": 1075,
+      "unknown_tool_refusals": 2,
+      "http_400": 6,
+      "other_errors": 0,
+      "tool_budget_exhausted": 2,
+      "length_finishes": 2,
+      "task_states_trimmed": 32,
+      "trim_events": 283,
+      "max_prompt_tokens": 93316
+     }
+    }
+   },
+   {
+    "file": "results/2026-12-08-v8-panel/SUMMARY.json",
+    "pointer": "/loca/sizes/32k/behaviour",
+    "what": "32K behaviour",
+    "value": {
+     "mul1": {
+      "requests": 662,
+      "unknown_tool_refusals": 0,
+      "http_400": 0,
+      "other_errors": 0,
+      "tool_budget_exhausted": 0,
+      "length_finishes": 1,
+      "task_states_trimmed": 14,
+      "trim_events": 60,
+      "max_prompt_tokens": 83979
+     },
+     "exlr8-k4": {
+      "requests": 698,
+      "unknown_tool_refusals": 0,
+      "http_400": 0,
+      "other_errors": 0,
+      "tool_budget_exhausted": 0,
+      "length_finishes": 0,
+      "task_states_trimmed": 15,
+      "trim_events": 38,
+      "max_prompt_tokens": 85753
+     }
+    }
+   }
+  ]
+ },
+ {
+  "run": "2026-12-08-v8-panel",
+  "status": "protocol",
+  "family": "descriptive, outside any family",
+  "replication": "none",
+  "id": "V8P-cache",
+  "goal": "V8P-cache",
+  "question": "Do the two checkpoints use the engine's prefix cache differently on the multi-turn tests?",
+  "statement": "Similar. Prefix-cache hit tokens per test, MUL1 / EXLR8: BFCL 36,799,765 / 38,245,092, LOCA 32K 24,566,569 / 26,481,211, LOCA 128K 47,256,855 / 51,211,094 (EXLR8 sent more LOCA requests). MRCR requests report no cached tokens in either arm. Counted from the server logs' hit lines (the BFCL and LOCA request logs do not carry cached-token counts). An observation for the EXLR8 prefix-continuation question, not a test of it.",
+  "class": "descriptive",
+  "quantity": "prefix-cache hit lines and tokens per test",
+  "sign": "none",
+  "unit": "test",
+  "n": "3 tests per arm",
+  "interval": "none (counts)",
+  "scope": {
+   "engine": "CuteAFD v8.0.0 (tag commit 1f907a1a9; coordinator image sha256:5d79d76218a09b9d6df4534c369e43543a68905e1e0e1ffcc2151bdcec2b5b12), launcher unmodified except a local infiniband guard",
+   "checkpoint": "GLM-5.3-Flash K4-MC-MUL1 @ 1bca67fe, CORE_VIEW=k8-compact; kindlingai EXLR8 K4 @ 867580ab, manifest k4 (one-host SparkNest store); both drafter DFlash2 @ bf582e4e",
+   "hardware": "2x RTX PRO 6000 Blackwell Max-Q, 300 W",
+   "items": "BFCL and LOCA requests",
+   "context": "multi-turn",
+   "path": "prefix cache (engine default)"
+  },
+  "evidence": [
+   {
+    "file": "results/2026-12-08-v8-panel/SUMMARY.json",
+    "pointer": "/prefix_cache_hits_by_test",
+    "what": "hits by test",
+    "value": {
+     "mul1": {
+      "bfcl": {
+       "hit_lines": 3356,
+       "hit_tokens": 36799765
+      },
+      "loca32k": {
+       "hit_lines": 591,
+       "hit_tokens": 24566569
+      },
+      "loca128k": {
+       "hit_lines": 851,
+       "hit_tokens": 47256855
+      }
+     },
+     "exlr8-k4": {
+      "bfcl": {
+       "hit_lines": 3377,
+       "hit_tokens": 38245092
+      },
+      "loca32k": {
+       "hit_lines": 651,
+       "hit_tokens": 26481211
+      },
+      "loca128k": {
+       "hit_lines": 926,
+       "hit_tokens": 51211094
+      }
+     }
+    }
+   },
+   {
+    "file": "results/2026-12-08-v8-panel/SUMMARY.json",
+    "pointer": "/mrcr/requests_with_cached_tokens",
+    "what": "MRCR requests with cached tokens",
+    "value": {
+     "mul1": 0,
+     "exlr8-k4": 0
+    }
+   }
+  ]
+ }
+]
