@@ -1,0 +1,33 @@
+{
+ "id": "2026-12-07-v8-exlr8",
+ "kind": "measurement",
+ "title": "CuteAFD v8.0.0: tool use and science questions on EXLR8 K4, beside the v8 study's arms",
+ "protocol": "the tool-use and science-question commands of results/2026-12-07-v8-study (protocol/PROTOCOL.md there), unchanged; this arm was added after that run and is not in its frozen protocol (protocol/PROTOCOL.md here is the arm's own note)",
+ "hardware": "2x NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition (300 W); GPU only, experts local",
+ "engine": "tpurtell/cuteafd v8.0.0 (tag commit 1f907a1a9; cuteafd-coordinator:v8.0.0@sha256:5d79d76218a09b9d6df4534c369e43543a68905e1e0e1ffcc2151bdcec2b5b12), launcher unmodified except a local infiniband guard; EXLR8 K4 loaded through a one-host SparkNest store (the engine's pushed-store route)",
+ "checkpoints": {
+  "exlr8": "kindlingai/glm-5.3-flash-exlr8-k2-k3-k4 @ 867580abd28d142bb4c56218bb81a752b7dea988, manifest k4",
+  "drafter": "incoai/GLM-5.3-Flash-DFlash2 @ bf582e4eacc1810f76656d1811693ff6c6737d2a"
+ },
+ "slots": {
+  "x": {
+   "title": "tool use, three repeats; science questions, two passes",
+   "status": "done",
+   "files": [
+    "protocol/PROTOCOL.md",
+    "SUMMARY.json",
+    "analysis/summarize_exlr8.py",
+    "analysis/tool-rows.csv",
+    "analysis/loop-abort-lines.txt",
+    "analysis/sq-rows.csv",
+    "analysis/sq-loop-abort-lines.txt",
+    "code/stage1.sh",
+    "code/sq-launch.sh",
+    "logs/sq-launch.log",
+    "configs/glm53-flash-exlr8-k4-2rtx.config",
+    "logs/stage1.out",
+    "logs/start-ready.txt"
+   ]
+  }
+ }
+}

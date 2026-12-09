@@ -62,9 +62,11 @@ fails = []
 # The thinking-length investigation is built on that benchmark's question ids (never its question text), so its name may
 # appear in the investigation's folders (vLLM fork, CuteAFD core swap and the 2026-11-05/06 follow-ups) and page, and in
 # the page's builder; everywhere
-# else it stays excluded.
+# else it stays excluded. The v8 run folders name it too (decision 2026-12-07): question ids and aggregate scores only,
+# never question or reply text; findings, runs, llms.txt and the README keep it unnamed.
 BENCH_SCOPE = ("results/2026-11-02-thinking-length/", "results/2026-11-03-cuteafd-core-swap/", "results/2026-11-05-code-thinking/",
-               "results/2026-11-05-attn-position/", "results/2026-11-06-new-questions/", "results/2026-11-06-vllm-code-thinking/", "docs/thinking.html")
+               "results/2026-11-05-attn-position/", "results/2026-11-06-new-questions/", "results/2026-11-06-vllm-code-thinking/", "docs/thinking.html",
+               "results/2026-12-07-v8-study/", "results/2026-12-07-v8-exlr8/")
 REPO_URL = "https://github.com/UrbanAstroLA/cuteafd-eval"
 
 # Self-test of the content patterns, run on every invocation: (text, kind expected or None). Built from pieces so that

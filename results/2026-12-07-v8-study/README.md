@@ -2,8 +2,8 @@
 
 Measured on CuteAFD v8.0.0 (tag commit `1f907a1a9`, coordinator image
 `sha256:5d79d76218a09b9d6df4534c369e43543a68905e1e0e1ffcc2151bdcec2b5b12`), two RTX PRO 6000 Max-Q, GPU only, experts
-local. Site page: [CuteAFD v8.0.0](../../docs/v8.html). A fourth arm, EXLR8 K4, ran on a later launch:
-[`results/2026-12-07-v8-exlr8-tools`](../2026-12-07-v8-exlr8-tools/).
+local. A fourth arm, EXLR8 K4, ran on later launches: [`results/2026-12-07-v8-exlr8`](../2026-12-07-v8-exlr8/); the
+agentic and long-context panel is [`results/2026-12-08-v8-panel`](../2026-12-08-v8-panel/).
 
 Arms (one launch each, one at a time; one engine and machine, settings per arm as listed):
 - `k6`: GLM-5.3-Flash K4-Core-K6 @ `5d3fffe1`: 4-bit routed experts, and the core (attention, dense and shared layers,
@@ -32,9 +32,9 @@ Files:
   the one diagnostic launch with `HOST_CACHE_BYTES=0`.
 
 Reading notes:
-- *SQ* is the science-question set: 198 graduate-level multiple-choice questions from a public benchmark, prompts as in
-  the earlier runs of this machine. Its name is kept to the thinking-length runs of this repository, so every published
-  copy here writes it as `SQ` / `sq` (prose, paths and file names, e.g. `code/drivers/sq_probe.py`).
+- *SQ* is the science-question set: GPQA Diamond, 198 graduate-level multiple-choice questions, prompts as in the
+  earlier runs of this machine. Only question ids and aggregate scores are published, never question or reply text.
+  File names, code and copied local files keep the short form `SQ` / `sq` (e.g. `code/drivers/sq_probe.py`).
 - Stated answer (`correct_stated`): the option the reply commits to as its final answer, read by an adjudicator whose
   parser is in a local export script (not published). Flexible-extract (`correct_flex`): the last option letter the
   reply contains. Every reply whose two scores disagreed on correctness was read by hand: MUL1 3, ERNIE 38. Of ERNIE's
